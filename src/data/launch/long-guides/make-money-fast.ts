@@ -139,7 +139,7 @@ export const makeMoneyFastGuide: LongGuide = {
     { href: "/guides/randys-wish-list", title: "Randy's wish list", kind: "vehicle" },
     { href: "/where-to-find/fences", title: "Fences: who buys what", kind: "money" },
     { href: "/guides/safe-codes", title: "Safe codes", kind: "money" },
-    { href: "/guides/bank-jobs", title: "Bank jobs", kind: "money" },
+    { href: "/guides/heists-and-robberies#banks", title: "Bank jobs", kind: "money" },
     { href: "/guides/beginners-guide", title: "Beginner's guide", kind: "location" },
   ],
   replaces: ["money-glitch"],

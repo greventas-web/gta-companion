@@ -49,7 +49,7 @@ export const fenceSections: FenceSection[] = [
     ],
     links: [
       { href: "/missions/clean-up-after-donnie", label: "Clean Up After Donnie" },
-      { href: "/guides/bank-jobs", label: "Marked bills and the Dye Pack Jammer" },
+      { href: "/guides/heists-and-robberies#banks", label: "Marked bills and the Dye Pack Jammer" },
       { href: "/money-methods", label: "Money methods" },
     ],
   },
@@ -103,7 +103,7 @@ export const fenceSections: FenceSection[] = [
       { href: "/money-methods/jewelry-store-robberies", label: "Jewelry store robberies" },
       { href: "/where-to-find/jewelry-stores-and-pawn-shops", label: "Jewelry stores and pawn shops" },
       { href: "/where-to-find/payday-loans", label: "Payday Loans" },
-      { href: "/guides/bank-jobs", label: "Bank jobs" },
+      { href: "/guides/heists-and-robberies#banks", label: "Bank jobs" },
       { href: "/guides/equipment", label: "Snap Gun" },
     ],
   },

@@ -156,7 +156,7 @@ export const wantedSystemGuide: LongGuide = {
     { href: "/guides/change-clothes", title: "Change clothes", image: "/images/footage/guides/big-shots-outfit.webp", imageAlt: "Jason buying the Big Shots Tactical Gear outfit", kind: "clothing" },
     { href: "/guides/mask", title: "Get a mask", kind: "clothing" },
     { href: "/guides/haircut", title: "Haircut and appearance", kind: "clothing" },
-    { href: "/guides/car-trackers", title: "Car trackers", kind: "vehicle" },
+    { href: "/guides/best-cars-to-steal#keeping", title: "Car trackers", kind: "vehicle" },
     { href: "/where-to-find/pay-n-spray", title: "Pay 'n' Spray shops", kind: "mod" },
     { href: "/guides/impounded-car", title: "Get your car back", kind: "vehicle" },
     { href: "/guides/wasted-busted", title: "Wasted and Busted", kind: "activity" },

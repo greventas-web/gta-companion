@@ -31,7 +31,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { mapPinHref } from "@/components/map/MapPinLink";
-import { kindFromHref, resolveCardImage, resolveRealImage } from "@/lib/simple/cardImage";
+import { cardArt, kindFromHref, resolveRealImage } from "@/lib/simple/cardImage";
 import type { CatalogMark } from "@/lib/simple/marks";
 import { imageForPath } from "@/lib/simple/placeImages";
 import { isRadioLogoSrc } from "@/lib/simple/radio";
@@ -103,7 +103,11 @@ export type SimpleCardProps = {
   markLabel?: string;
   /** Fixed 16:10 frame so list cards share one shape. */
   frame?: boolean;
+  /** Link cards: never fall back to official Rockstar art. Shows our own still or our designed card instead. */
+  ownImagesOnly?: boolean;
 };
+
+const isOfficialSrc = (src?: string) => Boolean(src && src.startsWith("/images/official/"));
 
 const ICONS: Record<string, LucideIcon> = {
   guide: BookOpen,
@@ -180,13 +184,16 @@ export default function SimpleCard({
   mark,
   markLabel,
   frame = false,
+  ownImagesOnly = false,
 }: SimpleCardProps) {
   const kind = kindProp ?? kindFromHref(href);
   const shortLine = oneLine(line);
   const place = href ? imageForPath(href.split("#")[0]) : undefined;
-  const real = resolveRealImage({ image: image ?? place?.src, title });
+  const given = image ?? place?.src;
+  const found = resolveRealImage({ image: ownImagesOnly && isOfficialSrc(given) ? undefined : given, title });
+  const real = ownImagesOnly && isOfficialSrc(found.src) ? { source: "none" as const } : found;
   const showMark = !real.src && Boolean(mark);
-  const resolved = showMark ? { src: undefined, source: "none" as const, isArtwork: false, artKey: undefined } : resolveCardImage({ image: image ?? place?.src, title, kind });
+  const resolved = showMark ? { src: undefined, source: "none" as const, isArtwork: false, artKey: undefined } : real.src ? real : cardArt(title, kind);
   const isArt = resolved.source === "art";
   const studioPlate = typeof resolved.src === "string" && resolved.src.endsWith("-designed.webp");
   const meta = [eyebrow, shortLine].filter(Boolean).join(" · ");

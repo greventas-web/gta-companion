@@ -33,13 +33,13 @@ export default function GuidesPage() {
       <SimpleHero title="Guides" />
       <CardGrid heading="Full guides" count={longGuides.length}>
         {longGuides.map((guide) => (
-          <SimpleCard key={guide.path} href={guide.path} title={guide.heading} image={guide.image} imageAlt={guide.imageAlt} line={guide.intro[0].split(". ")[0] + "."} kind={guide.kind} />
+          <SimpleCard key={guide.path} href={guide.path} title={guide.heading} image={guide.image} imageAlt={guide.imageAlt} line={guide.intro[0].split(". ")[0] + "."} kind={guide.kind} ownImagesOnly />
         ))}
       </CardGrid>
       <QuickGuideGrid guides={quickGuides} />
       <CardGrid>
         {hubs.map((hub) => (
-          <SimpleCard key={hub.href} href={hub.href} title={hub.title} image={hub.image} line={hub.line} kind={hub.kind} />
+          <SimpleCard key={hub.href} href={hub.href} title={hub.title} image={hub.image} line={hub.line} kind={hub.kind} ownImagesOnly />
         ))}
       </CardGrid>
     </PageShell>

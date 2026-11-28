@@ -98,8 +98,8 @@ export default function QuickGuidePage({ guide }: { guide: QuickGuide }) {
       <AdSlot name="guide" />
 
       <CardGrid heading="Related">
-        {guide.related.filter((link, index, all) => all.findIndex((other) => other.href === link.href) === index).map((link) => (
-          <SimpleCard key={link.href} href={link.href} title={link.title} line={link.line} image={link.image} imageAlt={link.imageAlt} kind={link.kind} />
+        {guide.related.filter((link, index, all) => all.findIndex((other) => other.href.split("#")[0] === link.href.split("#")[0]) === index).map((link) => (
+          <SimpleCard key={link.href} href={link.href} title={link.title} line={link.line} image={link.image} imageAlt={link.imageAlt} kind={link.kind} ownImagesOnly />
         ))}
       </CardGrid>
 
@@ -107,7 +107,7 @@ export default function QuickGuidePage({ guide }: { guide: QuickGuide }) {
 
       <CardGrid heading="More quick answers" dense>
         {moreGuides(guide).map((item) => (
-          <SimpleCard key={item.slug} href={`/guides/${item.slug}`} title={item.heading} image={item.image} imageAlt={item.imageAlt} kind={item.kind} small />
+          <SimpleCard key={item.slug} href={`/guides/${item.slug}`} title={item.heading} image={item.image} imageAlt={item.imageAlt} kind={item.kind} small ownImagesOnly />
         ))}
       </CardGrid>
     </PageShell>
@@ -120,7 +120,7 @@ export function QuickGuideGrid({ guides, heading = "Quick answers" }: { guides: 
   return (
     <CardGrid heading={heading} dense>
       {guides.map((guide) => (
-        <SimpleCard key={guide.slug} href={guide.href ?? `/guides/${guide.slug}`} title={guide.heading} image={guide.image} imageAlt={guide.imageAlt} kind={guide.kind} small />
+        <SimpleCard key={guide.slug} href={guide.href ?? `/guides/${guide.slug}`} title={guide.heading} image={guide.image} imageAlt={guide.imageAlt} kind={guide.kind} small ownImagesOnly />
       ))}
     </CardGrid>
   );

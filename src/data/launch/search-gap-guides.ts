@@ -63,7 +63,7 @@ const dubsta: QuickGuide = {
   ],
   related: [
     { href: "/guides/hidden-cars", title: "Hidden cars", line: "Every standout find we document", kind: "vehicle" },
-    { href: "/guides/garage-codes", title: "All garage codes", kind: "garage" },
+    { href: "/guides/safe-codes#garages", title: "All garage codes", kind: "garage" },
     { href: "/guides/key-cloner", title: "Key cloner", line: "Chapter 3", kind: "vehicle" },
     { href: "/guides/climbing", title: "How to climb", kind: "activity" },
     { href: "/guides/register-car", title: "Register a car", kind: "vehicle" },
@@ -134,7 +134,7 @@ const hidden: QuickGuide = {
   ],
   related: [
     { href: "/guides/red-queen-dubsta", title: "Red Queen Dubsta", line: "Leaf Links mansion", kind: "vehicle" },
-    { href: "/guides/garage-codes", title: "All garage codes", kind: "garage" },
+    { href: "/guides/safe-codes#garages", title: "All garage codes", kind: "garage" },
     { href: "/guides/la-perle-garage", title: "La Perle garage code", line: "92665", kind: "vehicle" },
     { href: "/guides/red-apple-orchard", title: "Red Apple Orchard", line: "360782", kind: "vehicle" },
     { href: "/guides/party-house-garage", title: "Party house garage", line: "092319", kind: "vehicle" },

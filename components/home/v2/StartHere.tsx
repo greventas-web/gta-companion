@@ -18,7 +18,7 @@ const START_HERE: { href: string; title: string }[] = [
   { href: "/guides/radio-stations-list", title: "Radio stations list: every station, DJ and host" },
   { href: "/guides/alien-base", title: "Alien base: location, keypad code and rewards" },
   { href: "/guides/randys-wish-list", title: "Randy's wish list: all 20 cars" },
-  { href: "/guides/garage-codes", title: "Every hidden garage code and the car inside" },
+  { href: "/guides/safe-codes#garages", title: "Every hidden garage code and the car inside" },
   { href: "/guides/safe-codes", title: "Safe codes for Kingpin Bowling and the gang hideouts" },
   { href: "/where-to-find/street-food", title: "Street food vendor locations" },
   { href: "/missions", title: "Story missions list, spoiler-safe" },

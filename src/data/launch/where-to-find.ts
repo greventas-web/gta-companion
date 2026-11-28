@@ -585,7 +585,7 @@ export const whereToFindTopics: WhereTopic[] = [
     ],
     sources: [src.gamespotGarages, src.powerpyxGarages, src.gamespotFirst, src.rockstarKeys, src.bigLead, src.gtadb],
     related: [
-      { href: "/guides/garage-codes", label: "Hidden garage codes" },
+      { href: "/guides/safe-codes#garages", label: "Hidden garage codes" },
       { href: "/properties", label: "Properties" },
       { href: "/where-to-find/fences", label: "Fences" },
       { href: "/where-to-find/mod-shops", label: "Mod shops" },
@@ -935,7 +935,7 @@ export const whereToFindTopics: WhereTopic[] = [
       { label: "Insider Gaming, 100% completion", href: "https://insider-gaming.com/gta-6-100-completion-a-long-road-trophy/" },
     ],
     related: [
-      { href: "/guides/jewelry-robbery", label: "Rob a jewelry store" },
+      { href: "/guides/heists-and-robberies#jewelry", label: "Rob a jewelry store" },
       { href: "/where-to-find/fences", label: "Fences" },
       { href: "/where-to-find/payday-loans", label: "Payday Loans" },
       { href: "/money-methods/jewelry-store-robberies", label: "Jewelry robberies for money" },
@@ -1003,7 +1003,7 @@ export const whereToFindTopics: WhereTopic[] = [
       { label: "Insider Gaming, 100% completion", href: "https://insider-gaming.com/gta-6-100-completion-a-long-road-trophy/" },
     ],
     related: [
-      { href: "/guides/bank-jobs", label: "Bank jobs" },
+      { href: "/guides/heists-and-robberies#banks", label: "Bank jobs" },
       { href: "/missions/credit-check", label: "Credit Check" },
       { href: "/where-to-find/fences", label: "Fences" },
       { href: "/activities/laundering-marked-bills", label: "Marked bills" },
@@ -1660,7 +1660,7 @@ export const whereToFindTopics: WhereTopic[] = [
       { href: "/where-to-find/gas-stations", label: "Gas stations" },
       { href: "/where-to-find/liquor-stores", label: "Liquor stores" },
       { href: "/where-to-find/street-food", label: "Street food" },
-      { href: "/guides/rob-store", label: "Rob a store" },
+      { href: "/guides/heists-and-robberies#stores", label: "Rob a store" },
       { href: "/where-to-find/cafes", label: "Cafes & takeout" },
     ],
   },
@@ -1945,7 +1945,7 @@ export const whereToFindTopics: WhereTopic[] = [
     ],
     sources: liquorSources,
     related: [
-      { href: "/guides/rob-store", label: "Rob a store" },
+      { href: "/guides/heists-and-robberies#stores", label: "Rob a store" },
       { href: "/money-methods/store-robberies", label: "Store robberies" },
       { href: "/where-to-find/bars", label: "Bars" },
       { href: "/where-to-find/convenience-stores", label: "Convenience stores" },

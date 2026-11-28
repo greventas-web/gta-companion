@@ -189,7 +189,7 @@ export default function LongGuidePage({ guide, children }: { guide: LongGuide; c
 
       <CardGrid heading="Related">
         {guide.related.map((link) => (
-          <SimpleCard key={link.href} href={link.href} title={link.title} line={link.line} image={link.image} imageAlt={link.imageAlt} kind={link.kind} />
+          <SimpleCard key={link.href} href={link.href} title={link.title} line={link.line} image={link.image} imageAlt={link.imageAlt} kind={link.kind} ownImagesOnly />
         ))}
       </CardGrid>
 
