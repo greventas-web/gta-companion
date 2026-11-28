@@ -7,6 +7,8 @@
  * pages never list sources. Nothing past Chapter 3.
  */
 
+import { longGuides } from "./long-guides";
+import type { LongGuide } from "./long-guides/types";
 import { safeCodesSources, shotgunSources, uniqueWeaponsSources } from "@/src/data/launch/batch10-sources";
 import { cowboyHatSources, equipmentSources, finalFlushSources, meleeWeaponsSources, wymanCarsSources } from "@/src/data/launch/batch11-sources";
 import { backroomsSources, hydeIslandSources, krakenSources, radioListSources } from "@/src/data/launch/batch12-sources";
@@ -28,6 +30,8 @@ export type QuickGuideLink = {
 
 export type QuickGuide = {
   slug: string;
+  /** Card link when it is not /guides/[slug] (long guides that replaced a quick guide). */
+  href?: string;
   /** SEO title, without the site name. */
   title: string;
   /** Short page heading. */
@@ -118,7 +122,7 @@ const L = {
   firstPerson: { href: "/guides/first-person", title: "First person?", kind: "activity" },
   radio: { href: "/guides/change-radio-station", title: "Change the radio", image: FLASH_FM, imageAlt: "Flash FM, official Rockstar art", kind: "radio" },
   online: { href: "/guides/online", title: "GTA 6 Online?", kind: "activity" },
-  tips: { href: "/guides/beginner-tips", title: "What to do first", image: KEY_LENTO, imageAlt: "Key Lento", kind: "location" },
+  tips: { href: "/guides/beginners-guide", title: "Beginner's guide", image: KEY_LENTO, imageAlt: "Key Lento", kind: "location" },
   // Existing site pages
   wanted: { href: "/wanted-system", title: "Wanted system", image: WANTED, imageAlt: "Jason escaping the Hamlet Police Department with a wanted level", kind: "activity" },
   payNSpray: { href: "/where-to-find/pay-n-spray", title: "Pay 'n' Spray shops", image: PAY_N_SPRAY_HAMLET, imageAlt: "Pay 'n' Spray in Hamlet", kind: "mod" },
@@ -162,9 +166,9 @@ const L = {
   mapFog: { href: "/guides/unlock-map", title: "Unlock the map", kind: "location" },
   fishing: { href: "/guides/fishing", title: "Fishing", kind: "activity" },
   hunting: { href: "/guides/hunting", title: "Hunting", image: HUNTING, imageAlt: "Hunting in Leonida, official Rockstar still", kind: "activity" },
-  sellGuns: { href: "/guides/sell-guns", title: "Sell guns?", kind: "weapon" },
+  sellGuns: { href: "/guides/best-early-guns", title: "Best early guns", image: CHUCKS, imageAlt: "Ammu-Nation sign at Chuck's Tackle & Shot", kind: "weapon" },
   sellCars: { href: "/guides/sell-cars", title: "Sell cars", image: PAY_N_SPRAY, imageAlt: "Pay 'n' Spray in Key Lento", kind: "money" },
-  moneyGlitch: { href: "/guides/money-glitch", title: "Money glitch?", image: JEWELRY, imageAlt: "A jewelry store robbery, official Rockstar still", kind: "money" },
+  moneyGlitch: { href: "/guides/make-money-fast", title: "Make money fast", image: "/images/footage/money-methods/kenton-treasure-diving.webp", imageAlt: "Jason pulling a treasure chest out of a shipwreck", kind: "money" },
   workout: { href: "/guides/workout", title: "Workouts", image: FITNESS_APP, imageAlt: "The Fitness app on the in-game phone", kind: "activity" },
   stealth: { href: "/guides/stealth-takedown", title: "Stealth takedown", kind: "weapon" },
   cover: { href: "/guides/take-cover", title: "Take cover", image: TAKE_COVER, imageAlt: "Jason in cover behind a wall during a shootout", kind: "weapon" },
@@ -187,11 +191,11 @@ const L = {
   shark: { href: "/animals", title: "Sharks and sea life", image: "/images/footage/animals/shark.webp", imageAlt: "A shark near Jason underwater", kind: "animal" },
   phoneHeadphones: { href: "/phone/headphones", title: "Headphones app page", kind: "phone" },
   // Batch 3
-  loseWanted: { href: "/guides/lose-wanted", title: "Lose the cops", image: WANTED, imageAlt: "Jason escaping the Hamlet Police Department with a wanted level", kind: "activity" },
+  loseWanted: { href: "/wanted-system", title: "Lose the cops", image: WANTED, imageAlt: "Jason escaping the Hamlet Police Department with a wanted level", kind: "activity" },
   helicopter: { href: "/guides/helicopter", title: "Get a helicopter", kind: "vehicle" },
   boat: { href: "/guides/boat", title: "Get a boat", image: JET_SKIS, imageAlt: "Jet skis among boats in the Leonida Keys, official Rockstar still", kind: "vehicle" },
   parachute: { href: "/guides/parachute", title: "Get a parachute", image: PARACHUTE, imageAlt: "A parachute jump, official Rockstar still", kind: "activity" },
-  armor: { href: "/guides/body-armor", title: "Body armor", image: CHUCKS, imageAlt: "Ammu-Nation sign at Chuck's Tackle & Shot", kind: "weapon" },
+  armor: { href: "/guides/best-early-guns", title: "Guns and body armor", image: CHUCKS, imageAlt: "Ammu-Nation sign at Chuck's Tackle & Shot", kind: "weapon" },
   usePhone: { href: "/guides/use-phone", title: "Use the phone", image: SNAPMATIC, imageAlt: "The Snapmatic app on the in-game phone", kind: "phone" },
   turnSignals: { href: "/guides/turn-signals", title: "Turn signals", kind: "vehicle" },
   ultimateEdition: { href: "/guides/ultimate-edition", title: "Ultimate Edition bonuses", image: UE_SAFEHOUSE, imageAlt: "Jason's Ultimate Edition safehouse vehicles, official Rockstar still", kind: "vehicle" },
@@ -205,7 +209,7 @@ const L = {
   ps5Pro: { href: "/guides/ps5-pro", title: "Do you need a PS5 Pro?", kind: "activity" },
   chapters: { href: "/guides/how-many-chapters", title: "How many chapters?", image: JASON_AND_LUCIA, imageAlt: "Jason and Lucia, official Rockstar artwork", kind: "mission" },
   jewelryGuide: { href: "/guides/jewelry-robbery", title: "Rob a jewelry store", image: JEWELRY, imageAlt: "A jewelry store robbery, official Rockstar still", kind: "money" },
-  whereBased: { href: "/guides/where-is-it-based", title: "Where is GTA 6 based?", image: VICE_CITY, imageAlt: "Vice City, official Rockstar still", kind: "location" },
+  whereBased: { href: "/guides/leonida-vs-florida", title: "Leonida vs Florida", image: "/images/footage/locations/southside-vice-city.webp", imageAlt: "A highway sign for Southside and Peacock Bay, with the Vice City skyline behind it", kind: "location" },
   cheatsLocked: { href: "/guides/cheats-locked", title: "Cheats locked?", kind: "cheat" },
   gangHideouts: { href: "/guides/gang-hideouts", title: "Raid gang hideouts", kind: "money" },
   controls: { href: "/guides/controls", title: "PS5 and Xbox controls", kind: "activity" },
@@ -257,7 +261,7 @@ const L = {
   partnerDrive: { href: "/guides/partner-drive", title: "Partner drive", image: JASON_AND_LUCIA, imageAlt: "Jason and Lucia, official Rockstar artwork", kind: "character" },
   bigfoot: { href: "/guides/bigfoot", title: "Bigfoot", image: GRASSRIVERS, imageAlt: "Grassrivers, official Rockstar still", kind: "activity" },
   weather: { href: "/guides/weather", title: "Weather", kind: "location" },
-  policeScanner: { href: "/guides/police-scanner", title: "Police scanner", kind: "phone" },
+  policeScanner: { href: "/wanted-system", title: "Wanted level and police scanner", kind: "phone" },
   bankJobs: { href: "/guides/bank-jobs", title: "Bank jobs", image: STORE_ROBBERY, imageAlt: "A store robbery, official Rockstar still", kind: "money" },
   relationship: { href: "/guides/relationship", title: "Relationship status", image: JASON_AND_LUCIA, imageAlt: "Jason and Lucia, official Rockstar artwork", kind: "character" },
   callPartner: { href: "/guides/call-partner", title: "Call your partner", image: JASON_AND_LUCIA, imageAlt: "Jason and Lucia, official Rockstar artwork", kind: "phone" },
@@ -925,35 +929,6 @@ export const quickGuides: QuickGuide[] = [
     ],
     related: [L.howLong, L.switchChar, L.tips, L.cheats],
   },
-  {
-    slug: "beginner-tips",
-    title: "What to Do First in GTA 6: 7 Beginner Tips",
-    heading: "What to do first",
-    description:
-      "What to do first in GTA 6: save after the Prologue, bank your cash, fix Jason's house, feed the snake for Focus and scan cars before you steal. Unofficial.",
-    keywords: ["GTA 6 what to do first", "GTA 6 beginner tips", "GTA 6 tips and tricks", "GTA 6 tips for beginners", "GTA 6 tips no spoilers"],
-    image: KEY_LENTO,
-    imageAlt: "Key Lento",
-    kind: "location",
-    answer: [
-      "Make a manual save after the Prologue. Hold on to early cash, since some missions need it.",
-      "Bank your money after Buck Me. You lose the cash you carry when Wasted or Busted.",
-      "Fix Jason's house before Lucia comes home, and feed his snake and shoot hoops for Focus.",
-      "Scan cars with WAiNK before you steal them, and stick with the story until the map opens up.",
-    ],
-    facts: [
-      { label: "1", value: "Save after the Prologue" },
-      { label: "2", value: "Bank your cash" },
-      { label: "3", value: "Fix Jason's house" },
-      { label: "4", value: "Feed the snake for Focus" },
-      { label: "5", value: "Scan cars first" },
-    ],
-    faqs: [
-      { question: "What should you do first in GTA 6?", answer: "Save after the Prologue, keep your early cash for missions, bank it once you have an account, and fix Jason's house before Lucia comes home." },
-      { question: "How do you get more Focus early in GTA 6?", answer: "Feed the snake at Jason's house once a day and shoot hoops at the basketball hoop below the house." },
-    ],
-    related: [L.save, L.bank, L.railing, L.focus, L.register, L.money],
-  },
   // Batch 2 (November 19, 2026)
   {
     slug: "lab-fees-codes",
@@ -1333,31 +1308,6 @@ export const quickGuides: QuickGuide[] = [
     related: [L.animals, L.fishing, L.gunStores, L.money],
   },
   {
-    slug: "sell-guns",
-    title: "Can You Sell Guns in GTA 6?",
-    heading: "Can you sell guns?",
-    description:
-      "Can you sell guns in GTA 6? No. Ammu-Nation and fences don't buy weapons. Store long guns in your car's trunk or a locker instead. Unofficial guide.",
-    keywords: ["GTA 6 can i sell guns", "GTA 6 sell guns", "GTA 6 sell weapons", "GTA 6 where to sell guns"],
-    image: CHUCKS,
-    imageAlt: "Ammu-Nation sign at Chuck's Tackle & Shot",
-    kind: "weapon",
-    answer: [
-      "No. You can't sell guns in GTA 6, at Ammu-Nation or anywhere else.",
-      "Keep spare long guns in your personal car's trunk or an Ammu-Nation locker.",
-      "For cash, sell stolen cars or rob stores instead.",
-    ],
-    facts: [
-      { label: "Sell guns", value: "No" },
-      { label: "Store them", value: "Car trunk or locker" },
-    ],
-    faqs: [
-      { question: "Can you sell guns in GTA 6?", answer: "No. Neither Ammu-Nation nor fences buy weapons." },
-      { question: "Where do you keep guns in GTA 6?", answer: "In your personal car's trunk or in an Ammu-Nation locker." },
-    ],
-    related: [L.gunStores, L.weapons, L.sellCars, L.moneyGlitch],
-  },
-  {
     slug: "sell-cars",
     title: "GTA 6 How to Sell Cars and Where to Sell Stolen Cars",
     heading: "How to sell cars",
@@ -1382,32 +1332,6 @@ export const quickGuides: QuickGuide[] = [
       { question: "How do you know what a car is worth in GTA 6?", answer: "Scan it with the WAiNK app. It shows the sell value and the tracker." },
     ],
     related: [L.sellMoses, L.sellPayNSpray, L.randy, L.randyList, L.waink, L.register, L.vamos],
-  },
-  {
-    slug: "money-glitch",
-    title: "GTA 6 Money Glitch? Best Legit Ways to Make Money Fast",
-    heading: "Is there a money glitch?",
-    description:
-      "Is there a GTA 6 money glitch? No working one. The fastest legit money: sell cars, rob jewelry stores, raid gang hideouts and dive for treasure. Unofficial.",
-    keywords: ["GTA 6 money glitch", "GTA 6 best way to make money", "GTA 6 fastest way to make money", "GTA 6 money cheat code", "GTA 6 how to make money fast"],
-    image: JEWELRY,
-    imageAlt: "A jewelry store robbery, official Rockstar still",
-    kind: "money",
-    answer: [
-      "There's no working money glitch, and there's no money cheat. Skip tools or tricks that risk your save.",
-      "Early on, rob stores and dive for treasure. From Chapter 2, sell stolen cars.",
-      "From Chapter 3, rob jewelry stores for $10,000 to $25,000 and sell high-end cars to Randy for $30,000+.",
-    ],
-    facts: [
-      { label: "Money glitch", value: "None" },
-      { label: "Jewelry stores", value: "$10,000 to $25,000" },
-      { label: "Randy's cars", value: "$30,000+" },
-    ],
-    faqs: [
-      { question: "Is there a money glitch in GTA 6?", answer: "No working money glitch has been found, and there is no money cheat. Stick to legit methods so you don't risk your save." },
-      { question: "What is the fastest way to make money in GTA 6?", answer: "From Chapter 3, jewelry store robberies and Randy's high-end cars pay the most. Earlier, sell stolen cars and dive for treasure." },
-    ],
-    related: [L.money, L.jewelry, L.sellCars, L.treasureDiving, L.robStore],
   },
   {
     slug: "workout",
@@ -1563,32 +1487,6 @@ export const quickGuides: QuickGuide[] = [
     related: [L.storeRobberies, L.mask, L.wanted, L.moneyGlitch, L.liquorStores, L.robAtm, L.armoredTruck, L.safeCodes],
   },
   {
-    slug: "lose-wanted",
-    title: "GTA 6 How to Lose the Cops and Wanted Level",
-    heading: "How to lose the cops",
-    description:
-      "How to lose the cops in GTA 6: break line of sight, leave the marked heat area, then change your outfit, look or car so the police description no longer matches. Unofficial.",
-    keywords: ["GTA 6 how to lose wanted level", "GTA 6 how to lose cops", "GTA 6 how to lose 6 stars", "GTA 6 how to lose red stars", "GTA 6 heat system", "GTA 6 wanted level"],
-    image: WANTED,
-    imageAlt: "Jason escaping the Hamlet Police Department with a wanted level",
-    kind: "activity",
-    answer: [
-      "Break the cops' line of sight, then leave the marked heat area on the map. Wanted status is tied to that area, not the whole map, until the stars get very high.",
-      "Icons under your stars show what the police have on you. Change your whole outfit, get a new haircut, switch or respray the car, hide the weapon, or split up if they have you as a pair.",
-      "Red stars mean the chase has stopped but you are still inside the search area. Stay out, or go back only after you no longer match the description. Don't kill cops: that raises the level. There are up to six stars.",
-    ],
-    facts: [
-      { label: "Stars", value: "Up to 6" },
-      { label: "Leave", value: "The marked heat area" },
-      { label: "Red stars", value: "Chase over, still in the search area" },
-    ],
-    faqs: [
-      { question: "How do you lose the cops in GTA 6?", answer: "Break line of sight, leave the marked heat area, then change whatever the icons under your stars show: outfit, look, car or weapon." },
-      { question: "What do red stars mean in GTA 6?", answer: "The chase has stopped, but you are still inside the area the police are searching. Leave that area or change your description before you go back." },
-    ],
-    related: [L.wanted, L.clothes, L.mask, L.haircut, L.motorcycle, L.armoredTruck, L.patchNotes],
-  },
-  {
     slug: "helicopter",
     title: "GTA 6 How to Get a Helicopter Early",
     heading: "Get a helicopter",
@@ -1663,32 +1561,6 @@ export const quickGuides: QuickGuide[] = [
       { question: "How do you use a parachute in GTA 6?", answer: "Jump from a plane or a high roof, then press Cross on PS5 or A on Xbox in freefall to open it. Steer with the left stick." },
     ],
     related: [L.gunStores, L.plane, L.helicopter, L.armor, L.sniperRifle],
-  },
-  {
-    slug: "body-armor",
-    title: "GTA 6 How to Get and Equip Body Armor",
-    heading: "Body armor",
-    description:
-      "How to get body armor in GTA 6: buy a vest at Ammu-Nation, including Chuck's Tackle & Shot in Key Lento, then turn it on from the item wheel. Unofficial.",
-    keywords: ["GTA 6 body armor", "GTA 6 armor", "GTA 6 how to get armor", "GTA 6 bulletproof vest", "GTA 6 how to equip armor"],
-    image: CHUCKS,
-    imageAlt: "Ammu-Nation sign at Chuck's Tackle & Shot",
-    kind: "weapon",
-    answer: [
-      "Buy body armor at Ammu-Nation. Chuck's Tackle & Shot in Key Lento keeps vests on the right wall, and clerks also sell them under Equipment.",
-      "Hold L1 or LB, open the item wheel and switch the vest on. A blue bar appears above your health.",
-      "The vest soaks up bullets until it is used up. Then you need another one.",
-    ],
-    facts: [
-      { label: "Where", value: "Ammu-Nation" },
-      { label: "Early shop", value: "Chuck's Tackle & Shot, Key Lento" },
-      { label: "Equip", value: "Item wheel, switch on" },
-    ],
-    faqs: [
-      { question: "Where do you buy body armor in GTA 6?", answer: "At Ammu-Nation stores. Chuck's Tackle & Shot in Key Lento has vests on the right wall, and clerks sell them under Equipment." },
-      { question: "How do you equip body armor in GTA 6?", answer: "Open the item wheel with L1 or LB, select the vest and switch it on. A blue bar appears above your health until the vest is spent." },
-    ],
-    related: [L.gunStores, L.heal, L.parachute, L.wanted],
   },
   {
     slug: "use-phone",
@@ -2023,32 +1895,6 @@ export const quickGuides: QuickGuide[] = [
       { question: "How much do jewelry store robberies pay in GTA 6?", answer: "About $10,000 to $25,000 per store, more if you open the back-room safe." },
     ],
     related: [L.smashGrabs, L.jewelry, L.robStore, L.mask, L.loseWanted],
-  },
-  {
-    slug: "where-is-it-based",
-    title: "Where Is GTA 6 Based? Leonida and Vice City",
-    heading: "Where is GTA 6 based?",
-    description:
-      "Where is GTA 6 based? In Leonida, a fictional US state inspired by Florida. Vice City is its main city, inspired by Miami. Unofficial.",
-    keywords: ["GTA 6 where is it based", "GTA 6 where does it take place", "GTA 6 what city", "GTA 6 where is it located", "GTA 6 Leonida", "GTA 6 Vice City"],
-    image: VICE_CITY,
-    imageAlt: "Vice City, official Rockstar still",
-    kind: "location",
-    answer: [
-      "GTA 6 takes place in Leonida, a fictional US state inspired by Florida.",
-      "Vice City is the main city, inspired by Miami.",
-      "The map also covers the Leonida Keys, the Grassrivers, Port Gellhorn and more.",
-    ],
-    facts: [
-      { label: "State", value: "Leonida (inspired by Florida)" },
-      { label: "Main city", value: "Vice City (inspired by Miami)" },
-      { label: "Also", value: "Keys, Grassrivers, Port Gellhorn" },
-    ],
-    faqs: [
-      { question: "Where is GTA 6 based?", answer: "In Leonida, a fictional state inspired by Florida. Its main city, Vice City, is inspired by Miami." },
-      { question: "Is GTA 6 set in Vice City?", answer: "Yes. Vice City is the main city in Leonida, alongside the Keys, the Grassrivers and other regions." },
-    ],
-    related: [L.mapHub, L.locationsHub, L.mapFog, L.launchPage],
   },
   {
     slug: "cheats-locked",
@@ -4223,29 +4069,6 @@ export const quickGuides: QuickGuide[] = [
     related: [L.usePhone, L.skipTime, L.locationsHub, L.whatup],
   },
   {
-    slug: "police-scanner",
-    title: "GTA 6 Police Scanner: How You Hear Dispatch",
-    heading: "Police scanner",
-    description:
-      "GTA 6 police scanner: Cal installs a cop scanner on Jason's phone during the Chapter 1 mission Unwanted Attention. It runs in the background and lets you hear dispatch. Unofficial.",
-    keywords: ["GTA 6 police scanner", "GTA 6 cop scanner", "GTA 6 police radio", "GTA 6 dispatch", "GTA 6 police chatter"],
-    kind: "phone",
-    answer: [
-      "During the Chapter 1 mission Unwanted Attention, Cal installs a cop scanner on Jason's phone.",
-      "You don't have to turn it on. After that, you can hear police dispatch during crimes and chases, including when they call out your car or clothes.",
-    ],
-    facts: [
-      { label: "Unlock", value: "Unwanted Attention, Chapter 1" },
-      { label: "Where", value: "On Jason's phone" },
-      { label: "Activate", value: "It runs in the background" },
-    ],
-    faqs: [
-      { question: "Why can you hear police radio in GTA 6?", answer: "Cal installs a cop scanner on Jason's phone during Unwanted Attention in Chapter 1. It runs in the background." },
-      { question: "Do you have to turn on the police scanner in GTA 6?", answer: "No. Once it is installed, you hear dispatch during crimes and chases without opening an app." },
-    ],
-    related: [L.unwantedAttention, L.loseWanted, L.wanted, L.usePhone],
-  },
-  {
     slug: "bank-jobs",
     title: "GTA 6 Bank Jobs: Dye Pack Jammer and Chapter 3 Unlocks",
     heading: "Bank jobs",
@@ -4925,9 +4748,40 @@ export function findQuickGuide(slug: string) {
   return quickGuides.find((guide) => guide.slug === slug);
 }
 
-/** Card links for hub pages. */
+/** A long guide shown as a quick-guide card (for slugs folded into it). */
+function longGuideCard(guide: LongGuide): QuickGuide {
+  return {
+    slug: guide.slug,
+    href: guide.path,
+    title: guide.title,
+    heading: guide.heading,
+    description: guide.description,
+    keywords: guide.keywords,
+    image: guide.image,
+    imageAlt: guide.imageAlt,
+    kind: guide.kind,
+    answer: [],
+    faqs: [],
+    related: [],
+  };
+}
+
+/**
+ * Card links for hub pages. A slug that was folded into a long guide shows
+ * the long guide's card instead, once per list.
+ */
 export function quickGuideCards(slugs: readonly string[]) {
-  return slugs
-    .map((slug) => findQuickGuide(slug))
-    .filter((guide): guide is QuickGuide => Boolean(guide));
+  const seen = new Set<string>();
+  const cards: QuickGuide[] = [];
+  for (const slug of slugs) {
+    const quick = findQuickGuide(slug);
+    const long = quick ? undefined : longGuides.find((guide) => guide.replaces.includes(slug) || guide.slug === slug);
+    const card = quick ?? (long ? longGuideCard(long) : undefined);
+    if (!card) continue;
+    const href = card.href ?? `/guides/${card.slug}`;
+    if (seen.has(href)) continue;
+    seen.add(href);
+    cards.push(card);
+  }
+  return cards;
 }

@@ -3,6 +3,7 @@ import SimpleCard, { CardGrid, SimpleHero } from "@/components/simple/SimpleCard
 import { pageMetadata } from "@/lib/launch";
 import { pickHubs } from "@/lib/simple/hubs";
 import { QuickGuideGrid } from "@/components/guides/QuickGuidePage";
+import { longGuides } from "@/src/data/launch/long-guides";
 import { quickGuides } from "@/src/data/launch/quick-guides";
 
 export const metadata = pageMetadata(
@@ -30,6 +31,11 @@ export default function GuidesPage() {
   return (
     <PageShell>
       <SimpleHero title="Guides" />
+      <CardGrid heading="Full guides" count={longGuides.length}>
+        {longGuides.map((guide) => (
+          <SimpleCard key={guide.path} href={guide.path} title={guide.heading} image={guide.image} imageAlt={guide.imageAlt} line={guide.intro[0].split(". ")[0] + "."} kind={guide.kind} />
+        ))}
+      </CardGrid>
       <QuickGuideGrid guides={quickGuides} />
       <CardGrid>
         {hubs.map((hub) => (

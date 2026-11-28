@@ -28,6 +28,7 @@ import { shootingRanges } from "@/src/data/launch/shooting-ranges";
 import { challenges } from "@/src/data/launch/challenges";
 import { ammuStores } from "@/lib/simple/ammu";
 import { quickGuides } from "@/src/data/launch/quick-guides";
+import { longGuidesUnderGuides } from "@/src/data/launch/long-guides";
 import { stationPages } from "@/lib/simple/radio";
 import { lastModifiedFor } from "@/lib/sitemap-lastmod";
 import { isThinPath } from "@/lib/thin-content";
@@ -35,8 +36,10 @@ import { isThinPath } from "@/lib/thin-content";
 const baseUrl = SITE.url;
 
 const quickGuidePaths = quickGuides.map((guide) => `/guides/${guide.slug}`);
+const longGuidePaths = longGuidesUnderGuides.map((guide) => guide.path);
 
 const launchPaths = [
+  ...longGuidePaths,
   ...quickGuidePaths,
   ...moneyMethods.map((entry) => `/money-methods/${entry.slug}`),
   ...fastestCars.map((entry) => `/fastest-cars/${entry.slug}`),
@@ -156,6 +159,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/properties",
     "/cheats",
     "/fastest-cars",
+    "/wanted-system",
+    ...longGuidePaths,
     ...quickGuidePaths,
   ]);
   const lowPriority = new Set([
