@@ -6,6 +6,7 @@ import { BlankSurface } from "@/components/simple/SimpleCard";
 import PageContainer from "@/components/shared/PageContainer";
 import { resolveCardImage } from "@/lib/simple/cardImage";
 import { pageMetadata } from "@/lib/launch";
+import { withThinRobots } from "@/lib/thin-content";
 import { IMAGE_CREDIT, SITE, SOCIAL_PROFILES, UNOFFICIAL_DISCLAIMER } from "@/lib/site";
 import {
   partnerCategories,
@@ -19,10 +20,10 @@ const discordInvite =
   SOCIAL_PROFILES.find((profile) => profile.id === "discord")?.href ??
   "https://discord.gg/QBbzqRR3G";
 
-export const metadata = pageMetadata(
+export const metadata = withThinRobots(pageMetadata(
   "Community & Partners",
   `Fan sites, creators, and Discords that link with ${SITE.name}. Unofficial fan site for Grand Theft Auto VI. Not affiliated with Rockstar Games or Take-Two.`
-);
+));
 
 export default function PartnersPage() {
   const groups = partnerCategories

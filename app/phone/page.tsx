@@ -3,15 +3,16 @@ import PageShell from "@/components/PageShell";
 import SimpleCard, { CardGrid, SimpleHero } from "@/components/simple/SimpleCard";
 import { phoneItems } from "@/data/phone";
 import { pageMetadata } from "@/lib/launch";
+import { withThinRobots } from "@/lib/thin-content";
 import { staticMapHref } from "@/lib/map/catalog";
 import { itemListJsonLd } from "@/lib/seo";
 import { QuickGuideGrid } from "@/components/guides/QuickGuidePage";
 import { quickGuideCards } from "@/src/data/launch/quick-guides";
 
-export const metadata = pageMetadata(
+export const metadata = withThinRobots(pageMetadata(
   'GTA 6 phone apps',
   'Unofficial GTA 6 phone apps, including Snapmatic, Ryde Me and WAiNK. Not affiliated with Rockstar Games.'
-);
+));
 
 const items = phoneItems;
 const groupNames = [...new Set(phoneItems.map((item) => item.group === "App" ? "Apps" : item.group))];

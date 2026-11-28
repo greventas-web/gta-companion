@@ -6,6 +6,7 @@ import SimpleDetail from "@/components/simple/SimpleDetail";
 import { news } from "@/data/news";
 import { detailMetadata } from "@/lib/pages";
 import { shortText } from "@/lib/simple/text";
+import { withRobotsForPath } from "@/lib/thin-content";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -19,7 +20,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const article = news.find((item) => item.slug === slug);
   if (!article) return {};
-  return detailMetadata(article.title, shortText(article.summary, 2) || article.title);
+  return withRobotsForPath(
+    `/news/${slug}`,
+    detailMetadata(article.title, shortText(article.summary, 2) || article.title),
+  );
 }
 
 function longDate(date: string) {

@@ -9,6 +9,7 @@ import PageShell from "@/components/PageShell";
 import SimpleCard, { CardGrid, SimpleHero } from "@/components/simple/SimpleCard";
 import { hubArticleJsonLd, hubBreadcrumbJsonLd } from "@/lib/article-jsonld";
 import { pageMetadata } from "@/lib/launch";
+import { withRobotsForPath } from "@/lib/thin-content";
 import { getStaticPins } from "@/lib/map/catalog";
 import { itemListJsonLd } from "@/lib/seo";
 import { imageForPin } from "@/lib/simple/pinImage";
@@ -32,10 +33,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { topic: slug } = await params;
   const topic = findWhereTopic(slug);
   if (!topic) return {};
-  return {
+  return withRobotsForPath(`/where-to-find/${slug}`, {
     ...pageMetadata(topic.metaTitle, `${topic.metaDescription} Unofficial.`),
     keywords: topic.keywords,
-  };
+  });
 }
 
 /** Fails the build on a pin id the map does not have. */

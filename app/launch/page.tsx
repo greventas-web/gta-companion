@@ -5,6 +5,7 @@ import { vehicles } from "@/data/vehicles";
 import { weapons } from "@/data/weapons";
 import { QuickGuideGrid } from "@/components/guides/QuickGuidePage";
 import { pageMetadata } from "@/lib/launch";
+import { withThinRobots } from "@/lib/thin-content";
 import { vehicleImages } from "@/lib/media/catalog";
 import { quickGuideCards } from "@/src/data/launch/quick-guides";
 
@@ -12,7 +13,7 @@ const launchTitle = "GTA 6 Editions";
 const launchDescription =
   "Unofficial GTA 6 Editions: Standard and Ultimate prices and the Vintage Vice City Pack. Not affiliated with Rockstar Games.";
 
-export const metadata = pageMetadata(launchTitle, launchDescription);
+export const metadata = withThinRobots(pageMetadata(launchTitle, launchDescription));
 
 const ultimateVehicleSlugs = [
   "grotti-cheetah-1995",

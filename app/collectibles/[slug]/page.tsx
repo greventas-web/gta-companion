@@ -11,6 +11,7 @@ import AnchorList, { UpdatedLine } from "@/components/simple/AnchorList";
 import SimpleCard, { CardGrid, QuickFacts, SimpleHero } from "@/components/simple/SimpleCard";
 import { hubArticleJsonLd, hubBreadcrumbJsonLd } from "@/lib/article-jsonld";
 import { pageMetadata } from "@/lib/launch";
+import { withRobotsForPath } from "@/lib/thin-content";
 import { getStaticPins } from "@/lib/map/catalog";
 import { collectibleGuides, findCollectibleGuide } from "@/src/data/launch/collectible-guides";
 
@@ -36,7 +37,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const guide = findCollectibleGuide(slug);
   if (!guide) return {};
-  return pageMetadata(guide.metaTitle, guide.metaDescription);
+  return withRobotsForPath(`/collectibles/${slug}`, pageMetadata(guide.metaTitle, guide.metaDescription));
 }
 
 export default async function CollectibleGuidePage({ params }: Props) {

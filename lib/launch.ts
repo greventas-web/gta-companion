@@ -8,7 +8,7 @@ const socialImage = {
   url: "/logo/og-home.jpg",
   width: 1200,
   height: 630,
-  alt: SITE.name,
+  alt: "GTA Companion, an unofficial GTA 6 fan guide",
 };
 
 export function pageMetadata(title: string, description: string): Metadata {

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import PageShell from "@/components/PageShell";
 import SimpleCard, { CardGrid, SimpleHero } from "@/components/simple/SimpleCard";
 import { launchMetadata } from "@/lib/launch";
+import { withThinRobots } from "@/lib/thin-content";
 import { pickHubs } from "@/lib/simple/hubs";
 import { mapLocations } from "@/src/data/launch/map-locations";
 
@@ -10,7 +11,7 @@ const title = "GTA 6 map locations (unofficial)";
 const description =
   "Unofficial GTA 6 map locations: the interactive Leonida map, all 24 Ammu-Nation stores, shops, garages and regions.";
 
-export const metadata: Metadata = launchMetadata(title, description);
+export const metadata: Metadata = withThinRobots(launchMetadata(title, description));
 
 const hubs: { href: string; title: string; image?: string; line?: string; kind?: string }[] = [
   ...pickHubs(["map", "ammuNation", "whereToFind", "locations", "stores", "properties"]),
