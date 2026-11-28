@@ -68,6 +68,14 @@ const nextConfig: NextConfig = {
       { source: "/weapons/rocket-launcher", destination: "/weapons/hauners-h-at", permanent: true },
       // In-game shop name is AdB PD-90 (our Iron & Oak footage, 4:46).
       { source: "/weapons/adb-pd-80", destination: "/weapons/adb-pd-90", permanent: true },
+      // Quick guides merged into long guides (batch 1, Nov 28 2026).
+      { source: "/guides/beginner-tips", destination: "/guides/beginners-guide", permanent: true },
+      { source: "/guides/lose-wanted", destination: "/wanted-system", permanent: true },
+      { source: "/guides/police-scanner", destination: "/wanted-system", permanent: true },
+      { source: "/guides/money-glitch", destination: "/guides/make-money-fast", permanent: true },
+      { source: "/guides/sell-guns", destination: "/guides/best-early-guns", permanent: true },
+      { source: "/guides/body-armor", destination: "/guides/best-early-guns", permanent: true },
+      { source: "/guides/where-is-it-based", destination: "/guides/leonida-vs-florida", permanent: true },
       // Guessed or retired guide URLs that Search Console reported as 404.
       { source: "/guides/robberies", destination: "/money-methods/store-robberies", permanent: true },
       { source: "/guides/robbery", destination: "/money-methods/store-robberies", permanent: true },

@@ -79,7 +79,7 @@ export const vehicleFill: Record<string, VehicleFill> = {
   "progen-emerus": {
     stats: { speed: 8.3, acceleration: 8.3, handling: 8.4 },
     description:
-      "The fastest car found so far by the in-game Speed bar (8.3 out of 10). A cheat spawns one after the story. Unlock: complete all vehicle challenges.",
+      "One of the fastest cars by the in-game Speed bar (8.3 out of 10), second only to the Truffade Thrax (8.7). A cheat spawns one after the story. Unlock: complete all vehicle challenges.",
     sources: [...STAT, fs.gameChecklistsVehicles],
   },
   "maibatsu-sanchez": {
