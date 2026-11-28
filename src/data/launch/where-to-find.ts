@@ -1067,9 +1067,9 @@ export const whereToFindTopics: WhereTopic[] = [
     ],
     sources: [{ label: "PowerPyx, all gym locations", href: "https://www.powerpyx.com/gta-6-all-gym-locations-fitness-centers/" }],
     related: [
-      { href: "/guides/workout", label: "Workouts" },
+      { href: "/guides/side-activities#fitness", label: "Workouts" },
       { href: "/activities/gym-workouts", label: "Gym workouts" },
-      { href: "/guides/character-stats", label: "Health and stamina" },
+      { href: "/guides/jason-and-lucia#stats", label: "Health and stamina" },
       { href: "/phone/fitness-app", label: "Fitness app" },
       { href: "/properties/jasons-place", label: "Jason's place" },
     ],
@@ -1190,11 +1190,11 @@ export const whereToFindTopics: WhereTopic[] = [
     ],
     sources: carWashSources,
     related: [
-      { href: "/guides/repair-car", label: "Repair your car" },
+      { href: "/guides/mod-shops-and-customization#repairs", label: "Repair your car" },
       { href: "/where-to-find/pay-n-spray", label: "Pay 'n' Spray" },
       { href: "/where-to-find/mod-shops", label: "Mod shops" },
       { href: "/where-to-find/gas-stations", label: "Gas stations" },
-      { href: "/guides/customize-car", label: "Customize your car" },
+      { href: "/guides/mod-shops-and-customization#all-shops", label: "Customize your car" },
     ],
   },
   {
@@ -1320,9 +1320,9 @@ export const whereToFindTopics: WhereTopic[] = [
     ],
     sources: gasSources,
     related: [
-      { href: "/guides/refuel", label: "How to refuel" },
+      { href: "/guides/mod-shops-and-customization#fuel", label: "How to refuel" },
       { href: "/where-to-find/car-washes", label: "Car washes" },
-      { href: "/guides/repair-car", label: "Repair your car" },
+      { href: "/guides/mod-shops-and-customization#repairs", label: "Repair your car" },
       { href: "/where-to-find/convenience-stores", label: "Convenience stores" },
       { href: "/where-to-find/pay-n-spray", label: "Pay 'n' Spray" },
       { href: "/where-to-find/mod-shops", label: "Mod shops" },
@@ -2105,7 +2105,7 @@ export const whereToFindTopics: WhereTopic[] = [
     sources: electronicsSources,
     related: [
       { href: "/guides/headphones", label: "Headphones" },
-      { href: "/guides/use-phone", label: "Use the phone" },
+      { href: "/guides/phone-and-apps#basics", label: "Use the phone" },
       { href: "/where-to-find/clothing-stores", label: "Clothing stores" },
       { href: "/where-to-find/footwear-stores", label: "Footwear stores" },
     ],

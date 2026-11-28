@@ -767,7 +767,7 @@ export const collectibleGuides: CollectibleGuide[] = [
     related: [
       { href: "/activities/pool", label: "Pool" },
       { href: "/where-to-find/clubs", label: "Clubs" },
-      { href: "/guides/relationship", label: "Relationship" },
+      { href: "/guides/jason-and-lucia#relationship", label: "Relationship" },
       { href: "/guides/100-percent-completion", label: "100% checklist" },
     ],
     faqs: [
@@ -1276,7 +1276,7 @@ export const collectibleGuides: CollectibleGuide[] = [
       { pin: "confirmed:ambrosia", label: "Ambrosia" },
     ],
     related: [
-      { href: "/guides/street-races", label: "How to unlock street races" },
+      { href: "/guides/side-activities#racing", label: "How to unlock street races" },
       { href: "/collectibles/race-challenges", label: "Race challenges" },
       { href: "/activities/street-races", label: "Street races" },
       { href: "/activities/track-racing", label: "Track racing" },

@@ -16,7 +16,7 @@ import { ghostShipSources, jetSkiDogSources, marbelleHotelSources, murals1010Sou
 import { blackEagleSources, freddieGibbsSources, laPerleGarageSources, patchNotesSources, vamosSources } from "@/src/data/launch/batch14-sources";
 import { halifaxSources, infernusSources, jasonsStashSources, randyWishListSources } from "@/src/data/launch/batch15-sources";
 import { alienBaseSources, hellspawnSources, vercettiSources } from "@/src/data/launch/batch16-sources";
-import { discoveredStylesSources, droneSources, partyHouseSources, redAppleOrchardSources } from "@/src/data/launch/batch17-sources";
+import { droneSources, partyHouseSources, redAppleOrchardSources } from "@/src/data/launch/batch17-sources";
 import { searchGapGuides } from "./search-gap-guides";
 
 export type QuickGuideLink = {
@@ -65,12 +65,10 @@ const PAY_N_SPRAY_HAMLET = "/images/footage/places/pay-n-spray-hamlet.webp";
 const RYDE_ME = "/images/footage/phone/ryde-me.webp";
 const KEY_LENTO = "/images/footage/locations/key-lento.webp";
 const CHUCKS = "/images/footage/brands/ammu-nation.webp";
-const JASON_AND_LUCIA = "/images/official/media/artwork-jason-and-lucia-01-jason-and-lucia-01-landscape.webp";
 const FLASH_FM = "/images/official/radio/flash-background.webp";
 const TREASURE = "/images/footage/activities/treasure-diving.webp";
 const COASTAL = "/images/footage/places/coastal-auto-care.webp";
 const FITNESS_APP = "/images/footage/phone/fitness-app.webp";
-const HUNTING = "/images/official/frames/hunting.webp";
 const PARACHUTE = "/images/official/frames/parachuting.webp";
 const SNAPMATIC = "/images/footage/phone/snapmatic.webp";
 const JET_SKIS = "/images/official/activities/jet-skis.webp";
@@ -84,35 +82,30 @@ const GAS_STATION = "/images/footage/guides/gas-station-services.webp";
 const REFUEL = "/images/footage/guides/refuel-nozzle.webp";
 const TAKE_COVER = "/images/footage/guides/take-cover.webp";
 const WANTED = "/images/footage/places/wanted-hamlet-police.webp";
-const SARAS_SALON = "/images/official/editions/ultimate_edition_saras_salon_02.webp";
 const WATCHING_TV = "/images/official/frames/watching-tv.webp";
 const FLAMINGO = "/images/official/frames/flamingo.webp";
-const BASKETBALL = "/images/official/activities/basketball.webp";
-const MINI_GOLF = "/images/official/frames/mini-golf.webp";
 const SHOOTING_RANGE = "/images/official/frames/shooting-range.webp";
-const TRACK_RACING = "/images/official/frames/track-racing.webp";
-const GYM = "/images/official/frames/gym-workout.webp";
 const GRASSRIVERS = "/images/official/locations/grassrivers.webp";
 const WYMAN_CARS = "/images/official/editions/ultimate_edition_wyman_car_collection_01.webp";
 
 const L = {
   save: { href: "/guides/how-to-save", title: "How to save", kind: "mission" },
-  replay: { href: "/guides/replay-missions", title: "Replay missions?", kind: "mission" },
+  replay: { href: "/guides/story-walkthrough#saving", title: "Replay missions?", kind: "mission" },
   register: { href: "/guides/register-car", title: "Register a car", image: PAY_N_SPRAY, imageAlt: "Pay 'n' Spray in Key Lento", kind: "vehicle" },
   impound: { href: "/guides/impounded-car", title: "Impounded car", image: IMPOUND, imageAlt: "The police impound lot in Hamlet", kind: "vehicle" },
-  callCar: { href: "/guides/call-your-car", title: "Call your car", kind: "phone" },
+  callCar: { href: "/guides/phone-and-apps#scooter-bros", title: "Call your car", kind: "phone" },
   keyCloner: { href: "/guides/key-cloner", title: "Key cloner", image: KEY_CLONER, imageAlt: "Jason cloning the key of a Benefactor Schafter V12", kind: "vehicle" },
   slimJim: { href: "/guides/slim-jim", title: "Slim jim", kind: "vehicle" },
   buyCar: { href: "/guides/best-cars-to-steal", title: "Buy a car?", kind: "vehicle" },
   buyHouse: { href: "/guides/properties-and-garages", title: "Buy a house?", image: JASONS_PLACE, imageAlt: "Jason's place in Key Lento", kind: "property" },
   bank: { href: "/guides/bank-account-atm", title: "Bank account and ATMs", kind: "money" },
-  fastTravel: { href: "/guides/fast-travel", title: "Fast travel", image: RYDE_ME, imageAlt: "The RydeMe app on Jason's phone", kind: "phone" },
+  fastTravel: { href: "/guides/phone-and-apps#rydeme", title: "Fast travel", image: RYDE_ME, imageAlt: "The RydeMe app on Jason's phone", kind: "phone" },
   railing: { href: "/guides/fix-railing", title: "Fix the railing", image: JASONS_PLACE, imageAlt: "Jason's place in Key Lento", kind: "property" },
-  mask: { href: "/guides/mask", title: "Get a mask", image: CHUCKS, imageAlt: "Chuck's Tackle & Shot in Key Lento", kind: "clothing" },
-  clothes: { href: "/guides/change-clothes", title: "Change clothes", image: BUY_OUTFIT, imageAlt: "Jason buying the Big Shots Tactical Gear outfit", kind: "clothing" },
+  mask: { href: "/guides/clothing-hair-tattoos#mask", title: "Get a mask", image: CHUCKS, imageAlt: "Chuck's Tackle & Shot in Key Lento", kind: "clothing" },
+  clothes: { href: "/guides/clothing-hair-tattoos#outfits", title: "Change clothes", image: BUY_OUTFIT, imageAlt: "Jason buying the Big Shots Tactical Gear outfit", kind: "clothing" },
   heal: { href: "/guides/how-to-heal", title: "How to heal", kind: "activity" },
   focus: { href: "/guides/focus", title: "Focus", kind: "activity" },
-  switchChar: { href: "/guides/switch-characters", title: "Switch characters", kind: "character" },
+  switchChar: { href: "/guides/jason-and-lucia#switching", title: "Switch characters", kind: "character" },
   firstPerson: { href: "/guides/first-person", title: "First person?", kind: "activity" },
   radio: { href: "/guides/change-radio-station", title: "Change the radio", kind: "radio" },
   online: { href: "/guides/online", title: "GTA 6 Online?", kind: "activity" },
@@ -146,27 +139,27 @@ const L = {
   vehiclesHub: { href: "/vehicles", title: "Vehicles", kind: "vehicle" },
   mapHub: { href: "/map", title: "Map", kind: "location" },
   labFees: { href: "/guides/lab-fees-codes", title: "Lab Fees codes", kind: "mission" },
-  pipework: { href: "/guides/pipework", title: "Pipework", kind: "mission" },
-  heyArnold: { href: "/guides/hey-arnold", title: "Kill or spare Arnold?", kind: "mission" },
-  fengShui: { href: "/guides/feng-shui", title: "Feng Shui puzzle", image: JASONS_PLACE, imageAlt: "Jason's place in Key Lento", kind: "mission" },
+  pipework: { href: "/guides/story-walkthrough#pipework", title: "Pipework", kind: "mission" },
+  heyArnold: { href: "/guides/story-walkthrough#pipework", title: "Kill or spare Arnold?", kind: "mission" },
+  fengShui: { href: "/guides/story-walkthrough#feng-shui", title: "Feng Shui puzzle", image: JASONS_PLACE, imageAlt: "Jason's place in Key Lento", kind: "mission" },
   islandDreams: { href: "/guides/island-dreams", title: "Island Dreams treasure", image: TREASURE, imageAlt: "Jason diving for treasure at a shipwreck", kind: "mission" },
   groceries: { href: "/guides/pick-up-groceries", title: "Pick up groceries", kind: "mission" },
   scuba: { href: "/guides/scuba-gear", title: "Scuba gear", image: TREASURE, imageAlt: "Jason diving for treasure at a shipwreck", kind: "activity" },
-  refuel: { href: "/guides/refuel", title: "Gas and refueling", image: REFUEL, imageAlt: "Jason filling up at a gas pump", kind: "vehicle" },
-  repairCar: { href: "/guides/repair-car", title: "Repair your car", image: GAS_STATION, imageAlt: "The services prompt at a gas station pump", kind: "vehicle" },
-  customize: { href: "/guides/customize-car", title: "Customize your car", image: COASTAL, imageAlt: "Coastal Auto Care in Key Lento", kind: "mod" },
+  refuel: { href: "/guides/mod-shops-and-customization#fuel", title: "Gas and refueling", image: REFUEL, imageAlt: "Jason filling up at a gas pump", kind: "vehicle" },
+  repairCar: { href: "/guides/mod-shops-and-customization#repairs", title: "Repair your car", image: GAS_STATION, imageAlt: "The services prompt at a gas station pump", kind: "vehicle" },
+  customize: { href: "/guides/mod-shops-and-customization#all-shops", title: "Customize your car", image: COASTAL, imageAlt: "Coastal Auto Care in Key Lento", kind: "mod" },
   headphones: { href: "/guides/headphones", title: "Headphones", kind: "radio" },
   plane: { href: "/guides/plane", title: "Get a plane", kind: "vehicle" },
   mapFog: { href: "/guides/map-regions#fog", title: "Unlock the map", kind: "location" },
-  fishing: { href: "/guides/fishing", title: "Fishing", kind: "activity" },
-  hunting: { href: "/guides/hunting", title: "Hunting", kind: "activity" },
+  fishing: { href: "/guides/side-activities#fishing", title: "Fishing", kind: "activity" },
+  hunting: { href: "/guides/side-activities#hunting", title: "Hunting", kind: "activity" },
   sellGuns: { href: "/guides/best-early-guns", title: "Best early guns", image: CHUCKS, imageAlt: "Ammu-Nation sign at Chuck's Tackle & Shot", kind: "weapon" },
   sellCars: { href: "/guides/sell-cars", title: "Sell cars", image: PAY_N_SPRAY, imageAlt: "Pay 'n' Spray in Key Lento", kind: "money" },
   moneyGlitch: { href: "/guides/make-money-fast", title: "Make money fast", image: "/images/footage/money-methods/kenton-treasure-diving.webp", imageAlt: "Jason pulling a treasure chest out of a shipwreck", kind: "money" },
-  workout: { href: "/guides/workout", title: "Workouts", image: FITNESS_APP, imageAlt: "The Fitness app on the in-game phone", kind: "activity" },
+  workout: { href: "/guides/side-activities#fitness", title: "Workouts", image: FITNESS_APP, imageAlt: "The Fitness app on the in-game phone", kind: "activity" },
   stealth: { href: "/guides/stealth-takedown", title: "Stealth takedown", kind: "weapon" },
   cover: { href: "/guides/take-cover", title: "Take cover", image: TAKE_COVER, imageAlt: "Jason in cover behind a wall during a shootout", kind: "weapon" },
-  newGame: { href: "/guides/new-game", title: "New game", kind: "mission" },
+  newGame: { href: "/guides/story-walkthrough#saving", title: "New game", kind: "mission" },
   snake: { href: "/guides/pet-snake", title: "Dolores the snake", kind: "animal" },
   robStore: { href: "/guides/heists-and-robberies#stores", title: "Rob a store", image: "/images/footage/places/uncle-jacks-liquor-bayside.webp", imageAlt: "Uncle Jack's Liquor in Bayside, Vice City", kind: "money" },
   kenton: { href: "/characters/kenton-rees", title: "Kenton Rees", image: "/images/footage/characters/kenton-rees.webp", imageAlt: "Kenton Rees", kind: "character" },
@@ -190,10 +183,10 @@ const L = {
   boat: { href: "/guides/boat", title: "Get a boat", kind: "vehicle" },
   parachute: { href: "/guides/parachute", title: "Get a parachute", kind: "activity" },
   armor: { href: "/guides/best-early-guns", title: "Guns and body armor", image: CHUCKS, imageAlt: "Ammu-Nation sign at Chuck's Tackle & Shot", kind: "weapon" },
-  usePhone: { href: "/guides/use-phone", title: "Use the phone", image: SNAPMATIC, imageAlt: "The Snapmatic app on the in-game phone", kind: "phone" },
+  usePhone: { href: "/guides/phone-and-apps#basics", title: "Use the phone", image: SNAPMATIC, imageAlt: "The Snapmatic app on the in-game phone", kind: "phone" },
   turnSignals: { href: "/guides/turn-signals", title: "Turn signals", kind: "vehicle" },
   ultimateEdition: { href: "/guides/editions-price-and-pc#ultimate", title: "Ultimate Edition bonuses", image: "/images/footage/properties/jasons-place.webp", imageAlt: "Jason's stilt house in Key Lento", kind: "vehicle" },
-  haircut: { href: "/guides/haircut", title: "Haircut and appearance", image: "/images/footage/hair-salons/pearl-house-hair-salon.webp", imageAlt: "The Pearl House hair salon", kind: "clothing" },
+  haircut: { href: "/guides/clothing-hair-tattoos#hair", title: "Haircut and appearance", image: "/images/footage/hair-salons/pearl-house-hair-salon.webp", imageAlt: "The Pearl House hair salon", kind: "clothing" },
   skipTime: { href: "/guides/skip-time", title: "Skip time", kind: "activity" },
   swimming: { href: "/guides/swimming", title: "Swimming and diving", image: TREASURE, imageAlt: "Jason diving for treasure at a shipwreck", kind: "activity" },
   fileSize: { href: "/guides/file-size", title: "How many GB?", kind: "activity" },
@@ -201,7 +194,7 @@ const L = {
   physicalCopy: { href: "/guides/editions-price-and-pc#disc", title: "Is there a disc?", kind: "activity" },
   performance: { href: "/guides/performance-mode", title: "30 fps and performance", kind: "activity" },
   ps5Pro: { href: "/guides/ps5-pro", title: "Do you need a PS5 Pro?", kind: "activity" },
-  chapters: { href: "/guides/how-many-chapters", title: "How many chapters?", kind: "mission" },
+  chapters: { href: "/guides/story-walkthrough", title: "How many chapters?", kind: "mission" },
   jewelryGuide: { href: "/guides/heists-and-robberies#jewelry", title: "Rob a jewelry store", image: "/images/footage/jewelry-stores-and-pawn-shops/joyeria-empenos.webp", imageAlt: "A Vice City pawn shop with a Joyeria Empenos banner", kind: "money" },
   whereBased: { href: "/guides/leonida-vs-florida", title: "Leonida vs Florida", image: "/images/footage/locations/southside-vice-city.webp", imageAlt: "A highway sign for Southside and Peacock Bay, with the Vice City skyline behind it", kind: "location" },
   cheatsLocked: { href: "/guides/cheats-locked", title: "Cheats locked?", kind: "cheat" },
@@ -215,7 +208,7 @@ const L = {
   boating: { href: "/activities/boating", title: "Boating", kind: "activity" },
   locationsHub: { href: "/locations", title: "Locations", kind: "location" },
   // Batch 4
-  streetRaces: { href: "/guides/street-races", title: "Street races", kind: "activity" },
+  streetRaces: { href: "/guides/side-activities#racing", title: "Street races", kind: "activity" },
   headlights: { href: "/guides/headlights", title: "Headlights", kind: "vehicle" },
   autoDrive: { href: "/guides/auto-drive", title: "Auto-drive", kind: "vehicle" },
   stuntJumps: { href: "/guides/stunt-jumps", title: "Stunt jumps", kind: "activity" },
@@ -225,13 +218,13 @@ const L = {
   skipCutscenes: { href: "/guides/skip-cutscenes", title: "Skip cutscenes", kind: "mission" },
   wastedBusted: { href: "/guides/wasted-busted", title: "Wasted and Busted", kind: "activity" },
   photoMode: { href: "/guides/photo-mode", title: "Photo mode", image: SNAPMATIC, imageAlt: "The Snapmatic app on the in-game phone", kind: "phone" },
-  tattoos: { href: "/guides/tattoos", title: "Tattoos", kind: "clothing" },
-  basketball: { href: "/guides/basketball", title: "Basketball", kind: "activity" },
-  unwantedAttention: { href: "/guides/unwanted-attention", title: "Unwanted Attention", kind: "mission" },
-  justAScratch: { href: "/guides/just-a-scratch", title: "Just A Scratch", image: COASTAL, imageAlt: "Coastal Auto Care in Key Lento", kind: "mission" },
+  tattoos: { href: "/guides/clothing-hair-tattoos#tattoos", title: "Tattoos", kind: "clothing" },
+  basketball: { href: "/guides/side-activities#focus", title: "Basketball", kind: "activity" },
+  unwantedAttention: { href: "/guides/story-walkthrough#chapter-1", title: "Unwanted Attention", kind: "mission" },
+  justAScratch: { href: "/guides/story-walkthrough#chapter-1", title: "Just A Scratch", image: COASTAL, imageAlt: "Coastal Auto Care in Key Lento", kind: "mission" },
   accessibility: { href: "/guides/accessibility", title: "Accessibility settings", kind: "activity" },
   trophiesGuide: { href: "/guides/trophies", title: "Trophies and platinum", kind: "activity" },
-  miniGolf: { href: "/guides/mini-golf", title: "Mini-golf", kind: "activity" },
+  miniGolf: { href: "/guides/side-activities#focus", title: "Mini-golf", kind: "activity" },
   wainkScans: { href: "/guides/waink-scans", title: "WAiNK scans", kind: "phone" },
   horn: { href: "/guides/horn", title: "Horn and nitrous", kind: "vehicle" },
   minimap: { href: "/guides/minimap", title: "Minimap and waypoints", kind: "location" },
@@ -252,23 +245,23 @@ const L = {
   hamlet: { href: "/locations/hamlet", title: "Hamlet", kind: "location" },
   keyLento: { href: "/locations/key-lento", title: "Key Lento", image: KEY_LENTO, imageAlt: "Key Lento", kind: "location" },
   // Batch 5
-  partnerDrive: { href: "/guides/partner-drive", title: "Partner drive", kind: "character" },
+  partnerDrive: { href: "/guides/jason-and-lucia#partner-menu", title: "Partner drive", kind: "character" },
   bigfoot: { href: "/guides/bigfoot", title: "Bigfoot", kind: "activity" },
   weather: { href: "/guides/weather", title: "Weather", kind: "location" },
   policeScanner: { href: "/wanted-system", title: "Wanted level and police scanner", kind: "phone" },
   bankJobs: { href: "/guides/heists-and-robberies#banks", title: "Bank jobs", image: "/images/footage/brands/fleeca.webp", imageAlt: "Jason at the counter of a Fleeca Bank branch", kind: "money" },
-  relationship: { href: "/guides/relationship", title: "Relationship status", kind: "character" },
-  callPartner: { href: "/guides/call-partner", title: "Call your partner", kind: "phone" },
-  characterStats: { href: "/guides/character-stats", title: "Health, stamina and Focus", kind: "activity" },
+  relationship: { href: "/guides/jason-and-lucia#relationship", title: "Relationship status", kind: "character" },
+  callPartner: { href: "/guides/jason-and-lucia#partner-menu", title: "Call your partner", kind: "phone" },
+  characterStats: { href: "/guides/jason-and-lucia#stats", title: "Health, stamina and Focus", kind: "activity" },
   climbing: { href: "/guides/climbing", title: "Climbing", kind: "activity" },
-  scanCar: { href: "/guides/scan-car", title: "Scan a car with WAiNK", kind: "vehicle" },
-  whatup: { href: "/guides/whatup", title: "WhatUp", kind: "phone" },
-  meditation: { href: "/guides/meditation", title: "Meditation", kind: "activity" },
+  scanCar: { href: "/guides/phone-and-apps#waink", title: "Scan a car with WAiNK", kind: "vehicle" },
+  whatup: { href: "/guides/phone-and-apps#whatup", title: "WhatUp", kind: "phone" },
+  meditation: { href: "/guides/side-activities#focus", title: "Meditation", kind: "activity" },
   handbrake: { href: "/guides/handbrake", title: "Handbrake and U-turn", kind: "vehicle" },
   loadout: { href: "/guides/loadout", title: "Loadout", kind: "weapon" },
   hotwire: { href: "/guides/hotwire", title: "Hotwire a car", kind: "vehicle" },
   carjack: { href: "/guides/carjack", title: "Carjack", kind: "vehicle" },
-  criminalProfile: { href: "/guides/criminal-profile", title: "Criminal profile", kind: "activity" },
+  criminalProfile: { href: "/guides/jason-and-lucia#criminal-profile", title: "Criminal profile", kind: "activity" },
   publicTransport: { href: "/guides/public-transport", title: "Buses and trains", kind: "location" },
   driveBy: { href: "/guides/drive-by", title: "Drive-by shooting", kind: "weapon" },
   crouch: { href: "/guides/crouch", title: "Crouch", kind: "activity" },
@@ -403,7 +396,7 @@ const L = {
   redAppleOrchard: { href: "/guides/red-apple-orchard", title: "Red Apple Orchard garage", line: "360782, Applesauce Bobcat", kind: "vehicle" },
   hiddenCars: { href: "/guides/hidden-cars", title: "Hidden cars", line: "Standout finds and garage cars", kind: "vehicle" },
   redQueenDubsta: { href: "/guides/red-queen-dubsta", title: "Red Queen Dubsta", line: "Leaf Links, the ruby gold G Wagon", kind: "vehicle" },
-  discoveredStyles: { href: "/guides/discovered-styles", title: "Discovered styles", line: "Scan magazines with WAiNK", kind: "clothing" },
+  discoveredStyles: { href: "/guides/clothing-hair-tattoos#styles", title: "Discovered styles", line: "Scan magazines with WAiNK", kind: "clothing" },
   drone: { href: "/guides/drone", title: "How to get a drone", line: "Top Fun time trials", kind: "activity" },
   topFunHub: { href: "/collectibles/top-fun-drone-races", title: "Top Fun drone races", line: "All 14 locations", kind: "activity" },
 } satisfies Record<string, QuickGuideLink>;
@@ -620,82 +613,6 @@ export const quickGuides: QuickGuide[] = [
     related: [L.buckMe, L.buckMeMission, L.money, L.fastTravel],
   },
   {
-    slug: "mask",
-    title: "GTA 6 Where to Buy a Mask and How to Wear It",
-    heading: "Where to get a mask",
-    description:
-      "Where to buy a mask in GTA 6: Chuck's Tackle & Shot in Key Lento sells gaiters that work as masks, and many Ammu-Nations have face coverings. Unofficial.",
-    keywords: ["GTA 6 mask", "GTA 6 where to buy a mask", "GTA 6 how to get a mask", "GTA 6 mask location", "GTA 6 mask store", "GTA 6 bandana"],
-    image: CHUCKS,
-    imageAlt: "Chuck's Tackle & Shot in Key Lento",
-    kind: "clothing",
-    answer: [
-      "The first place to buy one is Chuck's Tackle & Shot in Key Lento, east of Jason's house.",
-      "It sells gaiters that work as a mask. Many Ammu-Nation stores also sell face coverings.",
-      "To wear it, hold L1 or LB, move to Items with R1 or RB and pick the mask slot. Use the D-pad to pull it up or down.",
-    ],
-    facts: [
-      { label: "First store", value: "Chuck's Tackle & Shot, Key Lento" },
-      { label: "Also", value: "Many Ammu-Nations" },
-      { label: "Wear it", value: "Hold L1/LB > Items" },
-    ],
-    faqs: [
-      { question: "Where do you buy a mask in GTA 6?", answer: "Chuck's Tackle & Shot in Key Lento, east of Jason's house, sells gaiters that work as a mask. Many Ammu-Nation stores sell face coverings too." },
-      { question: "How do you wear a mask in GTA 6?", answer: "Hold L1 or LB for the loadout, move to Items with R1 or RB and pick the mask slot. The D-pad changes how you wear it." },
-    ],
-    related: [L.gunStores, L.wanted, L.clothes, L.clothing],
-  },
-  {
-    slug: "switch-characters",
-    title: "GTA 6 How to Switch Characters and Play as Lucia",
-    heading: "Switch between Jason and Lucia",
-    description:
-      "How to switch characters in GTA 6: press Right on the D-pad once both are open in Chapter 2. When you can play as Lucia, spoiler-light. Unofficial guide.",
-    keywords: ["GTA 6 switch characters", "GTA 6 how to switch characters", "GTA 6 how to play as Lucia", "GTA 6 unlock Lucia", "GTA 6 do you play as both characters", "GTA 6 can you play as Lucia"],
-    image: JASON_AND_LUCIA,
-    imageAlt: "Jason and Lucia, official Rockstar artwork",
-    kind: "character",
-    answer: [
-      "Press Right on the D-pad to switch between Jason and Lucia.",
-      "Early on you play Jason in the open world. Lucia joins some Chapter 1 missions, and you first explore as her after Chapter 1.",
-      "You can switch back and forth during Chapter 2. A greyed-out character is busy for a story reason.",
-    ],
-    facts: [
-      { label: "Button", value: "Right on the D-pad" },
-      { label: "Both open", value: "During Chapter 2" },
-      { label: "Greyed out", value: "Busy for a story reason" },
-    ],
-    faqs: [
-      { question: "How do you switch characters in GTA 6?", answer: "Press Right on the D-pad and pick Jason or Lucia. It works once both are open to you during Chapter 2." },
-      { question: "When can you play as Lucia in GTA 6?", answer: "Lucia is playable in some Chapter 1 missions. You first explore the open world as her after Chapter 1." },
-    ],
-    related: [L.characters, L.missions, L.howLong, L.save],
-  },
-  {
-    slug: "replay-missions",
-    title: "Can You Replay Missions in GTA 6? No, Here's What to Do",
-    heading: "Can you replay missions?",
-    description:
-      "Can you replay missions in GTA 6? No. There is no mission replay menu. Keep a manual save before big missions so you can go back. Unofficial guide.",
-    keywords: ["GTA 6 replay missions", "GTA 6 can you replay missions", "GTA 6 mission replay", "GTA 6 how to replay missions", "GTA 6 restart mission"],
-    kind: "mission",
-    answer: [
-      "No. GTA 6 has no menu to replay finished story missions.",
-      "The only way back is to load a manual save made before that mission.",
-      "During a mission, the pause menu has Retry Checkpoint and Restart Mission.",
-    ],
-    facts: [
-      { label: "Replay menu", value: "No" },
-      { label: "Workaround", value: "Load an older manual save" },
-      { label: "In a mission", value: "Retry Checkpoint or Restart" },
-    ],
-    faqs: [
-      { question: "Can you replay missions in GTA 6?", answer: "No. There is no mission replay option. To play a mission again, load a manual save from before it." },
-      { question: "How do you restart a mission in GTA 6?", answer: "Pause during the mission and pick Restart Mission, or Retry Checkpoint to go back to the last checkpoint." },
-    ],
-    related: [L.save, L.missions, L.howLong, L.tips],
-  },
-  {
     slug: "how-to-heal",
     title: "GTA 6 How to Heal: Zombix, Food and Health Regen",
     heading: "How to heal",
@@ -721,32 +638,6 @@ export const quickGuides: QuickGuide[] = [
     related: [L.focus, L.weapons, L.wanted, L.tips, L.convenienceStores, L.streetFood, L.cafes],
   },
   {
-    slug: "change-clothes",
-    title: "GTA 6 How to Change Clothes and Save Outfits",
-    heading: "How to change clothes",
-    description:
-      "How to change clothes in GTA 6: use the wardrobe at your safehouse, or save outfits to your car's trunk and change there. It also lowers Heat. Unofficial.",
-    keywords: ["GTA 6 how to change clothes", "GTA 6 change outfit", "GTA 6 save outfits", "GTA 6 wardrobe", "GTA 6 how to change appearance"],
-    image: BUY_OUTFIT,
-    imageAlt: "Jason buying the Big Shots Tactical Gear outfit",
-    kind: "clothing",
-    answer: [
-      "Your safehouse wardrobe holds every piece of clothing you own.",
-      "Save outfits to your personal car's trunk from the safehouse, then change from the trunk anywhere.",
-      "Changing your outfit is the quickest way to lower Heat after the cops see you.",
-    ],
-    facts: [
-      { label: "All clothes", value: "Safehouse wardrobe" },
-      { label: "On the go", value: "Your car's trunk" },
-      { label: "Bonus", value: "Lowers Heat" },
-    ],
-    faqs: [
-      { question: "How do you change clothes in GTA 6?", answer: "Use the wardrobe at your safehouse. You can also save outfits to your car's trunk and change there." },
-      { question: "Does changing clothes lower your wanted level in GTA 6?", answer: "Yes. Changing your outfit is one of the quickest ways to lower Heat after the police have seen you." },
-    ],
-    related: [L.wanted, L.clothing, L.mask, L.jasonsPlace, L.vercetti],
-  },
-  {
     slug: "slim-jim",
     title: "GTA 6 How to Get the Slim Jim and Open Locked Cars",
     heading: "Slim jim",
@@ -769,58 +660,6 @@ export const quickGuides: QuickGuide[] = [
       { question: "What does the slim jim do in GTA 6?", answer: "It opens locked cars without setting off the alarm. It can't start keyless cars." },
     ],
     related: [L.moses, L.keyCloner, L.register, L.sellMoses, L.robCopCar, L.carTrackers, L.equipment],
-  },
-  {
-    slug: "call-your-car",
-    title: "GTA 6 How to Call Your Car with Scooter Bros",
-    heading: "How to call your car",
-    description:
-      "How to call your car in GTA 6: open the Scooter Bros app, pick a registered car and tap Request. In Chapter 1, call Joey instead. Unofficial guide.",
-    keywords: ["GTA 6 how to call your car", "GTA 6 call car", "GTA 6 summon car", "GTA 6 Scooter Bros", "GTA 6 how to call a tow truck"],
-    kind: "phone",
-    price: "Premium $12,500",
-    answer: [
-      "Open Scooter Bros on your phone, pick a registered car and choose Request. It costs a small fee.",
-      "You get the app at the end of the Chapter 2 mission Moses.",
-      "Scooter Bros Premium costs $12,500 and covers three deliveries a day. In Chapter 1, call Joey from your contacts.",
-    ],
-    facts: [
-      { label: "App", value: "Scooter Bros" },
-      { label: "Unlock", value: "Moses, Chapter 2" },
-      { label: "Premium", value: "$12,500, 3 deliveries a day" },
-    ],
-    faqs: [
-      { question: "How do you call your car in GTA 6?", answer: "Open the Scooter Bros app, pick a registered car and choose Request. It arrives for a small fee." },
-      { question: "Is Scooter Bros Premium worth it in GTA 6?", answer: "Premium costs $12,500 and covers three deliveries a day, including impounded cars, so it pays off if you call your car often." },
-    ],
-    related: [L.scooterBros, L.impound, L.register, L.fastTravel],
-  },
-  {
-    slug: "fast-travel",
-    title: "GTA 6 Fast Travel: How to Use RydeMe (Taxi)",
-    heading: "Fast travel",
-    description:
-      "How to fast travel in GTA 6: order a RydeMe from your phone after the Chapter 1 mission Buck Me, then pay $100 more to skip the ride. Unofficial guide.",
-    keywords: ["GTA 6 fast travel", "GTA 6 how to fast travel", "GTA 6 taxi", "GTA 6 how to get a taxi", "GTA 6 RydeMe", "GTA 6 how to call taxi"],
-    image: RYDE_ME,
-    imageAlt: "The RydeMe app on Jason's phone",
-    kind: "phone",
-    price: "Skip +$100",
-    answer: [
-      "RydeMe is the fast travel in GTA 6. It's added to your phone after the Chapter 1 mission Buck Me.",
-      "Open RydeMe and pick your safehouse, your map marker or a new destination.",
-      "Ride along, or pay $100 more to skip the trip.",
-    ],
-    facts: [
-      { label: "App", value: "RydeMe" },
-      { label: "Unlock", value: "Buck Me, Chapter 1" },
-      { label: "Skip the ride", value: "+$100" },
-    ],
-    faqs: [
-      { question: "Is there fast travel in GTA 6?", answer: "Yes. Order a RydeMe from your phone and skip the ride for $100 extra." },
-      { question: "How do you get a taxi in GTA 6?", answer: "Open the RydeMe app on your phone. It unlocks after the Chapter 1 mission Buck Me, which opens your bank account." },
-    ],
-    related: [L.rydeMe, L.callCar, L.bank, L.buckMeMission],
   },
   {
     slug: "focus",
@@ -896,80 +735,6 @@ export const quickGuides: QuickGuide[] = [
       { question: "What is Brian's lockup code in GTA 6?", answer: "Brian's lockup code is 7700. He tells you on the phone during Lab Fees." },
     ],
     related: [L.labFeesMission, L.pipework, L.robStore, L.missions, L.safeCodes],
-  },
-  {
-    slug: "pipework",
-    title: "GTA 6 Pipework: Mandy's Sink, Plunger and House Location",
-    heading: "Pipework (Mandy's rent)",
-    description:
-      "GTA 6 Pipework walkthrough: Mandy's house is a short drive from Jason's place. Take the plunger from her bathroom, then fix the kitchen sink. Unofficial guide.",
-    keywords: ["GTA 6 pipework", "GTA 6 pipework mission", "GTA 6 mandy house location", "GTA 6 mandy sink", "GTA 6 what was in mandy's sink", "GTA 6 can you romance mandy"],
-    kind: "mission",
-    answer: [
-      "Mandy's house is a short drive from Jason's place in Key Lento. Follow the Collect Mandy's Rent marker.",
-      "The plunger is on the bathroom floor next to the toilet. Take it to the kitchen sink and click the right stick to plunge.",
-      "When Jason gets under the sink, hold R2 or RT to use the wrench. You can't romance Mandy, whatever you say.",
-    ],
-    facts: [
-      { label: "Chapter", value: "1" },
-      { label: "Plunger", value: "Bathroom, next to the toilet" },
-      { label: "Wrench", value: "Hold R2 / RT" },
-    ],
-    faqs: [
-      { question: "Where is the plunger in GTA 6 Pipework?", answer: "On the bathroom floor next to the toilet, across the hall from Mandy's bedroom." },
-      { question: "Can you romance Mandy in GTA 6?", answer: "No. Mandy flirts with Jason during Pipework, but no dialogue choice leads to a romance." },
-    ],
-    related: [L.pipeworkMission, L.labFees, L.heyArnold, L.missions],
-  },
-  {
-    slug: "hey-arnold",
-    title: "GTA 6 Hey Arnold: Should You Kill or Spare Arnold?",
-    heading: "Kill or spare Arnold?",
-    description:
-      "GTA 6 Arnold decision: the story goes on the same either way. Sparing him points you toward a Restrained profile and pays off later. Unofficial guide.",
-    keywords: ["GTA 6 arnold decision", "GTA 6 kill or spare arnold", "GTA 6 what to do with arnold", "GTA 6 hey arnold", "GTA 6 arnold spare"],
-    kind: "mission",
-    answer: [
-      "It's your call. The story carries on the same way whether you kill or spare Arnold.",
-      "Sparing him counts toward a Restrained criminal profile. Killing him counts toward Hardened.",
-      "If you spare him, Arnold sends Jason $10,000 as a thank-you later in the game.",
-    ],
-    facts: [
-      { label: "Chapter", value: "1" },
-      { label: "Spare", value: "Restrained, $10,000 later" },
-      { label: "Kill", value: "Hardened" },
-    ],
-    faqs: [
-      { question: "Should you kill or spare Arnold in GTA 6?", answer: "Sparing him is the better pick. The story is the same either way, but Arnold later sends Jason $10,000 as a thank-you." },
-      { question: "Does killing Arnold matter in GTA 6?", answer: "Only a little. It counts toward a Hardened criminal profile, while sparing him counts toward Restrained." },
-    ],
-    related: [L.arnoldMission, L.islandDreams, L.wanted, L.missions],
-  },
-  {
-    slug: "feng-shui",
-    title: "GTA 6 Feng Shui: Tenebrae Lux Puzzle Solution in 3 Moves",
-    heading: "Feng Shui puzzle",
-    description:
-      "GTA 6 Feng Shui puzzle solution: in Tenebrae Lux, move the bottom-left tower up, the middle tower down, then the top-right tower down. Unofficial guide.",
-    keywords: ["GTA 6 feng shui puzzle", "GTA 6 feng shui mission", "GTA 6 tenebrae lux", "GTA 6 tenebrae lux puzzle", "GTA 6 feng shui game"],
-    image: JASONS_PLACE,
-    imageAlt: "Jason's place in Key Lento",
-    kind: "mission",
-    answer: [
-      "In Tenebrae Lux, walk to the hut and use the board inside. Start from a fresh board with all six pieces.",
-      "Move the bottom-left tower up, then the middle tower down, then the top-right tower down.",
-      "Towers clear the pieces they pass. Clear the board, then Cal switches to Street Trash III.",
-    ],
-    facts: [
-      { label: "Move 1", value: "Bottom-left tower up" },
-      { label: "Move 2", value: "Middle tower down" },
-      { label: "Move 3", value: "Top-right tower down" },
-    ],
-    faqs: [
-      { question: "How do you solve the Feng Shui puzzle in GTA 6?", answer: "On a fresh Tenebrae Lux board, move the bottom-left tower up, the middle tower down, then the top-right tower down." },
-      { question: "Can you play Tenebrae Lux again in GTA 6?", answer: "Yes. After Feng Shui you can play the console games on the TV at Jason's place." },
-    ],
-    related: [L.fengShuiMission, L.jasonsPlace, L.jasonsPlaceMap, L.railing, L.missions],
   },
   {
     slug: "island-dreams",
@@ -1048,84 +813,6 @@ export const quickGuides: QuickGuide[] = [
     related: [L.treasureDiving, L.islandDreams, L.kenton, L.shark, L.shipwrecks, L.kraken, L.ghostShip],
   },
   {
-    slug: "refuel",
-    title: "GTA 6 Gas: How to Refuel and Find Gas Stations",
-    heading: "Gas and refueling",
-    description:
-      "Do cars need gas in GTA 6? Yes. Press Down on the D-pad to check fuel, then pull up to a pump at any gas station to refuel. Unofficial guide.",
-    keywords: ["GTA 6 gas", "GTA 6 gas stations", "GTA 6 gas station locations", "GTA 6 where to get gas", "GTA 6 gas gauge", "GTA 6 refuel"],
-    image: REFUEL,
-    imageAlt: "Jason filling up at a gas pump",
-    kind: "vehicle",
-    answer: [
-      "Yes, cars use fuel in GTA 6. Press Down on the D-pad to see the pump icon: green is fine, yellow is low, red is empty.",
-      "Pull up to a pump at a gas station and press X or A to refuel for a small fee.",
-      "Find stations in the map's Vehicles tab. Electric cars use chargers instead.",
-    ],
-    facts: [
-      { label: "Check fuel", value: "Down on the D-pad" },
-      { label: "Refuel", value: "X / A at a pump" },
-      { label: "Find one", value: "Map > Vehicles > Gas Stations" },
-    ],
-    faqs: [
-      { question: "Do cars run out of gas in GTA 6?", answer: "Yes. Gas cars need fuel. The pump icon turns yellow when you're low and red when the tank is empty." },
-      { question: "How do you refuel in GTA 6?", answer: "Drive up to a pump at a gas station and press X on PS5 or A on Xbox, then pick refuel." },
-    ],
-    related: [L.gasStations, L.repairCar, L.customize, L.callCar, L.register],
-  },
-  {
-    slug: "repair-car",
-    title: "GTA 6 How to Repair Your Car",
-    heading: "How to repair your car",
-    description:
-      "How to repair your car in GTA 6: use the repair option at a gas station pump. In Chapter 1, call Joey. Later, Scooter Bros brings back wrecked cars. Unofficial.",
-    keywords: ["GTA 6 how to repair car", "GTA 6 repair car", "GTA 6 fix car", "GTA 6 car damage"],
-    image: GAS_STATION,
-    imageAlt: "The services prompt at a gas station pump",
-    kind: "vehicle",
-    answer: [
-      "Pull up to a pump at any gas station and pick the repair option for a fee.",
-      "In Chapter 1, call Joey from your contacts. He fixes your car and brings it to you.",
-      "From Chapter 2, Scooter Bros brings back a wrecked personal car for a fee. A wrecked stolen car is gone for good.",
-    ],
-    facts: [
-      { label: "Anytime", value: "Gas station pump" },
-      { label: "Chapter 1", value: "Call Joey" },
-      { label: "Wrecked", value: "Scooter Bros, owned cars only" },
-    ],
-    faqs: [
-      { question: "How do you repair your car in GTA 6?", answer: "Drive up to a pump at a gas station and choose repair. In Chapter 1 you can also call Joey." },
-      { question: "What happens if your car is destroyed in GTA 6?", answer: "A registered car comes back through Scooter Bros for a fee. A stolen car you haven't registered is lost, with anything in its trunk." },
-    ],
-    related: [L.refuel, L.carWashes, L.callCar, L.register, L.customize],
-  },
-  {
-    slug: "customize-car",
-    title: "GTA 6 How to Customize Your Car at a Mod Shop",
-    heading: "Customize your car",
-    description:
-      "How to customize cars in GTA 6: drive to a mod shop that fits your vehicle type. A tracked car must be registered before you can mod it. Unofficial guide.",
-    keywords: ["GTA 6 customize car", "GTA 6 car customization", "GTA 6 mod shop", "GTA 6 how to customize car", "GTA 6 tuning"],
-    image: COASTAL,
-    imageAlt: "Coastal Auto Care in Key Lento",
-    kind: "mod",
-    answer: [
-      "Drive to a mod shop. There are 14, and each one works on a type of vehicle. Coastal Auto Care is the one in Key Lento.",
-      "A car with a tracker can't be modded until you register it, which turns the tracker off.",
-      "Repair the car first if it's damaged.",
-    ],
-    facts: [
-      { label: "Mod shops", value: "14" },
-      { label: "Key Lento", value: "Coastal Auto Care" },
-      { label: "Tracked car", value: "Register it first" },
-    ],
-    faqs: [
-      { question: "How do you customize cars in GTA 6?", answer: "Take the car to a mod shop that works on that type of vehicle and pick parts, paint and wheels from the menu." },
-      { question: "Why can't I mod my car in GTA 6?", answer: "Cars with a tracker can't be modded until you register them, and some shops only work on certain vehicle types." },
-    ],
-    related: [L.modShops, L.register, L.repairCar, L.fastestCars],
-  },
-  {
     slug: "headphones",
     title: "GTA 6 Where to Get Headphones and Listen to Music",
     heading: "Where to get headphones",
@@ -1175,57 +862,6 @@ export const quickGuides: QuickGuide[] = [
     related: [L.mapFog, L.fastTravel, L.vehiclesHub, L.wanted, L.fighterJet],
   },
   {
-    slug: "fishing",
-    title: "GTA 6 How to Fish: Rod, Casting and Reeling",
-    heading: "How to fish",
-    description:
-      "How to fish in GTA 6: fishing is open from the start. Pick the rod in your loadout near water, cast with L2 and R2, then reel with the right stick. Unofficial.",
-    keywords: ["GTA 6 how to fish", "GTA 6 fishing", "GTA 6 fishing rod", "GTA 6 fishing guide", "GTA 6 fishing mechanic"],
-    kind: "activity",
-    answer: [
-      "Fishing is open as soon as you're in the open world as Jason. The dock at his house works.",
-      "Near water, hold L1 or LB, pick the fishing rod from Equipment, then hold L2 and press R2 to cast.",
-      "Press R2 when a fish bites, pull the left stick against it, and turn the right stick to reel when it rests.",
-      "Chuck's Tackle & Shot in Key Lento sells better lures.",
-    ],
-    facts: [
-      { label: "Unlock", value: "From the start" },
-      { label: "Cast", value: "Hold L2, press R2" },
-      { label: "Lures", value: "Chuck's Tackle & Shot" },
-    ],
-    faqs: [
-      { question: "When can you fish in GTA 6?", answer: "Right away. As soon as you're in the open world as Jason, walk to a dock and pick the rod from your loadout." },
-      { question: "Does fishing help in GTA 6?", answer: "Yes. Catching fish raises your Focus." },
-    ],
-    related: [L.focus, L.hunting, L.mask, L.animals],
-  },
-  {
-    slug: "hunting",
-    title: "GTA 6 Hunting: How to Unlock It and Sell Animals",
-    heading: "Hunting",
-    description:
-      "How to hunt in GTA 6: meet Bret in Chapter 2. Use a scoped rifle for one clean shot, then sell animals in good shape to Bret. Unofficial guide.",
-    keywords: ["GTA 6 hunting", "GTA 6 how to hunt", "GTA 6 hunting animals", "GTA 6 sell animals", "GTA 6 hunting system"],
-    image: HUNTING,
-    imageAlt: "Hunting in Leonida, official Rockstar still",
-    kind: "activity",
-    answer: [
-      "Hunting opens when you meet Bret in Chapter 2.",
-      "Use a scoped hunting rifle and take one clean shot. Extra shots lower the animal's quality.",
-      "Bret only buys animals in good or pristine shape. Carry small ones yourself and let his truck pick up big ones.",
-    ],
-    facts: [
-      { label: "Unlock", value: "Meet Bret, Chapter 2" },
-      { label: "Weapon", value: "Scoped hunting rifle" },
-      { label: "Sell to", value: "Bret" },
-    ],
-    faqs: [
-      { question: "How do you unlock hunting in GTA 6?", answer: "Meet Bret during Chapter 2. He buys the animals you hunt." },
-      { question: "Why won't Bret buy my animal in GTA 6?", answer: "He only takes animals in good or pristine condition. Use one clean shot with a scoped rifle." },
-    ],
-    related: [L.animals, L.fishing, L.gunStores, L.money],
-  },
-  {
     slug: "sell-cars",
     title: "GTA 6 How to Sell Cars and Where to Sell Stolen Cars",
     heading: "How to sell cars",
@@ -1250,33 +886,6 @@ export const quickGuides: QuickGuide[] = [
       { question: "How do you know what a car is worth in GTA 6?", answer: "Scan it with the WAiNK app. It shows the sell value and the tracker." },
     ],
     related: [L.sellMoses, L.sellPayNSpray, L.randy, L.randyList, L.waink, L.register, L.vamos],
-  },
-  {
-    slug: "workout",
-    title: "GTA 6 Workout Window: How to Complete Workouts",
-    heading: "Workouts",
-    description:
-      "GTA 6 workout window explained: finish three strength or cardio exercises before the timer ends to level up. A protein bar speeds up recovery. Unofficial.",
-    keywords: ["GTA 6 workout window", "GTA 6 workout", "GTA 6 how to complete workout", "GTA 6 how to increase cardio", "GTA 6 how to do bench press", "GTA 6 workout not working"],
-    image: FITNESS_APP,
-    imageAlt: "The Fitness app on the in-game phone",
-    kind: "activity",
-    answer: [
-      "Open the Fitness app to see your workout windows. Each exercise adds about 11%, up to 33% a day.",
-      "Finish the full workout before the timer runs out, or you lose the gains.",
-      "Cardio is running, cycling, swimming or the treadmill. Strength is weights like the bench press. Jason's balcony has gear at the start.",
-      "A protein bar or shake halves the wait for the next window.",
-    ],
-    facts: [
-      { label: "Per exercise", value: "About 11%" },
-      { label: "Daily cap", value: "33%" },
-      { label: "Max level", value: "4" },
-    ],
-    faqs: [
-      { question: "How does the workout window work in GTA 6?", answer: "Each exercise in the window adds about 11%, up to 33% a day. Finish the workout before the timer ends or you lose the gains." },
-      { question: "How do you increase cardio in GTA 6?", answer: "Run, cycle, swim, kayak or use the treadmill, bike or punching bag at a gym during a cardio workout window." },
-    ],
-    related: [L.gyms, L.focus, L.snake, L.jasonsPlace, L.heal, L.patchNotes],
   },
   {
     slug: "stealth-takedown",
@@ -1327,30 +936,6 @@ export const quickGuides: QuickGuide[] = [
       { question: "How do you dodge in GTA 6?", answer: "In a fist fight, press X on PS5 or A on Xbox to block or dodge." },
     ],
     related: [L.stealth, L.heal, L.focus, L.weapons],
-  },
-  {
-    slug: "new-game",
-    title: "GTA 6 New Game Plus? How to Start a New Game",
-    heading: "New game and New Game Plus",
-    description:
-      "Does GTA 6 have New Game Plus? No. A new game starts again from the Prologue without your upgrades. Keep your old run in another save slot. Unofficial.",
-    keywords: ["GTA 6 new game plus", "GTA 6 how to start new game", "GTA 6 new game", "GTA 6 restart story"],
-    kind: "mission",
-    answer: [
-      "GTA 6 has no New Game Plus at launch.",
-      "A new game starts again from the Prologue, without your money, upgrades or cars.",
-      "Keep your old run safe in one of the 15 save slots before you start over.",
-    ],
-    facts: [
-      { label: "New Game Plus", value: "No" },
-      { label: "New game", value: "Starts at the Prologue" },
-      { label: "Save slots", value: "15" },
-    ],
-    faqs: [
-      { question: "Does GTA 6 have New Game Plus?", answer: "No. There is no New Game Plus at launch, so a new game starts from the beginning without your upgrades." },
-      { question: "Can you keep playing after finishing GTA 6?", answer: "Yes. You can keep playing the open world after the story." },
-    ],
-    related: [L.save, L.replay, L.howLong, L.tips],
   },
   {
     slug: "pet-snake",
@@ -1455,32 +1040,6 @@ export const quickGuides: QuickGuide[] = [
     related: [L.gunStores, L.plane, L.helicopter, L.armor, L.sniperRifle],
   },
   {
-    slug: "use-phone",
-    title: "GTA 6 How to Use and Open the Phone",
-    heading: "How to use the phone",
-    description:
-      "How to use the phone in GTA 6: press Up on the D-pad to open it, pick an app, and press Circle or B to put it away. Hold Up for WAiNK. Unofficial.",
-    keywords: ["GTA 6 how to use phone", "GTA 6 how to open phone", "GTA 6 phone", "GTA 6 phone apps", "GTA 6 cellphone"],
-    image: SNAPMATIC,
-    imageAlt: "The Snapmatic app on the in-game phone",
-    kind: "phone",
-    answer: [
-      "Press Up on the D-pad to open the phone, even in a vehicle. The world does not pause.",
-      "Move to an app and press X or A to open it. Press Circle or B to put the phone away.",
-      "Hold Up to jump into the WAiNK scanner. More apps, like BuckMe and RydeMe, unlock as you play.",
-    ],
-    facts: [
-      { label: "Open", value: "D-pad Up" },
-      { label: "WAiNK", value: "Hold D-pad Up" },
-      { label: "Close", value: "Circle / B" },
-    ],
-    faqs: [
-      { question: "How do you open the phone in GTA 6?", answer: "Press Up on the D-pad. Hold Up to open the WAiNK scanner. Press Circle on PS5 or B on Xbox to put it away." },
-      { question: "Does opening the phone pause GTA 6?", answer: "No. The game keeps running, so don't open it in the middle of a fight." },
-    ],
-    related: [L.gta6Apps, L.waink, L.bank, L.fastTravel],
-  },
-  {
     slug: "turn-signals",
     title: "GTA 6 How to Use Turn Signals and Blinkers",
     heading: "Turn signals",
@@ -1503,34 +1062,6 @@ export const quickGuides: QuickGuide[] = [
       { question: "How do you turn off blinkers in GTA 6?", answer: "They switch off after you turn that way. You can also tap the same D-pad direction again to cancel them." },
     ],
     related: [L.radio, L.controls, L.register, L.repairCar],
-  },
-  {
-    slug: "haircut",
-    title: "GTA 6 How to Get a Haircut and Change Appearance",
-    heading: "Haircut and appearance",
-    description:
-      "How to get a haircut in GTA 6: visit a hair and beauty salon on the map. You can change hair, Jason's facial hair and Lucia's makeup. Unofficial.",
-    keywords: ["GTA 6 how to get a haircut", "GTA 6 how to change appearance", "GTA 6 barber", "GTA 6 hair salon", "GTA 6 facial hair", "GTA 6 tattoos", "GTA 6 unlock hairstyles", "GTA 6 magazine styles"],
-    image: SARAS_SALON,
-    imageAlt: "Jason with a new mullet at Sara's Unisex Salon (official Rockstar image)",
-    kind: "clothing",
-    answer: [
-      "Open the map, go to the Style legend and pick Hair and Beauty. Salons use an orange scissors icon. There are 18, including 4 barber shops.",
-      "Any of those shops can change your hairstyle. Jason can change facial hair, and Lucia can change makeup.",
-      "A new haircut can help clear a police description, but a hat, glasses or a mask is faster mid-chase. Tattoo shops are listed under Style too.",
-      "You can also unlock extra hairstyles and, for Lucia, makeup by scanning special magazines with WAiNK; those looks then appear at salons. See the discovered styles guide.",
-    ],
-    facts: [
-      { label: "Salons", value: "18, including 4 barbers" },
-      { label: "Map", value: "Style > Hair and Beauty" },
-      { label: "Also", value: "Tattoos under Style" },
-    ],
-    faqs: [
-      { question: "Where do you get a haircut in GTA 6?", answer: "At any of the 18 hair and beauty salons, marked with a scissors icon. Open the map, go to Style, and pick Hair and Beauty." },
-      { question: "Does a haircut help you lose the cops in GTA 6?", answer: "Yes, a new hairstyle can clear a physical description, but changing a hat, glasses or outfit is faster if you are still in a chase." },
-      { question: "How do you unlock more hairstyles in GTA 6?", answer: "Scan style magazines with WAiNK. The new looks then appear at hair and beauty salons. These magazines are separate from the ones you pick up and read." },
-    ],
-    related: [L.hairSalons, L.clothes, L.mask, L.loseWanted, L.discoveredStyles, L.wainkScans, L.tattoos],
   },
   {
     slug: "skip-time",
@@ -1661,32 +1192,6 @@ export const quickGuides: QuickGuide[] = [
     related: [L.performance, L.platforms, L.launchPage, L.fileSize],
   },
   {
-    slug: "how-many-chapters",
-    title: "GTA 6 How Many Chapters and How Long to Beat",
-    heading: "How many chapters?",
-    description:
-      "How many chapters are in GTA 6? Five, with about 91 to 93 story missions. The story takes roughly 50 to 80 hours. Unofficial.",
-    keywords: ["GTA 6 how many chapters", "GTA 6 how many missions", "GTA 6 how long to complete", "GTA 6 how long to beat", "GTA 6 hours to complete story"],
-    image: JASON_AND_LUCIA,
-    imageAlt: "Jason and Lucia, official Rockstar artwork",
-    kind: "mission",
-    answer: [
-      "The story has a short prologue and five chapters.",
-      "Guides count about 91 to 93 story missions in all.",
-      "A story playthrough takes roughly 50 to 80 hours, depending on how much else you do.",
-    ],
-    facts: [
-      { label: "Chapters", value: "5" },
-      { label: "Story missions", value: "About 91 to 93" },
-      { label: "Story time", value: "About 50 to 80 hours" },
-    ],
-    faqs: [
-      { question: "How many chapters are in GTA 6?", answer: "Five, plus a short prologue." },
-      { question: "How long does it take to beat GTA 6?", answer: "The story takes roughly 50 to 80 hours, with about 91 to 93 story missions." },
-    ],
-    related: [L.howLong, L.missions, L.save, L.newGame],
-  },
-  {
     slug: "cheats-locked",
     title: "GTA 6 Cheats Locked? How to Enter Cheat Codes",
     heading: "Why are cheats locked?",
@@ -1757,32 +1262,6 @@ export const quickGuides: QuickGuide[] = [
       { question: "Can you change GTA 6 to the old controls?", answer: "Yes. Open Settings, go to Control Scheme and pick Classic." },
     ],
     related: [L.usePhone, L.turnSignals, L.cover, L.firstPerson],
-  },
-  {
-    slug: "street-races",
-    title: "GTA 6 Street Races: How to Unlock and Win",
-    heading: "Street races",
-    description:
-      "How to unlock street races in GTA 6: there are 40 unique races in several groups. Vice City street races open in Chapter 3 after Dealer's Choice. Unofficial.",
-    keywords: ["GTA 6 street races", "GTA 6 how to unlock street races", "GTA 6 racing", "GTA 6 Hit n Run", "GTA 6 how to race"],
-    image: TRACK_RACING,
-    imageAlt: "Track racing, official Rockstar still",
-    kind: "activity",
-    answer: [
-      "There are 40 unique races in several groups around Leonida. Find them under Activities, then Racing, on the map.",
-      "The Vice City street-race series unlocks in Chapter 3 after the mission Dealer's Choice, when you get a text about the races.",
-      "Mud-club races open in Chapter 2 from the Thrillbillies mission. Other tracks can be found as you explore. You pay an entry or rental fee, and winning pays prize money.",
-    ],
-    facts: [
-      { label: "Unique races", value: "40, in several groups" },
-      { label: "Vice City series", value: "Chapter 3, after Dealer's Choice" },
-      { label: "Mud-club races", value: "Chapter 2, Thrillbillies" },
-    ],
-    faqs: [
-      { question: "How do you unlock street races in GTA 6?", answer: "The Vice City street-race series unlocks in Chapter 3 after Dealer's Choice. Mud-club races open in Chapter 2 from Thrillbillies. Other tracks can be found around Leonida." },
-      { question: "How many races are in GTA 6?", answer: "There are 40 unique races in several groups. You pay an entry or rental fee, and winning pays prize money." },
-    ],
-    related: [L.uniqueRaces, L.racesMoney, L.vehiclesHub, L.register, L.money],
   },
   {
     slug: "headlights",
@@ -2005,106 +1484,6 @@ export const quickGuides: QuickGuide[] = [
     ],
     related: [L.usePhone, L.wainkScans, L.gta6Apps],
   },
-  {
-    slug: "tattoos",
-    title: "GTA 6 How to Get a Tattoo",
-    heading: "How to get a tattoo",
-    description:
-      "How to get a tattoo in GTA 6: shops open after the Prologue. Find them on the map under Style, then Tattoos. Inked Mermaid is just east of Jason's house in Key Lento. Unofficial.",
-    keywords: ["GTA 6 tattoos", "GTA 6 how to get a tattoo", "GTA 6 tattoo shop", "GTA 6 Inked Mermaid"],
-    image: "/images/official/editions/ultimate_edition_electric_fang_02.webp",
-    imageAlt: "A tattoo in progress at Electric Fang, official Rockstar still",
-    kind: "clothing",
-    answer: [
-      "Tattoo shops open after the Prologue. On the map, look under Style, then Tattoos. The icon is a heart with a bar through it.",
-      "Inked Mermaid is just east of Jason's house in Key Lento, on the same street as his gym. Walk in and talk to the staff.",
-      "Some designs and shops need a bank account before you can use them.",
-    ],
-    facts: [
-      { label: "Opens", value: "After the Prologue" },
-      { label: "Map", value: "Style, then Tattoos" },
-      { label: "Near Jason", value: "Inked Mermaid, east of his house" },
-    ],
-    faqs: [
-      { question: "How do you get a tattoo in GTA 6?", answer: "Find a shop on the map under Style, then Tattoos, walk in and talk to the staff. Shops open after the Prologue. Some designs need a bank account." },
-      { question: "Where is the first tattoo shop in GTA 6?", answer: "Inked Mermaid is just east of Jason's house in Key Lento, on the same street as his gym." },
-    ],
-    related: [L.clothes, L.haircut, L.bank, L.clothing, L.hellspawn],
-  },
-  {
-    slug: "basketball",
-    title: "GTA 6 How to Play Basketball",
-    heading: "Basketball",
-    description:
-      "How to play basketball in GTA 6: find a hoop and a ball around Vice City and the rest of Leonida. Games can also train Jason and Lucia's Focus. Unofficial.",
-    keywords: ["GTA 6 basketball", "GTA 6 how to play basketball", "GTA 6 hoops", "GTA 6 basketball courts"],
-    image: BASKETBALL,
-    imageAlt: "An outdoor basketball court in Vice City, official Rockstar still",
-    kind: "activity",
-    answer: [
-      "Basketball hoops are around Vice City and the rest of Leonida. Walk up to a hoop with a ball to start.",
-      "Playing can also train Jason and Lucia's Focus.",
-    ],
-    facts: [
-      { label: "Where", value: "Hoops around Leonida" },
-      { label: "Also trains", value: "Focus" },
-    ],
-    faqs: [
-      { question: "Can you play basketball in GTA 6?", answer: "Yes. Find a hoop and a ball around Vice City and the rest of Leonida." },
-      { question: "Does basketball train Focus in GTA 6?", answer: "Yes. Games can train Jason and Lucia's Focus, the same way some other activities do." },
-    ],
-    related: [L.basketballHub, L.focus, L.activities, L.miniGolf],
-  },
-  {
-    slug: "unwanted-attention",
-    title: "GTA 6 Unwanted Attention: Where to Find the Phoenix",
-    heading: "Unwanted Attention",
-    description:
-      "GTA 6 Unwanted Attention: a Chapter 1 mission with Cal. The red Phoenix is often on a tow truck at the Hamlet impound. Repair and respray it, then take it to Brian. Unofficial.",
-    keywords: ["GTA 6 Unwanted Attention", "GTA 6 Phoenix mission", "GTA 6 Hamlet impound", "GTA 6 steal the Phoenix", "GTA 6 Cal mission"],
-    kind: "mission",
-    answer: [
-      "Unwanted Attention is a Chapter 1 mission with Cal. After you talk to him, go to the impound in Hamlet.",
-      "The red Phoenix is often already loaded on a tow truck. Steal it, leave the search area, then repair and respray the car.",
-      "Take the finished car to Brian. Change your look afterward so you are harder to recognize.",
-    ],
-    facts: [
-      { label: "Chapter", value: "1, with Cal" },
-      { label: "Car", value: "Red Phoenix, often on a tow truck" },
-      { label: "Where", value: "Hamlet impound" },
-    ],
-    faqs: [
-      { question: "Where is the Phoenix in Unwanted Attention?", answer: "At the impound in Hamlet. It is often already loaded on a tow truck." },
-      { question: "What do you do after you steal the Phoenix?", answer: "Leave the search area, repair and respray the car, then take it to Brian. Change your look afterward." },
-    ],
-    related: [L.unwantedMission, L.repairCar, L.impound, L.hamlet, L.loseWanted],
-  },
-  {
-    slug: "just-a-scratch",
-    title: "GTA 6 Just A Scratch: Take Jason's Truck to Coastal Auto Care",
-    heading: "Just A Scratch",
-    description:
-      "GTA 6 Just A Scratch: a Chapter 1 mission. Drive Jason's Vapid Ganado to Coastal Auto Care in Key Lento, talk to Joey, and get the truck repaired and resprayed. Unofficial.",
-    keywords: ["GTA 6 Just A Scratch", "GTA 6 Coastal Auto Care", "GTA 6 Jason truck", "GTA 6 Vapid Ganado", "GTA 6 Joey garage"],
-    image: COASTAL,
-    imageAlt: "Coastal Auto Care in Key Lento",
-    kind: "mission",
-    answer: [
-      "Just A Scratch is a Chapter 1 mission. Drive Jason's Vapid Ganado to Coastal Auto Care in Key Lento.",
-      "Talk to Joey inside. The shop repairs and resprays the truck.",
-      "Coastal Auto Care stays on your map as a body shop after the mission.",
-    ],
-    facts: [
-      { label: "Chapter", value: "1" },
-      { label: "Vehicle", value: "Jason's Vapid Ganado" },
-      { label: "Shop", value: "Coastal Auto Care, Key Lento" },
-    ],
-    faqs: [
-      { question: "What do you do in Just A Scratch in GTA 6?", answer: "Drive Jason's Vapid Ganado to Coastal Auto Care in Key Lento, talk to Joey, and get the truck repaired and resprayed." },
-      { question: "Where is Coastal Auto Care in GTA 6?", answer: "In Key Lento. It stays on your map as a body shop after Just A Scratch." },
-    ],
-    related: [L.scratchMission, L.coastalShop, L.repairCar, L.railing, L.keyLento],
-  },
 
   {
     slug: "accessibility",
@@ -2152,30 +1531,6 @@ export const quickGuides: QuickGuide[] = [
       { question: "Does this site list every hidden trophy in GTA 6?", answer: "No. Hidden story trophies stay hidden. Collectible, stunt and range trophies are covered on their own pages." },
     ],
     related: [L.hundred, L.trophiesHub, L.howLong, L.collectiblesHub, L.stuntJumps],
-  },
-  {
-    slug: "mini-golf",
-    title: "GTA 6 Mini-Golf: Can You Play It?",
-    heading: "Mini-golf",
-    description:
-      "Can you play mini-golf in GTA 6? Yes. Courses are around Leonida, including an alligator-themed one. It is a side activity, not a required story mission. Unofficial.",
-    keywords: ["GTA 6 mini golf", "GTA 6 minigolf", "GTA 6 golf", "GTA 6 alligator golf", "GTA 6 putt putt"],
-    image: MINI_GOLF,
-    imageAlt: "Cal Hampton on an alligator-themed mini-golf course, official Rockstar still",
-    kind: "activity",
-    answer: [
-      "Yes. Mini-golf courses are around Leonida, including an alligator-themed one.",
-      "It is a side activity, not a required story mission.",
-    ],
-    facts: [
-      { label: "In the game", value: "Yes" },
-      { label: "Required?", value: "No, it is a side activity" },
-    ],
-    faqs: [
-      { question: "Can you play mini-golf in GTA 6?", answer: "Yes. Courses are around Leonida, including an alligator-themed one." },
-      { question: "Is mini-golf required in GTA 6?", answer: "No. It is a side activity, not a required story mission." },
-    ],
-    related: [L.miniGolfHub, L.basketball, L.activities, L.fishing],
   },
   {
     slug: "waink-scans",
@@ -2271,32 +1626,6 @@ export const quickGuides: QuickGuide[] = [
       { question: "What is the default targeting mode in GTA 6?", answer: "Partial. Shooting Assist and Drive-By Assist can also be turned on or off in the same menu." },
     ],
     related: [L.controls, L.accessibility, L.weapons, L.focus],
-  },
-  {
-    slug: "partner-drive",
-    title: "GTA 6 How to Let Your Partner Drive",
-    heading: "Partner drive",
-    description:
-      "How to let your partner drive in GTA 6: when Jason and Lucia are together, hold Right on the D-pad to ask them to take the wheel, then set a waypoint. Unofficial.",
-    keywords: ["GTA 6 partner drive", "GTA 6 let Lucia drive", "GTA 6 switch seats", "GTA 6 passenger shoot", "GTA 6 AI drive"],
-    image: JASON_AND_LUCIA,
-    imageAlt: "Jason and Lucia, official Rockstar artwork",
-    kind: "character",
-    answer: [
-      "When Jason and Lucia are together, hold Right on the D-pad to open partner commands and ask them to drive. Set a waypoint so they have a destination.",
-      "You can also hold Right and press R1 on PS5 or RB on Xbox to switch characters in the car, so the other one is at the wheel.",
-      "While they drive, hold Right again to change speed or to split up. You can shoot from the passenger seat.",
-    ],
-    facts: [
-      { label: "Partner commands", value: "Hold D-pad Right" },
-      { label: "Switch in the car", value: "Hold Right + R1 / RB" },
-      { label: "Need", value: "A waypoint helps" },
-    ],
-    faqs: [
-      { question: "How do you let your partner drive in GTA 6?", answer: "When you are together, hold Right on the D-pad to ask them to take the wheel, and set a waypoint. You can also switch characters in the car with hold Right and R1 or RB." },
-      { question: "Can you shoot while your partner drives in GTA 6?", answer: "Yes. Sit in the passenger seat and shoot while they drive. Hold Right on the D-pad for speed commands or to split up." },
-    ],
-    related: [L.switchChar, L.callPartner, L.autoDrive, L.relationship],
   },
   {
     slug: "bigfoot",
@@ -3691,84 +3020,6 @@ export const quickGuides: QuickGuide[] = [
     ],
     related: [L.usePhone, L.skipTime, L.locationsHub, L.whatup],
   },
-  {
-    slug: "relationship",
-    title: "GTA 6 Relationship Status: How to Raise or Ruin It",
-    heading: "Relationship status",
-    description:
-      "How Jason and Lucia's relationship works in GTA 6: there are four statuses, from Running on Empty to Hot Together. Spend time together to raise it. You can't romance anyone else. Unofficial.",
-    keywords: ["GTA 6 relationship", "GTA 6 romance", "GTA 6 relationship status", "GTA 6 Hot Together", "GTA 6 can you romance Mandy", "GTA 6 hold hands"],
-    image: JASON_AND_LUCIA,
-    imageAlt: "Jason and Lucia, official Rockstar artwork",
-    kind: "character",
-    answer: [
-      "Jason and Lucia have four relationship statuses: Running on Empty, Partners in Crime, Crazy in Love and Hot Together. Check them in the Jason & Lucia menu, or hold Right on the D-pad.",
-      "Spend time together, do jobs and activities as a pair, and show affection — hold hands, talk, and offer food or a drink. A heart icon appears when something helps.",
-      "Ignoring calls and messages, or leaving one of them out of the story, will lower the status. You can't romance other characters.",
-    ],
-    facts: [
-      { label: "Statuses", value: "Four, from Running on Empty to Hot Together" },
-      { label: "Check", value: "Jason & Lucia menu, or hold D-pad Right" },
-      { label: "Other romances", value: "No" },
-    ],
-    faqs: [
-      { question: "How do you improve Jason and Lucia's relationship in GTA 6?", answer: "Spend time together, do activities and jobs as a pair, and show affection. Check the status in the Jason & Lucia menu." },
-      { question: "Can you romance other characters in GTA 6?", answer: "No. You can raise or neglect the relationship between Jason and Lucia, but you can't romance anyone else." },
-    ],
-    related: [L.callPartner, L.switchChar, L.charactersHub, L.criminalProfile],
-  },
-  {
-    slug: "call-partner",
-    title: "GTA 6 How to Call Jason or Lucia",
-    heading: "Call your partner",
-    description:
-      "How to call your partner in GTA 6: open Contacts on the phone, or hold Right on the D-pad and ask them to meet up. They will come to you. Unofficial.",
-    keywords: ["GTA 6 how to call Lucia", "GTA 6 how to call Jason", "GTA 6 meet up", "GTA 6 summon partner", "GTA 6 Contacts app"],
-    image: JASON_AND_LUCIA,
-    imageAlt: "Jason and Lucia, official Rockstar artwork",
-    kind: "phone",
-    answer: [
-      "Open the Contacts app on your phone and call your partner, or hold Right on the D-pad and ask them to meet up.",
-      "They will come to your location. If you have a waypoint set, they can meet you there instead.",
-      "You can also message them on WhatUp. Answering their messages helps the relationship.",
-    ],
-    facts: [
-      { label: "Call", value: "Contacts app, or hold D-pad Right" },
-      { label: "They go to", value: "You, or your waypoint" },
-      { label: "Message", value: "WhatUp" },
-    ],
-    faqs: [
-      { question: "How do you call your partner in GTA 6?", answer: "Open Contacts on the phone and call them, or hold Right on the D-pad and ask them to meet up. They will come to you." },
-      { question: "How do you get Jason or Lucia to come to you?", answer: "Call them or use the partner menu to meet up. If a waypoint is set, they can meet you there." },
-    ],
-    related: [L.switchChar, L.whatup, L.relationship, L.partnerDrive],
-  },
-  {
-    slug: "character-stats",
-    title: "GTA 6 Stats: Health, Stamina and Focus",
-    heading: "Health, stamina and Focus",
-    description:
-      "GTA 6 character stats: health, stamina and Focus are tracked in the Fitness app. Jason and Lucia each have their own levels. Train to raise them for good. Unofficial.",
-    keywords: ["GTA 6 stats", "GTA 6 health bar", "GTA 6 stamina", "GTA 6 how to increase health", "GTA 6 fitness app", "GTA 6 gym"],
-    image: GYM,
-    imageAlt: "A gym workout, official Rockstar still",
-    kind: "activity",
-    answer: [
-      "There are three main stats: health, stamina and Focus. The Fitness app on your phone tracks them. Jason and Lucia do not share levels.",
-      "Food and drinks can give a short boost. Lasting upgrades come from training: strength work for health, cardio for stamina, and Focus activities for Focus.",
-      "Find gyms on the map under Activities, then Fitness. At the start, Jason's balcony already has gear. See the workout and Focus guides for the details.",
-    ],
-    facts: [
-      { label: "Stats", value: "Health, stamina and Focus" },
-      { label: "Check", value: "Fitness app" },
-      { label: "Shared?", value: "No, each character has their own" },
-    ],
-    faqs: [
-      { question: "What stats are in GTA 6?", answer: "Health, stamina and Focus. Check them in the Fitness app. Jason and Lucia each have their own levels." },
-      { question: "How do you increase health and stamina in GTA 6?", answer: "Train. Strength work raises health, and cardio raises stamina. Food and drinks only help for a short time. The Fitness app and the workout guide cover the windows." },
-    ],
-    related: [L.workout, L.focus, L.heal, L.basketball, L.finalFlush, L.alienBase, L.hellspawn],
-  },
 
   {
     slug: "climbing",
@@ -3791,74 +3042,6 @@ export const quickGuides: QuickGuide[] = [
       { question: "Why can't I climb in GTA 6?", answer: "On the default scheme, climb is Cross or A, the same as jump. If you turned on Classic controls, it is Square or X instead." },
     ],
     related: [L.controls, L.cover, L.stealth, L.crouch],
-  },
-  {
-    slug: "scan-car",
-    title: "GTA 6 How to Scan a Car with WAiNK",
-    heading: "Scan a car with WAiNK",
-    description:
-      "How to scan a car in GTA 6: use the WAiNK app on your phone. It shows if the car is locked, alarmed or keyless, whether it has a tracker, its value and the registration fee. Unofficial.",
-    keywords: ["GTA 6 scan car", "GTA 6 WAiNK car", "GTA 6 vehicle scanner", "GTA 6 how to scan a vehicle", "GTA 6 car tracker", "GTA 6 Waink It"],
-    kind: "vehicle",
-    answer: [
-      "Open the WAiNK app and scan the car in front of you. Cal adds it to Jason's phone during the Chapter 1 mission Unwanted Attention.",
-      "The scan shows the make, whether it is locked, alarmed or keyless, if it has a tracker, what it can sell for and what it costs to register.",
-    ],
-    facts: [
-      { label: "App", value: "WAiNK" },
-      { label: "Unlock", value: "Unwanted Attention, Chapter 1" },
-      { label: "Shows", value: "Locks, trackers, value and registration fee" },
-    ],
-    faqs: [
-      { question: "How do you scan a car in GTA 6?", answer: "Use the WAiNK app on your phone. It is added during Unwanted Attention in Chapter 1." },
-      { question: "What does a WAiNK car scan show in GTA 6?", answer: "Whether the car is locked, alarmed or keyless, if it has a tracker, its value and the cost to register it." },
-    ],
-    related: [L.waink, L.wainkScans, L.register, L.sellCars, L.slimJim],
-  },
-  {
-    slug: "whatup",
-    title: "GTA 6 WhatUp: The Messaging App",
-    heading: "WhatUp",
-    description:
-      "WhatUp in GTA 6 is the phone messaging app. Use it for texts from characters, new missions, side-activity tips and to check in with your partner. Unofficial.",
-    keywords: ["GTA 6 WhatUp", "GTA 6 What Up", "GTA 6 messaging app", "GTA 6 texts", "GTA 6 how to text"],
-    kind: "phone",
-    answer: [
-      "WhatUp is the instant messaging app on your in-game phone. Open the phone with Up on the D-pad and tap it.",
-      "Characters text you there with missions, tips and side activities. You can also message your partner to check in.",
-    ],
-    facts: [
-      { label: "What it is", value: "The phone messaging app" },
-      { label: "Open", value: "D-pad Up, then WhatUp" },
-    ],
-    faqs: [
-      { question: "What is WhatUp in GTA 6?", answer: "It is the messaging app on your phone. Characters use it to send missions, tips and side-activity leads." },
-      { question: "Can you text your partner in GTA 6?", answer: "Yes. Message them on WhatUp to check in. That also helps the relationship." },
-    ],
-    related: [L.usePhone, L.callPartner, L.gta6Apps, L.relationship],
-  },
-  {
-    slug: "meditation",
-    title: "GTA 6 Meditation: How It Works and Why to Do It",
-    heading: "Meditation",
-    description:
-      "GTA 6 meditation: find meditation spots around Leonida and complete a session to raise Focus. Jason and Lucia can both use the spots. Unofficial.",
-    keywords: ["GTA 6 meditation", "GTA 6 meditation spots", "GTA 6 how to meditate", "GTA 6 Positive Mental Attitude"],
-    kind: "activity",
-    answer: [
-      "Meditation spots are around Leonida. Walk up, start a session and finish it to raise Focus.",
-      "Jason and Lucia can both meditate. There is a trophy for meditating at every spot.",
-    ],
-    facts: [
-      { label: "Raises", value: "Focus" },
-      { label: "Who", value: "Jason and Lucia can both use the spots" },
-      { label: "Trophy", value: "Meditate at every spot" },
-    ],
-    faqs: [
-      { question: "Does meditation do anything in GTA 6?", answer: "Yes. Completing a session at a meditation spot raises Focus." },
-      { question: "Can both characters meditate in GTA 6?", answer: "Yes. Jason and Lucia can both use the spots. There is a trophy for meditating at every one." },
-    ],
-    related: [L.meditationHub, L.focus, L.characterStats, L.collectiblesHub],
   },
   {
     slug: "handbrake",
@@ -3949,30 +3132,6 @@ export const quickGuides: QuickGuide[] = [
       { question: "Do drivers fight back in GTA 6?", answer: "Yes. Many will struggle with you, and some are armed. You can't slim jim a car while someone is in it." },
     ],
     related: [L.hotwire, L.slimJim, L.loseWanted, L.scanCar],
-  },
-  {
-    slug: "criminal-profile",
-    title: "GTA 6 Criminal Profile: The Five Tiers Explained",
-    heading: "Criminal profile",
-    description:
-      "GTA 6 criminal profile: Jason and Lucia each have a reputation with five tiers, from Professional to Irredeemable. The first four can change. Irredeemable stays. Unofficial.",
-    keywords: ["GTA 6 criminal profile", "GTA 6 honor system", "GTA 6 reputation", "GTA 6 Irredeemable", "GTA 6 Professional profile", "GTA 6 how to change criminal profile"],
-    kind: "activity",
-    answer: [
-      "Jason and Lucia each have a criminal profile. The five tiers are Professional, Hardened, Violent, Psycho and Irredeemable. Check them in the Jason & Lucia menu, or hold Right on the D-pad.",
-      "You can move between the first four. Less violence and cleaner jobs push you toward Professional. More cruelty pushes you toward Psycho.",
-      "Irredeemable is permanent. It can hurt your relationship, change how civilians and cops treat you, and block surrender.",
-    ],
-    facts: [
-      { label: "Tiers", value: "Professional, Hardened, Violent, Psycho, Irredeemable" },
-      { label: "Check", value: "Jason & Lucia menu, or hold D-pad Right" },
-      { label: "Irredeemable", value: "Permanent" },
-    ],
-    faqs: [
-      { question: "How do you check your criminal profile in GTA 6?", answer: "Open the Jason & Lucia menu, or hold Right on the D-pad. Jason and Lucia each have their own profile." },
-      { question: "Can you change an Irredeemable criminal profile in GTA 6?", answer: "No. You can move between Professional, Hardened, Violent and Psycho, but Irredeemable stays." },
-    ],
-    related: [L.relationship, L.wanted, L.loseWanted, L.stealth, L.halifax],
   },
   {
     slug: "public-transport",
@@ -4134,7 +3293,7 @@ export const quickGuides: QuickGuide[] = [
       { href: "/challenges", title: "Challenges", line: "70 of 80", kind: "challenge" },
       { href: "/collectibles", title: "Collectibles", kind: "collectible" },
       { href: "/pro", title: "Completion tracker", kind: "trophy" },
-      { href: "/guides/discovered-styles", title: "Discovered styles", line: "70 of 79", kind: "clothing" },
+      { href: "/guides/clothing-hair-tattoos#styles", title: "Discovered styles", line: "70 of 79", kind: "clothing" },
       { href: "/guides/drone", title: "How to get a drone", line: "All 42 Top Fun trials", kind: "activity" },
       { href: "/collectibles/top-fun-drone-races", title: "Top Fun drone races", line: "14 locations", kind: "activity" },
     ],
@@ -4227,53 +3386,6 @@ export const quickGuides: QuickGuide[] = [
     ],
     related: [L.redQueenDubsta, L.hiddenCars, L.garageCodes, L.partyHouseGarage, L.laPerleGarage, L.vamos, L.register, L.portGellhornMap, L.vehiclesHub, L.wainkLocations],
     sources: redAppleOrchardSources,
-  },
-  {
-    slug: "discovered-styles",
-    title: "GTA 6 Discovered Styles: Scan Magazines with WAiNK for Hair and Makeup",
-    heading: "Discovered styles",
-    description:
-      "How Discovered Styles work in GTA 6: scan special magazines with WAiNK to unlock hairstyles and makeup, pick up luxury watches, and get 70 of 79 for 100%. Unofficial.",
-    keywords: [
-      "GTA 6 discovered styles",
-      "GTA 6 magazine styles",
-      "GTA 6 WAiNK hairstyles",
-      "GTA 6 unlock makeup",
-      "GTA 6 luxury watches",
-      "GTA 6 scan magazine",
-      "GTA 6 new hairstyles",
-    ],
-    kind: "clothing",
-    answer: [
-      "Discovered Styles are extra looks for Jason and Lucia. The magazines that unlock them are not the readable magazines, books and comics on the collectibles list: you scan the cover with WAiNK instead of picking it up.",
-      "When you're close, WAiNK often prompts you. Hold Up on the D-pad to open the camera, then scan the cover with R1 or RB. That unlocks new hairstyles and, for Lucia, makeup, which then appear at salons. There are 13 magazine styles for Jason, 15 for Lucia, and 17 magazine tattoos.",
-      "Luxury watches also count. Pick them up when you see a gold icon; many are in gang hideouts. There are 34 watches.",
-      "There are 79 discovered styles in all. You need any 70 for 100%. Track them under Progress > Collections > Discovered Styles.",
-    ],
-    facts: [
-      { label: "Jason magazine styles", value: "13" },
-      { label: "Lucia magazine styles", value: "15" },
-      { label: "Magazine tattoos", value: "17" },
-      { label: "Luxury watches", value: "34" },
-      { label: "Total / for 100%", value: "79 / any 70" },
-      { label: "Track them", value: "Progress > Collections > Discovered Styles" },
-    ],
-    faqs: [
-      {
-        question: "How do you unlock new hairstyles in GTA 6?",
-        answer: "Scan style magazines with WAiNK (hold Up on the D-pad, then R1 or RB). The new looks then appear at hair and beauty salons. These magazines are separate from the ones you pick up and read.",
-      },
-      {
-        question: "How many discovered styles are in GTA 6?",
-        answer: "79: 13 magazine styles for Jason, 15 for Lucia, 17 magazine tattoos and 34 luxury watches. You need any 70 for 100%.",
-      },
-      {
-        question: "Do luxury watches count as discovered styles in GTA 6?",
-        answer: "Yes. Pick them up when you see a gold icon. Many are in gang hideouts.",
-      },
-    ],
-    related: [L.wainkScans, L.haircut, L.tattoos, L.hairSalons, L.magazines, L.waink, L.hundred, L.collectiblesHub, L.gangHideouts],
-    sources: discoveredStylesSources,
   },
   {
     slug: "drone",

@@ -3,13 +3,14 @@ import Link from "next/link";
 
 import { mapPinHref } from "@/components/map/MapPinLink";
 import type { Mission } from "@/types/mission";
-import { chapterEyebrow, giverPortrait, missionArea, missionTags, rewardText } from "@/src/data/missions/present";
+import { chapterEyebrow, giverInitials, giverPortrait, missionArea, missionTags, rewardText } from "@/src/data/missions/present";
 
 import { TrackButton } from "./Track";
 
 /** Text plate for a mission. No screenshot, on purpose. */
 export default function MissionCard({ mission }: { mission: Mission }) {
   const portrait = giverPortrait(mission.giver);
+  const initials = giverInitials(mission.giver);
   const area = missionArea(mission);
   const tags = missionTags(mission);
   const reward = rewardText(mission.rewards);
@@ -33,8 +34,15 @@ export default function MissionCard({ mission }: { mission: Mission }) {
                 alt=""
                 width={36}
                 height={36}
-                className="h-9 w-9 shrink-0 rounded-full object-cover object-[center_18%] ring-2 ring-white/15"
+                className={`h-9 w-9 shrink-0 rounded-full object-cover ${portrait.position} ring-2 ring-white/15`}
               />
+            ) : initials ? (
+              <span
+                aria-hidden="true"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-pink-500/30 to-violet-500/30 text-[11px] font-black tracking-[0.04em] text-pink-100 ring-2 ring-white/15"
+              >
+                {initials}
+              </span>
             ) : null}
           </div>
           <h3 className="text-lg font-black leading-tight tracking-[-0.03em] text-white">{mission.name}</h3>
@@ -80,7 +88,7 @@ export function MissionPlate({ mission }: { mission: Mission }) {
           alt={portrait.alt}
           width={128}
           height={128}
-          className="h-24 w-24 shrink-0 rounded-full object-cover object-[center_18%] ring-2 ring-white/15 sm:h-28 sm:w-28"
+          className={`h-24 w-24 shrink-0 rounded-full object-cover ${portrait.position} ring-2 ring-white/15 sm:h-28 sm:w-28`}
         />
       ) : (
         <p className="flex h-24 w-24 shrink-0 items-center justify-center rounded-full bg-white/5 text-3xl font-black text-white sm:h-28 sm:w-28">

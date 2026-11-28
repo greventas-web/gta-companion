@@ -16,6 +16,14 @@ export const metadata = pageMetadata(
 );
 
 const items = locations;
+
+/** Our own gameplay stills for the region cards. Regions without one get a designed card. */
+const OWN_STILLS: Record<string, { src: string; alt: string }> = {
+  "vice-city": { src: "/images/footage/locations/southside-vice-city.webp", alt: "Driving into Vice City past a sign for Southside and Peacock Bay" },
+  "leonida-keys": { src: "/images/footage/locations/key-lento.webp", alt: "The Key Lento Marina Club seen from a seaplane" },
+  grassrivers: { src: "/images/footage/animals/american-alligator.webp", alt: "An alligator on a grassy bank in the Grassrivers" },
+  "port-gellhorn": { src: "/images/footage/properties/starlet-motel-sign.webp", alt: "The Starlet Motel sign in Port Gellhorn" },
+};
 const groupNames = ["all"];
 const groups = groupNames
   .map((name) => ({ name, list: items.filter((item) => "all" === name) }))
@@ -39,16 +47,18 @@ export default function LocationsPage() {
               key={item.slug}
               href={`/locations/${item.slug}`}
               title={item.name}
-              image={item.image}
+              image={OWN_STILLS[item.slug]?.src}
+              imageAlt={OWN_STILLS[item.slug]?.alt}
               eyebrow={item.type}
               line={item.region}
               mapHref={staticMapHref("location", item.slug) ?? undefined}
               small
+              ownImagesOnly
             />
           ))}
         </CardGrid>
       ))}
-      <ExtraGrids category="locations" />
+      <ExtraGrids category="locations" ownImagesOnly />
       <QuickGuideGrid guides={quickGuideCards(["where-is-it-based", "unlock-map", "minimap", "weather", "bigfoot", "ufo", "alien-base", "tommy-vercetti-shirt", "hellspawn-shotgun", "easter-eggs", "kraken", "backrooms", "hyde-island", "marbelle-hotel", "ghost-ship", "jet-ski-dog", "freddie-gibbs", "dexter-apartment", "crab-lab", "missing-tourists", "military-base", "public-transport", "meditation"])} />
     </PageShell>
   );

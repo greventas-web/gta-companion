@@ -1,4 +1,10 @@
 import { beginnersGuide } from "./beginners-guide";
+import { clothingHairTattoosGuide } from "./clothing-hair-tattoos";
+import { jasonAndLuciaGuide } from "./jason-and-lucia";
+import { modShopsGuide } from "./mod-shops-and-customization";
+import { phoneAndAppsGuide } from "./phone-and-apps";
+import { sideActivitiesGuide } from "./side-activities";
+import { storyWalkthroughGuide } from "./story-walkthrough";
 import { bestCarsToStealGuide } from "./best-cars-to-steal";
 import { bestEarlyGunsGuide } from "./best-early-guns";
 import { editionsPriceAndPcGuide } from "./editions-price-and-pc";
@@ -28,6 +34,12 @@ export const longGuides: LongGuide[] = [
   propertiesAndGaragesGuide,
   mapRegionsGuide,
   editionsPriceAndPcGuide,
+  storyWalkthroughGuide,
+  jasonAndLuciaGuide,
+  modShopsGuide,
+  sideActivitiesGuide,
+  phoneAndAppsGuide,
+  clothingHairTattoosGuide,
 ];
 
 /** Long guides that live under /guides/[slug]. */

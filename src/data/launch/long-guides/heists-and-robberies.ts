@@ -136,7 +136,7 @@ export const heistsAndRobberiesGuide: LongGuide = {
     { href: "/guides/make-money-fast", title: "Make money fast", image: "/images/footage/money-methods/kenton-treasure-diving.webp", imageAlt: "Treasure diving off the Keys", kind: "money" },
     { href: "/wanted-system", title: "Lose the cops", image: "/images/footage/places/wanted-hamlet-police.webp", imageAlt: "Leaving the Hamlet police lot with a cruiser behind", kind: "activity" },
     { href: "/guides/gang-hideouts", title: "Gang hideouts", kind: "money" },
-    { href: "/guides/mask", title: "Get a mask", kind: "clothing" },
+    { href: "/guides/clothing-hair-tattoos#mask", title: "Get a mask", kind: "clothing" },
     { href: "/guides/best-early-guns", title: "Best early guns", image: "/images/footage/brands/ammu-nation.webp", imageAlt: "Chuck's Tackle & Shot with its Ammu-Nation counter", kind: "weapon" },
     { href: "/money-methods/store-robberies", title: "Store robberies", kind: "money" },
   ],

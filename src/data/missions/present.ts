@@ -2,15 +2,13 @@ import type { Mission } from "@/types/mission";
 
 import { missions } from "./index";
 
-/** Official Rockstar character stills already in the repo. Not mission screenshots. */
-const PORTRAITS: { test: RegExp; src: string; alt: string }[] = [
-  { test: /^jason\b/i, src: "/images/official/characters/jason-duval.webp", alt: "Jason Duval" },
-  { test: /^lucia\b/i, src: "/images/official/characters/lucia-caminos.webp", alt: "Lucia Caminos" },
-  { test: /^cal\b/i, src: "/images/official/characters/cal-hampton.webp", alt: "Cal Hampton" },
-  { test: /^brian\b/i, src: "/images/official/characters/brian-heder.webp", alt: "Brian Heder" },
-  { test: /^boobie\b/i, src: "/images/official/characters/boobie-ike.webp", alt: "Boobie Ike" },
-  { test: /^dre'?quan\b/i, src: "/images/official/characters/drequan-priest.webp", alt: "Dre'Quan Priest" },
-  { test: /^raul\b/i, src: "/images/official/characters/raul-bautista.webp", alt: "Raul Bautista" },
+/**
+ * Our own gameplay stills of mission givers. No official Rockstar art:
+ * givers without a still of ours get a designed monogram instead.
+ */
+const PORTRAITS: { test: RegExp; src: string; alt: string; position: string }[] = [
+  { test: /^moses\b/i, src: "/images/footage/characters/moses-watkins.webp", alt: "Moses Watkins", position: "object-[41%_30%]" },
+  { test: /^kenton\b/i, src: "/images/footage/characters/kenton-rees.webp", alt: "Kenton Rees", position: "object-[50%_30%]" },
 ];
 
 /**
@@ -43,6 +41,17 @@ const MISSABLE = new Set(["strangers-shirley", "strangers-yago"]);
 export function giverPortrait(giver?: string) {
   if (!giver) return undefined;
   return PORTRAITS.find((portrait) => portrait.test.test(giver));
+}
+
+/** Initials for the designed giver badge, e.g. "Dre'Quan" -> "D", "Boobie Ike" -> "BI". */
+export function giverInitials(giver?: string) {
+  if (!giver) return "";
+  const name = giver.split(/[,(]/)[0].trim();
+  return name
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part.replace(/[^A-Za-z]/g, "").charAt(0).toUpperCase())
+    .join("");
 }
 
 export function missionUnlock(mission: Mission) {
