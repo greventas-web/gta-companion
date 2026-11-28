@@ -323,7 +323,7 @@ export const whereToFindTopics: WhereTopic[] = [
       { href: "/where-to-find/melee-and-explosives", label: "Melee and explosives" },
       { href: "/shooting-ranges", label: "Shooting ranges" },
       { href: "/where-to-find/clothing-stores", label: "Clothing stores" },
-      { href: "/guides/rocket-launcher", label: "Get a rocket launcher" },
+      { href: "/guides/combat-and-weapons#unique", label: "Get a rocket launcher" },
     ],
   },
   {
@@ -1656,7 +1656,7 @@ export const whereToFindTopics: WhereTopic[] = [
     ],
     sources: convenienceSources,
     related: [
-      { href: "/guides/how-to-heal", label: "How to heal" },
+      { href: "/guides/combat-and-weapons#healing", label: "How to heal" },
       { href: "/where-to-find/gas-stations", label: "Gas stations" },
       { href: "/where-to-find/liquor-stores", label: "Liquor stores" },
       { href: "/where-to-find/street-food", label: "Street food" },
@@ -1876,7 +1876,7 @@ export const whereToFindTopics: WhereTopic[] = [
       { href: "/where-to-find/fast-food", label: "Fast food" },
       { href: "/where-to-find/convenience-stores", label: "Convenience stores" },
       { href: "/where-to-find/bars", label: "Bars" },
-      { href: "/guides/how-to-heal", label: "How to heal" },
+      { href: "/guides/combat-and-weapons#healing", label: "How to heal" },
       { href: "/where-to-find/cafes", label: "Cafes & takeout" },
     ],
   },
@@ -2035,7 +2035,7 @@ export const whereToFindTopics: WhereTopic[] = [
       { href: "/where-to-find/street-food", label: "Street food" },
       { href: "/where-to-find/convenience-stores", label: "Convenience stores" },
       { href: "/where-to-find/bars", label: "Bars" },
-      { href: "/guides/how-to-heal", label: "How to heal" },
+      { href: "/guides/combat-and-weapons#healing", label: "How to heal" },
       { href: "/where-to-find/cafes", label: "Cafes & takeout" },
     ],
   },
@@ -2104,7 +2104,7 @@ export const whereToFindTopics: WhereTopic[] = [
     ],
     sources: electronicsSources,
     related: [
-      { href: "/guides/headphones", label: "Headphones" },
+      { href: "/guides/controls-and-settings#radio", label: "Headphones" },
       { href: "/guides/phone-and-apps#basics", label: "Use the phone" },
       { href: "/where-to-find/clothing-stores", label: "Clothing stores" },
       { href: "/where-to-find/footwear-stores", label: "Footwear stores" },
@@ -2354,7 +2354,7 @@ export const whereToFindTopics: WhereTopic[] = [
       { href: "/where-to-find/street-food", label: "Street food" },
       { href: "/where-to-find/convenience-stores", label: "Convenience stores" },
       { href: "/where-to-find/bars", label: "Bars" },
-      { href: "/guides/how-to-heal", label: "How to heal" },
+      { href: "/guides/combat-and-weapons#healing", label: "How to heal" },
     ],
   },
 ];

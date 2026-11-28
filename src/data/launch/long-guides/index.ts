@@ -15,6 +15,12 @@ import { makeMoneyFastGuide } from "./make-money-fast";
 import { mapRegionsGuide } from "./map-regions";
 import { propertiesAndGaragesGuide } from "./properties-and-garages";
 import { safeCodesGuide } from "./safe-codes";
+import { controlsAndSettingsGuide } from "./controls-and-settings";
+import { combatAndWeaponsGuide } from "./combat-and-weapons";
+import { hiddenCarsGuide } from "./hidden-cars";
+import { planesBoatsAndBikesGuide } from "./planes-boats-and-bikes";
+import { easterEggsGuide } from "./easter-eggs";
+import { hundredPercentGuide } from "./100-percent-completion";
 import type { LongGuide } from "./types";
 import { wantedSystemGuide } from "./wanted-system";
 
@@ -40,6 +46,12 @@ export const longGuides: LongGuide[] = [
   sideActivitiesGuide,
   phoneAndAppsGuide,
   clothingHairTattoosGuide,
+  controlsAndSettingsGuide,
+  combatAndWeaponsGuide,
+  hiddenCarsGuide,
+  planesBoatsAndBikesGuide,
+  easterEggsGuide,
+  hundredPercentGuide,
 ];
 
 /** Long guides that live under /guides/[slug]. */

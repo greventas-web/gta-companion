@@ -62,7 +62,7 @@ function kindForStoreGroup(name: string) {
 }
 
 /** Short detail page for an extra entry. */
-export function ExtraDetail({ category, entry }: { category: ExtraCategory; entry: ExtraEntry }) {
+export function ExtraDetail({ category, entry, ownImagesOnly = false }: { category: ExtraCategory; entry: ExtraEntry; ownImagesOnly?: boolean }) {
   const related = extraPages(category)
     .filter((item) => item.group === entry.group && item.slug !== entry.slug)
     .slice(0, 4);
@@ -78,6 +78,7 @@ export function ExtraDetail({ category, entry }: { category: ExtraCategory; entr
       facts={entry.facts}
       mapPin={entry.pin}
       links={entry.links}
+      ownImagesOnly={ownImagesOnly}
       related={related.map((item) => ({
         href: `/${category}/${item.slug}`,
         title: item.name,

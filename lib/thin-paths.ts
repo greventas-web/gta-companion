@@ -33,8 +33,6 @@ export const THIN_PATH_LIST: readonly string[] = [
   "/collectibles/video-games/time-jackers-rewind",
   "/girlypop",
   "/gta-6-apps",
-  "/guides/crouch",
-  "/guides/online",
   "/how-long-is-gta-6",
   "/manufacturers",
   "/map-locations",

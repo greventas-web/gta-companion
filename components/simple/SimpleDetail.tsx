@@ -4,7 +4,8 @@ import AdSlot from "@/components/ads/AdSlot";
 import Breadcrumb from "@/components/Breadcrumb";
 import ItemImage from "@/components/ItemImage";
 import { mapPinHref } from "@/components/map/MapPinLink";
-import { kindFromHref, resolveCardImage, resolveRealImage } from "@/lib/simple/cardImage";
+import Image from "next/image";
+import { cardArt, kindFromHref, resolveCardImage, resolveRealImage } from "@/lib/simple/cardImage";
 import type { CatalogMark } from "@/lib/simple/marks";
 import { isRadioLogoSrc } from "@/lib/simple/radio";
 import { shortText } from "@/lib/simple/text";
@@ -61,8 +62,12 @@ export type SimpleDetailProps = {
   badge?: string;
   /** Mission plate: size to its content instead of a 16:10 photo frame. */
   compactVisual?: boolean;
+  /** Never show an official Rockstar image: our own still, or the designed card. */
+  ownImagesOnly?: boolean;
   children?: React.ReactNode;
 };
+
+const isOfficialSrc = (src?: string) => Boolean(src && src.startsWith("/images/official/"));
 
 const UNKNOWN_VALUE =
   /^\s*(?:[-–—]+|unknown|n\/a|na|tba|tbd|not named|not shown|none|not (?:yet )?(?:published|shown|announced|confirmed))\b/i;
@@ -96,15 +101,19 @@ export default function SimpleDetail({
   nav,
   badge,
   compactVisual = false,
+  ownImagesOnly = false,
 }: SimpleDetailProps) {
   const mapHref = mapLink ?? (mapPin ? mapPinHref(mapPin) : null);
   const text = shortText(summary, 3);
   const crumbHref = [...crumbs].reverse().find((crumb) => crumb.href && crumb.href !== "/")?.href;
   const kind = kindProp ?? kindFromHref(crumbHref);
-  const real = resolveRealImage({ image, title });
+  const given = ownImagesOnly && isOfficialSrc(image) ? undefined : image;
+  const found = resolveRealImage({ image: given, title });
+  const real = ownImagesOnly && isOfficialSrc(found.src) ? { source: "none" as const, src: undefined } : found;
   const logo = isRadioLogoSrc(real.src);
   const showMark = !real.src && !visual && Boolean(mark);
-  const resolved = real.src || visual || showMark ? real : resolveCardImage({ image, title, kind });
+  const resolved =
+    real.src || visual || showMark ? real : ownImagesOnly ? cardArt(title, kind) : resolveCardImage({ image, title, kind });
   const hasImage = Boolean(visual) || Boolean(real.src) || showMark || Boolean(resolved.src);
   const isArt = !real.src && !visual && !showMark && resolved.source === "art";
   const factList = (facts ?? []).filter((fact) => fact.value && !UNKNOWN_VALUE.test(fact.value.trim()));
@@ -140,7 +149,11 @@ export default function SimpleDetail({
               ) : showMark && mark ? (
                 <Silhouette mark={mark} label={markLabel} />
               ) : (
-                <ItemImage src={image} alt={isArt ? `Artwork: ${title}` : imageAlt || title} name={title} kind={kind} fill priority sizes="(max-width: 1024px) 100vw, 60vw" className="object-cover" />
+                ownImagesOnly && resolved.src ? (
+                  <Image src={resolved.src} alt={isArt ? `Artwork: ${title}` : imageAlt || title} fill priority sizes="(max-width: 1024px) 100vw, 60vw" className="object-cover" data-img-source={resolved.source} />
+                ) : (
+                  <ItemImage src={image} alt={isArt ? `Artwork: ${title}` : imageAlt || title} name={title} kind={kind} fill priority sizes="(max-width: 1024px) 100vw, 60vw" className="object-cover" />
+                )
               )}
               {isArt && resolved.isArtwork ? <ArtworkTag className="absolute right-3 top-3 z-[2]" /> : null}
               {trackId && !compactVisual ? <TrackButton id={trackId} label={title} /> : null}
@@ -265,7 +278,7 @@ export default function SimpleDetail({
       {related && related.length > 0 ? (
         <CardGrid heading={relatedHeading}>
           {related.map((card) => (
-            <SimpleCard key={card.key ?? card.href ?? card.title} {...card} />
+            <SimpleCard key={card.key ?? card.href ?? card.title} {...card} ownImagesOnly={ownImagesOnly || card.ownImagesOnly} />
           ))}
         </CardGrid>
       ) : null}

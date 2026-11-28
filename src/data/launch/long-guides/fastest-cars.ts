@@ -153,7 +153,7 @@ export const fastestCarsGuide: LongGuide = {
   ],
   related: [
     { href: "/vehicles", title: "All vehicles", image: "/images/footage/vehicles/imponte-phoenix.webp", imageAlt: "The red Imponte Phoenix in the Hamlet police impound", kind: "vehicle" },
-    { href: "/guides/randys-wish-list", title: "Randy's wish list", kind: "vehicle" },
+    { href: "/guides/hidden-cars#randy", title: "Randy's wish list", kind: "vehicle" },
     { href: "/money-methods/randy-wish-list", title: "Sell cars to Randy", kind: "money" },
     { href: "/where-to-find/mod-shops", title: "Mod shops", kind: "vehicle" },
     { href: "/cheats/vehicle-cheats", title: "Vehicle cheats", kind: "vehicle" },

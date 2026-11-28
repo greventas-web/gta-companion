@@ -57,7 +57,7 @@ export const moneyMethods: LaunchEntry[] = [
       { label: "Tip", value: "Text Randy from the phone's Reminders for hints" },
     ],
     sources: [src.powerpyxMoney, src.gamespotMoney, ...randyWishListSources.slice(0, 2)],
-    links: [{ href: "/guides/randys-wish-list", label: "All 20 cars and where to find them" }],
+    links: [{ href: "/guides/hidden-cars#randy", label: "All 20 cars and where to find them" }],
   },
   {
     slug: "jewelry-store-robberies",
