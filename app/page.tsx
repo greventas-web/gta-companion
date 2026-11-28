@@ -40,7 +40,7 @@ export const metadata: Metadata = {
         url: "/logo/og-home.jpg",
         width: 1200,
         height: 630,
-        alt: "GTA Companion, an unofficial GTA 6 fan guide, over our own still of a Vice City street",
+        alt: "GTA Companion, an unofficial GTA 6 fan guide",
       },
     ],
   },

@@ -136,14 +136,14 @@ export default function Navbar() {
               <NavLink href="/map">Map</NavLink>
             </div>
 
-            <MegaMenu />
-
             <div className="hidden min-[1920px]:contents">
               <NavLink href="/news">News</NavLink>
               <NavLink href="/timeline">Timeline</NavLink>
             </div>
 
             <NavLink href="/community">Community</NavLink>
+
+            <MegaMenu />
 
 {SHOW_PRO_LINKS ? (
             <ProPill href="/pro" current={proActive} className="ml-1 h-9 text-[12px] min-[1920px]:text-[13px]">

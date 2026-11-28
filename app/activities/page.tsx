@@ -5,15 +5,16 @@ import { ExtraGrids, extraHref } from "@/components/simple/Extras";
 import { extras } from "@/src/data/launch/expansion";
 import { activities } from "@/data/activities";
 import { pageMetadata } from "@/lib/launch";
+import { withThinRobots } from "@/lib/thin-content";
 import { staticMapHref } from "@/lib/map/catalog";
 import { itemListJsonLd } from "@/lib/seo";
 import { QuickGuideGrid } from "@/components/guides/QuickGuidePage";
 import { quickGuideCards } from "@/src/data/launch/quick-guides";
 
-export const metadata = pageMetadata(
+export const metadata = withThinRobots(pageMetadata(
   'GTA 6 activities',
   'Unofficial GTA 6 activities: fishing, hunting, golf, stunts and more, with pictures and map links.'
-);
+));
 
 const items = activities;
 const groupNames = [...new Set(activities.map((item) => item.category))];

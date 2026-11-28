@@ -5,13 +5,14 @@ import { ExtraGrids, extraHref } from "@/components/simple/Extras";
 import { extras } from "@/src/data/launch/expansion";
 import { brands } from "@/data/brands";
 import { pageMetadata } from "@/lib/launch";
+import { withThinRobots } from "@/lib/thin-content";
 import { staticMapHref } from "@/lib/map/catalog";
 import { itemListJsonLd } from "@/lib/seo";
 
-export const metadata = pageMetadata(
+export const metadata = withThinRobots(pageMetadata(
   'GTA 6 brands',
   'Unofficial GTA 6 brands seen in Leonida, with pictures. Not affiliated with Rockstar Games.'
-);
+));
 
 const items = brands;
 const groupNames = ["all"];

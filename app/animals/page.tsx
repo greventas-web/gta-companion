@@ -5,15 +5,16 @@ import { ExtraGrids, extraHref } from "@/components/simple/Extras";
 import { extras } from "@/src/data/launch/expansion";
 import { animals } from "@/data/animals";
 import { pageMetadata } from "@/lib/launch";
+import { withThinRobots } from "@/lib/thin-content";
 import { staticMapHref } from "@/lib/map/catalog";
 import { itemListJsonLd } from "@/lib/seo";
 import { QuickGuideGrid } from "@/components/guides/QuickGuidePage";
 import { quickGuideCards } from "@/src/data/launch/quick-guides";
 
-export const metadata = pageMetadata(
+export const metadata = withThinRobots(pageMetadata(
   'GTA 6 animals',
   'Unofficial GTA 6 animals in Leonida: gators, flamingos, dolphins, pelicans and more, with pictures and map links.'
-);
+));
 
 const items = animals;
 const groupNames = ["all"];

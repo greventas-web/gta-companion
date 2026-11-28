@@ -6,14 +6,15 @@ import { ExtraGrids, extraHref } from "@/components/simple/Extras";
 import { extras } from "@/src/data/launch/expansion";
 import { characters } from "@/data/characters";
 import { pageMetadata } from "@/lib/launch";
+import { withThinRobots } from "@/lib/thin-content";
 import { staticMapHref } from "@/lib/map/catalog";
 import { itemListJsonLd } from "@/lib/seo";
 import { quickGuideCards } from "@/src/data/launch/quick-guides";
 
-export const metadata = pageMetadata(
+export const metadata = withThinRobots(pageMetadata(
   'GTA 6 characters',
   'Unofficial GTA 6 characters: Jason Duval, Lucia Caminos and the rest of the cast, with pictures.'
-);
+));
 
 const items = characters;
 const groupNames = ["all"];

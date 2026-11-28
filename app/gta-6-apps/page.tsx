@@ -7,6 +7,7 @@ import PageShell from "@/components/PageShell";
 import SimpleCard, { CardGrid, SimpleHero } from "@/components/simple/SimpleCard";
 import { findPhoneItem } from "@/data/phone";
 import { launchMetadata } from "@/lib/launch";
+import { withThinRobots } from "@/lib/thin-content";
 import { QuickGuideGrid } from "@/components/guides/QuickGuidePage";
 import { quickGuideCards } from "@/src/data/launch/quick-guides";
 
@@ -27,7 +28,7 @@ const apps = [
 const title = "GTA 6 Scooter Bros, BuckMe, and WAiNK Apps Explained";
 const description = "Unofficial GTA 6 phone apps: Scooter Bros delivers your vehicles, BuckMe is the bank, and WAiNK scans vehicles.";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withThinRobots({
   ...launchMetadata(title, description),
   keywords: [
     "GTA 6 Scooter Bros",
@@ -37,7 +38,7 @@ export const metadata: Metadata = {
     "GTA 6 phone apps",
     "GTA VI phone apps",
   ],
-};
+});
 
 export default function Gta6AppsPage() {
   return (

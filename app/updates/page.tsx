@@ -6,6 +6,7 @@ import PageShell from "@/components/PageShell";
 import ProBadge from "@/components/pro/ProBadge";
 import MilestoneList from "@/components/updates/MilestoneList";
 import { pageMetadata } from "@/lib/launch";
+import { withThinRobots } from "@/lib/thin-content";
 import { IMAGE_CREDIT, SOCIAL_PROFILES, UNOFFICIAL_DISCLAIMER } from "@/lib/site";
 import { comingSoon, milestones, whatsNext } from "@/lib/updates";
 
@@ -14,14 +15,14 @@ const description =
 
 const base = pageMetadata("Updates", description);
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withThinRobots({
   ...base,
   alternates: { canonical: "/updates" },
   openGraph: {
     ...base.openGraph,
     url: "/updates",
   },
-};
+});
 
 const discord = SOCIAL_PROFILES.find((profile) => profile.id === "discord");
 

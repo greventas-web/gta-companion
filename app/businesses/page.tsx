@@ -5,13 +5,14 @@ import { ExtraGrids, extraHref } from "@/components/simple/Extras";
 import { extras } from "@/src/data/launch/expansion";
 import { businesses } from "@/data/businesses";
 import { pageMetadata } from "@/lib/launch";
+import { withThinRobots } from "@/lib/thin-content";
 import { staticMapHref } from "@/lib/map/catalog";
 import { itemListJsonLd } from "@/lib/seo";
 
-export const metadata = pageMetadata(
+export const metadata = withThinRobots(pageMetadata(
   'GTA 6 businesses',
   'Unofficial GTA 6 businesses in Vice City and Leonida, with pictures and map links.'
-);
+));
 
 const items = businesses;
 const groupNames = ["all"];

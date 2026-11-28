@@ -63,11 +63,16 @@ export function isThinPath(path: string): boolean {
   const parts = clean.split("/").filter(Boolean);
   // where-to-find/<topic>/<place> leaf pages (not the topic hubs).
   if (parts[0] === "where-to-find" && parts.length >= 3) return true;
-  // Community member profiles have no editorial text.
-  if (parts[0] === "community" && parts[1] === "u") return true;
+  // Community member profiles and individual posts have no editorial text.
+  if (parts[0] === "community" && (parts[1] === "u" || parts[1] === "p")) return true;
   return parts.length >= 2 && THIN_SECTIONS.has(parts[0]);
 }
 
 export function withThinRobots(meta: Metadata): Metadata {
   return { ...meta, robots: THIN_ROBOTS };
+}
+
+/** Apply THIN_ROBOTS when the path is already noindexed by the HTTP header. */
+export function withRobotsForPath(path: string, meta: Metadata): Metadata {
+  return isThinPath(path) ? withThinRobots(meta) : meta;
 }

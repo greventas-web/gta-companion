@@ -5,14 +5,15 @@ import { ExtraGrids, extraHref } from "@/components/simple/Extras";
 import { extras } from "@/src/data/launch/expansion";
 import { clothing } from "@/data/clothing";
 import { pageMetadata } from "@/lib/launch";
+import { withThinRobots } from "@/lib/thin-content";
 import { itemListJsonLd } from "@/lib/seo";
 import { QuickGuideGrid } from "@/components/guides/QuickGuidePage";
 import { quickGuideCards } from "@/src/data/launch/quick-guides";
 
-export const metadata = pageMetadata(
+export const metadata = withThinRobots(pageMetadata(
   'GTA 6 clothing',
   'Unofficial GTA 6 clothing, hairstyles and tattoos for Jason and Lucia, with pictures.'
-);
+));
 
 const items = clothing;
 const groupNames = [...new Set(clothing.map((item) => item.group))];
