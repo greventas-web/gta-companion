@@ -153,14 +153,14 @@ export const wantedSystemGuide: LongGuide = {
     },
   ],
   related: [
-    { href: "/guides/change-clothes", title: "Change clothes", image: "/images/footage/guides/big-shots-outfit.webp", imageAlt: "Jason buying the Big Shots Tactical Gear outfit", kind: "clothing" },
-    { href: "/guides/mask", title: "Get a mask", kind: "clothing" },
-    { href: "/guides/haircut", title: "Haircut and appearance", kind: "clothing" },
+    { href: "/guides/clothing-hair-tattoos#outfits", title: "Change clothes", image: "/images/footage/guides/big-shots-outfit.webp", imageAlt: "Jason buying the Big Shots Tactical Gear outfit", kind: "clothing" },
+    { href: "/guides/clothing-hair-tattoos#mask", title: "Get a mask", kind: "clothing" },
+    { href: "/guides/clothing-hair-tattoos#hair", title: "Haircut and appearance", kind: "clothing" },
     { href: "/guides/best-cars-to-steal#keeping", title: "Car trackers", kind: "vehicle" },
     { href: "/where-to-find/pay-n-spray", title: "Pay 'n' Spray shops", kind: "mod" },
     { href: "/guides/impounded-car", title: "Get your car back", kind: "vehicle" },
     { href: "/guides/wasted-busted", title: "Wasted and Busted", kind: "activity" },
-    { href: "/guides/criminal-profile", title: "Criminal profile", kind: "activity" },
+    { href: "/guides/jason-and-lucia#criminal-profile", title: "Criminal profile", kind: "activity" },
   ],
   replaces: ["lose-wanted", "police-scanner"],
   sources: [

@@ -22,8 +22,11 @@ export function extraHref(category: ExtraCategory, entry: ExtraEntry) {
   return entry.href ?? `/${category}/${entry.slug}`;
 }
 
-/** Card grids for the extra entries of one Browse category, grouped. */
-export function ExtraGrids({ category }: { category: ExtraCategory }) {
+/**
+ * Card grids for the extra entries of one Browse category, grouped.
+ * ownImagesOnly drops official Rockstar art and falls back to a designed card.
+ */
+export function ExtraGrids({ category, ownImagesOnly = false }: { category: ExtraCategory; ownImagesOnly?: boolean }) {
   return (
     <>
       {extraGroups(category).map((group) => (
@@ -40,6 +43,7 @@ export function ExtraGrids({ category }: { category: ExtraCategory }) {
               mapPin={entry.pin}
               kind={category === "stores" ? kindForStoreGroup(group.name) : undefined}
               small
+              ownImagesOnly={ownImagesOnly}
             />
           ))}
         </CardGrid>

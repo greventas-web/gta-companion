@@ -40,8 +40,8 @@ export default function FAQPage() {
         ]}
       />
       <CardGrid heading="More">
-        <SimpleCard href="/characters" title="Characters" image="/images/official/categories/characters.webp" />
-        <SimpleCard href="/launch" title="GTA 6 Editions" image="/images/official/editions/ultimate_edition_rideout_customs_01.webp" />
+        <SimpleCard href="/characters" title="Characters" kind="character" ownImagesOnly />
+        <SimpleCard href="/launch" title="GTA 6 Editions" ownImagesOnly />
         <SimpleCard href="/wanted-system" title="Wanted system" />
         <SimpleCard href="/gta-6-apps" title="Phone apps" image="/images/footage/phone/snapmatic.webp" imageAlt="The Snapmatic app on the in-game phone" />
         <SimpleCard href="/challenges" title="Challenges" />

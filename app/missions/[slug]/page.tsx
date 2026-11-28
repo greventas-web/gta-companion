@@ -6,6 +6,7 @@ import { MissionPlate } from "@/components/simple/MissionCard";
 import SimpleDetail from "@/components/simple/SimpleDetail";
 import SpoilerReveal from "@/components/SpoilerReveal";
 import { detailMetadata } from "@/lib/pages";
+import { longGuides } from "@/src/data/launch/long-guides";
 import { findQuickGuide, missionGuides } from "@/src/data/launch/quick-guides";
 import { findMission, missions } from "@/src/data/missions";
 import {
@@ -40,7 +41,15 @@ export default async function MissionPage({ params }: Props) {
   const mission = findMission(slug);
   if (!mission) notFound();
 
-  const guide = missionGuides[mission.slug] ? findQuickGuide(missionGuides[mission.slug]) : undefined;
+  const guideSlug = missionGuides[mission.slug];
+  const quickGuide = guideSlug ? findQuickGuide(guideSlug) : undefined;
+  // Folded quick guides now live inside a long guide.
+  const longGuide = guideSlug && !quickGuide ? longGuides.find((item) => item.replaces.includes(guideSlug)) : undefined;
+  const guide = quickGuide
+    ? { href: `/guides/${quickGuide.slug}`, label: quickGuide.heading }
+    : longGuide
+      ? { href: longGuide.path, label: longGuide.heading }
+      : undefined;
   const neighbors = missionNeighbors(mission);
   const reward = rewardText(mission.rewards);
   const moneyPill = reward && /\$/.test(reward) ? (reward.length <= 48 ? reward : reward.match(/\$[\d,]+/)?.[0]) : undefined;
@@ -75,7 +84,7 @@ export default async function MissionPage({ params }: Props) {
         mapPin={mission.mapPinId}
         nav={{ prev: link(neighbors.prev), next: link(neighbors.next) }}
         links={[
-          ...(guide ? [{ href: `/guides/${guide.slug}`, label: guide.heading }] : []),
+          ...(guide ? [guide] : []),
           ...(mission.characterSlug ? [{ href: `/characters/${mission.characterSlug}`, label: mission.character ?? "Character" }] : []),
           ...(mission.regionSlug ? [{ href: `/locations/${mission.regionSlug}`, label: mission.region }] : []),
           ...(mission.edition ? [{ href: "/launch", label: "Editions" }] : []),

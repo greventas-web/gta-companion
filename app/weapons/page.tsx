@@ -87,6 +87,7 @@ export default function WeaponsPage() {
               markLabel={makerLabel(weapon.manufacturer)}
               frame
               small
+              ownImagesOnly
             />
           ))}
         </CardGrid>
