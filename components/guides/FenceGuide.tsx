@@ -13,7 +13,7 @@ const moneyLinks = [
   { href: "/money-methods/sell-cars-at-pay-n-spray", label: "Pay 'n' Spray car sales" },
   { href: "/where-to-find/jewelry-stores-and-pawn-shops", label: "Jewelry stores and pawn shops" },
   { href: "/where-to-find/payday-loans", label: "Payday Loans" },
-  { href: "/guides/bank-jobs", label: "Bank jobs and marked bills" },
+  { href: "/guides/heists-and-robberies#banks", label: "Bank jobs and marked bills" },
 ];
 
 /** Long fence guide. Build fails if a section slug is not a real place card. */

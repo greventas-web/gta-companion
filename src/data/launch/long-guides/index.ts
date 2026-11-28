@@ -1,8 +1,14 @@
 import { beginnersGuide } from "./beginners-guide";
+import { bestCarsToStealGuide } from "./best-cars-to-steal";
 import { bestEarlyGunsGuide } from "./best-early-guns";
+import { editionsPriceAndPcGuide } from "./editions-price-and-pc";
 import { fastestCarsGuide } from "./fastest-cars";
+import { heistsAndRobberiesGuide } from "./heists-and-robberies";
 import { leonidaVsFloridaGuide } from "./leonida-vs-florida";
 import { makeMoneyFastGuide } from "./make-money-fast";
+import { mapRegionsGuide } from "./map-regions";
+import { propertiesAndGaragesGuide } from "./properties-and-garages";
+import { safeCodesGuide } from "./safe-codes";
 import type { LongGuide } from "./types";
 import { wantedSystemGuide } from "./wanted-system";
 
@@ -16,6 +22,12 @@ export const longGuides: LongGuide[] = [
   fastestCarsGuide,
   bestEarlyGunsGuide,
   leonidaVsFloridaGuide,
+  safeCodesGuide,
+  heistsAndRobberiesGuide,
+  bestCarsToStealGuide,
+  propertiesAndGaragesGuide,
+  mapRegionsGuide,
+  editionsPriceAndPcGuide,
 ];
 
 /** Long guides that live under /guides/[slug]. */

@@ -9,14 +9,14 @@
 
 import { longGuides } from "./long-guides";
 import type { LongGuide } from "./long-guides/types";
-import { safeCodesSources, shotgunSources, uniqueWeaponsSources } from "@/src/data/launch/batch10-sources";
+import { shotgunSources, uniqueWeaponsSources } from "@/src/data/launch/batch10-sources";
 import { cowboyHatSources, equipmentSources, finalFlushSources, meleeWeaponsSources, wymanCarsSources } from "@/src/data/launch/batch11-sources";
 import { backroomsSources, hydeIslandSources, krakenSources, radioListSources } from "@/src/data/launch/batch12-sources";
 import { ghostShipSources, jetSkiDogSources, marbelleHotelSources, murals1010Sources } from "@/src/data/launch/batch13-sources";
-import { blackEagleSources, freddieGibbsSources, garageCodesSources, laPerleGarageSources, patchNotesSources, vamosSources } from "@/src/data/launch/batch14-sources";
+import { blackEagleSources, freddieGibbsSources, laPerleGarageSources, patchNotesSources, vamosSources } from "@/src/data/launch/batch14-sources";
 import { halifaxSources, infernusSources, jasonsStashSources, randyWishListSources } from "@/src/data/launch/batch15-sources";
 import { alienBaseSources, hellspawnSources, vercettiSources } from "@/src/data/launch/batch16-sources";
-import { discoveredStylesSources, droneSources, partyHouseSources, redAppleOrchardSources, safeCodesExtraSources } from "@/src/data/launch/batch17-sources";
+import { discoveredStylesSources, droneSources, partyHouseSources, redAppleOrchardSources } from "@/src/data/launch/batch17-sources";
 import { searchGapGuides } from "./search-gap-guides";
 
 export type QuickGuideLink = {
@@ -71,14 +71,10 @@ const TREASURE = "/images/footage/activities/treasure-diving.webp";
 const COASTAL = "/images/footage/places/coastal-auto-care.webp";
 const FITNESS_APP = "/images/footage/phone/fitness-app.webp";
 const HUNTING = "/images/official/frames/hunting.webp";
-const JEWELRY = "/images/official/frames/jewelry-robbery.webp";
-const ROBBERY_ART = "/images/official/media/artwork-jason-and-lucia-robbery-jason-and-lucia-robbery-landscape.webp";
 const PARACHUTE = "/images/official/frames/parachuting.webp";
 const SNAPMATIC = "/images/footage/phone/snapmatic.webp";
-const UE_SAFEHOUSE = "/images/official/editions/ultimate_edition_safehouse_vehicles_01.webp";
 const JET_SKIS = "/images/official/activities/jet-skis.webp";
 const VICE_CITY = "/images/official/locations/vice-city.webp";
-const VICE_DAY = "/images/official/media/screenshots-places-vice-city-vice-city-03.webp";
 const VICE_NIGHT = "/images/official/media/screenshots-places-vice-city-vice-city-08.webp";
 const VICE_DETAIL = "/images/official/media/screenshots-places-vice-city-vice-city-04.webp";
 const IMPOUND = "/images/footage/guides/police-impound-hamlet.webp";
@@ -89,7 +85,6 @@ const REFUEL = "/images/footage/guides/refuel-nozzle.webp";
 const TAKE_COVER = "/images/footage/guides/take-cover.webp";
 const WANTED = "/images/footage/places/wanted-hamlet-police.webp";
 const SARAS_SALON = "/images/official/editions/ultimate_edition_saras_salon_02.webp";
-const LEONIDA_KEYS = "/images/official/locations/leonida-keys.webp";
 const WATCHING_TV = "/images/official/frames/watching-tv.webp";
 const FLAMINGO = "/images/official/frames/flamingo.webp";
 const BASKETBALL = "/images/official/activities/basketball.webp";
@@ -97,7 +92,6 @@ const MINI_GOLF = "/images/official/frames/mini-golf.webp";
 const SHOOTING_RANGE = "/images/official/frames/shooting-range.webp";
 const TRACK_RACING = "/images/official/frames/track-racing.webp";
 const GYM = "/images/official/frames/gym-workout.webp";
-const STORE_ROBBERY = "/images/official/frames/store-robbery.webp";
 const GRASSRIVERS = "/images/official/locations/grassrivers.webp";
 const WYMAN_CARS = "/images/official/editions/ultimate_edition_wyman_car_collection_01.webp";
 
@@ -109,8 +103,8 @@ const L = {
   callCar: { href: "/guides/call-your-car", title: "Call your car", kind: "phone" },
   keyCloner: { href: "/guides/key-cloner", title: "Key cloner", image: KEY_CLONER, imageAlt: "Jason cloning the key of a Benefactor Schafter V12", kind: "vehicle" },
   slimJim: { href: "/guides/slim-jim", title: "Slim jim", kind: "vehicle" },
-  buyCar: { href: "/guides/buy-a-car", title: "Buy a car?", kind: "vehicle" },
-  buyHouse: { href: "/guides/buy-a-house", title: "Buy a house?", image: JASONS_PLACE, imageAlt: "Jason's place in Key Lento", kind: "property" },
+  buyCar: { href: "/guides/best-cars-to-steal", title: "Buy a car?", kind: "vehicle" },
+  buyHouse: { href: "/guides/properties-and-garages", title: "Buy a house?", image: JASONS_PLACE, imageAlt: "Jason's place in Key Lento", kind: "property" },
   bank: { href: "/guides/bank-account-atm", title: "Bank account and ATMs", kind: "money" },
   fastTravel: { href: "/guides/fast-travel", title: "Fast travel", image: RYDE_ME, imageAlt: "The RydeMe app on Jason's phone", kind: "phone" },
   railing: { href: "/guides/fix-railing", title: "Fix the railing", image: JASONS_PLACE, imageAlt: "Jason's place in Key Lento", kind: "property" },
@@ -118,9 +112,9 @@ const L = {
   clothes: { href: "/guides/change-clothes", title: "Change clothes", image: BUY_OUTFIT, imageAlt: "Jason buying the Big Shots Tactical Gear outfit", kind: "clothing" },
   heal: { href: "/guides/how-to-heal", title: "How to heal", kind: "activity" },
   focus: { href: "/guides/focus", title: "Focus", kind: "activity" },
-  switchChar: { href: "/guides/switch-characters", title: "Switch characters", image: JASON_AND_LUCIA, imageAlt: "Jason and Lucia, official Rockstar artwork", kind: "character" },
+  switchChar: { href: "/guides/switch-characters", title: "Switch characters", kind: "character" },
   firstPerson: { href: "/guides/first-person", title: "First person?", kind: "activity" },
-  radio: { href: "/guides/change-radio-station", title: "Change the radio", image: FLASH_FM, imageAlt: "Flash FM, official Rockstar art", kind: "radio" },
+  radio: { href: "/guides/change-radio-station", title: "Change the radio", kind: "radio" },
   online: { href: "/guides/online", title: "GTA 6 Online?", kind: "activity" },
   tips: { href: "/guides/beginners-guide", title: "Beginner's guide", image: KEY_LENTO, imageAlt: "Key Lento", kind: "location" },
   // Existing site pages
@@ -142,7 +136,7 @@ const L = {
   money: { href: "/money-methods", title: "Make money", kind: "money" },
   gunStores: { href: "/ammu-nation-locations", title: "Ammu-Nation stores", image: CHUCKS, imageAlt: "Ammu-Nation sign at Chuck's Tackle & Shot", kind: "gunstore" },
   clothing: { href: "/where-to-find/clothing-stores", title: "Clothing stores", kind: "clothingstore" },
-  radioHub: { href: "/radio", title: "Radio stations", image: FLASH_FM, imageAlt: "Flash FM, official Rockstar art", kind: "radio" },
+  radioHub: { href: "/radio", title: "Radio stations", kind: "radio" },
   cheats: { href: "/cheats", title: "Cheats", kind: "cheat" },
   characters: { href: "/characters", title: "Characters", kind: "character" },
   howLong: { href: "/how-long-is-gta-6", title: "How long is GTA 6?", kind: "mission" },
@@ -163,9 +157,9 @@ const L = {
   customize: { href: "/guides/customize-car", title: "Customize your car", image: COASTAL, imageAlt: "Coastal Auto Care in Key Lento", kind: "mod" },
   headphones: { href: "/guides/headphones", title: "Headphones", kind: "radio" },
   plane: { href: "/guides/plane", title: "Get a plane", kind: "vehicle" },
-  mapFog: { href: "/guides/unlock-map", title: "Unlock the map", kind: "location" },
+  mapFog: { href: "/guides/map-regions#fog", title: "Unlock the map", kind: "location" },
   fishing: { href: "/guides/fishing", title: "Fishing", kind: "activity" },
-  hunting: { href: "/guides/hunting", title: "Hunting", image: HUNTING, imageAlt: "Hunting in Leonida, official Rockstar still", kind: "activity" },
+  hunting: { href: "/guides/hunting", title: "Hunting", kind: "activity" },
   sellGuns: { href: "/guides/best-early-guns", title: "Best early guns", image: CHUCKS, imageAlt: "Ammu-Nation sign at Chuck's Tackle & Shot", kind: "weapon" },
   sellCars: { href: "/guides/sell-cars", title: "Sell cars", image: PAY_N_SPRAY, imageAlt: "Pay 'n' Spray in Key Lento", kind: "money" },
   moneyGlitch: { href: "/guides/make-money-fast", title: "Make money fast", image: "/images/footage/money-methods/kenton-treasure-diving.webp", imageAlt: "Jason pulling a treasure chest out of a shipwreck", kind: "money" },
@@ -174,12 +168,12 @@ const L = {
   cover: { href: "/guides/take-cover", title: "Take cover", image: TAKE_COVER, imageAlt: "Jason in cover behind a wall during a shootout", kind: "weapon" },
   newGame: { href: "/guides/new-game", title: "New game", kind: "mission" },
   snake: { href: "/guides/pet-snake", title: "Dolores the snake", kind: "animal" },
-  robStore: { href: "/guides/rob-store", title: "Rob a store", image: ROBBERY_ART, imageAlt: "Jason and Lucia robbery, official Rockstar artwork", kind: "money" },
+  robStore: { href: "/guides/heists-and-robberies#stores", title: "Rob a store", image: "/images/footage/places/uncle-jacks-liquor-bayside.webp", imageAlt: "Uncle Jack's Liquor in Bayside, Vice City", kind: "money" },
   kenton: { href: "/characters/kenton-rees", title: "Kenton Rees", image: "/images/footage/characters/kenton-rees.webp", imageAlt: "Kenton Rees", kind: "character" },
   treasureDiving: { href: "/money-methods/kenton-treasure-diving", title: "Treasure diving", image: "/images/footage/money-methods/kenton-treasure-diving.webp", imageAlt: "Jason pulling a treasure chest out of a shipwreck", kind: "money" },
   modShops: { href: "/where-to-find/mod-shops", title: "Mod shops", image: COASTAL, imageAlt: "Coastal Auto Care in Key Lento", kind: "mod" },
   storeRobberies: { href: "/money-methods/store-robberies", title: "Store robberies", kind: "money" },
-  jewelry: { href: "/money-methods/jewelry-store-robberies", title: "Jewelry stores", image: JEWELRY, imageAlt: "A jewelry store robbery, official Rockstar still", kind: "money" },
+  jewelry: { href: "/money-methods/jewelry-store-robberies", title: "Jewelry stores", image: "/images/footage/jewelry-stores-and-pawn-shops/joyeria-empenos.webp", imageAlt: "A Vice City pawn shop with a Joyeria Empenos banner", kind: "money" },
   sellPayNSpray: { href: "/money-methods/sell-cars-at-pay-n-spray", title: "Sell at Pay 'n' Spray", kind: "money" },
   labFeesMission: { href: "/missions/lab-fees", title: "Lab Fees", line: "Chapter 1", kind: "mission" },
   pipeworkMission: { href: "/missions/pipework", title: "Pipework", line: "Chapter 1", kind: "mission" },
@@ -193,64 +187,64 @@ const L = {
   // Batch 3
   loseWanted: { href: "/wanted-system", title: "Lose the cops", image: WANTED, imageAlt: "Jason escaping the Hamlet Police Department with a wanted level", kind: "activity" },
   helicopter: { href: "/guides/helicopter", title: "Get a helicopter", kind: "vehicle" },
-  boat: { href: "/guides/boat", title: "Get a boat", image: JET_SKIS, imageAlt: "Jet skis among boats in the Leonida Keys, official Rockstar still", kind: "vehicle" },
-  parachute: { href: "/guides/parachute", title: "Get a parachute", image: PARACHUTE, imageAlt: "A parachute jump, official Rockstar still", kind: "activity" },
+  boat: { href: "/guides/boat", title: "Get a boat", kind: "vehicle" },
+  parachute: { href: "/guides/parachute", title: "Get a parachute", kind: "activity" },
   armor: { href: "/guides/best-early-guns", title: "Guns and body armor", image: CHUCKS, imageAlt: "Ammu-Nation sign at Chuck's Tackle & Shot", kind: "weapon" },
   usePhone: { href: "/guides/use-phone", title: "Use the phone", image: SNAPMATIC, imageAlt: "The Snapmatic app on the in-game phone", kind: "phone" },
   turnSignals: { href: "/guides/turn-signals", title: "Turn signals", kind: "vehicle" },
-  ultimateEdition: { href: "/guides/ultimate-edition", title: "Ultimate Edition bonuses", image: UE_SAFEHOUSE, imageAlt: "Jason's Ultimate Edition safehouse vehicles, official Rockstar still", kind: "vehicle" },
-  haircut: { href: "/guides/haircut", title: "Haircut and appearance", image: SARAS_SALON, imageAlt: "Jason at Sara's Unisex Salon (official Rockstar image)", kind: "clothing" },
-  skipTime: { href: "/guides/skip-time", title: "Skip time", image: WATCHING_TV, imageAlt: "Watching TV, official Rockstar still", kind: "activity" },
+  ultimateEdition: { href: "/guides/editions-price-and-pc#ultimate", title: "Ultimate Edition bonuses", image: "/images/footage/properties/jasons-place.webp", imageAlt: "Jason's stilt house in Key Lento", kind: "vehicle" },
+  haircut: { href: "/guides/haircut", title: "Haircut and appearance", image: "/images/footage/hair-salons/pearl-house-hair-salon.webp", imageAlt: "The Pearl House hair salon", kind: "clothing" },
+  skipTime: { href: "/guides/skip-time", title: "Skip time", kind: "activity" },
   swimming: { href: "/guides/swimming", title: "Swimming and diving", image: TREASURE, imageAlt: "Jason diving for treasure at a shipwreck", kind: "activity" },
   fileSize: { href: "/guides/file-size", title: "How many GB?", kind: "activity" },
-  platforms: { href: "/guides/platforms", title: "What can you play it on?", kind: "activity" },
-  physicalCopy: { href: "/guides/physical-copy", title: "Is there a disc?", kind: "activity" },
+  platforms: { href: "/guides/editions-price-and-pc#platforms", title: "What can you play it on?", kind: "activity" },
+  physicalCopy: { href: "/guides/editions-price-and-pc#disc", title: "Is there a disc?", kind: "activity" },
   performance: { href: "/guides/performance-mode", title: "30 fps and performance", kind: "activity" },
   ps5Pro: { href: "/guides/ps5-pro", title: "Do you need a PS5 Pro?", kind: "activity" },
-  chapters: { href: "/guides/how-many-chapters", title: "How many chapters?", image: JASON_AND_LUCIA, imageAlt: "Jason and Lucia, official Rockstar artwork", kind: "mission" },
-  jewelryGuide: { href: "/guides/jewelry-robbery", title: "Rob a jewelry store", image: JEWELRY, imageAlt: "A jewelry store robbery, official Rockstar still", kind: "money" },
+  chapters: { href: "/guides/how-many-chapters", title: "How many chapters?", kind: "mission" },
+  jewelryGuide: { href: "/guides/heists-and-robberies#jewelry", title: "Rob a jewelry store", image: "/images/footage/jewelry-stores-and-pawn-shops/joyeria-empenos.webp", imageAlt: "A Vice City pawn shop with a Joyeria Empenos banner", kind: "money" },
   whereBased: { href: "/guides/leonida-vs-florida", title: "Leonida vs Florida", image: "/images/footage/locations/southside-vice-city.webp", imageAlt: "A highway sign for Southside and Peacock Bay, with the Vice City skyline behind it", kind: "location" },
   cheatsLocked: { href: "/guides/cheats-locked", title: "Cheats locked?", kind: "cheat" },
   gangHideouts: { href: "/guides/gang-hideouts", title: "Raid gang hideouts", kind: "money" },
   controls: { href: "/guides/controls", title: "PS5 and Xbox controls", kind: "activity" },
-  launchPage: { href: "/gta-6-launch", title: "Launch facts", image: LEONIDA_KEYS, imageAlt: "Leonida Keys, official Rockstar still", kind: "location" },
-  editions: { href: "/launch", title: "Editions", image: UE_SAFEHOUSE, imageAlt: "Jason's Ultimate Edition safehouse vehicles, official Rockstar still", kind: "vehicle" },
+  launchPage: { href: "/gta-6-launch", title: "Launch facts", kind: "location" },
+  editions: { href: "/launch", title: "Editions", kind: "vehicle" },
   hairSalons: { href: "/where-to-find/hair-salons", title: "Hair salons", kind: "clothingstore" },
   gangOps: { href: "/money-methods/gang-operations", title: "Gang operations", kind: "money" },
   gta6Apps: { href: "/gta-6-apps", title: "Phone apps", image: SNAPMATIC, imageAlt: "The Snapmatic app on the in-game phone", kind: "phone" },
-  boating: { href: "/activities/boating", title: "Boating", image: JET_SKIS, imageAlt: "Jet skis among boats in the Leonida Keys, official Rockstar still", kind: "activity" },
-  locationsHub: { href: "/locations", title: "Locations", image: VICE_CITY, imageAlt: "Vice City, official Rockstar still", kind: "location" },
+  boating: { href: "/activities/boating", title: "Boating", kind: "activity" },
+  locationsHub: { href: "/locations", title: "Locations", kind: "location" },
   // Batch 4
-  streetRaces: { href: "/guides/street-races", title: "Street races", image: TRACK_RACING, imageAlt: "Track racing, official Rockstar still", kind: "activity" },
+  streetRaces: { href: "/guides/street-races", title: "Street races", kind: "activity" },
   headlights: { href: "/guides/headlights", title: "Headlights", kind: "vehicle" },
   autoDrive: { href: "/guides/auto-drive", title: "Auto-drive", kind: "vehicle" },
   stuntJumps: { href: "/guides/stunt-jumps", title: "Stunt jumps", kind: "activity" },
   collectibleCards: { href: "/guides/collectible-cards", title: "Collectible cards", kind: "activity" },
-  flamingos: { href: "/guides/flamingos", title: "Cocaine Flamingos", image: FLAMINGO, imageAlt: "A flamingo, official Rockstar still", kind: "activity" },
-  shootingRangesGuide: { href: "/guides/shooting-ranges", title: "Shooting ranges", image: SHOOTING_RANGE, imageAlt: "A shooting range, official Rockstar still", kind: "range" },
+  flamingos: { href: "/guides/flamingos", title: "Cocaine Flamingos", kind: "activity" },
+  shootingRangesGuide: { href: "/guides/shooting-ranges", title: "Shooting ranges", kind: "range" },
   skipCutscenes: { href: "/guides/skip-cutscenes", title: "Skip cutscenes", kind: "mission" },
   wastedBusted: { href: "/guides/wasted-busted", title: "Wasted and Busted", kind: "activity" },
   photoMode: { href: "/guides/photo-mode", title: "Photo mode", image: SNAPMATIC, imageAlt: "The Snapmatic app on the in-game phone", kind: "phone" },
   tattoos: { href: "/guides/tattoos", title: "Tattoos", kind: "clothing" },
-  basketball: { href: "/guides/basketball", title: "Basketball", image: BASKETBALL, imageAlt: "An outdoor basketball court in Vice City, official Rockstar still", kind: "activity" },
+  basketball: { href: "/guides/basketball", title: "Basketball", kind: "activity" },
   unwantedAttention: { href: "/guides/unwanted-attention", title: "Unwanted Attention", kind: "mission" },
   justAScratch: { href: "/guides/just-a-scratch", title: "Just A Scratch", image: COASTAL, imageAlt: "Coastal Auto Care in Key Lento", kind: "mission" },
   accessibility: { href: "/guides/accessibility", title: "Accessibility settings", kind: "activity" },
   trophiesGuide: { href: "/guides/trophies", title: "Trophies and platinum", kind: "activity" },
-  miniGolf: { href: "/guides/mini-golf", title: "Mini-golf", image: MINI_GOLF, imageAlt: "Cal Hampton on an alligator-themed mini-golf course, official Rockstar still", kind: "activity" },
+  miniGolf: { href: "/guides/mini-golf", title: "Mini-golf", kind: "activity" },
   wainkScans: { href: "/guides/waink-scans", title: "WAiNK scans", kind: "phone" },
   horn: { href: "/guides/horn", title: "Horn and nitrous", kind: "vehicle" },
   minimap: { href: "/guides/minimap", title: "Minimap and waypoints", kind: "location" },
   aimAssist: { href: "/guides/aim-assist", title: "Aim assist", kind: "weapon" },
-  collectiblesHub: { href: "/collectibles", title: "Collectibles", image: FLAMINGO, imageAlt: "A flamingo, official Rockstar still", kind: "activity" },
+  collectiblesHub: { href: "/collectibles", title: "Collectibles", kind: "activity" },
   cardsHub: { href: "/collectibles/card-sets", title: "Card sets", kind: "activity" },
-  flamingosHub: { href: "/collectibles/cocaine-flamingos", title: "Cocaine Flamingos", image: FLAMINGO, imageAlt: "A flamingo, official Rockstar still", kind: "activity" },
+  flamingosHub: { href: "/collectibles/cocaine-flamingos", title: "Cocaine Flamingos", kind: "activity" },
   stuntsHub: { href: "/collectibles/stunt-jumps", title: "Stunt jumps", kind: "activity" },
-  rangesHub: { href: "/shooting-ranges", title: "Shooting ranges", image: SHOOTING_RANGE, imageAlt: "A shooting range, official Rockstar still", kind: "range" },
+  rangesHub: { href: "/shooting-ranges", title: "Shooting ranges", kind: "range" },
   trophiesHub: { href: "/trophies", title: "Trophies list", kind: "activity" },
-  basketballHub: { href: "/activities/basketball", title: "Basketball", image: BASKETBALL, imageAlt: "An outdoor basketball court in Vice City, official Rockstar still", kind: "activity" },
-  miniGolfHub: { href: "/activities/mini-golf", title: "Mini-golf", image: MINI_GOLF, imageAlt: "Cal Hampton on an alligator-themed mini-golf course, official Rockstar still", kind: "activity" },
-  racesMoney: { href: "/money-methods/street-races", title: "Win street races", image: TRACK_RACING, imageAlt: "Track racing, official Rockstar still", kind: "money" },
+  basketballHub: { href: "/activities/basketball", title: "Basketball", kind: "activity" },
+  miniGolfHub: { href: "/activities/mini-golf", title: "Mini-golf", kind: "activity" },
+  racesMoney: { href: "/money-methods/street-races", title: "Win street races", kind: "money" },
   coastalShop: { href: "/where-to-find/mod-shops", title: "Mod shops", image: COASTAL, imageAlt: "Coastal Auto Care in Key Lento", kind: "mod" },
   unwantedMission: { href: "/missions/unwanted-attention", title: "Unwanted Attention", line: "Chapter 1", kind: "mission" },
   scratchMission: { href: "/missions/just-a-scratch", title: "Just A Scratch", line: "Chapter 1", kind: "mission" },
@@ -258,14 +252,14 @@ const L = {
   hamlet: { href: "/locations/hamlet", title: "Hamlet", kind: "location" },
   keyLento: { href: "/locations/key-lento", title: "Key Lento", image: KEY_LENTO, imageAlt: "Key Lento", kind: "location" },
   // Batch 5
-  partnerDrive: { href: "/guides/partner-drive", title: "Partner drive", image: JASON_AND_LUCIA, imageAlt: "Jason and Lucia, official Rockstar artwork", kind: "character" },
-  bigfoot: { href: "/guides/bigfoot", title: "Bigfoot", image: GRASSRIVERS, imageAlt: "Grassrivers, official Rockstar still", kind: "activity" },
+  partnerDrive: { href: "/guides/partner-drive", title: "Partner drive", kind: "character" },
+  bigfoot: { href: "/guides/bigfoot", title: "Bigfoot", kind: "activity" },
   weather: { href: "/guides/weather", title: "Weather", kind: "location" },
   policeScanner: { href: "/wanted-system", title: "Wanted level and police scanner", kind: "phone" },
-  bankJobs: { href: "/guides/bank-jobs", title: "Bank jobs", image: STORE_ROBBERY, imageAlt: "A store robbery, official Rockstar still", kind: "money" },
-  relationship: { href: "/guides/relationship", title: "Relationship status", image: JASON_AND_LUCIA, imageAlt: "Jason and Lucia, official Rockstar artwork", kind: "character" },
-  callPartner: { href: "/guides/call-partner", title: "Call your partner", image: JASON_AND_LUCIA, imageAlt: "Jason and Lucia, official Rockstar artwork", kind: "phone" },
-  characterStats: { href: "/guides/character-stats", title: "Health, stamina and Focus", image: GYM, imageAlt: "A gym workout, official Rockstar still", kind: "activity" },
+  bankJobs: { href: "/guides/heists-and-robberies#banks", title: "Bank jobs", image: "/images/footage/brands/fleeca.webp", imageAlt: "Jason at the counter of a Fleeca Bank branch", kind: "money" },
+  relationship: { href: "/guides/relationship", title: "Relationship status", kind: "character" },
+  callPartner: { href: "/guides/call-partner", title: "Call your partner", kind: "phone" },
+  characterStats: { href: "/guides/character-stats", title: "Health, stamina and Focus", kind: "activity" },
   climbing: { href: "/guides/climbing", title: "Climbing", kind: "activity" },
   scanCar: { href: "/guides/scan-car", title: "Scan a car with WAiNK", kind: "vehicle" },
   whatup: { href: "/guides/whatup", title: "WhatUp", kind: "phone" },
@@ -279,16 +273,16 @@ const L = {
   driveBy: { href: "/guides/drive-by", title: "Drive-by shooting", kind: "weapon" },
   crouch: { href: "/guides/crouch", title: "Crouch", kind: "activity" },
   meditationHub: { href: "/activities/meditation", title: "Meditation spots", kind: "activity" },
-  grassrivers: { href: "/locations/grassrivers", title: "Grassrivers", image: GRASSRIVERS, imageAlt: "Grassrivers, official Rockstar still", kind: "location" },
+  grassrivers: { href: "/locations/grassrivers", title: "Grassrivers", kind: "location" },
   creditCheck: { href: "/missions/credit-check", title: "Credit Check", line: "Chapter 3", kind: "mission" },
-  smashGrabs: { href: "/where-to-find/jewelry-stores-and-pawn-shops", title: "All 35 jewelry stores and pawn shops", image: JEWELRY, imageAlt: "A jewelry store robbery, official Rockstar still", kind: "money" },
+  smashGrabs: { href: "/where-to-find/jewelry-stores-and-pawn-shops", title: "All 35 jewelry stores and pawn shops", kind: "money" },
   paydayLoans: { href: "/where-to-find/payday-loans", title: "All 7 Payday Loans", kind: "money" },
-  gyms: { href: "/where-to-find/gyms", title: "All 9 gyms", image: GYM, imageAlt: "A gym workout, official Rockstar still", kind: "activity" },
+  gyms: { href: "/where-to-find/gyms", title: "All 9 gyms", kind: "activity" },
   hundred: { href: "/guides/100-percent-completion", title: "100% checklist", kind: "trophy" },
   ufo: { href: "/guides/ufo", title: "UFO easter egg", kind: "activity" },
   wainkLocations: { href: "/collectibles/waink-locations", title: "WAiNK locations", line: "Landmarks, sculptures, curiosities", kind: "collectible" },
   magazines: { href: "/collectibles/magazines-books-comics", title: "Magazines, books and comics", line: "27 to read", kind: "collectible" },
-  uniqueRaces: { href: "/collectibles/unique-races", title: "All 40 unique races", image: TRACK_RACING, imageAlt: "Track racing, official Rockstar still", kind: "activity" },
+  uniqueRaces: { href: "/collectibles/unique-races", title: "All 40 unique races", kind: "activity" },
   gasStations: { href: "/where-to-find/gas-stations", title: "All 57 gas stations", image: GAS_STATION, imageAlt: "The services prompt at a gas station pump", kind: "vehicle" },
   carWashes: { href: "/where-to-find/car-washes", title: "All 6 car washes", kind: "vehicle" },
   shipwrecks: { href: "/guides/shipwrecks", title: "Kenton's shipwrecks", image: TREASURE, imageAlt: "Jason diving for treasure at a shipwreck", kind: "activity" },
@@ -305,16 +299,16 @@ const L = {
   rhino: { href: "/vehicles/hauners-rhino-tank", title: "Hauners Rhino Tank", kind: "vehicle" },
   lazer: { href: "/vehicles/hauners-p-996-lazer", title: "Hauners P-996 Lazer", kind: "vehicle" },
   hat: { href: "/weapons/hauners-h-at", title: "Hauners H-AT", kind: "weapon" },
-  griffinRange: { href: "/shooting-ranges/griffin-shooting-range", title: "Griffin Shooting Range", image: SHOOTING_RANGE, imageAlt: "A shooting range, official Rockstar still", kind: "range" },
+  griffinRange: { href: "/shooting-ranges/griffin-shooting-range", title: "Griffin Shooting Range", kind: "range" },
   southwindMap: { href: "/map?pin=confirmed%3Asouthwind", title: "Southwind on the map", kind: "location" },
   fastFurious: { href: "/guides/fast-and-furious-car", title: "Fast and Furious car", kind: "vehicle" },
   dexter: { href: "/guides/dexter-apartment", title: "Dexter's apartment", kind: "location" },
   easterEggs: { href: "/guides/easter-eggs", title: "All Easter eggs", kind: "location" },
   robCopCar: { href: "/guides/rob-police-car", title: "Rob a police car", kind: "weapon" },
   petAnimals: { href: "/guides/pet-animals", title: "Pet dogs and cats", kind: "animal" },
-  carTrackers: { href: "/guides/car-trackers", title: "Car trackers explained", kind: "vehicle" },
-  jetSki: { href: "/guides/jet-ski", title: "Ride the jet ski", image: JET_SKIS, imageAlt: "Jet skis among boats in the Leonida Keys, official Rockstar still", kind: "vehicle" },
-  viceCity: { href: "/locations/vice-city", title: "Vice City", image: VICE_CITY, imageAlt: "Vice City, official Rockstar still", kind: "location" },
+  carTrackers: { href: "/guides/best-cars-to-steal#keeping", title: "Car trackers explained", kind: "vehicle" },
+  jetSki: { href: "/guides/jet-ski", title: "Ride the jet ski", kind: "vehicle" },
+  viceCity: { href: "/locations/vice-city", title: "Vice City", kind: "location" },
   jasonsPlaceMap: { href: "/map?pin=confirmed%3Ajasons-place", title: "Jason's house on the map", kind: "location" },
   millportMap: { href: "/map?pin=confirmed%3Amillport", title: "Millport on the map", kind: "location" },
   crabLab: { href: "/guides/crab-lab", title: "Crab outpost codes", kind: "weapon" },
@@ -322,8 +316,8 @@ const L = {
   sniperRifle: { href: "/guides/sniper-rifle", title: "Sniper rifle in Key Lento", kind: "weapon" },
   missingTourists: { href: "/guides/missing-tourists", title: "Missing tourists mystery", kind: "mission" },
   motorcycle: { href: "/guides/motorcycle", title: "Get a motorcycle", kind: "vehicle" },
-  robAtm: { href: "/guides/rob-atm", title: "Rob an ATM", kind: "money" },
-  armoredTruck: { href: "/guides/armored-truck", title: "Rob an armored truck", kind: "money" },
+  robAtm: { href: "/guides/heists-and-robberies#atm-truck", title: "Rob an ATM", kind: "money" },
+  armoredTruck: { href: "/guides/heists-and-robberies#atm-truck", title: "Rob an armored truck", kind: "money" },
   sm69: { href: "/weapons/shrewsbury-sm-69", title: "Shrewsbury SM-69", kind: "weapon" },
   nipper: { href: "/weapons/scorpio-nipper-38", title: "Scorpio Nipper .38", kind: "weapon" },
   explosives: { href: "/where-to-find/melee-and-explosives", title: "Melee and explosives", kind: "weapon" },
@@ -345,7 +339,7 @@ const L = {
   // Batch 11
   meleeWeapons: { href: "/guides/melee-weapons", title: "Melee weapons", kind: "weapon" },
   equipment: { href: "/guides/equipment", title: "All 12 equipment items", kind: "activity" },
-  wymanCars: { href: "/guides/wyman-cars", title: "Wyman's classic cars", image: WYMAN_CARS, imageAlt: "Wyman's Classic Car Collection, official Rockstar image", kind: "vehicle" },
+  wymanCars: { href: "/guides/wyman-cars", title: "Wyman's classic cars", kind: "vehicle" },
   cowboyHat: { href: "/guides/arthur-morgan-hat", title: "Arthur Morgan hat", kind: "clothing" },
   finalFlush: { href: "/guides/final-flush", title: "Stamina upgrade (The Final Flush)", kind: "mission" },
   wymanChar: { href: "/characters/wyman", title: "Wyman", kind: "character" },
@@ -359,7 +353,7 @@ const L = {
   boobieTime: { href: "/missions/boobie-time", title: "Boobie Time", line: "Chapter 3", kind: "mission" },
   clothingHub: { href: "/clothing", title: "Clothing", kind: "clothing" },
   // Batch 12
-  radioList: { href: "/guides/radio-stations-list", title: "Every radio station and host", image: FLASH_FM, imageAlt: "Flash FM, official Rockstar art", kind: "radio" },
+  radioList: { href: "/guides/radio-stations-list", title: "Every radio station and host", kind: "radio" },
   hydeIsland: { href: "/guides/hyde-island", title: "Hyde Island hunt", line: "Island Poacher FF-50", kind: "weapon" },
   backrooms: { href: "/guides/backrooms", title: "The Backrooms container", kind: "location" },
   kraken: { href: "/guides/kraken", title: "The Kraken", kind: "location" },
@@ -379,7 +373,7 @@ const L = {
   patchNotes: { href: "/guides/patch-notes", title: "Patch notes", line: "Update 01.002.002", kind: "activity" },
   laPerleGarage: { href: "/guides/la-perle-garage", title: "La Perle garage code", line: "92665, Vanessa's Growler", kind: "vehicle" },
   vamos: { href: "/guides/declasse-vamos", title: "Declasse Vamos code", line: "2727, for Moses", kind: "vehicle" },
-  garageCodes: { href: "/guides/garage-codes", title: "All garage codes", kind: "garage" },
+  garageCodes: { href: "/guides/safe-codes#garages", title: "All garage codes", kind: "garage" },
   freddieGibbs: { href: "/guides/freddie-gibbs", title: "Freddie Gibbs' bunker", line: "The prepper compound", kind: "character" },
   blackEagle: { href: "/guides/black-eagle-kalinga", title: "Black Eagle safe code", line: "Unique Kalinga .50", kind: "weapon" },
   lakeLeonidaMap: { href: "/map?pin=confirmed%3Alake-leonida", title: "Lake Leonida on the map", kind: "location" },
@@ -403,7 +397,7 @@ const L = {
   hellspawn: { href: "/guides/hellspawn-shotgun", title: "Hellspawn Comshot 12", line: "Beat Satan in Port Gellhorn", kind: "weapon" },
   alienBase: { href: "/guides/alien-base", title: "Alien base", line: "UFO part 2: South Point Airfield", kind: "activity" },
   grassriversMap: { href: "/map?pin=confirmed%3Agrassrivers", title: "Grassrivers on the map", kind: "location" },
-  charactersHub: { href: "/characters", title: "Characters", image: JASON_AND_LUCIA, imageAlt: "Jason and Lucia, official Rockstar artwork", kind: "character" },
+  charactersHub: { href: "/characters", title: "Characters", kind: "character" },
   // Batch 17
   partyHouseGarage: { href: "/guides/party-house-garage", title: "Party house garage code", line: "092319, Spiderweb Coquette", kind: "vehicle" },
   redAppleOrchard: { href: "/guides/red-apple-orchard", title: "Red Apple Orchard garage", line: "360782, Applesauce Bobcat", kind: "vehicle" },
@@ -700,58 +694,6 @@ export const quickGuides: QuickGuide[] = [
       { question: "How do you restart a mission in GTA 6?", answer: "Pause during the mission and pick Restart Mission, or Retry Checkpoint to go back to the last checkpoint." },
     ],
     related: [L.save, L.missions, L.howLong, L.tips],
-  },
-  {
-    slug: "buy-a-house",
-    title: "Can You Buy Houses in GTA 6? Safehouses and Garages",
-    heading: "Can you buy a house?",
-    description:
-      "Can you buy houses in GTA 6? No. Safehouses come with the story. You can buy garages in the Vice City Real Estate app from Chapter 2. Unofficial guide.",
-    keywords: ["GTA 6 can you buy houses", "GTA 6 buy a house", "GTA 6 buying property", "GTA 6 houses", "GTA 6 safehouses", "GTA 6 property"],
-    image: JASONS_PLACE,
-    imageAlt: "Jason's place in Key Lento",
-    kind: "property",
-    answer: [
-      "No. You can't buy houses in GTA 6. Safehouses come with the story.",
-      "You start at Jason's place in Key Lento and move as the story goes on.",
-      "The only property you can buy is garages, through the Vice City Real Estate app in Chapter 2.",
-    ],
-    facts: [
-      { label: "Buy a house", value: "No" },
-      { label: "Safehouses", value: "Come with the story" },
-      { label: "Buyable", value: "Garages, from Chapter 2" },
-    ],
-    faqs: [
-      { question: "Can you buy houses in GTA 6?", answer: "No. Safehouses come with the story. The only property you can buy is garages." },
-      { question: "How do you buy a garage in GTA 6?", answer: "Use the Vice City Real Estate app on your phone. It opens during Chapter 2." },
-    ],
-    related: [L.jasonsPlace, L.garages, L.register, L.railing],
-  },
-  {
-    slug: "buy-a-car",
-    title: "How to Buy a Car in GTA 6 (and Get a New Car)",
-    heading: "How to get a new car",
-    description:
-      "How to buy a car in GTA 6: you don't buy from a dealer. Steal one, then register it with Moses or at a Pay 'n' Spray to keep it. Unofficial guide.",
-    keywords: ["GTA 6 how to buy a car", "GTA 6 how to get a new car", "GTA 6 car dealership", "GTA 6 buying cars", "GTA 6 how to get a different car"],
-    image: PAY_N_SPRAY_HAMLET,
-    imageAlt: "Pay 'n' Spray in Hamlet",
-    kind: "vehicle",
-    answer: [
-      "You don't buy cars from a dealer in GTA 6. You steal one and register it.",
-      "Registering makes it your personal car, and the fee depends on the car.",
-      "Moses registers cars from Chapter 2, and any Pay 'n' Spray from Chapter 3.",
-    ],
-    facts: [
-      { label: "Dealer", value: "No" },
-      { label: "Keep a car", value: "Steal it, then register it" },
-      { label: "Where", value: "Moses or Pay 'n' Spray" },
-    ],
-    faqs: [
-      { question: "Can you buy cars in GTA 6?", answer: "Not from a dealer. You steal a car and register it with Moses or at a Pay 'n' Spray to make it yours." },
-      { question: "How do you get a new car in GTA 6?", answer: "Steal the car you want, then register it. Moses registers cars from Chapter 2 and any Pay 'n' Spray from Chapter 3." },
-    ],
-    related: [L.register, L.payNSpray, L.fastestCars, L.slimJim, L.keyCloner],
   },
   {
     slug: "how-to-heal",
@@ -1233,30 +1175,6 @@ export const quickGuides: QuickGuide[] = [
     related: [L.mapFog, L.fastTravel, L.vehiclesHub, L.wanted, L.fighterJet],
   },
   {
-    slug: "unlock-map",
-    title: "GTA 6 How to Unlock the Whole Map (Remove Map Fog)",
-    heading: "Unlock the map",
-    description:
-      "How to unlock the map in GTA 6: the fog clears as you visit each area. The fastest way is flying a plane over the dark parts. No cheat does it. Unofficial.",
-    keywords: ["GTA 6 how to unlock map", "GTA 6 map unlocked", "GTA 6 map fog", "GTA 6 unfog map", "GTA 6 reveal map"],
-    kind: "location",
-    answer: [
-      "The map is covered in fog until you visit each area yourself. No cheat clears it.",
-      "The fastest way is to fly a plane over the dark parts of the map.",
-      "Take the Bottcher Duster near Key Lento and land for a new plane when the fuel gets low.",
-    ],
-    facts: [
-      { label: "Clears by", value: "Visiting each area" },
-      { label: "Fastest", value: "Fly a plane" },
-      { label: "Cheat", value: "None" },
-    ],
-    faqs: [
-      { question: "How do you unlock the whole map in GTA 6?", answer: "Visit every area. Flying a plane over the fogged parts is the quickest way." },
-      { question: "Is there a cheat to reveal the map in GTA 6?", answer: "No. You have to clear the fog by going there." },
-    ],
-    related: [L.plane, L.mapHub, L.fastTravel, L.tips],
-  },
-  {
     slug: "fishing",
     title: "GTA 6 How to Fish: Rod, Casting and Reeling",
     heading: "How to fish",
@@ -1461,32 +1379,6 @@ export const quickGuides: QuickGuide[] = [
     related: [L.focus, L.jasonsPlace, L.workout, L.tips, L.petAnimals, L.jasonsStash],
   },
   {
-    slug: "rob-store",
-    title: "GTA 6 How to Rob a Store and Open the Safe",
-    heading: "How to rob a store",
-    description:
-      "How to rob a store in GTA 6: aim at the clerk so he empties the register, turn off the alarm, find the safe code and wipe the camera footage. Unofficial.",
-    keywords: ["GTA 6 how to rob", "GTA 6 how to rob a store", "GTA 6 cash register", "GTA 6 how to open cash register", "GTA 6 safe codes", "GTA 6 store robbery"],
-    image: ROBBERY_ART,
-    imageAlt: "Jason and Lucia robbery, official Rockstar artwork",
-    kind: "money",
-    answer: [
-      "Store robberies are open from Chapter 1. Wear a mask, walk in and aim at the clerk so he empties the register.",
-      "For the back-room safe, turn off the alarm panel first. The code is on a note or screen nearby, or the staff will tell you.",
-      "Destroy the camera recording before you leave, then lose the cops.",
-    ],
-    facts: [
-      { label: "Unlock", value: "Chapter 1" },
-      { label: "Register", value: "Aim at the clerk" },
-      { label: "Safe code", value: "Note, screen or staff" },
-    ],
-    faqs: [
-      { question: "How do you rob a store in GTA 6?", answer: "Aim your gun at the clerk and he empties the register. For more cash, turn off the alarm and open the back-room safe." },
-      { question: "Where are safe codes in GTA 6?", answer: "Each store's code is on a note or screen nearby, or an employee gives it up when threatened." },
-    ],
-    related: [L.storeRobberies, L.mask, L.wanted, L.moneyGlitch, L.liquorStores, L.robAtm, L.armoredTruck, L.safeCodes],
-  },
-  {
     slug: "helicopter",
     title: "GTA 6 How to Get a Helicopter Early",
     heading: "Get a helicopter",
@@ -1613,32 +1505,6 @@ export const quickGuides: QuickGuide[] = [
     related: [L.radio, L.controls, L.register, L.repairCar],
   },
   {
-    slug: "ultimate-edition",
-    title: "GTA 6 Where to Get Ultimate Edition Items and Guns",
-    heading: "Ultimate Edition bonuses",
-    description:
-      "Where to get GTA 6 Ultimate Edition items: the Dinka Enduro and Crest Kayak are at Jason's house in Chapter 1. Personalized pistols and Chapter 2 revolvers are in the Ammu-Nation locker. Unofficial.",
-    keywords: ["GTA 6 where to get ultimate edition items", "GTA 6 how to get ultimate edition guns", "GTA 6 ultimate edition bonuses", "GTA 6 ultimate edition weapons", "GTA 6 ultimate edition vehicles"],
-    image: UE_SAFEHOUSE,
-    imageAlt: "Jason's Ultimate Edition safehouse vehicles, official Rockstar still",
-    kind: "vehicle",
-    answer: [
-      "If you have the Ultimate Edition, a Dinka Enduro motorcycle and a Crest Kayak are at Jason's house from Chapter 1.",
-      "Personalized pistols are in the weapon locker at any Ammu-Nation: Jason's Girardi ES9 from Chapter 1, Lucia's Klose K17 from Chapter 2.",
-      "Hawk & Little Morgan revolvers for both characters are in that same locker from Chapter 2. Other bonuses unlock later in the story.",
-    ],
-    facts: [
-      { label: "Chapter 1", value: "Enduro, kayak, Jason's pistol" },
-      { label: "Chapter 2", value: "Morgan revolvers, Lucia's pistol" },
-      { label: "Where", value: "Jason's house and Ammu-Nation lockers" },
-    ],
-    faqs: [
-      { question: "Where are the Ultimate Edition guns in GTA 6?", answer: "In the weapon locker at any Ammu-Nation. Jason's personalized pistol is there in Chapter 1. Lucia's pistol and the Morgan revolvers unlock in Chapter 2." },
-      { question: "Where are the Ultimate Edition vehicles at the start of GTA 6?", answer: "The Dinka Enduro and Crest Kayak are at Jason's house in Key Lento from Chapter 1. More vehicles unlock later in the story." },
-    ],
-    related: [L.editions, L.jasonsPlace, L.gunStores, L.launchPage, L.wymanCars],
-  },
-  {
     slug: "haircut",
     title: "GTA 6 How to Get a Haircut and Change Appearance",
     heading: "Haircut and appearance",
@@ -1743,56 +1609,6 @@ export const quickGuides: QuickGuide[] = [
     related: [L.launchPage, L.platforms, L.physicalCopy, L.performance],
   },
   {
-    slug: "platforms",
-    title: "GTA 6 Platforms: PC, PS4, Xbox One and Switch",
-    heading: "What can you play GTA 6 on?",
-    description:
-      "Can you play GTA 6 on PC, PS4 or Xbox One? It is on PS5 and Xbox Series X|S. Not on PS4. Xbox One can stream it with Xbox Cloud Gaming. No PC date yet. Unofficial.",
-    keywords: ["GTA 6 can I play on PC", "GTA 6 can I play on PS4", "GTA 6 can I play on xbox one", "GTA 6 what consoles", "GTA 6 release date PC", "GTA 6 Switch 2"],
-    image: VICE_DAY,
-    imageAlt: "Vice City in daylight, official Rockstar still",
-    kind: "activity",
-    answer: [
-      "GTA 6 is out on PlayStation 5 and Xbox Series X|S.",
-      "It is not on PS4. Xbox One can stream it through Xbox Cloud Gaming; it does not run natively on that console.",
-      "A PC release date has not been announced, and there is no Switch or Switch 2 version.",
-    ],
-    facts: [
-      { label: "At launch", value: "PS5 and Xbox Series X|S" },
-      { label: "PS4", value: "No" },
-      { label: "PC", value: "No date announced" },
-    ],
-    faqs: [
-      { question: "Can you play GTA 6 on PC?", answer: "Not yet. Rockstar has not announced a PC release date." },
-      { question: "Can you play GTA 6 on PS4 or Xbox One?", answer: "It is not on PS4. Xbox One can stream it with Xbox Cloud Gaming, but there is no native Xbox One version." },
-    ],
-    related: [L.launchPage, L.ps5Pro, L.physicalCopy, L.online],
-  },
-  {
-    slug: "physical-copy",
-    title: "Does GTA 6 Have a Disc? Physical Copy Explained",
-    heading: "Is there a disc?",
-    description:
-      "Does GTA 6 have a disc? No. The boxed copy is a download code, not a disc. Activate the code on PS5 or Xbox Series X|S to install the game. Unofficial.",
-    keywords: ["GTA 6 is there a disc", "GTA 6 physical copy", "GTA 6 boxed copy", "GTA 6 is there a physical copy", "GTA 6 download code"],
-    kind: "activity",
-    answer: [
-      "The boxed copy has a download code, not a disc.",
-      "Activate the code on a PlayStation 5 or Xbox Series X|S to install the game.",
-      "Once the code is active, the game installs the same way as a digital purchase.",
-    ],
-    facts: [
-      { label: "In the box", value: "Download code, no disc" },
-      { label: "Works on", value: "PS5 and Xbox Series X|S" },
-      { label: "Install", value: "After the code is activated" },
-    ],
-    faqs: [
-      { question: "Does GTA 6 have a disc?", answer: "No. Rockstar says the boxed copy contains a download code and does not include a disc." },
-      { question: "Can you install a physical copy of GTA 6?", answer: "Yes, after you activate the download code on your console." },
-    ],
-    related: [L.launchPage, L.fileSize, L.platforms, L.editions],
-  },
-  {
     slug: "performance-mode",
     title: "GTA 6 Performance Mode and 30 FPS, Explained",
     heading: "Is there a performance mode?",
@@ -1869,32 +1685,6 @@ export const quickGuides: QuickGuide[] = [
       { question: "How long does it take to beat GTA 6?", answer: "The story takes roughly 50 to 80 hours, with about 91 to 93 story missions." },
     ],
     related: [L.howLong, L.missions, L.save, L.newGame],
-  },
-  {
-    slug: "jewelry-robbery",
-    title: "GTA 6 How to Rob a Jewelry Store",
-    heading: "Rob a jewelry store",
-    description:
-      "How to rob a jewelry store in GTA 6: these jobs open in early Chapter 3. Sell the loot to Yasmani for $10,000 to $25,000, and crack the back-room safe if you can. Unofficial.",
-    keywords: ["GTA 6 jewelry store", "GTA 6 jewelry robbery", "GTA 6 rob jewelry store", "GTA 6 Yasmani", "GTA 6 jewelry store locations"],
-    image: JEWELRY,
-    imageAlt: "A jewelry store robbery, official Rockstar still",
-    kind: "money",
-    answer: [
-      "Jewelry store jobs open in early Chapter 3. Wear a mask, go in and grab the goods.",
-      "Crack the back-room safe if you can, then get out and lose the cops.",
-      "Sell the loot to Yasmani for $10,000 to $25,000 a store. Capri, Ocean Beach and downtown Vice City pay well.",
-    ],
-    facts: [
-      { label: "Unlocks", value: "Early Chapter 3" },
-      { label: "Pays", value: "$10,000 to $25,000" },
-      { label: "Buyer", value: "Yasmani" },
-    ],
-    faqs: [
-      { question: "When can you rob jewelry stores in GTA 6?", answer: "From early Chapter 3. Sell the loot to Yasmani." },
-      { question: "How much do jewelry store robberies pay in GTA 6?", answer: "About $10,000 to $25,000 per store, more if you open the back-room safe." },
-    ],
-    related: [L.smashGrabs, L.jewelry, L.robStore, L.mask, L.loseWanted],
   },
   {
     slug: "cheats-locked",
@@ -2854,33 +2644,6 @@ export const quickGuides: QuickGuide[] = [
     related: [L.focus, L.snake, L.animals, L.convenienceStores, L.characterStats, L.keyLento],
   },
   {
-    slug: "car-trackers",
-    title: "GTA 6 Car Trackers Explained: Standard vs Advanced",
-    heading: "Car trackers",
-    description:
-      "GTA 6 car trackers explained: standard and advanced trackers, why the police find you when you slow down, and how registering a car turns its tracker off. Unofficial.",
-    keywords: ["GTA 6 trackers", "GTA 6 tracker", "GTA 6 remove tracker", "GTA 6 advanced tracker", "GTA 6 standard tracker", "GTA 6 how to disable tracker"],
-    kind: "vehicle",
-    answer: [
-      "Nicer cars can have a standard tracker or an advanced tracker. An icon above the minimap shows which one your car has. Scan a car with WAiNK first to check.",
-      "You can't rip a tracker out. Registering the car switches it off. A standard tracker stops you modding the car until it's registered, and from Chapter 3 any Pay 'n' Spray registers cars with one.",
-      "An advanced tracker sends your location to the police if you slow down or stop for a few seconds. Keep your speed up, freeways help, and ditch the car well away from where you're going.",
-      "Guides differ on whether you can ever keep an advanced-tracker car, so for now treat it as a getaway car only. Keyless high-end cars also need the key cloner from Chapter 3.",
-    ],
-    facts: [
-      { label: "Kinds", value: "Standard, advanced" },
-      { label: "Turn it off", value: "Register the car" },
-      { label: "Standard", value: "No mods until registered" },
-      { label: "Advanced", value: "Pings police when you slow down" },
-    ],
-    faqs: [
-      { question: "How do you remove a tracker in GTA 6?", answer: "You can't take it out. Registering the car at a Pay 'n' Spray switches a standard tracker off. From Chapter 3 any Pay 'n' Spray registers standard-tracker cars." },
-      { question: "What does an advanced tracker do in GTA 6?", answer: "It tells the police where you are if you slow down or stop for a few seconds. Keep driving fast and ditch the car far from where you're headed." },
-      { question: "Why can't I mod my stolen car in GTA 6?", answer: "It has a tracker. Register it first, which switches the tracker off." },
-    ],
-    related: [L.register, L.scanCar, L.keyCloner, L.payNSpray, L.sellCars, L.loseWanted, L.randy, L.randyList, L.infernus],
-  },
-  {
     slug: "jet-ski",
     title: "GTA 6 How to Ride the Jet Ski at Jason's House",
     heading: "Jet ski",
@@ -3044,112 +2807,6 @@ export const quickGuides: QuickGuide[] = [
       { question: "What is the best getaway vehicle in GTA 6?", answer: "A street bike. It slips through traffic and corners hard, though it has no trunk for loot bags or clothes." },
     ],
     related: [L.thrillbillies, L.twistWrist, L.register, L.modShops, L.garages, L.moses, L.loseWanted, L.stuntJumps, L.vercetti],
-  },
-  {
-    slug: "rob-atm",
-    title: "GTA 6 How to Rob an ATM: Winch and Tow It",
-    heading: "Rob an ATM",
-    description:
-      "How to rob an ATM in GTA 6: fit a winch to a truck at a Mod Shop, hook the ATM, rip it out of the wall, then blow it open or drag it until it breaks. Unofficial.",
-    keywords: ["GTA 6 rob ATM", "GTA 6 how to rob an ATM", "GTA 6 ATM theft", "GTA 6 winch", "GTA 6 tow hook", "GTA 6 steal ATM"],
-    kind: "money",
-    answer: [
-      "Get a pickup or flatbed truck and take it to any Mod Shop. Under Bodywork, then Towing, buy The Winch. It adds a towing hook to the back.",
-      "Reverse into an ATM until it hooks on, then accelerate hard to rip it out of the wall.",
-      "Blow it open with an explosive and grab the cash, or keep dragging it around until it breaks.",
-      "The story shows you ATM theft in Yasmani's jobs in Chapter 3, but you can do it as soon as you can afford the winch. The map's Robberies tab lists more targets.",
-    ],
-    facts: [
-      { label: "Need", value: "Truck with The Winch" },
-      { label: "Fit it", value: "Any Mod Shop, Bodywork > Towing" },
-      { label: "Open it", value: "Explosive, or drag it until it breaks" },
-    ],
-    faqs: [
-      { question: "How do you rob an ATM in GTA 6?", answer: "Put The Winch on a truck at a Mod Shop, reverse into an ATM to hook it, rip it out of the wall, then blow it open or drag it until it breaks." },
-      { question: "Where do you get a winch in GTA 6?", answer: "Any Mod Shop. Choose Bodywork, then Towing, then The Winch. It works on trucks like pickups and flatbeds." },
-      { question: "When can you rob ATMs in GTA 6?", answer: "Yasmani's jobs teach it in Chapter 3, but you can do it earlier once you have a truck with a winch." },
-    ],
-    related: [L.modShops, L.explosives, L.robStore, L.bankJobs, L.armoredTruck, L.loseWanted, L.money],
-  },
-  {
-    slug: "armored-truck",
-    title: "GTA 6 How to Rob an Armored Truck",
-    heading: "Rob an armored truck",
-    description:
-      "How to rob an armored truck in GTA 6: get ahead of it, block the road, stick bombs on the back doors, take the cash and escape for A Classic Blitz Play. Unofficial.",
-    keywords: ["GTA 6 armored truck", "GTA 6 rob armored truck", "GTA 6 security van", "GTA 6 A Classic Blitz Play", "GTA 6 sticky bomb", "GTA 6 armored van"],
-    kind: "money",
-    answer: [
-      "Bring sticky bombs (Ammu-Nation sells explosives) and keep an eye out for an armored truck. Guides report they're most common around banks in Vice City.",
-      "Get ahead of it and block the road with a vehicle. If it tries to drive off, use Focus and shoot out the tires.",
-      "Stick a bomb on the back doors, step back, set it off and loot the cash.",
-      "Expect a few stars, so don't do it next to a police station. Get out of the red search area to escape, which is what unlocks A Classic Blitz Play.",
-    ],
-    facts: [
-      { label: "Need", value: "Sticky bombs and a vehicle to block it" },
-      { label: "Open", value: "Bomb on the back doors" },
-      { label: "Trophy", value: "A Classic Blitz Play: rob one and escape" },
-    ],
-    faqs: [
-      { question: "How do you rob an armored truck in GTA 6?", answer: "Block it with a vehicle, put a sticky bomb on the back doors, blow them and take the cash. Then escape the police." },
-      { question: "How do you stop an armored truck in GTA 6?", answer: "Get ahead of it and park across the road. If it keeps going, use Focus and shoot the tires." },
-      { question: "Why didn't A Classic Blitz Play unlock in GTA 6?", answer: "You have to escape too. Get out of the red search area after the robbery." },
-    ],
-    related: [L.blitzTrophy, L.explosives, L.loseWanted, L.focus, L.twistWrist, L.robAtm, L.bankJobs, L.viceCity],
-  },
-  {
-    slug: "safe-codes",
-    title: "GTA 6 Safe Codes: Kingpin Bowling 0300 and Every Gang Hideout Code",
-    heading: "All safe codes",
-    description:
-      "GTA 6 safe codes: Kingpin Bowling 0300, Brooks Boatworks 6823, La Cascara Motel 6969, JanJak's Garage 4444 and more, plus where the clues are. Unofficial.",
-    keywords: ["GTA 6 safe codes", "GTA 6 Kingpin Bowling safe code", "GTA 6 bowling alley safe code", "GTA 6 Brooks Boatworks code", "GTA 6 La Cascara Motel code", "GTA 6 JanJak's Garage code", "GTA 6 illegal operations safe codes"],
-    kind: "money",
-    answer: [
-      "The three Kolt & Associates hideouts in Port Gellhorn open in Chapter 2: Kingpin Bowling is 0300, Brooks Boatworks is 6823 and La Cascara Motel is 6969.",
-      "All three codes are on one map of Port Gellhorn in the Brooks Boatworks office. Slip in through the hole in the fence, climb the outside stairs of the small grey building on the east side and inspect the wall map with L2 or LT. The note by the bowling alley safe points you there.",
-      "You don't have to find a clue first. Type a code you already know and the safe opens. Once you've read a clue, the game shows the code when you're at the safe.",
-      "No code? Sticky bombs open most safes, but they bring the police. Bank vault codes are different in every game, so those come from the staff instead.",
-      "A few open-world safes also use fixed codes: 44017 in an abandoned trailer by Cottonmouth Lake (a Los Santos Pounders trading card), 62412 in the abandoned laundry in Belville, Ambrosia, and 9256 in the Leonida Carrier Warehouse in Balsero.",
-    ],
-    facts: [
-      { label: "Kingpin Bowling", value: "0300 (Port Gellhorn)" },
-      { label: "Brooks Boatworks", value: "6823 (Port Gellhorn)" },
-      { label: "La Cascara Motel", value: "6969 (Port Gellhorn)" },
-      { label: "JanJak's Garage", value: "4444 (note on the fridge)" },
-      { label: "Sunrise RV Park", value: "6769 (dock building)" },
-      { label: "Nova Auto Junkyard", value: "7777" },
-      { label: "Farm Fix Meth Lab", value: "2121" },
-      { label: "Illegal Sneaker Trade", value: "4124" },
-      { label: "Casa Guardia", value: "1965" },
-      { label: "Saber Shipping Yard", value: "8046" },
-      { label: "Saber Shipping Facility", value: "Sources differ" },
-      { label: "Crab outpost", value: "Safe 0072, dock 0212" },
-      { label: "Lab Fees", value: "Lab door 0420, Brian's lockup 7700" },
-      { label: "Marbelle Hotel", value: "955214 (note on the roof)" },
-      { label: "Southside Storage", value: "1010 (garage, after the 1010 Murals)" },
-      { label: "Black Eagle warehouse", value: "Door 789987, safe 031462 (Balsero)" },
-      { label: "La Perle garage", value: "92665 (Vanessa's Growler)" },
-      { label: "Red Apple Orchard", value: "360782 (garage)" },
-      { label: "Vamos garage", value: "2727 (Grayson, for Moses)" },
-      { label: "Cottonmouth Lake trailer", value: "44017 (Pounders card)" },
-      { label: "Belville laundry", value: "62412" },
-      { label: "Leonida Carrier Warehouse", value: "9256 (Balsero)" },
-    ],
-    faqs: [
-      { question: "What is the Kingpin Bowling safe code in GTA 6?", answer: "0300. The clue is on the wall map in the Brooks Boatworks office, but you can type the code straight away." },
-      { question: "Where is the bowling alley safe code in GTA 6?", answer: "On a map of Port Gellhorn on the wall of the Brooks Boatworks office, in the small grey building on the east side. Inspect it with L2 or LT." },
-      { question: "What is the Brooks Boatworks safe code in GTA 6?", answer: "6823. The same wall map also gives La Cascara Motel (6969) and Kingpin Bowling (0300)." },
-      { question: "What is the La Cascara Motel safe code in GTA 6?", answer: "6969." },
-      { question: "What is the JanJak's Garage safe code in GTA 6?", answer: "4444. It's on a note stuck to the fridge, and the safe holds around $2,200." },
-      { question: "What is the Marbelle Hotel safe code in GTA 6?", answer: "955214. The safe is on the ground floor of the hotel in south Crosstown, and the code is on a note on the roof." },
-      { question: "What is the Black Eagle safe code in GTA 6?", answer: "031462, and the office door is 789987. The warehouse is next to the Black Eagle gun store in Balsero, and the safe holds the unique Black Eagle Import Kalinga." },
-      { question: "What are the garage codes in GTA 6?", answer: "92665 in La Perle, 360782 at the Red Apple Orchard, 092319 for the Key Lento party house (Spiderweb Coquette), 2727 for the Vamos in Grayson and 1010 at Southside Storage. See the garage codes guide for what's inside each." },
-      { question: "Do you need to find the clue to open a safe in GTA 6?", answer: "No. Enter a code you already know and the safe opens. Without a code, sticky bombs work but draw the police." },
-      { question: "What is the Cottonmouth Lake trailer safe code in GTA 6?", answer: "44017. The abandoned trailer is by Cottonmouth Lake, and the safe holds a Los Santos Pounders trading card." },
-    ],
-    related: [L.gangHideouts, L.gangOps, L.portGellhornMap, L.laPerleMap, L.crabLab, L.marbelleHotel, L.murals1010, L.garageCodes, L.blackEagle, L.laPerleGarage, L.vamos, L.labFees, L.robStore, L.bankJobs, L.uniqueWeapons, L.partyHouseGarage, L.redAppleOrchard, L.collectibleCards],
-    sources: [...safeCodesSources, ...safeCodesExtraSources],
   },
   {
     slug: "unique-weapons",
@@ -3728,40 +3385,6 @@ export const quickGuides: QuickGuide[] = [
     sources: vamosSources,
   },
   {
-    slug: "garage-codes",
-    title: "GTA 6 Garage Codes: Every Hidden Garage Code and the Car Inside",
-    heading: "All garage codes",
-    description:
-      "Every GTA 6 garage code found so far: La Perle 92665 (Vanessa's Growler), Vamos 2727, Red Apple Orchard 360782 (Applesauce Bobcat), the Key Lento party house 092319 (Spiderweb Coquette) and Southside Storage 1010. Unofficial.",
-    keywords: ["GTA 6 garage codes", "GTA 6 garage code", "GTA 6 hidden garage", "GTA 6 secret garage", "GTA 6 360782", "GTA 6 Applesauce Bobcat", "GTA 6 Red Apple Orchard garage", "GTA 6 92665", "GTA 6 2727", "GTA 6 092319", "GTA 6 party house garage", "GTA 6 Spiderweb Coquette", "GTA 6 Father Scrumpy"],
-    kind: "garage",
-    answer: [
-      "Garage codes are fixed, so they're the same in every game, unlike store and bank safes. You can type a code straight in without finding the clue first.",
-      "92665, La Perle: the garage beside Auntie's Place on Del Rio Boulevard, from the laptop in your Chapter 3 apartment. Inside is Vanessa's Pfister Growler, and the garage becomes yours. Do this before finishing Chapter 3, otherwise you won't be able to get the garage or Vanessa's Pfister Growler.",
-      "360782, Father Scrumpy's Red Apple Orchard, west of Manifest Canyon in Kelly County: look for the giant apple on a truck by the road. The locked farm garage holds the Declasse Applesauce Bobcat, a customised '55 Bobcat pickup in red and white. The clue is a ManlyGaze magazine in the loft of the big red barn: climb the blue tractor onto the roof and drop through the opening. Issue 36, dated July 1982, gives 360782.",
-      "092319, south-east Key Lento: the party house garage holds the Invetero Spiderweb Coquette, a unique classic Invetero with a spiderweb finish. You can reach it in Chapter 1.",
-      "2727, Grayson: the garage with the Declasse Vamos that Moses asks for in Chapter 2. 1010, Southside Storage in Salton: the garage with the 1010 Cheetah, after you photograph the five 1010 Murals.",
-      "The Red Queen Dubsta is the hidden car with no keypad. It is the ruby gold Benefactor Dubsta in a locked garage at the south-shore mansion in Leaf Links. Climb the gate wall, finish the garage-door minigame, then lockpick it or clone the key and drive it out.",
-    ],
-    facts: [
-      { label: "La Perle", value: "92665. Do this before finishing Chapter 3, otherwise you won't be able to get the garage or Vanessa's Pfister Growler." },
-      { label: "Red Apple Orchard", value: "360782, Applesauce Bobcat (ManlyGaze issue 36, July 1982)" },
-      { label: "Party house", value: "092319, Invetero Spiderweb Coquette (south-east Key Lento)" },
-      { label: "Grayson", value: "2727, Declasse Vamos (for Moses)" },
-      { label: "Southside Storage", value: "1010, 1010 Cheetah" },
-      { label: "Same in every game?", value: "Yes" },
-    ],
-    faqs: [
-      { question: "What are the garage codes in GTA 6?", answer: "92665 for the La Perle garage (Vanessa's Growler), 360782 for the Red Apple Orchard garage (Applesauce Bobcat), 092319 for the Key Lento party house (Invetero Spiderweb Coquette), 2727 for the Vamos garage in Grayson and 1010 for Southside Storage in Salton (1010 Cheetah)." },
-      { question: "What is the Red Apple Orchard garage code in GTA 6?", answer: "360782. The orchard is west of Manifest Canyon in Kelly County, and the garage holds the Declasse Applesauce Bobcat." },
-      { question: "Where is the Applesauce Bobcat in GTA 6?", answer: "In the locked garage at Father Scrumpy's Red Apple Orchard, west of Manifest Canyon in Kelly County. The code is 360782." },
-      { question: "Are GTA 6 garage codes the same for everyone?", answer: "Yes. Garage codes are fixed. Only store, bank and jewelry safes change from game to game." },
-      { question: "What is the party house garage code in GTA 6?", answer: "092319. The house is in the south-east corner of Key Lento, and the garage holds the Invetero Spiderweb Coquette." },
-    ],
-    related: [L.redQueenDubsta, L.hiddenCars, L.laPerleGarage, L.vamos, L.murals1010, L.safeCodes, L.garages, L.register, L.laPerleMap, L.saltonMap, L.fastFurious, L.vehiclesHub, L.partyHouseGarage, L.redAppleOrchard],
-    sources: [...garageCodesSources, ...partyHouseSources, ...redAppleOrchardSources],
-  },
-  {
     slug: "freddie-gibbs",
     title: "GTA 6 Freddie Gibbs: Where to Find the Prepper Bunker and Get Inside",
     heading: "Freddie Gibbs' bunker",
@@ -4067,32 +3690,6 @@ export const quickGuides: QuickGuide[] = [
       { question: "How do you check the weather in GTA 6?", answer: "Open the Weather app on your in-game phone." },
     ],
     related: [L.usePhone, L.skipTime, L.locationsHub, L.whatup],
-  },
-  {
-    slug: "bank-jobs",
-    title: "GTA 6 Bank Jobs: Dye Pack Jammer and Chapter 3 Unlocks",
-    heading: "Bank jobs",
-    description:
-      "How to unlock bank jobs in GTA 6: they open in Chapter 3 after the mission Credit Check, when you get the Dye Pack Jammer you need to fence marked bills. Unofficial.",
-    keywords: ["GTA 6 bank heist", "GTA 6 rob a bank", "GTA 6 bank jobs", "GTA 6 Dye Pack Jammer", "GTA 6 payday loans", "GTA 6 Credit Check"],
-    image: STORE_ROBBERY,
-    imageAlt: "A store robbery, official Rockstar still",
-    kind: "money",
-    answer: [
-      "Bank jobs and payday loan robberies open in Chapter 3 after Credit Check, when you meet Raul's crew.",
-      "That mission also gives you the Dye Pack Jammer, which you need to fence marked bills from banks and payday loan shops.",
-      "The jobs then show up on the map. A typical job means threatening the teller, taking the counter cash and robbing the back-room safe, then losing the cops.",
-    ],
-    facts: [
-      { label: "Unlocks", value: "Credit Check, Chapter 3" },
-      { label: "Need", value: "Dye Pack Jammer, for marked bills" },
-      { label: "On the map", value: "Banks and payday loan shops" },
-    ],
-    faqs: [
-      { question: "How do you unlock bank jobs in GTA 6?", answer: "They open in Chapter 3 after the mission Credit Check, when you meet Raul's crew and get the Dye Pack Jammer." },
-      { question: "What is the Dye Pack Jammer in GTA 6?", answer: "It is the tool you need to fence marked bills taken from banks and payday loan shops. You get it in Credit Check." },
-    ],
-    related: [L.paydayLoans, L.creditCheck, L.robStore, L.jewelryGuide, L.money, L.armoredTruck, L.robAtm],
   },
   {
     slug: "relationship",
