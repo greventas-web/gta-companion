@@ -101,6 +101,13 @@ export const sideActivitiesGuide: LongGuide = {
         "Our mod shop guide covers Whisler Motorsport, the race-car specialist by Gellhorn Raceway.",
       ],
     },
+    {
+      id: "pets",
+      heading: "Petting dogs and cats",
+      paragraphs: [
+        "Walk up to a dog or cat and hold L2 or LT to focus on it. Choose Praise a few times until it calms down and the Pet option appears, then press Triangle or Y. It gives a small Focus boost, once per animal per day, and wild animals can't be petted. The same menu lets you Study an animal you haven't logged yet, which counts toward the 100 animals for 100%.",
+      ],
+    },
   ],
   faqs: [
     {
@@ -131,13 +138,15 @@ export const sideActivitiesGuide: LongGuide = {
   related: [
     { href: "/guides/make-money-fast", title: "Make money fast", kind: "money" },
     { href: "/guides/jason-and-lucia#stats", title: "Health, stamina and Focus", kind: "character" },
-    { href: "/guides/focus", title: "Focus", kind: "activity" },
-    { href: "/guides/shooting-ranges", title: "Shooting ranges", kind: "activity" },
+    { href: "/guides/combat-and-weapons#focus", title: "Focus", kind: "activity" },
+    { href: "/guides/100-percent-completion#ranges", title: "Shooting ranges", kind: "activity" },
     { href: "/activities", title: "All activities", kind: "activity" },
     { href: "/guides/mod-shops-and-customization", title: "Mod shops", kind: "mod" },
   ],
-  replaces: ["fishing", "hunting", "workout", "meditation", "basketball", "mini-golf", "street-races"],
+  replaces: ["fishing", "hunting", "workout", "meditation", "basketball", "mini-golf", "street-races", "pet-animals"],
   sources: [
+    { label: "The Games Wiki, interaction system", href: "https://thegameswiki.com/gta6/wiki/interaction-system" },
+    { label: "Game Rant, petting animals", href: "https://gamerant.com/gta-6-pet-animals-cats-dogs/" },
     { label: "Our PS5 playthrough: Key Lento, Kenton's dives and the Chapter 2 Story list" },
     { label: "The Games Wiki, fishing", href: "https://thegameswiki.com/gta6/wiki/fishing" },
     { label: "GTA6Ops, fishing guide", href: "https://gta6ops.com/guides/fishing/" },

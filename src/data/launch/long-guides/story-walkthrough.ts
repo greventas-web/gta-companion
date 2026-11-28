@@ -25,7 +25,7 @@ export const storyWalkthroughGuide: LongGuide = {
   kind: "mission",
   intro: [
     "This is the route we took through the first three chapters on PS5, with the stuff we wish we'd known going in. It covers what each stretch asks of you, what it opens up, the two puzzles people get stuck on and the few decisions that carry forward. Plot details stay vague on purpose, and nothing here goes past the end of Chapter 3.",
-    "The story is a short prologue plus five chapters. Published mission lists land on about 91 to 93 story missions, because some guides count the prologue and a couple of two-part jobs differently. Chapter 1 is set in the Keys, Chapter 2 around Port Gellhorn and Chapter 3 in Vice City. The game lets you take some missions a little out of order, so your list may not match ours exactly.",
+    "The story is a short prologue plus five chapters. Published mission lists land on about 91 to 93 story missions, because some guides count the prologue and a couple of two-part jobs differently. Chapter 1 is set in the Keys, Chapter 2 around Port Gellhorn and Chapter 3 in Vice City.",
   ],
   facts: [
     { label: "Structure", value: "Prologue plus 5 chapters" },
@@ -41,14 +41,14 @@ export const storyWalkthroughGuide: LongGuide = {
       heading: "Before you start: saves and replays",
       paragraphs: [
         "There is no mission replay menu. Once a story mission is done, the only way to play it again is to load a manual save from before it. During a mission, pause and you get Retry Checkpoint and Restart Mission, which is enough for a bad attempt but not for going back later.",
-        "There is no New Game Plus either. A new game starts at the prologue with nothing carried over. Saving is under Pause, then Game, then Save Game, and it's greyed out during the prologue and during missions. Our habit: a fresh manual slot before every mission with a choice in it, and one at the end of each chapter.",
+        "There is no New Game Plus either. A new game starts at the prologue with nothing carried over. Saving is under Pause, then Game, then Save Game: 15 manual slots plus one autosave that updates after missions. It's greyed out during the prologue and during missions. Our habit: a fresh manual slot before every mission with a choice in it, and one at the end of each chapter.",
       ],
     },
     {
       id: "chapter-1",
       heading: "Chapter 1: Just Like Paradise",
       paragraphs: [
-        "After the prologue you're Jason, living in the stilt house in Key Lento and doing jobs for Brian and Cal. The early missions are a tour of the town. Gone Fishing is a gentle one with Cal. Gear Up sends you to Chuck's Tackle & Shot to buy a long gun; the shop offers a Moreland 850 shotgun at $350 or a Hawk & Little Mediator rifle at $450, and the Mediator is the better buy if you have the cash. A fight with three Kingfishers outside follows, and fists keep it from turning into a police chase.",
+        "After the prologue you're Jason, living in the stilt house in Key Lento and doing jobs for Brian and Cal. The early missions are a tour of the town. Gone Fishing is a gentle one with Cal. Gear Up sends you to Chuck's Tackle & Shot to buy a long gun; the Hawk & Little Mediator rifle at $450 is the better buy over the $350 Moreland 850 if you have the cash.",
         "Just A Scratch has you drive Jason's Vapid Ganado to Coastal Auto Care, talk to Joey and get the truck fixed and resprayed. The shop stays on the map afterwards as your first mod shop. Unwanted Attention is the first car theft: a red Imponte Phoenix inside the Hamlet impound, usually already hooked to a tow truck. Climb in over the roof using the scissor lift, scan the car with the WAiNK app when the game asks, unhook it and get out through the gate. After that, lose the search, get the car repaired and resprayed and deliver it.",
       ],
       image: {
@@ -63,8 +63,8 @@ export const storyWalkthroughGuide: LongGuide = {
       id: "pipework",
       heading: "Pipework and Hey Arnold!",
       paragraphs: [
-        "Pipework is a rent run to Mandy's house, a short drive from Jason's place. The plunger is on the bathroom floor next to the toilet, across the hall. Take it to the kitchen sink, choose Plunge and click the right stick until the scene moves on. When Jason gets under the sink, hold R2 or RT to work the wrench. Mandy flirts, but nothing you say turns into a romance.",
-        "Hey Arnold! is the first real decision. Brian's partner Arnold has gone quiet, there's a car chase with his crew, and you corner him on foot at a pier. You can shoot him or pick Spare. If you just wait, he swims off, which counts the same as sparing him. The story carries on either way. Sparing gives Jason a Restrained rating, killing gives a Hardened one, and several guides report that a spared Arnold sends Jason $10,000 much later in the game. Spare him unless you're deliberately playing rough.",
+        "Pipework is a rent run to Mandy's house, a short drive from Jason's place. The plunger is on the bathroom floor next to the toilet, across the hall. Take it to the kitchen sink, choose Plunge and click the right stick until the scene moves on. When Jason gets under the sink, hold R2 or RT to work the wrench.",
+        "Hey Arnold! is the first real decision. Brian's partner Arnold has gone quiet, there's a car chase with his crew, and you corner him on foot at a pier. You can shoot him or pick Spare. If you just wait, he swims off, which counts the same as sparing him. The story carries on either way. Sparing gives Jason a Restrained rating, killing gives a Hardened one, and several guides report that a spared Arnold sends Jason $10,000 much later in the game.",
       ],
     },
     {
@@ -80,14 +80,13 @@ export const storyWalkthroughGuide: LongGuide = {
       ],
       bullets: [
         "If a move goes wrong, reset the board rather than trying to fix it.",
-        "After the mission you can play the console games on the TV at Jason's place.",
       ],
     },
     {
       id: "chapter-1-late",
       heading: "The rest of Chapter 1 and what it unlocks",
       paragraphs: [
-        "Island Dreams introduces Kenton Rees and his dive shop, and those treasure dives are some of the best early money. Buck Me opens your bank account, the BuckMe app and the RydeMe app, which is the game's fast travel. Down To Earth is where combat Focus switches on: L3 and R3 together with a gun out slows time.",
+        "Lab Fees has two codes: the lab door in the gift shop is 0420, and Brian gives you 7700 for his lockup after you grab the acid. Your $600 goes in Jason's mailbox, since there's no bank account yet. Island Dreams introduces Kenton Rees and his dive shop. Sweep the pink area outside the wreck with the metal detector until it turns green: one treasure is by the flat wreck plates, one at the foot of the rock wall and one by a crate on the sand. A shark turns up after you get Dobbs out from under the grate, so switch to the harpoon gun. Buck Me opens your bank account, the BuckMe app and the RydeMe app, which is the game's fast travel. Down To Earth is where combat Focus switches on: L3 and R3 together with a gun out slows time.",
         "Two side jobs from Shirley, Get Shirley's Rum and Steal the Scooter, go away for good once you start Tourist Trap, so do them before that if you want them. Neither is needed for trophies. The chapter ends with Discharge Time, the first mission where you control Lucia.",
       ],
       unconfirmed:
@@ -98,7 +97,7 @@ export const storyWalkthroughGuide: LongGuide = {
       heading: "Chapter 2: Port Gellhorn",
       paragraphs: [
         "Chapter 2 starts with Lucia on her own, and you get to explore as her from What's In The Bag? onward. Jason rejoins soon, and the pair end up at the Starlet Motel. Moses at Watkins Auto Parts is the big unlock here: after the Moses mission you can sell untracked cars to him, register cars, and you get the Scooter Bros app for calling a registered car to you. Daily Driver follows on from it.",
-        "Coffee Break is the one to notice. It starts at the motel right after Breakfast Run, you buy Lucia a $2 coffee, and at the end you hold Right on the D-pad to open the partner menu. From then on you can switch between Jason and Lucia with that menu and R1 or RB, and the bank limit goes up. Thrillbillies opens the Mud Club dirt races, and our Story list showed optional items like Meet Bret (Jason only) and Save for the Future through this stretch.",
+        "Coffee Break is the one to notice. It starts at the motel right after Breakfast Run, you buy Lucia a $2 coffee, and at the end you hold Right on the D-pad to open the partner menu. From then on you can switch between Jason and Lucia with that menu and R1 or RB, and the bank limit goes up. Thrillbillies opens the Mud Club dirt races.",
       ],
       image: {
         src: "/images/footage/properties/starlet-motel-sign.webp",
@@ -112,7 +111,7 @@ export const storyWalkthroughGuide: LongGuide = {
       id: "chapter-3",
       heading: "Chapter 3: Vice City",
       paragraphs: [
-        "Welcome To Vice City moves you in with Dre'Quan, and Dealer's Choice opens the Vice City street races in Salton. Dubious Provenance brings in an art dealer named Benedict Halifax and a statue you took in Chapter 1. Give him the statue: refusing only pauses the job, and you have to call him back before Chapter 3 ends or the rest of it is gone. Our Halifax guide has the full set of choices.",
+        "Welcome To Vice City moves you in with Dre'Quan, and Dealer's Choice opens the Vice City street races in Salton. Dubious Provenance brings in an art dealer named Benedict Halifax and a statue you took in Chapter 1. Give him the statue straight away and you get his Crowex Octane \"Bobby Ambrose\" watch as collateral. Refusing only pauses the job, you have to call him back before Chapter 3 ends or the rest of it is gone, and guides say you lose the watch that way. At the end you can kill or spare him. Either way his storage holds cash, jewelry and a Vapid '32 Hustler that sells for $5,825.",
         "Raul's jobs make up the back half of the chapter. Credit Check raises your bank limit and starts bank jobs, and Steal The Zorrusso For Randy hands you the key cloner and opens Randy's car wish list. The chapter closes with The Cartel Heist. Before you start it, finish anything with a Chapter 3 deadline and make a manual save.",
       ],
       image: {
@@ -127,7 +126,7 @@ export const storyWalkthroughGuide: LongGuide = {
       id: "time",
       heading: "How long it takes",
       paragraphs: [
-        "Reported times sit around 40 to 50 hours for the story alone and 60 to 80 hours if you explore along the way. Chapter 1 has 22 missions on our list but plenty of open-world time between them, so it rarely feels short. Chapter 3 is the longest on our list, with 26 missions.",
+        "Reported times sit around 40 to 50 hours for the story alone and 60 to 80 hours if you explore along the way. Chapter 3 is the longest on our list, with 26 missions.",
       ],
     },
   ],
@@ -159,15 +158,19 @@ export const storyWalkthroughGuide: LongGuide = {
   ],
   related: [
     { href: "/missions", title: "All missions", kind: "mission" },
-    { href: "/guides/halifax-statue", title: "Halifax and the statue", line: "Chapter 3", kind: "mission" },
-    { href: "/guides/how-to-save", title: "How to save", kind: "mission" },
-    { href: "/guides/lab-fees-codes", title: "Lab Fees codes", line: "Chapter 1", kind: "mission" },
+    { href: "/guides/easter-eggs", title: "Easter eggs and secrets", kind: "guide" },
     { href: "/guides/jason-and-lucia", title: "Jason and Lucia", kind: "character" },
     { href: "/guides/beginners-guide", title: "Beginner's guide", image: "/images/footage/locations/key-lento.webp", imageAlt: "Key Lento waterfront", kind: "guide" },
   ],
-  replaces: ["how-many-chapters", "replay-missions", "new-game", "hey-arnold", "feng-shui", "pipework", "just-a-scratch", "unwanted-attention"],
+  replaces: ["how-many-chapters", "replay-missions", "new-game", "hey-arnold", "feng-shui", "pipework", "just-a-scratch", "unwanted-attention", "how-to-save", "lab-fees-codes", "island-dreams", "halifax-statue"],
   sources: [
     { label: "Our PS5 playthrough: Chapters 1 to 3, including the Story list screens" },
+    { label: "Mobalytics, how to save", href: "https://mobalytics.gg/gamebase/guides/grand-theft-auto-6-how-to-save" },
+    { label: "KeenGamer, manual saves and autosave", href: "https://www.keengamer.com/articles/guides/how-to-save-in-gta-6-manual-saves-autosave-and-safehouses/" },
+    { label: "The Games Wiki, Island Dreams", href: "https://thegameswiki.com/gta6/wiki/island-dreams" },
+    { label: "GTA Corner, Island Dreams", href: "https://www.gtacorner.com/missions/island-dreams" },
+    { label: "Polygon, Dubious Provenance choices", href: "https://www.polygon.com/gta-6-dubious-provenance-should-you-give-halifax-statue-trust-spare/" },
+    { label: "PC Gamer, give the statue to Halifax or not", href: "https://www.pcgamer.com/games/grand-theft-auto/gta-6-give-statue-to-benedict-halifax-or-not/" },
     { label: "GTA Ready, how many missions are in GTA 6", href: "https://gtaready.com/explainers/how-many-missions-in-gta-6" },
     { label: "GamesRadar+, how long GTA 6's story is", href: "https://www.gamesradar.com/games/grand-theft-auto/gta-6-how-long-to-beat-length/" },
     { label: "VICE, can you replay missions", href: "https://www.vice.com/en/article/gta-6-replay-missions-missables/" },

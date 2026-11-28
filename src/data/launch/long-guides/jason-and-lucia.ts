@@ -135,7 +135,7 @@ export const jasonAndLuciaGuide: LongGuide = {
     { href: "/guides/side-activities", title: "Side activities", kind: "activity" },
     { href: "/guides/phone-and-apps", title: "Phone and apps", kind: "phone" },
     { href: "/wanted-system", title: "Wanted system", kind: "activity" },
-    { href: "/guides/focus", title: "Focus", kind: "activity" },
+    { href: "/guides/combat-and-weapons#focus", title: "Focus", kind: "activity" },
     { href: "/characters", title: "Characters", kind: "character" },
   ],
   replaces: ["switch-characters", "partner-drive", "call-partner", "relationship", "criminal-profile", "character-stats"],

@@ -76,7 +76,7 @@ const EXPANDED_PIN = {
 };
 const CHEATS = { href: "/cheats/combat-cheats", label: "GTA 6 combat cheats" };
 const IRON_AND_OAK = { href: "/ammu-nation-locations/iron-and-oak", label: "Iron & Oak (Expanded) in Stockyard" };
-const MELEE_GUIDE = { href: "/guides/melee-weapons", label: "GTA 6 melee weapons" };
+const MELEE_GUIDE = { href: "/guides/combat-and-weapons#melee", label: "GTA 6 melee weapons" };
 /** Our own Iron & Oak shop footage (see LaunchWeapon.footage). */
 const FOOTAGE_SOURCE = { label: INGAME_SOURCE_LABEL, href: INGAME_SOURCE_FALLBACK };
 

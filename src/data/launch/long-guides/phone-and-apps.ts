@@ -40,6 +40,7 @@ export const phoneAndAppsGuide: LongGuide = {
       paragraphs: [
         "Press Up on the D-pad to bring the phone up, on foot or in a car. Move to an app and press X or A to open it, and press Circle or B to put the phone away. Hold Up instead of tapping it and you go straight to the WAiNK scanner, which is the shortcut you'll use most when you're looking for a car to take.",
         "The world keeps going while the phone is out. Don't check messages in the middle of a firefight or at 90 on the highway.",
+        "The Weather app shows the conditions where you are and a short forecast. Weather in Leonida changes as you play and is local, so it can pour in one area while the next stays dry, and storms leave puddles behind.",
       ],
     },
     {
@@ -80,7 +81,7 @@ export const phoneAndAppsGuide: LongGuide = {
       id: "buckme",
       heading: "BuckMe: your bank account",
       paragraphs: [
-        "The Chapter 1 mission Buck Me opens the account. Deposit cash at any ATM; the app's ATM Finder shows the nearest one. Payments come out of the checking account. Family Savings is separate, is tied to the story and can't be withdrawn.",
+        "The Chapter 1 mission Buck Me opens the account. Deposit cash at any ATM: open BuckMe, pick ATM Finder and it sets a route to the nearest one, then press Triangle or Y at the machine to deposit or withdraw, up to $20,000 at a time. Bank what you carry often, because cash on you is lost when you're Wasted or Busted. Payments come out of the checking account. Family Savings is separate, is tied to the story and can't be withdrawn.",
         "The checking account starts with a $15,000 limit. Coffee Break in Chapter 2 raises it to $100,000 and Credit Check in Chapter 3 to $500,000. Money that arrives while you're at the cap waits until the limit goes up.",
       ],
       image: {
@@ -149,15 +150,18 @@ export const phoneAndAppsGuide: LongGuide = {
     },
   ],
   related: [
-    { href: "/guides/bank-account-atm", title: "Bank account and ATMs", kind: "money" },
     { href: "/guides/mod-shops-and-customization", title: "Mod shops and repairs", kind: "mod" },
     { href: "/guides/jason-and-lucia", title: "Jason and Lucia", kind: "character" },
     { href: "/guides/clothing-hair-tattoos#styles", title: "Discovered styles", kind: "clothing" },
-    { href: "/guides/key-cloner", title: "Key cloner", kind: "vehicle" },
+    { href: "/guides/best-cars-to-steal#break-in", title: "Key cloner", kind: "vehicle" },
     { href: "/phone", title: "All phone apps", kind: "phone" },
   ],
-  replaces: ["use-phone", "whatup", "fast-travel", "call-your-car", "scan-car"],
+  replaces: ["use-phone", "whatup", "fast-travel", "call-your-car", "scan-car", "bank-account-atm", "weather"],
   sources: [
+    { label: "GamesRadar+, using ATMs", href: "https://www.gamesradar.com/games/grand-theft-auto/gta-6-atm/" },
+    { label: "GTA 6 Notebook, using ATMs", href: "https://gta6notebook.com/guides/how-to-use-atms-in-gta-6/" },
+    { label: "The Games Wiki, weather and environment", href: "https://thegameswiki.com/gta6/wiki/weather-and-environment" },
+    { label: "gta6.house, weather", href: "https://gta6.house/library/items/weather" },
     { label: "Our PS5 playthrough: the phone home screen, BuckMe, RydeMe and Fitness apps" },
     { label: "Polygon, phone apps list", href: "https://www.polygon.com/gta-6-phone-apps-list-how-to-use/" },
     { label: "games.gg, every phone app", href: "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-phone-apps-every-app-and-what-they/" },

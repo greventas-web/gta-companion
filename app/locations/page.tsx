@@ -8,6 +8,7 @@ import { QuickGuideGrid } from "@/components/guides/QuickGuidePage";
 import { pageMetadata } from "@/lib/launch";
 import { staticMapHref } from "@/lib/map/catalog";
 import { itemListJsonLd } from "@/lib/seo";
+import { OWN_LOCATION_STILLS } from "@/lib/images/ownLocationStills";
 import { quickGuideCards } from "@/src/data/launch/quick-guides";
 
 export const metadata = pageMetadata(
@@ -18,12 +19,6 @@ export const metadata = pageMetadata(
 const items = locations;
 
 /** Our own gameplay stills for the region cards. Regions without one get a designed card. */
-const OWN_STILLS: Record<string, { src: string; alt: string }> = {
-  "vice-city": { src: "/images/footage/locations/southside-vice-city.webp", alt: "Driving into Vice City past a sign for Southside and Peacock Bay" },
-  "leonida-keys": { src: "/images/footage/locations/key-lento.webp", alt: "The Key Lento Marina Club seen from a seaplane" },
-  grassrivers: { src: "/images/footage/animals/american-alligator.webp", alt: "An alligator on a grassy bank in the Grassrivers" },
-  "port-gellhorn": { src: "/images/footage/properties/starlet-motel-sign.webp", alt: "The Starlet Motel sign in Port Gellhorn" },
-};
 const groupNames = ["all"];
 const groups = groupNames
   .map((name) => ({ name, list: items.filter((item) => "all" === name) }))
@@ -47,8 +42,8 @@ export default function LocationsPage() {
               key={item.slug}
               href={`/locations/${item.slug}`}
               title={item.name}
-              image={OWN_STILLS[item.slug]?.src}
-              imageAlt={OWN_STILLS[item.slug]?.alt}
+              image={OWN_LOCATION_STILLS[item.slug]?.src}
+              imageAlt={OWN_LOCATION_STILLS[item.slug]?.alt}
               eyebrow={item.type}
               line={item.region}
               mapHref={staticMapHref("location", item.slug) ?? undefined}

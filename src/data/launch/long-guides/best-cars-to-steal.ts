@@ -51,6 +51,15 @@ export const bestCarsToStealGuide: LongGuide = {
       },
     },
     {
+      id: "break-in",
+      heading: "Getting in: hotwiring, the slim jim, carjacking and the key cloner",
+      paragraphs: [
+        "An unlocked parked car just needs hotwiring: climb in and move both sticks until each one finds its sweet spot and the bars fill. If it's locked, smash a window, which sets off the alarm on alarmed cars, or use the slim jim. Moses gives you that in the Chapter 2 mission Moses, right after Girls' Trip, and it pops the door without the alarm.",
+        "Carjacking is often quicker in a chase. Walk up to an occupied car and pull the driver out, but be ready to win the struggle, because plenty fight back and some are armed. The slim jim doesn't work on a car with someone in it.",
+        "Keyless cars can't be hotwired or slim-jimmed. They need the key cloner from Steal The Zorrusso For Randy in Chapter 3, and many of them carry an advanced tracker.",
+      ],
+    },
+    {
       id: "coquette",
       heading: "Chapter 1: the Spiderweb Coquette",
       paragraphs: [
@@ -99,6 +108,7 @@ export const bestCarsToStealGuide: LongGuide = {
       heading: "Cars to sell, not keep",
       paragraphs: [
         "Some cars are worth more as cash. The Declasse Vamos behind code 2727 in Grayson is one of Moses' Chapter 2 orders, and he pays about $4,100 for it in top condition. Late in Chapter 3, an optional job to steal a Coquette D10 from a container yard paid us about $14,000 on delivery.",
+        "Who buys what depends on the tracker. From Chapter 2, Moses at Watkins Auto Parts in Port Gellhorn takes cars with no tracker. From early Chapter 3, any of the 19 Pay 'n' Sprays buys standard-tracker cars too. Guides report quite different prices for both, so we haven't put a number on them. Scan with WAiNK first to see the value, and fix dents before you sell, because damage cuts the price.",
         "From Chapter 3, Randy's wish list takes high-end cars for $30,000 or more. The high-end cars are often keyless, which is where the key cloner comes in. You get it in the Chapter 3 mission Steal The Zorrusso For Randy. It goes on your phone and opens and starts keyless cars. Many of them carry an advanced tracker, so drive them straight to the drop.",
       ],
       image: {
@@ -109,8 +119,27 @@ export const bestCarsToStealGuide: LongGuide = {
         height: 720,
       },
     },
+    {
+      id: "impound",
+      heading: "Impounded cars and robbing a police car",
+      paragraphs: [
+        "If you're Wasted or Busted in a registered car, or ditch it during a chase, the police impound it. Open Scooter Bros on the phone, pick the car and pay to have it brought back. Guides report around $550 to $700 depending on distance. Or find the impound lot on the map's Personal tab and steal it back, which brings a wanted level. In Chapter 1, before Scooter Bros, call Joey.",
+        "Parked police cars are worth a look once you have the slim jim. Find one with no officers nearby, slim-jim the driver's door, and sitting inside switches off the trunk alarm. Get out and open the trunk for a gun, usually an assault rifle and sometimes a shotgun, plus ammo and body armor.",
+      ],
+      image: {
+        src: "/images/footage/guides/police-impound-hamlet.webp",
+        alt: "The police impound lot in Hamlet behind a chain-link fence",
+        caption: "The impound lot in Hamlet, one of the places a lost car ends up.",
+        width: 1280,
+        height: 720,
+      },
+    },
   ],
   faqs: [
+    {
+      question: "How do you get an impounded car back?",
+      answer: "Pay through the Scooter Bros app to have it delivered, or steal it back from the impound lot shown on the map's Personal tab.",
+    },
     {
       question: "Can you buy cars in GTA 6?",
       answer: "Not from a dealer. You steal a car and register it with Moses (Chapter 2) or at a Pay 'n' Spray (Chapter 3) to make it yours.",
@@ -134,14 +163,12 @@ export const bestCarsToStealGuide: LongGuide = {
   ],
   related: [
     { href: "/fastest-cars", title: "Fastest cars", image: "/images/footage/vehicles/grotti-carbonizzare.webp", imageAlt: "A Grotti Carbonizzare", kind: "vehicle" },
-    { href: "/guides/register-car", title: "Register a car", image: "/images/footage/places/pay-n-spray-key-lento.webp", imageAlt: "Pay 'n' Spray in Key Lento", kind: "vehicle" },
-    { href: "/guides/key-cloner", title: "Key cloner", image: "/images/footage/guides/key-cloner-schafter.webp", imageAlt: "The key cloner on a Schafter", kind: "vehicle" },
+    { href: "/guides/hidden-cars", title: "Hidden and rare cars", kind: "vehicle" },
     { href: "/guides/properties-and-garages", title: "Garages to buy", image: "/images/footage/properties/starlet-motel-sign.webp", imageAlt: "The Starlet Motel sign", kind: "property" },
-    { href: "/guides/sell-cars", title: "Sell cars", image: "/images/footage/guides/watkins-auto-parts-moses.webp", imageAlt: "Moses at Watkins Auto Parts", kind: "vehicle" },
-    { href: "/guides/party-house-garage", title: "Party house garage", image: "/images/footage/locations/key-lento.webp", imageAlt: "Key Lento waterfront", kind: "garage" },
-    { href: "/guides/fast-and-furious-car", title: "Fast and Furious car", kind: "vehicle" },
+    { href: "/guides/hidden-cars#codes", title: "Party house garage", image: "/images/footage/locations/key-lento.webp", imageAlt: "Key Lento waterfront", kind: "garage" },
+    { href: "/guides/hidden-cars#no-code", title: "Fast and Furious car", kind: "vehicle" },
   ],
-  replaces: ["car-trackers", "buy-a-car"],
+  replaces: ["car-trackers", "buy-a-car", "register-car", "impounded-car", "slim-jim", "hotwire", "carjack", "key-cloner", "sell-cars", "rob-police-car"],
   sources: [
     { label: "Our PS5 playthrough: La Perle Trap House and the Charred Toros, registering at Moses, the La Perle laptop garage, the Coquette D10 job, the key cloner" },
     { label: "Polygon, Key Lento standout vehicles", href: "https://www.polygon.com/gta-6-standout-vehicles-key-lento-locations-list-grand-theft-auto/" },
@@ -151,5 +178,14 @@ export const bestCarsToStealGuide: LongGuide = {
     { label: "The Games Wiki, keeping and registering stolen cars", href: "https://thegameswiki.com/gta6/wiki/how-to-keep-and-register-stolen-cars" },
     { label: "Polygon, Declasse Vamos code", href: "https://www.polygon.com/gta-6-declasse-vamos-code-car-location/" },
     { label: "GTABase, Applesauce Bobcat", href: "https://www.gtabase.com/gta-6/vehicles/applesauce-bobcat" },
+    { label: "PC Gamer, how stealing cars has changed", href: "https://www.pcgamer.com/games/grand-theft-auto/gta-6-how-to-steal-cars/" },
+    { label: "PC Gamer, cloning keys", href: "https://www.pcgamer.com/games/grand-theft-auto/gta-6-clone-keys/" },
+    { label: "NoobFeed, how to steal cars", href: "https://www.noobfeed.com/articles/gta-6-steal-cars" },
+    { label: "GTA VI Field Guide, police car trunks", href: "https://gtafieldguide.com/discoveries/loot-police-car-trunks-for-guns/" },
+    { label: "GTA6Ops, police car trunk weapons", href: "https://gta6ops.com/guides/police-car-trunk-weapons/" },
+    { label: "Sunset Guides, recovering an impounded car", href: "https://sunsetguides.com/gta-6/guides/recover-impounded-personal-vehicle/" },
+    { label: "GTA6Ops, Scooter Bros", href: "https://gta6ops.com/guides/scooter-bros/" },
+    { label: "gta.guide, where to sell stolen cars", href: "https://gta.guide/gta-6/guides/where-to-sell-stolen-cars" },
+    { label: "Leonipedia, all 19 Pay 'n' Sprays", href: "https://leonipedia.com/guides/pay-n-spray/" },
   ],
 };

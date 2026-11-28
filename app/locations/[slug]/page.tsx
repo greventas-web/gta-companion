@@ -7,6 +7,7 @@ import { ExtraDetail } from "@/components/simple/Extras";
 import { extraPages, findExtra } from "@/src/data/launch/expansion";
 import SimpleDetail from "@/components/simple/SimpleDetail";
 import { locations } from "@/data/locations";
+import { OWN_LOCATION_STILLS } from "@/lib/images/ownLocationStills";
 import { staticMapHref } from "@/lib/map/catalog";
 import { detailMetadata } from "@/lib/pages";
 import { shortText } from "@/lib/simple/text";
@@ -45,7 +46,7 @@ export default async function LocationsDetailPage({ params }: Props) {
     if (!extra) notFound();
     return (
       <PageShell>
-        <ExtraDetail category="locations" entry={extra} />
+        <ExtraDetail category="locations" entry={extra} ownImagesOnly />
       </PageShell>
     );
   }
@@ -59,8 +60,9 @@ export default async function LocationsDetailPage({ params }: Props) {
         crumbs={[{ label: "Home", href: "/" }, { label: 'Locations', href: "/locations" }, { label: item.name }]}
         eyebrow={item.type}
         title={item.name}
-        image={item.image}
-        imageAlt={undefined}
+        image={OWN_LOCATION_STILLS[item.slug]?.src}
+        imageAlt={OWN_LOCATION_STILLS[item.slug]?.alt}
+        ownImagesOnly
         summary={item.description}
         facts={[{ label: "Region", value: item.region }, { label: "Type", value: item.type }]}
         mapHref={map}
@@ -68,7 +70,8 @@ export default async function LocationsDetailPage({ params }: Props) {
         related={related.map((entry) => ({
           href: `/locations/${entry.slug}`,
           title: entry.name,
-          image: entry.image,
+          image: OWN_LOCATION_STILLS[entry.slug]?.src,
+          imageAlt: OWN_LOCATION_STILLS[entry.slug]?.alt,
           small: true,
         }))}
       >

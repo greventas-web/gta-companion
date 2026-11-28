@@ -154,9 +154,9 @@ export const modShopsGuide: LongGuide = {
   ],
   related: [
     { href: "/where-to-find/pay-n-spray", title: "Pay 'n' Spray shops", kind: "mod" },
-    { href: "/guides/register-car", title: "Register a car", kind: "vehicle" },
+    { href: "/guides/best-cars-to-steal#keeping", title: "Register a car", kind: "vehicle" },
     { href: "/guides/best-cars-to-steal", title: "Best cars to steal", kind: "vehicle" },
-    { href: "/guides/key-cloner", title: "Key cloner", kind: "vehicle" },
+    { href: "/guides/best-cars-to-steal#break-in", title: "Key cloner", kind: "vehicle" },
     { href: "/guides/phone-and-apps#scooter-bros", title: "Scooter Bros", kind: "phone" },
     { href: "/wanted-system", title: "Wanted system", kind: "activity" },
   ],

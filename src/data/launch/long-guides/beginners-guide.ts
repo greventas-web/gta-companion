@@ -92,7 +92,7 @@ export const beginnersGuide: LongGuide = {
       heading: "Jason's house: Focus, the railing and the snake",
       paragraphs: [
         "Jason's stilt house in Key Lento is worth a few minutes every visit. Feeding Dolores, his snake, once a day and shooting hoops at the basketball hoop below the house both raise Focus. Focus is the slow-motion aim you trigger by pressing both sticks together, and it unlocks for gunfights in the Chapter 1 mission Down To Earth. Building it now is easier than later, because you won't always live next to a snake and a hoop.",
-        "Fix the broken railing before Lucia comes home in Coming Home; our fix-the-railing guide shows where it is. The house is also your first safehouse, so its wardrobe is where you change outfits and its bed is where you skip time.",
+        "Fix the broken railing before Lucia comes home in Coming Home; our properties guide shows where it is. The house is also your first safehouse, so its wardrobe is where you change outfits and its bed is where you skip time.",
       ],
     },
     {
@@ -155,11 +155,11 @@ export const beginnersGuide: LongGuide = {
     },
   ],
   related: [
-    { href: "/guides/how-to-save", title: "How to save", kind: "mission" },
-    { href: "/guides/bank-account-atm", title: "Bank account and ATMs", kind: "money" },
-    { href: "/guides/jasons-stash", title: "Jason's stash", line: "The $5,000 Rainy Day Fund", kind: "money" },
-    { href: "/guides/fix-railing", title: "Fix the railing", kind: "property" },
-    { href: "/guides/focus", title: "Focus", kind: "activity" },
+    { href: "/guides/story-walkthrough#saving", title: "How to save", kind: "mission" },
+    { href: "/guides/phone-and-apps#buckme", title: "Bank account and ATMs", kind: "money" },
+    { href: "/guides/properties-and-garages#jasons-place", title: "Jason's stash", line: "The $5,000 Rainy Day Fund", kind: "money" },
+    { href: "/guides/properties-and-garages#jasons-place", title: "Fix the railing", kind: "property" },
+    { href: "/guides/combat-and-weapons#focus", title: "Focus", kind: "activity" },
     { href: "/guides/best-early-guns", title: "Best early guns", kind: "weapon" },
     { href: "/wanted-system", title: "Wanted level and losing the cops", kind: "activity" },
     { href: "/guides/make-money-fast", title: "Make money fast", line: "Chapters 1 to 3", kind: "money" },

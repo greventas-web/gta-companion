@@ -912,7 +912,7 @@ export const collectibleGuides: CollectibleGuide[] = [
     ],
     related: [
       { href: "/collectibles/magazines-books-comics", label: "Magazines, books and comics" },
-      { href: "/guides/waink-scans", label: "WAiNK scans" },
+      { href: "/guides/100-percent-completion#shipwrecks", label: "WAiNK scans" },
       { href: "/collectibles/card-sets", label: "Card sets" },
       { href: "/guides/100-percent-completion", label: "100% checklist" },
     ],
@@ -973,7 +973,7 @@ export const collectibleGuides: CollectibleGuide[] = [
     ],
     related: [
       { href: "/radio", label: "Radio stations" },
-      { href: "/guides/waink-scans", label: "WAiNK scans" },
+      { href: "/guides/100-percent-completion#shipwrecks", label: "WAiNK scans" },
       { href: "/stores/twa-ponya-tattoo", label: "TWA Ponya Tattoo" },
       { href: "/brands/drip-drops", label: "Drip Drops" },
       { href: "/where-to-find/clubs", label: "Clubs" },
@@ -1086,12 +1086,12 @@ export const collectibleGuides: CollectibleGuide[] = [
       { pin: "confirmed:mount-kalaga-national-park", label: "Mount Kalaga" },
     ],
     related: [
-      { href: "/guides/waink-scans", label: "How to scan" },
+      { href: "/guides/100-percent-completion#shipwrecks", label: "How to scan" },
       { href: "/phone/waink", label: "WAiNK app" },
       { href: "/trophies/you-wainker", label: "You WAiNKer! trophy" },
       { href: "/guides/100-percent-completion", label: "100% checklist" },
-      { href: "/guides/1010-murals", label: "1010 Murals and the 1010 Cheetah" },
-      { href: "/guides/ufo", label: "UFO easter egg" },
+      { href: "/guides/easter-eggs#small", label: "1010 Murals and the 1010 Cheetah" },
+      { href: "/guides/easter-eggs#aliens", label: "UFO easter egg" },
       { href: "/collectibles/magazines-books-comics", label: "Magazines, books and comics" },
     ],
     faqs: [

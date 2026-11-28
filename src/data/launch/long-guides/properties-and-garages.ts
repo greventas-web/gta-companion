@@ -52,6 +52,22 @@ export const propertiesAndGaragesGuide: LongGuide = {
         "One door in the Bayside building shows apt 202 in our footage, while the map says 201. We've gone with the map's 201.",
     },
     {
+      id: "jasons-place",
+      heading: "Jason's place: the chores, Dolores and the stash",
+      paragraphs: [
+        "Before Lucia comes home in Coming Home, there are four repairs to do around Jason's house. The railing is the one people miss: go out the back and down the stairs to the outdoor gym, turn to face the house, and the gap is next to the ladder. Hold Triangle or Y and follow the prompts. The wood for the steps is by the front stairs, the ladder for the leaky roof is by the front door, and the planks for the wall are in the bedroom. Finishing them helps the relationship.",
+        "Dolores, Jason's snake, lives in the terrarium by the kitchen. Feed her once a day for a small Focus boost. For the grocery run, take any three items with pink markers at the marked Key Lento store. Each one is paid for as you take it off the shelf, so skip the register, put the bags in the trunk and carry them inside at home.",
+        "Jason's house burns in the story, but you can go back. His $5,000 Rainy Day Fund and some photos survive in the lockbox under the bedroom floorboards; cash you stashed there yourself in Chapter 1 is gone. In Chapter 2 the police watch the front and the dock, so take a RydeMe to Chuck's Tackle & Shot or The Rusty Anchor, put on a hat, sunglasses and a bandana, sneak through the gardens to the house just north, and swim the canal to the boat ramp. Or wait until the police leave in Chapter 3 and walk in.",
+      ],
+      image: {
+        src: "/images/footage/properties/jasons-place.webp",
+        alt: "Jason walking up to his blue-green stilt house in Key Lento",
+        caption: "Jason's house in Key Lento, before the fire.",
+        width: 1280,
+        height: 720,
+      },
+    },
+    {
       id: "unlock",
       heading: "When you can start buying garages",
       paragraphs: [
@@ -124,6 +140,10 @@ export const propertiesAndGaragesGuide: LongGuide = {
   ],
   faqs: [
     {
+      question: "Can you get Jason's stash back?",
+      answer: "Yes. The $5,000 Rainy Day Fund is in the lockbox under his bedroom floorboards. Sneak past the police in Chapter 2, or walk in once they leave in Chapter 3.",
+    },
+    {
       question: "Can you buy a house in GTA 6?",
       answer: "No. Safehouses come with the story: Jason's house in Key Lento, the Starlet Motel in Port Gellhorn and an apartment in Bayside in Chapter 3.",
     },
@@ -145,15 +165,15 @@ export const propertiesAndGaragesGuide: LongGuide = {
     },
   ],
   related: [
-    { href: "/guides/la-perle-garage", title: "La Perle garage", image: "/images/footage/locations/la-perle.webp", imageAlt: "A street in La Perle", kind: "garage" },
+    { href: "/guides/hidden-cars#la-perle", title: "La Perle garage", image: "/images/footage/locations/la-perle.webp", imageAlt: "A street in La Perle", kind: "garage" },
     { href: "/guides/safe-codes", title: "Safe and garage codes", image: "/images/footage/businesses/janjaks-garage.webp", imageAlt: "JanJak's Garage front office", kind: "money" },
-    { href: "/guides/register-car", title: "Register a car", image: "/images/footage/places/pay-n-spray-key-lento.webp", imageAlt: "Pay 'n' Spray in Key Lento", kind: "vehicle" },
+    { href: "/guides/best-cars-to-steal#keeping", title: "Register a car", image: "/images/footage/places/pay-n-spray-key-lento.webp", imageAlt: "Pay 'n' Spray in Key Lento", kind: "vehicle" },
     { href: "/guides/best-cars-to-steal", title: "Best cars to steal early", image: "/images/footage/vehicles/pegassi-charred-toros.webp", imageAlt: "A Pegassi Charred Toros", kind: "vehicle" },
     { href: "/guides/editions-price-and-pc", title: "Editions and bonus garages", image: "/images/footage/locations/watson-bay.webp", imageAlt: "Watson Bay waterfront", kind: "guide" },
     { href: "/where-to-find/garages", title: "Garages on the map", kind: "garage" },
     { href: "/properties", title: "All properties", kind: "property" },
   ],
-  replaces: ["buy-a-house"],
+  replaces: ["buy-a-house", "fix-railing", "pet-snake", "pick-up-groceries", "jasons-stash"],
   sources: [
     { label: "Our PS5 playthrough: Chapters 1 to 3 safehouses, Daily Driver, the Family Savings goal, the La Perle garage" },
     { label: "Laura's run: the Caledonia Boulevard GTA+ garage" },
@@ -163,5 +183,12 @@ export const propertiesAndGaragesGuide: LongGuide = {
     { label: "TheGameExtras, garage prices and Little Boxes", href: "https://thegameextras.com/guides/how-to-buy-garages-in-gta-6-all-locations-prices-and-the-little-boxes-trophy/" },
     { label: "Beebom, can you buy houses", href: "https://beebom.com/gta-6-can-you-buy-houses/" },
     { label: "GTA Playbook, buying property", href: "https://gtaplaybook.com/gta6/guides/buying-property/" },
+    { label: "Output Lag, fixing the railing at Jason's house", href: "https://outputlag.com/guides/gta-6-jasons-house-repair/" },
+    { label: "The Games Wiki, Leonida Keys safehouse", href: "https://thegameswiki.com/gta6/wiki/leonida-keys-safehouse" },
+    { label: "Tech4Gamers, feeding Dolores", href: "https://gta.tech4gamers.com/gta-6/guides/feed-dolores/" },
+    { label: "PowerPyx, Pick Up Groceries", href: "https://www.powerpyx.com/gta-6-pick-up-groceries-walkthrough/" },
+    { label: "GTA 6 Notebook, Pick Up Groceries", href: "https://gta6notebook.com/walkthrough/pick-up-groceries/" },
+    { label: "VGC, recovering Jason's stash", href: "https://www.videogameschronicle.com/guide/gta-6-recover-jasons-stash-grand-theft-auto/" },
+    { label: "games.gg, Jason's stash in Chapter 2", href: "https://games.gg/grand-theft-auto-vi/guides/how-to-get-jasons-stash-back-grand-theft-auto-6-chapter-2/" },
   ],
 };
