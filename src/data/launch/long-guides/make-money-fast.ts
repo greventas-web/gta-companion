@@ -133,9 +133,6 @@ export const makeMoneyFastGuide: LongGuide = {
     },
   ],
   related: [
-    { href: "/money-methods", title: "All money methods", kind: "money" },
-    { href: "/money-methods/sell-cars-to-moses", title: "Sell cars to Moses", line: "Chapter 2", kind: "money" },
-    { href: "/money-methods/jewelry-store-robberies", title: "Jewelry store robberies", line: "Chapter 3", kind: "money" },
     { href: "/guides/hidden-cars#randy", title: "Randy's wish list", kind: "vehicle" },
     { href: "/where-to-find/fences", title: "Fences: who buys what", kind: "money" },
     { href: "/guides/safe-codes", title: "Safe codes", kind: "money" },

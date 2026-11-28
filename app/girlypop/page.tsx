@@ -38,7 +38,7 @@ export default function GirlypopPage() {
         ]}
       />
       <CardGrid heading="Related">
-        <SimpleCard href="/cheats/screen-filter-cheats" title="Screen filter cheats" />
+        <SimpleCard href="/cheats#world" title="Screen filter cheats" />
         <SimpleCard href="/phone/waink" title="WAiNK" line="Scan vehicles to log them." />
         <SimpleCard href="/vehicles" title="Vehicles" image="/images/official/categories/vehicles.webp" />
         <SimpleCard href="/map" title="Map" image="/images/official/locations/vice-city.webp" />

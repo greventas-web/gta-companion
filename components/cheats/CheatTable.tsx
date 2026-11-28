@@ -30,11 +30,15 @@ export default function CheatTable() {
             const group = groupForCheat(cheat.category);
             const note = cheat.codeNote ?? cheat.unlockNote;
             return (
-              <tr key={cheat.name} className="border-t border-white/10 align-top">
+              <tr key={cheat.name} id={cheatSlug(cheat.name)} className="scroll-mt-24 border-t border-white/10 align-top">
                 <th scope="row" className="px-4 py-3 font-bold text-white">
-                  <Link href={`/cheats/${group.slug}/${cheatSlug(cheat.name)}`} className="hover:text-pink-300">
-                    {cheat.name}
-                  </Link>
+                  {cheat.link ? (
+                    <Link href={cheat.link} className="hover:text-pink-300">
+                      {cheat.name}
+                    </Link>
+                  ) : (
+                    cheat.name
+                  )}
                   <span className="mt-1 block text-xs font-semibold uppercase tracking-[0.12em] text-zinc-500">{group.label}</span>
                 </th>
                 <td className="px-4 py-3 text-zinc-300">{cheat.effect}</td>

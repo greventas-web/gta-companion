@@ -2,9 +2,9 @@ import { MapPin, Sparkles } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
-const HERO_IMAGE = "/images/official/media/artwork-jason-and-lucia-beach-jason-and-lucia-beach-landscape.webp";
+const HERO_IMAGE = "/images/footage/locations/southside-vice-city.webp";
 
-/** Homepage hero: Jason and Lucia sunset key art, big glowing title, map and updates buttons. */
+/** Homepage hero: our own Vice City footage still, big glowing title, map and updates buttons. */
 export default function HomeHero() {
   return (
     <section className="mx-auto max-w-[1600px] px-6 pt-24 sm:px-10 sm:pt-28 lg:px-14">
@@ -13,7 +13,7 @@ export default function HomeHero() {
           <div className="hero-kenburns absolute inset-0">
             <Image
               src={HERO_IMAGE}
-              alt="Jason and Lucia on a Vice City beach at sunset"
+              alt="Driving into Vice City past the Southside and Peacock Bay sign, from our own GTA 6 footage"
               fill
               priority
               sizes="(max-width: 1600px) 100vw, 1600px"

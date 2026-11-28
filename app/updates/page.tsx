@@ -31,8 +31,8 @@ export default function UpdatesPage() {
       <header className="relative overflow-hidden rounded-[28px] border border-white/10 bg-black sm:rounded-[36px]">
         <div className="relative min-h-[440px] sm:min-h-[520px]">
           <Image
-            src="/images/official/locations/vice-city.webp"
-            alt="Vice City, official Rockstar still"
+            src="/images/footage/locations/southside-vice-city.webp"
+            alt="Driving into Vice City past the Southside and Peacock Bay sign, from our own GTA 6 footage"
             fill
             priority
             sizes="(min-width: 1280px) 1400px, 100vw"

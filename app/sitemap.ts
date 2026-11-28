@@ -15,21 +15,17 @@ import { phoneItems } from "@/data/phone";
 import { properties } from "@/data/properties";
 import { weapons } from "@/data/weapons";
 import { SITE } from "@/lib/site";
-import { cheatPages, cheats } from "@/src/data/launch/cheats";
 import { missions } from "@/src/data/missions";
 import { trophies } from "@/src/data/trophies";
 import { fastestCars } from "@/src/data/launch/fastest-cars";
 import { mapLocations } from "@/src/data/launch/map-locations";
 import { extraPages, type ExtraCategory } from "@/src/data/launch/expansion";
-import { moneyMethods } from "@/src/data/launch/money-methods";
-import { collectibleGuides, collectibleItemPages } from "@/src/data/launch/collectible-guides";
+import { collectibleGuides } from "@/src/data/launch/collectible-guides";
 import { whereToFindTopics, wherePlaces } from "@/src/data/launch/where-to-find";
-import { shootingRanges } from "@/src/data/launch/shooting-ranges";
 import { challenges } from "@/src/data/launch/challenges";
 import { ammuStores } from "@/lib/simple/ammu";
 import { quickGuides } from "@/src/data/launch/quick-guides";
 import { longGuidesUnderGuides } from "@/src/data/launch/long-guides";
-import { stationPages } from "@/lib/simple/radio";
 import { lastModifiedFor } from "@/lib/sitemap-lastmod";
 import { isThinPath } from "@/lib/thin-content";
 
@@ -41,21 +37,15 @@ const longGuidePaths = longGuidesUnderGuides.map((guide) => guide.path);
 const launchPaths = [
   ...longGuidePaths,
   ...quickGuidePaths,
-  ...moneyMethods.map((entry) => `/money-methods/${entry.slug}`),
   ...fastestCars.map((entry) => `/fastest-cars/${entry.slug}`),
   ...mapLocations.map((entry) => `/map-locations/${entry.slug}`),
-  ...cheats.map((entry) => `/cheats/${entry.slug}`),
   ...missions.map((entry) => `/missions/${entry.slug}`),
   ...trophies.map((entry) => `/trophies/${entry.slug}`),
   ...whereToFindTopics.map((entry) => `/where-to-find/${entry.slug}`),
   ...collectibleGuides.map((entry) => `/collectibles/${entry.slug}`),
-  ...shootingRanges.map((entry) => `/shooting-ranges/${entry.slug}`),
   ...challenges.map((entry) => `/challenges/${entry.slug}`),
   ...ammuStores.map((store) => `/ammu-nation-locations/${store.slug}`),
-  ...stationPages.map((station) => `/radio/${station.slug}`),
   ...whereToFindTopics.flatMap((topic) => wherePlaces(topic).map((place) => `/where-to-find/${topic.slug}/${place.slug}`)),
-  ...cheatPages().map((entry) => `/cheats/${entry.group.slug}/${entry.slug}`),
-  ...collectibleItemPages().map(({ guide, item }) => `/collectibles/${guide.slug}/${item.slug}`),
 ];
 
 const detailPaths = [
@@ -86,15 +76,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/updates",
     "/about",
     "/news",
-    "/community",
     "/vehicles",
     "/characters",
     "/locations",
     "/map",
     "/timeline",
-    "/media",
     "/guides",
-    "/money-methods",
     "/fastest-cars",
     "/map-locations",
     "/ammu-nation-locations",

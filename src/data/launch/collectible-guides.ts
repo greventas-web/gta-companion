@@ -253,6 +253,12 @@ export const collectibleGuides: CollectibleGuide[] = [
       { label: "Track them", value: "Progress > Activities > Stunts" },
       { label: "On the map", value: "Exploration > Stunt Spots" },
     ],
+    // Batch 5: from the planes guide and the 100% guide (both fact-checked).
+    tips: [
+      { label: "Counts once", value: "Each stunt counts once, in any mix of the four types" },
+      { label: "Biggest group", value: "Under-the-bridge flights, 202 of the 397" },
+      { label: "Worth knowing", value: "The Mile Zero Air Station Southeast jump on Goose Key clears the fence into the base" },
+    ],
     groups: [
       {
         heading: "Stunt types",
@@ -616,6 +622,14 @@ export const collectibleGuides: CollectibleGuide[] = [
       { label: "Mini golf", value: "3" },
       { label: "Golf", value: "2" },
       { label: "For 100%", value: "2 mini golf courses" },
+    ],
+    // Batch 5: from the side-activities guide and the challenge list (both fact-checked).
+    tips: [
+      { label: "How to putt", value: "Hold the left trigger to grip the putter, aim with the right stick, then pull the left stick back and flick it forward" },
+      { label: "Why bother", value: "Mini golf builds Focus for good, and playing it as a couple helps the relationship" },
+      { label: "Golf Rookie", value: "18 holes at King Gator or Frontier Adventure Golf in under 30 minutes, 3 under par or better" },
+      { label: "Golf Pro", value: "18 holes at both King Gator and Frontier Adventure Golf in one day, at par or better" },
+      { label: "Double Hole In One", value: "Two holes in one in a row in one game at King Gator or Frontier" },
     ],
     groups: [
       {

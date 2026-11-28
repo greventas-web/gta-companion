@@ -278,6 +278,14 @@ const nextConfig: NextConfig = {
         destination: `${SITE.url}/:path*`,
         permanent: true,
       },
+      // Thin pages folded into hub and guide pages (batch 5, Nov 28 2026).
+      { source: "/collectibles/:guide(card-sets|meditation-spots|top-fun-drone-races|golf-courses|pool-opponents|video-games|book-swaps|unique-playlists|waink-locations|magazines-books-comics|unique-races)/:item", destination: "/collectibles/:guide", permanent: true },
+      { source: "/radio/:station", destination: "/radio", permanent: true },
+      { source: "/cheats/:group(player-cheats|combat-cheats|vehicle-cheats|environment-cheats|screen-filter-cheats)/:cheat", destination: "/cheats", permanent: true },
+      { source: "/cheats/:group(player-cheats|combat-cheats|vehicle-cheats|environment-cheats|screen-filter-cheats)", destination: "/cheats", permanent: true },
+      { source: "/shooting-ranges/:range(griffin-shooting-range|rodgers-ranch)", destination: "/shooting-ranges", permanent: true },
+      { source: "/money-methods", destination: "/guides/make-money-fast", permanent: true },
+      { source: "/money-methods/:method(gang-operations|jewelry-store-robberies|kenton-treasure-diving|randy-wish-list|sell-cars-at-pay-n-spray|sell-cars-to-moses|store-robberies|street-races)", destination: "/guides/make-money-fast", permanent: true },
     ];
   },
 

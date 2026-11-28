@@ -1,4 +1,7 @@
+import FaqSection, { faqPageJsonLd, type FaqItem } from "@/components/intent/FaqSection";
 import JsonLd from "@/components/JsonLd";
+import { UpdatedLine } from "@/components/simple/AnchorList";
+import Link from "next/link";
 import PageShell from "@/components/PageShell";
 import SimpleCard, { CardGrid, SimpleHero } from "@/components/simple/SimpleCard";
 import { properties } from "@/data/properties";
@@ -12,6 +15,14 @@ export const metadata = pageMetadata(
   "GTA 6 properties – garages, prices and hideouts",
   "Unofficial GTA 6 properties: all 8 garages for sale with prices, story and edition garages, and the hideouts, with map links."
 );
+
+/** Same answers as the properties and garages guide (batch 2 fact check). */
+const faqs: FaqItem[] = [
+  { question: "Can you buy a house in GTA 6?", answer: "No. Safehouses come with the story: Jason's house in Key Lento, the Starlet Motel in Port Gellhorn and an apartment in Bayside in Chapter 3." },
+  { question: "How do you buy a garage in GTA 6?", answer: "Finish Daily Driver in Chapter 2. It adds the Vice City Real Estate app to your phone, where all eight garages are listed." },
+  { question: "What is the cheapest garage in GTA 6?", answer: "Mitchell Auto Center in Kelly County: $5,000, or $4,000 with BuckMe Gold." },
+  { question: "Can you buy businesses in GTA 6?", answer: "No. There are no businesses or properties that earn money. The only thing you can buy is garages." },
+];
 
 const items = properties;
 const groupDefs: { name: string; match: (type: string) => boolean }[] = [
@@ -33,7 +44,21 @@ export default function PropertiesPage() {
           items.map((item) => ({ name: item.name, url: `/properties/${item.slug}` }))
         )}
       />
+      <JsonLd data={faqPageJsonLd(faqs)} />
       <SimpleHero title='Properties' />
+      <UpdatedLine />
+      <section className="mt-6 max-w-3xl space-y-4">
+        <p className="text-lg font-semibold leading-8 text-zinc-100">
+          You can&apos;t buy a house in GTA 6. Your safehouses come with the story: Jason&apos;s house in Key Lento, the Starlet Motel in Port
+          Gellhorn and an apartment in Bayside in Chapter 3. What you can buy is garages, and there are eight of them.
+        </p>
+        <p className="text-base leading-8 text-zinc-200">
+          Garages open up after Daily Driver in Chapter 2, which adds the Vice City Real Estate app to your phone. The cheapest is Mitchell Auto
+          Center in Kelly County at $5,000, or $4,000 with BuckMe Gold. Buying all eight is what the Little Boxes trophy asks for. There are no
+          businesses that earn money. The full breakdown, with prices and what each garage holds, is in our{" "}
+          <Link href="/guides/properties-and-garages" className="text-violet-200 underline underline-offset-4">properties and garages guide</Link>.
+        </p>
+      </section>
       {groups.map((group) => (
         <CardGrid key={group.name} heading={groups.length > 1 ? group.name : undefined} count={group.list.length} dense>
           {group.list.map((item) => (
@@ -51,6 +76,7 @@ export default function PropertiesPage() {
           ))}
         </CardGrid>
       ))}
+      <FaqSection faqs={faqs} />
       <QuickGuideGrid guides={quickGuideCards(["buy-a-house", "fix-railing", "register-car", "garage-codes", "la-perle-garage", "feng-shui", "pet-snake", "jasons-stash", "skip-time", "just-a-scratch"])} />
     </PageShell>
   );

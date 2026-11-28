@@ -31,7 +31,6 @@ const groups = [
       { title: "GTA 6 Editions", href: "/launch" },
       { title: "Radio", href: "/radio" },
       { title: "News", href: "/news" },
-      { title: "Media", href: "/media" },
       { title: "Timeline", href: "/timeline" },
       { title: "About", href: "/about" },
       { title: "Partners", href: "/partners" },
@@ -42,7 +41,7 @@ const groups = [
     links: [
       { title: "Unlock times", href: "/gta-6-launch" },
       { title: "Guides", href: "/guides" },
-      { title: "Money", href: "/money-methods" },
+      { title: "Money", href: "/guides/make-money-fast" },
       { title: "Fastest Cars", href: "/fastest-cars" },
       { title: "Map Locations", href: "/map-locations" },
       { title: "Missions", href: "/missions" },

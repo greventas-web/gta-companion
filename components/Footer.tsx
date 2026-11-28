@@ -53,10 +53,6 @@ export default function Footer() {
                 Community
               </Link>
 
-              <Link href="/media" className="block text-zinc-400 transition hover:text-pink-400">
-                Media
-              </Link>
-
               <Link href="/timeline" className="block text-zinc-400 transition hover:text-pink-400">
                 Timeline
               </Link>
@@ -109,7 +105,7 @@ export default function Footer() {
                 Guides
               </Link>
 
-              <Link href="/money-methods" className="block text-zinc-400 transition hover:text-pink-400">
+              <Link href="/guides/make-money-fast" className="block text-zinc-400 transition hover:text-pink-400">
                 Money
               </Link>
 

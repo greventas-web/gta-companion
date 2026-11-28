@@ -140,7 +140,6 @@ export default function Navbar() {
 
             <div className="hidden min-[1920px]:contents">
               <NavLink href="/news">News</NavLink>
-              <NavLink href="/media">Media</NavLink>
               <NavLink href="/timeline">Timeline</NavLink>
             </div>
 

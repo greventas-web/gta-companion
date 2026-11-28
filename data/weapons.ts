@@ -74,7 +74,7 @@ const EXPANDED_PIN = {
   href: `/map?pin=${encodeURIComponent("confirmed:phils-ammu-nation")}`,
   label: "Phil's Ammu-Nation (Expanded) on the map",
 };
-const CHEATS = { href: "/cheats/combat-cheats", label: "GTA 6 combat cheats" };
+const CHEATS = { href: "/cheats#weapons", label: "GTA 6 combat cheats" };
 const IRON_AND_OAK = { href: "/ammu-nation-locations/iron-and-oak", label: "Iron & Oak (Expanded) in Stockyard" };
 const MELEE_GUIDE = { href: "/guides/combat-and-weapons#melee", label: "GTA 6 melee weapons" };
 /** Our own Iron & Oak shop footage (see LaunchWeapon.footage). */
