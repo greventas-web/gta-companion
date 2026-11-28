@@ -138,7 +138,7 @@ export const heistsAndRobberiesGuide: LongGuide = {
     { href: "/guides/100-percent-completion#ranges", title: "Gang hideouts", kind: "money" },
     { href: "/guides/clothing-hair-tattoos#mask", title: "Get a mask", kind: "clothing" },
     { href: "/guides/best-early-guns", title: "Best early guns", image: "/images/footage/brands/ammu-nation.webp", imageAlt: "Chuck's Tackle & Shot with its Ammu-Nation counter", kind: "weapon" },
-    { href: "/money-methods/store-robberies", title: "Store robberies", kind: "money" },
+    { href: "/guides/make-money-fast#chapter-1", title: "Store robberies", kind: "money" },
   ],
   replaces: ["rob-store", "jewelry-robbery", "bank-jobs", "armored-truck", "rob-atm"],
   sources: [

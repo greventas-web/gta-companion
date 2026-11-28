@@ -37,10 +37,10 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/logo/og-night.jpg",
+        url: "/logo/og-home.jpg",
         width: 1200,
         height: 630,
-        alt: "GTA Companion — unofficial GTA 6 map, missions, trophies, and vehicles",
+        alt: "GTA Companion, an unofficial GTA 6 fan guide, over our own still of a Vice City street",
       },
     ],
   },
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title,
     description,
-    images: ["/logo/og-night.jpg"],
+    images: ["/logo/og-home.jpg"],
   },
 };
 

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
-import { faqPageJsonLd } from "@/components/intent/FaqSection";
+import FaqSection, { faqPageJsonLd } from "@/components/intent/FaqSection";
+import { UpdatedLine } from "@/components/simple/AnchorList";
 import JsonLd from "@/components/JsonLd";
 import PageShell from "@/components/PageShell";
 import SimpleCard, { CardGrid, QuickFacts, SimpleHero, TrackProgress } from "@/components/simple/SimpleCard";
@@ -40,6 +41,13 @@ export default function ChallengesPage() {
         <TrackProgress ids={allIds} />
       </SimpleHero>
 
+      <UpdatedLine />
+      <p className="mt-6 max-w-3xl text-lg font-semibold leading-8 text-zinc-100">
+        GTA 6 has 80 challenges in 8 groups of 10, all open from the start. Any 50 unlock the One Last Thing trophy and any 70 count for 100%,
+        so you can skip the ten you like least. Each card below says what the challenge asks. Tick them off here as you go; your ticks stay in
+        this browser.
+      </p>
+
       <QuickFacts facts={challengeQuick} />
 
       {challengeCategories.map((category) => {
@@ -57,6 +65,7 @@ export default function ChallengesPage() {
                 key={challenge.slug}
                 href={`/challenges/${challenge.slug}`}
                 title={challenge.name}
+                line={challenge.goal}
                 small
                 trackId={challengeTrackId(challenge.slug)}
               />
@@ -64,6 +73,7 @@ export default function ChallengesPage() {
           </CardGrid>
         );
       })}
+      <FaqSection faqs={challengeFaqs} />
     </PageShell>
   );
 }

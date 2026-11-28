@@ -13,6 +13,7 @@ import { storeBySlug } from "@/data/stores";
 import { staticMapHref } from "@/lib/map/catalog";
 import { detailMetadata } from "@/lib/pages";
 import { IMAGE_CREDIT } from "@/lib/site";
+import { isOfficialImage } from "@/lib/simple/cardImage";
 import { shortText } from "@/lib/simple/text";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -48,6 +49,7 @@ export default async function ClothingDetailPage({ params }: Props) {
     );
   }
   const store = item.storeSlug ? storeBySlug(item.storeSlug) : undefined;
+  const gallery = (item.gallery ?? []).filter((shot) => !isOfficialImage(shot.src));
   const map = store ? (store.mapLink?.href ?? staticMapHref("store", store.slug)) : null;
   const related = items.filter((entry) => entry.slug !== item.slug && entry.group === item.group).slice(0, 4);
 
@@ -71,11 +73,12 @@ export default async function ClothingDetailPage({ params }: Props) {
         }))}
       >
         {map ? null : (store ? <ViewOnMap entityType="store" entitySlug={store.slug} /> : null)}
-        {item.gallery && item.gallery.length > 0 ? (
+        {/* Official Rockstar stills are no longer shown (batch 5); only our own shots would render here. */}
+        {gallery.length > 0 ? (
           <section className="mt-10">
-            <h2 className="text-xl font-black tracking-[-0.02em] text-white">Official stills</h2>
+            <h2 className="text-xl font-black tracking-[-0.02em] text-white">Stills</h2>
             <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-              {item.gallery.map((shot) => (
+              {gallery.map((shot) => (
                 <figure key={shot.src} className="overflow-hidden rounded-2xl border border-white/10 bg-black">
                   <div className="relative aspect-[16/10]">
                     <Image

@@ -34,7 +34,7 @@ export const fenceSections: FenceSection[] = [
     links: [
       { href: "/characters/brian-heder", label: "Brian Heder" },
       { href: "/missions/lab-fees", label: "Lab Fees" },
-      { href: "/money-methods", label: "Money methods" },
+      { href: "/guides/make-money-fast", label: "Money methods" },
     ],
   },
   {
@@ -50,7 +50,7 @@ export const fenceSections: FenceSection[] = [
     links: [
       { href: "/missions/clean-up-after-donnie", label: "Clean Up After Donnie" },
       { href: "/guides/heists-and-robberies#banks", label: "Marked bills and the Dye Pack Jammer" },
-      { href: "/money-methods", label: "Money methods" },
+      { href: "/guides/make-money-fast", label: "Money methods" },
     ],
   },
   {
@@ -66,7 +66,7 @@ export const fenceSections: FenceSection[] = [
     links: [
       { href: "/characters/dunk-porter", label: "Dunk Porter" },
       { href: "/missions/slam-dunk", label: "Slam Dunk" },
-      { href: "/money-methods/sell-cars-to-moses", label: "Sell cars to Moses" },
+      { href: "/guides/make-money-fast#chapter-2", label: "Sell cars to Moses" },
       { href: "/where-to-find/fences/moses", label: "Moses" },
     ],
   },
@@ -83,7 +83,7 @@ export const fenceSections: FenceSection[] = [
     links: [
       { href: "/missions/tyrone", label: "Tyrone" },
       { href: "/missions/strangers-tyrone", label: "Tyrone's side missions" },
-      { href: "/money-methods/gang-operations", label: "Gang operations" },
+      { href: "/guides/make-money-fast#chapter-1", label: "Gang operations" },
       { href: "/where-to-find/fences/yasmani", label: "Yasmani" },
     ],
   },
@@ -100,7 +100,7 @@ export const fenceSections: FenceSection[] = [
     ],
     links: [
       { href: "/characters/yasmani-cabrera", label: "Yasmani Cabrera" },
-      { href: "/money-methods/jewelry-store-robberies", label: "Jewelry store robberies" },
+      { href: "/guides/make-money-fast#chapter-3-jewelry", label: "Jewelry store robberies" },
       { href: "/where-to-find/jewelry-stores-and-pawn-shops", label: "Jewelry stores and pawn shops" },
       { href: "/where-to-find/payday-loans", label: "Payday Loans" },
       { href: "/guides/heists-and-robberies#banks", label: "Bank jobs" },
@@ -120,11 +120,11 @@ export const fenceSections: FenceSection[] = [
     ],
     links: [
       { href: "/characters/moses-watkins", label: "Moses Watkins" },
-      { href: "/money-methods/sell-cars-to-moses", label: "Sell cars to Moses" },
+      { href: "/guides/make-money-fast#chapter-2", label: "Sell cars to Moses" },
       { href: "/missions/moses", label: "Mission: Moses" },
       { href: "/guides/hidden-cars#clues", label: "Declasse Vamos" },
       { href: "/gta-6-apps", label: "WAiNK" },
-      { href: "/money-methods/sell-cars-at-pay-n-spray", label: "Sell cars at Pay 'n' Spray" },
+      { href: "/guides/make-money-fast#chapter-3-cars-banks", label: "Sell cars at Pay 'n' Spray" },
     ],
   },
   {
@@ -139,7 +139,7 @@ export const fenceSections: FenceSection[] = [
     ],
     links: [
       { href: "/characters/randy-kozlov", label: "Randy Kozlov" },
-      { href: "/money-methods/randy-wish-list", label: "Randy's wish list payout" },
+      { href: "/guides/make-money-fast#chapter-3-cars-banks", label: "Randy's wish list payout" },
       { href: "/guides/hidden-cars#randy", label: "All 20 cars" },
       { href: "/guides/hidden-cars#no-code", label: "Red Queen Dubsta" },
       { href: "/guides/best-cars-to-steal#break-in", label: "Key cloner" },

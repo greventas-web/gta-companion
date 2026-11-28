@@ -12,7 +12,7 @@ import { vehicleCatalog } from "@/lib/simple/vehicleCopy";
 import { detailMetadata } from "@/lib/pages";
 import { THIN_ROBOTS } from "@/lib/thin-content";
 import { cheatList } from "@/src/data/launch/cheat-list";
-import { cheatSlug, groupForCheat } from "@/src/data/launch/cheats";
+import { cheatSlug } from "@/src/data/launch/cheats";
 
 function statBars(stats: NonNullable<(typeof vehicles)[number]["stats"]>) {
   const bars: { label: string; value: number }[] = [];
@@ -80,7 +80,7 @@ export default async function VehicleDetailsPage({ params }: Props) {
         bars={confirmed && vehicle.stats ? statBars(vehicle.stats) : undefined}
         links={[
           ...(maker ? [{ href: `/manufacturers/${maker.slug}`, label: maker.name }] : []),
-          ...(cheat ? [{ href: `/cheats/${groupForCheat(cheat.category).slug}/${cheatSlug(cheat.name)}`, label: "Cheat" }] : []),
+          ...(cheat ? [{ href: `/cheats#${cheatSlug(cheat.name)}`, label: "Cheat" }] : []),
           ...related.map((item) => ({ href: `/vehicles/${item.slug}`, label: item.name })),
         ]}
       >

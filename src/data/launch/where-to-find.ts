@@ -655,7 +655,7 @@ export const whereToFindTopics: WhereTopic[] = [
     ],
     sources: [src.pcgamerFences, src.powerpyxFences],
     related: [
-      { href: "/money-methods", label: "Make money" },
+      { href: "/guides/make-money-fast", label: "Make money" },
       { href: "/where-to-find/garages", label: "Garages" },
       { href: "/where-to-find/pay-n-spray", label: "Pay 'n' Spray" },
       { href: "/characters/yasmani-cabrera", label: "Yasmani" },
@@ -822,7 +822,7 @@ export const whereToFindTopics: WhereTopic[] = [
       { href: "/weapons/grenade", label: "Frag Grenade" },
       { href: "/where-to-find/gun-stores", label: "Gun stores" },
       { href: "/ammu-nation-locations", label: "All 24 Ammu-Nation locations" },
-      { href: "/cheats/combat-cheats", label: "Combat cheats" },
+      { href: "/cheats#weapons", label: "Combat cheats" },
     ],
   },
   {
@@ -938,7 +938,7 @@ export const whereToFindTopics: WhereTopic[] = [
       { href: "/guides/heists-and-robberies#jewelry", label: "Rob a jewelry store" },
       { href: "/where-to-find/fences", label: "Fences" },
       { href: "/where-to-find/payday-loans", label: "Payday Loans" },
-      { href: "/money-methods/jewelry-store-robberies", label: "Jewelry robberies for money" },
+      { href: "/guides/make-money-fast#chapter-3-jewelry", label: "Jewelry robberies for money" },
       { href: "/guides/100-percent-completion", label: "100% checklist" },
       { href: "/characters/yasmani-cabrera", label: "Yasmani" },
     ],
@@ -1946,7 +1946,7 @@ export const whereToFindTopics: WhereTopic[] = [
     sources: liquorSources,
     related: [
       { href: "/guides/heists-and-robberies#stores", label: "Rob a store" },
-      { href: "/money-methods/store-robberies", label: "Store robberies" },
+      { href: "/guides/make-money-fast#chapter-1", label: "Store robberies" },
       { href: "/where-to-find/bars", label: "Bars" },
       { href: "/where-to-find/convenience-stores", label: "Convenience stores" },
     ],

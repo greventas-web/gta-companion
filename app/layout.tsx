@@ -129,10 +129,10 @@ export const metadata: Metadata = {
 
     images: [
       {
-        url: "/logo/og-night.jpg",
+        url: "/logo/og-home.jpg",
         width: 1200,
         height: 630,
-        alt: "GTA Companion — Everything you need for GTA 6",
+        alt: "GTA Companion, an unofficial GTA 6 fan guide",
       },
     ],
   },
@@ -144,7 +144,7 @@ export const metadata: Metadata = {
 
     description: SITE.description,
 
-    images: ["/logo/og-night.jpg"],
+    images: ["/logo/og-home.jpg"],
   },
 };
 

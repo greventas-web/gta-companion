@@ -4,13 +4,13 @@ import { fenceIntro, fenceSections } from "@/src/data/launch/fence-guide";
 import { findWhereTopic, wherePlaces } from "@/src/data/launch/where-to-find";
 
 const moneyLinks = [
-  { href: "/money-methods", label: "All money methods" },
-  { href: "/money-methods/jewelry-store-robberies", label: "Jewelry robberies" },
-  { href: "/money-methods/gang-operations", label: "Gang operations" },
-  { href: "/money-methods/store-robberies", label: "Store robberies" },
-  { href: "/money-methods/sell-cars-to-moses", label: "Sell cars to Moses" },
-  { href: "/money-methods/randy-wish-list", label: "Randy's wish list" },
-  { href: "/money-methods/sell-cars-at-pay-n-spray", label: "Pay 'n' Spray car sales" },
+  { href: "/guides/make-money-fast", label: "All money methods" },
+  { href: "/guides/make-money-fast#chapter-3-jewelry", label: "Jewelry robberies" },
+  { href: "/guides/make-money-fast#chapter-1", label: "Gang operations" },
+  { href: "/guides/make-money-fast#chapter-1", label: "Store robberies" },
+  { href: "/guides/make-money-fast#chapter-2", label: "Sell cars to Moses" },
+  { href: "/guides/make-money-fast#chapter-3-cars-banks", label: "Randy's wish list" },
+  { href: "/guides/make-money-fast#chapter-3-cars-banks", label: "Pay 'n' Spray car sales" },
   { href: "/where-to-find/jewelry-stores-and-pawn-shops", label: "Jewelry stores and pawn shops" },
   { href: "/where-to-find/payday-loans", label: "Payday Loans" },
   { href: "/guides/heists-and-robberies#banks", label: "Bank jobs and marked bills" },

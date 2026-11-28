@@ -4,7 +4,7 @@ const popular = [
   { href: "/map", label: "Interactive map", line: "Pins for shops, safes, collectibles and more." },
   { href: "/guides", label: "Guides", line: "Short how-tos for common questions." },
   { href: "/missions", label: "Missions", line: "Story missions in order, with a done tracker." },
-  { href: "/money-methods", label: "Make money", line: "Ways to earn cash, by chapter." },
+  { href: "/guides/make-money-fast", label: "Make money", line: "Ways to earn cash, by chapter." },
   { href: "/cheats", label: "Cheats and codes", line: "Phone codes and what they do." },
   { href: "/vehicles", label: "Vehicles", line: "Cars, bikes, boats and aircraft." },
   { href: "/weapons", label: "Weapons", line: "Stats, prices and where to buy." },

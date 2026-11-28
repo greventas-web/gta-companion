@@ -1,13 +1,23 @@
 import type { Metadata } from "next";
 
 import { QuickGuideGrid } from "@/components/guides/QuickGuidePage";
+import FaqSection, { faqPageJsonLd } from "@/components/intent/FaqSection";
 import JsonLd from "@/components/JsonLd";
+import { UpdatedLine } from "@/components/simple/AnchorList";
+import { hubArticleJsonLd, hubBreadcrumbJsonLd } from "@/lib/article-jsonld";
 import PageShell from "@/components/PageShell";
 import SimpleCard, { CardGrid, QuickFacts, SimpleHero } from "@/components/simple/SimpleCard";
 import { pageMetadata } from "@/lib/launch";
 import { getStaticPins } from "@/lib/map/catalog";
 import { itemListJsonLd } from "@/lib/seo";
-import { courseTrackId, rangePrices, shootingRanges } from "@/src/data/launch/shooting-ranges";
+import {
+  courseTrackId,
+  rangePrices,
+  shootingRangeCheats,
+  shootingRangeFaqs,
+  shootingRangeQuickFacts,
+  shootingRanges,
+} from "@/src/data/launch/shooting-ranges";
 import { quickGuideCards } from "@/src/data/launch/quick-guides";
 
 const title = "GTA 6 Shooting Ranges – Griffin and Rodgers Ranch";
@@ -42,20 +52,31 @@ export default function ShootingRangesPage() {
         data={itemListJsonLd(
           "GTA 6 shooting ranges",
           "/shooting-ranges",
-          shootingRanges.map((range) => ({ name: range.name, url: `/shooting-ranges/${range.slug}` }))
+          shootingRanges.map((range) => ({ name: range.name, url: `/shooting-ranges#${range.slug}` }))
         )}
       />
-      <SimpleHero
-        title="Shooting ranges"
-        image="/images/official/frames/shooting-range.webp"
-        imageAlt="Lucia at an outdoor shooting range in the Extended Look"
-      />
+      <JsonLd data={hubArticleJsonLd({ title, description, path: "/shooting-ranges" })} />
+      <JsonLd data={faqPageJsonLd(shootingRangeFaqs)} />
+      <JsonLd data={hubBreadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Shooting ranges", path: "/shooting-ranges" }])} />
+      <SimpleHero title="Shooting ranges" />
+      <UpdatedLine />
+      <section className="mt-6 max-w-3xl space-y-4">
+        <p className="text-lg font-semibold leading-8 text-zinc-100">
+          GTA 6 has two shooting ranges with six courses each. Griffin Shooting Range in north-west Vice City runs timed courses that you move
+          through, while Rodgers Ranch &amp; Shooting Range in north-east Port Gellhorn is about standing still and scoring points.
+        </p>
+        <p className="text-base leading-8 text-zinc-200">
+          Both work the same way to start. Talk to the clerk, buy the $5 waiver pass and the courses show up on your map. If you don&apos;t have the
+          right gun for a course you can rent one for $10. Every run also raises your Focus stat, so the ranges are worth a visit even if you
+          don&apos;t care about medals.
+        </p>
+      </section>
+      <QuickFacts facts={shootingRangeQuickFacts} />
 
       <CardGrid heading="The ranges">
         {shootingRanges.map((range) => (
           <SimpleCard
             key={range.slug}
-            href={`/shooting-ranges/${range.slug}`}
             title={range.name}
             image={range.image}
             eyebrow={range.area}
@@ -73,6 +94,18 @@ export default function ShootingRangesPage() {
       <QuickFacts heading="Prices" facts={rangePrices} />
 
       {shootingRanges.map((range) => (
+        <section key={range.slug} id={range.slug} className="mt-12 max-w-3xl scroll-mt-24">
+          <h2 className="text-2xl font-black tracking-[-0.02em] sm:text-3xl">{range.name}</h2>
+          <p className="mt-1 text-sm font-bold text-violet-200">
+            {range.area} · {range.style} · {range.goldMedals} gold medals
+          </p>
+          <p className="mt-3 text-base leading-8 text-zinc-200">{range.summary}</p>
+        </section>
+      ))}
+
+      <QuickFacts heading="Cheats from range medals (after the story)" wide facts={shootingRangeCheats} />
+
+      {shootingRanges.map((range) => (
         <CardGrid
           key={range.slug}
           heading={range.name}
@@ -82,7 +115,6 @@ export default function ShootingRangesPage() {
           {range.courses.map((course) => (
             <SimpleCard
               key={course.name}
-              href={`/shooting-ranges/${range.slug}`}
               title={course.name}
               eyebrow={range.name}
               chips={[{ value: `${course.goldMedals} golds` }]}
@@ -92,6 +124,8 @@ export default function ShootingRangesPage() {
           ))}
         </CardGrid>
       ))}
+      <FaqSection faqs={shootingRangeFaqs} />
+
       <QuickGuideGrid guides={quickGuideCards(["shooting-ranges", "aim-assist", "focus", "trophies"])} />
     </PageShell>
   );

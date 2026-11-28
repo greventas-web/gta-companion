@@ -13,7 +13,6 @@
  */
 import type { Metadata } from "next";
 
-import { cheatPages } from "@/src/data/launch/cheats";
 import { fenceGuidePaths } from "@/src/data/launch/fence-guide";
 
 import { THIN_PATH_LIST } from "./thin-paths";
@@ -43,22 +42,12 @@ export const THIN_SECTIONS: ReadonlySet<string> = new Set([
   "properties",
 ]);
 
-/**
- * Single cheat pages with no confirmed button code. They only repeat the
- * effect and unlock line from the /cheats table, so the table is the page
- * that gets indexed.
- */
-const UNCODED_CHEAT_PATHS: readonly string[] = cheatPages()
-  .filter((entry) => !entry.cheat.code)
-  .map((entry) => `/cheats/${entry.group.slug}/${entry.slug}`);
-
 /** Single pages kept out of the sitemap: status pages, the Pro waitlist, and pages under 100 words. */
 export const THIN_PAGES: ReadonlySet<string> = new Set([
   "/roadmap",
   "/changelog",
   "/pro",
   ...THIN_PATH_LIST,
-  ...UNCODED_CHEAT_PATHS,
 ]);
 
 /** Robots value for a thin page: not indexed, but links are still followed. */

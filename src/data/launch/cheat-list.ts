@@ -25,7 +25,7 @@ export const cheatList: Cheat[] = [
   { name: "Raise Heat Level", category: "player", effect: "Raises your level of heat across the map.", unlock: "Lose a 3-star wanted level 25 times.", code: ["Left", "Down", "Right", "Down", "Up", "Down", "Up"] },
   { name: "Raise Wanted Level", category: "player", effect: "Raises your wanted level across the map.", unlock: "Lose a 3-star wanted level 50 times.", code: ["Left", "Down", "Right", "Down", "Up", "Right", "Up"], codeNote: "Code not fully confirmed yet." },
   { name: "Unlimited Focus", category: "player", effect: "Focus never runs out.", unlock: "Finish the story.", code: ["Down", "Up", "Up", "Down", "Up", "Down", "Up", "Down", "Up", "Right"] },
-  { name: "No Fall Damage", category: "player", effect: "You are immune to fall damage.", unlock: "Survive a freefall from 40 feet 20 times." },
+  { name: "No Fall Damage", category: "player", effect: "You are immune to fall damage.", unlock: "Survive a 40-foot fall 20 times." },
   { name: "Parachute", category: "player", effect: "Adds a parachute to your loadout.", unlock: "Complete 50 skydives or base jumps from 300 feet or higher." },
   { name: "Body Armor", category: "player", effect: "Adds body armor to your loadout.", unlock: "Complete 100 workouts.", code: ["Down", "Up", "Left", "Up", "Up", "Up", "Up", "Up", "Down", "Down"] },
   { name: "Repair Vehicle", category: "player", effect: "Fully repairs your current vehicle.", unlock: "Get 1st place in 10 races at Gellhorn Raceway, Thrillbilly Mud Club, and Boone Speedway." },

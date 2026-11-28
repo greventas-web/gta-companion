@@ -2,7 +2,7 @@ import { vehicles } from "@/data/vehicles";
 import { weapons } from "@/data/weapons";
 import type { SimpleCardProps } from "@/components/simple/SimpleCard";
 import type { Cheat } from "@/src/data/launch/cheat-list";
-import { arrowCode, cheatSlug, groupForCheat } from "@/src/data/launch/cheats";
+import { arrowCode, cheatSlug } from "@/src/data/launch/cheats";
 
 /** Photo of the vehicle or weapon a cheat gives, when we have one. */
 export function cheatImage(cheat: Cheat): { src?: string; alt?: string } {
@@ -20,14 +20,15 @@ export function cheatImage(cheat: Cheat): { src?: string; alt?: string } {
   return {};
 }
 
+/** Each cheat is a row on /cheats (the old one-cheat pages 308 there, batch 5). */
 export function cheatHref(cheat: Cheat) {
-  return `/cheats/${groupForCheat(cheat.category).slug}/${cheatSlug(cheat.name)}`;
+  return `/cheats#${cheatSlug(cheat.name)}`;
 }
 
 export function cheatCard(cheat: Cheat): SimpleCardProps {
   const image = cheatImage(cheat);
   return {
-    href: cheatHref(cheat),
+    href: cheat.link ?? cheatHref(cheat),
     title: cheat.name,
     image: image.src,
     imageAlt: image.alt,

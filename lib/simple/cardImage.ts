@@ -116,10 +116,24 @@ function seedOf(seed: string) {
 
 /** Real image when there is one; never designed art. */
 export function resolveRealImage({ image, title }: { image?: string; title: string }): CardImage {
-  if (image && !isPlaceholderSrc(image)) return { src: image, source: "own", imageKind: "photo" };
+  // Our own footage only: official Rockstar files are never used (AdSense review, Nov 28 2026).
+  if (image && !isPlaceholderSrc(image) && !isOfficialImage(image)) return { src: image, source: "own", imageKind: "photo" };
   const specific = SPECIFIC.find(([re]) => re.test(title.trim()));
-  if (specific) return { src: pick(specific[1], title), source: "own", imageKind: "photo" };
+  if (specific) {
+    const own = specific[1].filter((src) => !isOfficialImage(src));
+    if (own.length) return { src: pick(own, title), source: "own", imageKind: "photo" };
+  }
   return { source: "none" };
+}
+
+/** True for official Rockstar files (public/images/official), which pages no longer show. */
+export function isOfficialImage(src?: string): boolean {
+  return !!src && /(^|\/)images\/official\//.test(decodeURIComponent(src));
+}
+
+/** Our own image, or undefined when the given one is an official Rockstar file. */
+export function ownImageOnly(src?: string): string | undefined {
+  return src && !isOfficialImage(src) ? src : undefined;
 }
 
 /** Real image first, then designed artwork, so no card is ever blank. */
@@ -165,7 +179,7 @@ const PREFIX: [string, string][] = [
   ["/girlypop", "vehicle"],
   ["/animals", "animal"],
   ["/activities", "activity"],
-  ["/money-methods", "money"],
+  ["/guides/make-money-fast", "money"],
   ["/brands", "brand"],
   ["/clothing", "clothing"],
   ["/businesses", "business"],

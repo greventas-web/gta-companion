@@ -24,11 +24,24 @@ export function faqPageJsonLd(faqs: readonly FaqItem[]) {
 }
 
 /**
- * FAQ blocks are off: the site keeps pages to pictures and short facts.
- * Kept as a component so existing pages compile; it renders nothing.
+ * Visible FAQ list. Every page that ships FAQPage structured data must also
+ * show the same questions and answers on the page (batch 5, Nov 28 2026).
  */
-export default function FaqSection(_props: { faqs: readonly FaqItem[]; heading?: string }) {
-  return null;
+export default function FaqSection({ faqs, heading = "FAQ" }: { faqs: readonly FaqItem[]; heading?: string }) {
+  if (faqs.length === 0) return null;
+  return (
+    <section id="faq" className="mt-12 max-w-3xl scroll-mt-24">
+      <h2 className="text-2xl font-black tracking-[-0.02em] sm:text-3xl">{heading}</h2>
+      <dl className="mt-5 space-y-5">
+        {faqs.map((faq) => (
+          <div key={faq.question} className="rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-4">
+            <dt className="text-base font-black text-white">{faq.question}</dt>
+            <dd className="mt-2 text-[15px] leading-7 text-zinc-300">{faq.answer}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
 }
 
 export function RelatedLinks({

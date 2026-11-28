@@ -3,7 +3,6 @@ import Link from "next/link";
 const quickLinks = [
   { title: "Home", href: "/" },
   { title: "News", href: "/news" },
-  { title: "Media", href: "/media" },
   { title: "Timeline", href: "/timeline" },
   { title: "GTA 6 Editions", href: "/launch" },
   { title: "About", href: "/about" },
