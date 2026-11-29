@@ -190,6 +190,10 @@ export default function Footer() {
               Privacy Policy
             </Link>
 
+            <Link href="/delete-account" className="transition hover:text-white">
+              Delete account
+            </Link>
+
             <Link href="/cookies" className="transition hover:text-white">
               Cookie Policy
             </Link>

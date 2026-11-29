@@ -9,7 +9,7 @@ import {
 
 export const metadata = pageMetadata(
   "Terms of use",
-  "Terms for using GTA Companion. Unofficial fan site, not affiliated with Rockstar Games or Take-Two."
+  "Terms for using GTA Companion, including the Android app GTA Companion (Unofficial). Unofficial fan site, not affiliated with Rockstar Games or Take-Two."
 );
 
 export default function TermsPage() {
@@ -31,7 +31,7 @@ export default function TermsPage() {
                   Acceptance of Terms
                 </h2>
                 <p className="mt-4 text-lg leading-8 text-zinc-400">
-                  By using GTA Companion you agree to these terms and to all laws that apply to you. If you do not agree, do not use the site. These terms apply to the website, the map, the community, and any related tools we publish, including GTA Companion Pro.
+                  By using GTA Companion you agree to these terms and to all laws that apply to you. If you do not agree, do not use the site or the Android app. These terms apply to the website, the map, the community, and any related tools we publish, including GTA Companion Pro. They also cover the Android app GTA Companion (Unofficial), package com.gtacompanion.unofficial, which shows this website in a WebView with native tabs.
                 </p>
               </div>
 
@@ -40,7 +40,7 @@ export default function TermsPage() {
                   Unofficial fan site
                 </h2>
                 <p className="mt-4 text-lg leading-8 text-zinc-400">
-                  GTA Companion is an independent fan project. It is not affiliated with, endorsed by, or connected to Rockstar Games or Take-Two Interactive. Grand Theft Auto, Grand Theft Auto VI, GTA, GTA 6, and related names and artwork are trademarks of their owners. We use those names only to describe the game we are writing about.
+                  GTA Companion is an independent fan project. It is not affiliated with, endorsed by, or connected to Rockstar Games or Take-Two Interactive. The Android app GTA Companion (Unofficial) is the same unofficial fan project. Grand Theft Auto, Grand Theft Auto VI, GTA, GTA 6, and related names and artwork are trademarks of their owners. We use those names only to describe the game we are writing about.
                 </p>
               </div>
 
@@ -67,7 +67,11 @@ export default function TermsPage() {
                   Accounts
                 </h2>
                 <p className="mt-4 text-lg leading-8 text-zinc-400">
-                  If you create an account, you are responsible for keeping it secure and for activity under that account. We may close or limit an account that breaks these terms or that is used to abuse the community or the map.
+                  If you create an account, you are responsible for keeping it secure and for activity under that account. We may close or limit an account that breaks these terms or that is used to abuse the community or the map. You can ask for the account to be deleted. The steps, what is deleted, and what may be kept are on the{" "}
+                  <a href="/delete-account" className="text-pink-400 hover:text-pink-300">
+                    Delete account
+                  </a>{" "}
+                  page.
                 </p>
               </div>
 

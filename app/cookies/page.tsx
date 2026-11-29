@@ -9,7 +9,7 @@ import {
 
 export const metadata = pageMetadata(
   "Cookie policy",
-  "How GTA Companion uses cookies. Unofficial fan site, not affiliated with Rockstar Games or Take-Two."
+  "How GTA Companion uses cookies, and where to read about AdMob and the Android advertising ID. Unofficial fan site, not affiliated with Rockstar Games or Take-Two."
 );
 
 
@@ -114,11 +114,28 @@ export default function CookiesPage() {
 
               <div>
                 <h2 className="text-3xl font-black">
+                  Android app
+                </h2>
+
+                <p className="mt-4 text-lg leading-8 text-zinc-400">
+                  The Android app GTA Companion (Unofficial) shows ads with
+                  Google AdMob, which can use the Android advertising ID. How
+                  that identifier is used, and how to reset it or opt out in
+                  Android settings, is explained in the{" "}
+                  <a href="/privacy" className="text-pink-400 hover:text-pink-300">
+                    Privacy Policy
+                  </a>
+                  .
+                </p>
+              </div>
+
+              <div>
+                <h2 className="text-3xl font-black">
                   Updates
                 </h2>
 
                 <p className="mt-4 text-lg leading-8 text-zinc-400">
-                  This policy was updated on November 23, 2026. It may change
+                  This policy was updated on 29 November 2026. It may change
                   again as GTA Companion evolves or when legal requirements
                   change.
                 </p>
