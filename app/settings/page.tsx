@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { updateProfile } from "firebase/auth";
 
@@ -77,6 +78,12 @@ export default function SettingsPage() {
               title="Sign in to open settings"
               description="Accounts are live. Sign in to update your display name and choose whether you get notifications."
             />
+
+            <p className="mt-8 text-sm text-zinc-500">
+              <Link href="/delete-account" className="text-pink-400 hover:text-pink-300">
+                Delete account
+              </Link>
+            </p>
           </Container>
         </Section>
       </main>
@@ -263,6 +270,22 @@ export default function SettingsPage() {
               >
                 {pending === "signout" ? "Signing out..." : "Sign out"}
               </button>
+            </Card>
+
+            <Card className="rounded-[36px] border-zinc-800 bg-zinc-900 p-8">
+              <h2 className="text-3xl font-black">Delete account</h2>
+
+              <p className="mt-4 text-zinc-400">
+                How to delete this account, what is removed, and what payment
+                records Stripe may keep.
+              </p>
+
+              <Link
+                href="/delete-account"
+                className={`mt-8 no-underline ${secondaryButtonClass}`}
+              >
+                Delete account
+              </Link>
             </Card>
           </div>
         </Container>
