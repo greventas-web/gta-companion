@@ -1,6 +1,7 @@
 import { execFileSync } from "node:child_process";
 
 import { news } from "@/data/news";
+import { longGuides } from "@/src/data/launch/long-guides";
 
 /**
  * Real lastmod values for the sitemap.
@@ -26,19 +27,19 @@ const SECTION_FILES: Record<string, string[]> = {
   news: ["data/news.ts", "app/news/page.tsx", "app/news/[slug]/page.tsx"],
   phone: ["data/phone.ts", "app/phone/page.tsx", "app/phone/[slug]/page.tsx"],
   properties: ["data/properties.ts", "app/properties/page.tsx", "app/properties/[slug]/page.tsx"],
-  guides: ["src/data/launch/quick-guides.ts", "app/guides/page.tsx", "app/guides/[slug]/page.tsx"],
-  "money-methods": ["src/data/launch/money-methods.ts", "app/money-methods/page.tsx", "app/money-methods/[slug]/page.tsx"],
-  "fastest-cars": ["app/fastest-cars/page.tsx", "data/vehicles/fill.ts", "src/data/launch/fastest-cars.ts"],
+  guides: ["src/data/launch/quick-guides.ts", "components/guides/LongGuidePage.tsx", "app/guides/page.tsx", "app/guides/[slug]/page.tsx"],
+  "fastest-cars": ["app/fastest-cars/page.tsx", "data/vehicles/fill.ts", "src/data/launch/fastest-cars.ts", "src/data/launch/long-guides/fastest-cars.ts"],
+  "wanted-system": ["app/wanted-system/page.tsx", "src/data/launch/long-guides/wanted-system.ts"],
   "map-locations": ["src/data/launch/map-locations.ts", "app/map-locations/page.tsx", "app/map-locations/[slug]/page.tsx"],
-  cheats: ["src/data/launch/cheats.ts", "src/data/launch/cheat-list.ts", "app/cheats/page.tsx", "app/cheats/[slug]/page.tsx"],
+  cheats: ["src/data/launch/cheats.ts", "src/data/launch/cheat-list.ts", "app/cheats/page.tsx"],
   missions: ["src/data/missions/index.ts", "src/data/missions/fill.ts", "app/missions/page.tsx", "app/missions/[slug]/page.tsx"],
   trophies: ["src/data/trophies/index.ts", "app/trophies/page.tsx", "app/trophies/[slug]/page.tsx"],
   "where-to-find": ["src/data/launch/where-to-find.ts", "app/where-to-find/page.tsx", "app/where-to-find/[topic]/page.tsx"],
   collectibles: ["src/data/launch/collectible-guides.ts", "app/collectibles/page.tsx", "app/collectibles/[slug]/page.tsx"],
-  "shooting-ranges": ["src/data/launch/shooting-ranges.ts", "app/shooting-ranges/page.tsx", "app/shooting-ranges/[slug]/page.tsx"],
+  "shooting-ranges": ["src/data/launch/shooting-ranges.ts", "app/shooting-ranges/page.tsx"],
   challenges: ["src/data/launch/challenges.ts", "app/challenges/page.tsx", "app/challenges/[slug]/page.tsx"],
   "ammu-nation-locations": ["lib/simple/ammu.ts", "app/ammu-nation-locations/page.tsx", "app/ammu-nation-locations/[slug]/page.tsx"],
-  radio: ["lib/simple/radio.ts", "app/radio/page.tsx", "app/radio/[slug]/page.tsx"],
+  radio: ["lib/simple/radio.ts", "data/radio.ts", "app/radio/page.tsx"],
   map: ["app/map/page.tsx", "src/data/map/locations.json", "src/data/map/from-seed.ts", "src/data/map/placements.ts"],
   "gta-6-launch": ["app/gta-6-launch/page.tsx", "src/data/launch/gta6-launch.ts"],
   updates: ["app/updates/page.tsx", "lib/updates.ts"],
@@ -109,7 +110,15 @@ function newsDate(route: string): Date | undefined {
   return Number.isFinite(time) ? new Date(time) : undefined;
 }
 
+/** Long guides carry the "Last updated" date shown on the page. */
+function longGuideDate(route: string): Date | undefined {
+  const guide = longGuides.find((item) => item.path === route);
+  if (!guide) return undefined;
+  const time = Date.parse(`${guide.updated}T12:00:00.000Z`);
+  return Number.isFinite(time) ? new Date(time) : undefined;
+}
+
 /** Undefined when no trustworthy date exists. Callers must omit lastmod then. */
 export function lastModifiedFor(route: string): Date | undefined {
-  return newsDate(route) ?? newestGit(route);
+  return newsDate(route) ?? longGuideDate(route) ?? newestGit(route);
 }

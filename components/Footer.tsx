@@ -53,10 +53,6 @@ export default function Footer() {
                 Community
               </Link>
 
-              <Link href="/media" className="block text-zinc-400 transition hover:text-pink-400">
-                Media
-              </Link>
-
               <Link href="/timeline" className="block text-zinc-400 transition hover:text-pink-400">
                 Timeline
               </Link>
@@ -71,10 +67,6 @@ export default function Footer() {
 
               <Link href="/app" className="block text-zinc-400 transition hover:text-pink-400">
                 Install the app
-              </Link>
-
-              <Link href="/pro" className="block text-zinc-400 transition hover:text-pink-400">
-                Pro tracker
               </Link>
             </div>
           </div>
@@ -113,7 +105,7 @@ export default function Footer() {
                 Guides
               </Link>
 
-              <Link href="/money-methods" className="block text-zinc-400 transition hover:text-pink-400">
+              <Link href="/guides/make-money-fast" className="block text-zinc-400 transition hover:text-pink-400">
                 Money
               </Link>
 
@@ -161,10 +153,6 @@ export default function Footer() {
                 Where to find
               </Link>
 
-              <Link href="/phone" className="block text-zinc-400 transition hover:text-pink-400">
-                Phone
-              </Link>
-
               <Link href="/faq" className="block text-zinc-400 transition hover:text-pink-400">
                 FAQ
               </Link>
@@ -200,6 +188,10 @@ export default function Footer() {
           <div className="flex flex-wrap gap-x-8 gap-y-3">
             <Link href="/privacy" className="transition hover:text-white">
               Privacy Policy
+            </Link>
+
+            <Link href="/delete-account" className="transition hover:text-white">
+              Delete account
             </Link>
 
             <Link href="/cookies" className="transition hover:text-white">

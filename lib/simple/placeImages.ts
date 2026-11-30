@@ -14,7 +14,6 @@ const chucks: PlaceImage = {
 const bigShots: PlaceImage = { src: `${F}/places/big-shots.webp`, alt: "Big Shots gun store" };
 const coastal: PlaceImage = { src: `${F}/places/coastal-auto-care.webp`, alt: "Coastal Auto Care" };
 const jasonsHouse: PlaceImage = { src: `${F}/properties/jasons-place.webp`, alt: "Jason's house in the Keys" };
-const O = "/images/official";
 const paynsprayKeyLento: PlaceImage = { src: `${F}/places/pay-n-spray-key-lento.webp`, alt: "Pay 'n' Spray Key Lento" };
 const paynsprayGarage: PlaceImage = {
   src: `${F}/places/pay-n-spray-hamlet-garage.webp`,
@@ -79,45 +78,30 @@ const PLACE_IMAGES: Record<string, PlaceImage> = {
   "/where-to-find/pay-n-spray": paynsprayKeyLento,
   "/where-to-find/garages": jasonsHouse,
   "/where-to-find/melee-and-explosives": chucks,
-  // Content batch 4: official Rockstar stills of the same kind of place.
+  // Batch 5: our own footage replaces the official stills here.
   "/where-to-find/jewelry-stores-and-pawn-shops": {
-    src: `${O}/frames/jewelry-robbery.webp`,
-    alt: "A jewelry store robbery (official Rockstar still)",
+    src: "/images/footage/jewelry-stores-and-pawn-shops/joyeria-empenos.webp",
+    alt: "The Joyería Empeños pawn shop sign on a strip mall next to Zeke's Gadgets",
   },
   // Content batch 5: a real gas station screenshot (247 Gas pump, Services prompt).
   "/where-to-find/gas-stations": {
     src: "/images/footage/guides/gas-station-services.webp",
     alt: "The Services prompt at a 247 gas station pump",
   },
-  "/where-to-find/gyms": {
-    src: `${O}/frames/gym-workout.webp`,
-    alt: "Lucia working out in a gym (official Rockstar still)",
-  },
   "/where-to-find/hair-salons": {
-    src: `${O}/editions/ultimate_edition_saras_salon_02.webp`,
-    alt: "Jason at Sara's Unisex Salon in Hamlet (official Rockstar image)",
+    src: "/images/footage/hair-salons/pearl-house-hair-salon.webp",
+    alt: "Jason walking up to the Pearl House Hair Salon",
   },
   "/businesses/pay-n-spray": paynsprayGarage,
-  "/money-methods/sell-cars-at-pay-n-spray": paynsprayGarage,
   "/wanted-system": {
     src: `${F}/places/wanted-hamlet-police.webp`,
     alt: "Jason escaping the Hamlet Police Department in the Imponte Phoenix with a wanted level",
-  },
-  "/weapons": { src: `${O}/categories/weapons.webp`, alt: "Weapons" },
-  "/characters": { src: `${O}/categories/characters.webp`, alt: "Characters" },
-  "/vehicles": { src: `${O}/categories/vehicles.webp`, alt: "Vehicles" },
-  "/animals": { src: `${O}/categories/animals.webp`, alt: "Animals" },
-  "/map": { src: `${O}/locations/vice-city.webp`, alt: "Vice City (official Rockstar image)" },
-  "/clothing": {
-    src: `${O}/editions/ultimate_edition_vice_city_style_01.webp`,
-    alt: "Vice City Style clothing (official Rockstar image)",
   },
   // Gameplay stills, 22 Nov 2026. Our own footage of these exact places.
   "/businesses/watkins-auto-parts": {
     src: `${F}/businesses/watkins-auto-parts.webp`,
     alt: "The Watkins Auto Parts building, with a van parked at the open garage door",
   },
-  "/money-methods/sell-cars-to-moses": mosesSell,
   "/activities/stealing-cars-to-sell": mosesSell,
   "/properties/starlet-motel": starlet,
   "/businesses/starlet-motel": starlet,
@@ -127,7 +111,6 @@ const PLACE_IMAGES: Record<string, PlaceImage> = {
   },
   "/where-to-find/convenience-stores": sarenas,
   "/where-to-find/convenience-stores/sarenas-bargain-store": sarenas,
-  "/money-methods/store-robberies": sarenas,
   "/ammu-nation-locations/gellhorn-outfitters": gellhorn,
   "/where-to-find/gun-stores/gellhorn-outfitters": gellhorn,
   "/where-to-find/pay-n-spray/salton": {

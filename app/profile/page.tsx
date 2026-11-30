@@ -91,13 +91,27 @@ export default function ProfilePage() {
                     Dashboard
                   </Button>
                 </div>
+
+                <p className="mt-6 text-sm text-zinc-400">
+                  <Link href="/delete-account" className="text-pink-400 hover:text-pink-300">
+                    Delete account
+                  </Link>
+                </p>
               </Card>
             </>
           ) : (
-            <AccountPrompt
-              title="Sign in to open your profile"
-              description="Accounts are live. Create an account to save vehicles, weapons, and manufacturers, then come back to this page to see them."
-            />
+            <>
+              <AccountPrompt
+                title="Sign in to open your profile"
+                description="Accounts are live. Create an account to save vehicles, weapons, and manufacturers, then come back to this page to see them."
+              />
+
+              <p className="mt-8 text-sm text-zinc-500">
+                <Link href="/delete-account" className="text-pink-400 hover:text-pink-300">
+                  Delete account
+                </Link>
+              </p>
+            </>
           )}
 
           {!user ? null : (
@@ -110,7 +124,11 @@ export default function ProfilePage() {
               >
                 Manage your account in Settings
               </button>
-              {" "}or return{" "}
+              ,{" "}
+              <Link href="/delete-account" className="text-pink-400 hover:text-pink-300">
+                Delete account
+              </Link>
+              , or return{" "}
               <Link href="/" className="text-pink-400 hover:text-pink-300">
                 home
               </Link>

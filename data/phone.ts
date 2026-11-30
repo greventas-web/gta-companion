@@ -186,7 +186,7 @@ export const phoneItems: PhoneItem[] = [
       launchSources.beebomApps,
       ...famitsuAndTranslation,
     ],
-    links: [{ href: "/money-methods", label: "Money" }],
+    links: [{ href: "/guides/make-money-fast", label: "Money" }],
   },
   {
     slug: "vice-city-real-estate",

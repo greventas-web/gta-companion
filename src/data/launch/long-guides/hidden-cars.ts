@@ -1,0 +1,181 @@
+import type { LongGuide } from "./types";
+
+export const hiddenCarsGuide: LongGuide = {
+  slug: "hidden-cars",
+  path: "/guides/hidden-cars",
+  title: "GTA 6 Hidden and Rare Cars: Locations and Garage Codes",
+  heading: "Hidden and rare cars: where they are and how to get in",
+  description:
+    "Every hidden and one-off GTA 6 car we've documented through Chapter 3: the five garage codes, the Red Queen Dubsta, the Fast and Furious Penumbra FF, the Pegassi Infernus at the police station, Wyman's classic cars and all 20 cars on Randy's wish list. Unofficial.",
+  keywords: [
+    "GTA 6 hidden cars",
+    "GTA 6 rare cars",
+    "GTA 6 garage codes",
+    "GTA 6 Red Queen Dubsta",
+    "GTA 6 Fast and Furious car",
+    "GTA 6 Pegassi Infernus",
+    "GTA 6 Wyman cars",
+    "GTA 6 Randy wish list",
+  ],
+  updated: "2026-11-28",
+  image: "/images/footage/vehicles/imponte-phoenix.webp",
+  imageAlt: "An orange Imponte Phoenix parked outside an open garage with tyres stacked by the door",
+  kind: "vehicle",
+  intro: [
+    "The Progress menu counts 557 vehicles: 277 base models and 280 Standout vehicles, the named one-offs with their own paint and parts. You don't need them all. 100% only asks for 200 base-model scans with WAiNK, so the hidden cars are for your garage, not the checklist.",
+    "This page collects the hidden cars that take a code, a puzzle or a specific job, in the order you can reach them. It stops at Chapter 3. The Charred Toros and the other easy steals are in our best cars to steal guide.",
+  ],
+  facts: [
+    { label: "Vehicles in the game", value: "557: 277 base, 280 Standout" },
+    { label: "Garage codes", value: "092319, 2727, 360782, 92665, 1010" },
+    { label: "Same codes every game?", value: "Yes" },
+    { label: "No code", value: "Red Queen Dubsta, Penumbra FF" },
+    { label: "Randy's list", value: "20 cars, from Chapter 3" },
+    { label: "Wyman's cars", value: "Ultimate Edition, from Chapter 2" },
+  ],
+  sections: [
+    {
+      id: "codes",
+      heading: "The five garage codes",
+      paragraphs: [
+        "Garage codes are fixed, so you can type them straight in without hunting for the clue. Each one opens a garage with a car you won't see on the street, and two of the garages become extra storage you keep.",
+      ],
+      table: {
+        head: ["Code", "Where", "Car", "When"],
+        rows: [
+          ["092319", "Party house, south-east Key Lento", "Invetero Spiderweb Coquette", "Chapter 1"],
+          ["2727", "Lone garage on the eastern edge of Grayson", "Declasse Vamos (for Moses)", "Chapter 2"],
+          ["360782", "Father Scrumpy's Red Apple Orchard, west of Manifest Canyon", "Declasse Applesauce Bobcat", "Open world"],
+          ["92665", "Beside Auntie's Place, Del Rio Boulevard, La Perle", "Vanessa's Pfister Growler, plus the garage", "Chapter 3 only"],
+          ["1010", "Southside Storage, south tip of Salton", "1010 Cheetah, plus the garage", "After the five 1010 Murals"],
+        ],
+      },
+      image: {
+        src: "/images/footage/locations/la-perle.webp",
+        alt: "The La Perle sign over a street in Vice City",
+        caption: "The 92665 garage is on Del Rio Boulevard in southern La Perle.",
+        width: 1600,
+        height: 900,
+      },
+    },
+    {
+      id: "la-perle",
+      heading: "92665: don't let Chapter 3 end first",
+      paragraphs: [
+        "This is the one you can miss. The code is in the messages from Unknown on the locked laptop in your Chapter 3 apartment. The password is Muffins, Queen, 15, picked in that order: a framed tribute to a dog called Muffins by the door, a drawing of a dog in a crown on the bedside table, and \"Class of '15\" on the back of it. Read the message before you go, because the keypad only takes the code once you've seen it.",
+        "Auntie's Place has no map icon. Head for Twa Ponya Tattoo or Aline's Thrift Store on Del Rio Boulevard, turn into the small lot by the closed takeout, and look for the grey garage with a pink bow painted by the door. Finish this before Chapter 3 ends or the garage and the Growler are gone.",
+      ],
+    },
+    {
+      id: "clues",
+      heading: "Where the other clues are",
+      paragraphs: [
+        "092319 is written on a photo inside the party house, where a Los Santos Pounders card and a Pêche magazine confirm you're in the right building. 2727 is a licence plate on the trailer wall next to the Vamos garage, above a man asleep in a chair; armed people hang around the property, so sneak in or clear it, and drive off fast. Moses pays about $4,100 for a clean Vamos.",
+        "360782 comes from a ManlyGaze magazine in the loft of the big red barn at the orchard: climb the blue tractor onto the roof and drop through the opening. Issue 36, July 1982, gives you the digits. Look for the giant apple on a truck by the road.",
+      ],
+    },
+    {
+      id: "no-code",
+      heading: "The Red Queen Dubsta and the Fast and Furious car",
+      paragraphs: [
+        "The Red Queen is a ruby gold Benefactor Dubsta, the SUV people call a G Wagon. It sits in a locked garage at the south-shore mansion in Leaf Links, Vice Beach, and there's no keypad. Climb the gate wall, beat the garage-door minigame, then lockpick the car or clone its key and drive out.",
+        "The green tribute to Brian O'Conner's Eclipse is the Maibatsu '97 Penumbra FF, in a villa garage near the middle of Vespucci Island between Vice City and Vice Beach. It isn't tied to the story. Guides disagree on the quiet way in: the small side door can trip the alarm, so cut the alarm on the garage wall straight away or use the big shutter. Hotwire it and register it at a Pay 'n' Spray for $6,750.",
+      ],
+      unconfirmed:
+        "We filmed the Leaf Links garage, but we haven't confirmed whether the Dubsta can be opened with a lockpick before you have the key cloner. Published guides describe both.",
+    },
+    {
+      id: "infernus",
+      heading: "The Pegassi Infernus at the police station",
+      paragraphs: [
+        "The first supercar Randy asks for is locked in the car park of the Crosstown Police Station on NW 9th St. The side door to the right of the guard booth, half hidden behind trees, takes the code 5270. Sneak up the stairs to Level 7, clone the key, then drive up to Level 9 and take the stunt jump off the roof. It has a tracker, so keep your speed up, and fix any dents at the gas station across from Randy's before you deliver.",
+      ],
+    },
+    {
+      id: "randy",
+      heading: "Randy's wish list: all 20 cars",
+      paragraphs: [
+        "Randy opens in Chapter 3 with Steal The Zorrusso For Randy, which also gives you the key cloner. The Zorrusso is the only required delivery. The other 19 are optional and needed for the Supply & Demand trophy. A listed car counts wherever you steal it, and Capri's wealthy streets are the best place to look.",
+        "The list: Granforma Zorrusso, Pegassi Vitello, Infernus, Tempesta and Toros, Piccia Furia, Bravado Gauntlet Hellfire and Banshee, Buckingham Windsor Drop and Jubilee, Grotti Itali RSX and Carbonizzare, Pfister Growler and Neon, Benefactor Dubsta, Gallivanter Baller ST-D, Invetero Coquette D10, Ubermacht Cypher, Ascot Paragon and Ocelot Jugular.",
+        "A few sit at fixed spots: the Vitello in a villa garage on Flamingo Pkwy, Waning Sands; the Furia in a mansion garage on Palladia Ln, Peacock Estates; the Gauntlet Hellfire at the back of an M7 gang junkyard in Hamlet; and the Toros outside the Pegassi Residences on Bayside Dr. Randy also adds two jobs on top of the 20, a Mamba GT and a Truffade Thrax.",
+      ],
+      image: {
+        src: "/images/footage/guides/key-cloner-schafter.webp",
+        alt: "Using the key cloner on a Benefactor Schafter parked on a street",
+        caption: "Most of Randy's cars are keyless, so the key cloner does the work.",
+        width: 1280,
+        height: 720,
+      },
+    },
+    {
+      id: "wyman",
+      heading: "Wyman's classic cars (Ultimate Edition)",
+      paragraphs: [
+        "Wyman's Classic Car Collection only comes with the Ultimate Edition. It starts in Chapter 2: after Thrillbillies, collect the '67 Dominator from Paradise Garage in Watson Bay and Wyman texts about the first car. Track it on the map under Exploration, then scan each wreck with WAiNK (hold D-pad Up, then R1 or RB). After the last scan, pay Wyman $1,500 through BuckMe and collect the car at his scrapyard.",
+        "The '67 Transgressor needs three wrecks, all in Port Gellhorn. The '70 Riata needs three across Key Lento, Southwind and the Shoeless Keys. The '64 Mamba GT needs four across Kelly County and Moreau. Register each one or park it in a garage you own; if you don't, it waits at Wyman's scrapyard.",
+      ],
+    },
+  ],
+  faqs: [
+    {
+      question: "What are the garage codes in GTA 6?",
+      answer: "092319 (Spiderweb Coquette), 2727 (Declasse Vamos), 360782 (Applesauce Bobcat), 92665 (Vanessa's Growler) and 1010 (1010 Cheetah).",
+    },
+    {
+      question: "Are garage codes the same in every game?",
+      answer: "Yes. You can type them without finding the clue first, though 92665 needs the laptop message read.",
+    },
+    {
+      question: "Where is the G Wagon in GTA 6?",
+      answer: "The Red Queen Dubsta is in a locked garage at the south-shore mansion in Leaf Links, Vice Beach. There's no code.",
+    },
+    {
+      question: "Where is the Fast and Furious car?",
+      answer: "The Maibatsu '97 Penumbra FF is in a villa garage near the middle of Vespucci Island. Register it for $6,750.",
+    },
+    {
+      question: "What is the Infernus door code?",
+      answer: "5270, on the side door right of the guard booth at the Crosstown Police Station. The car is on Level 7.",
+    },
+    {
+      question: "Can you miss Vanessa's Growler?",
+      answer: "Yes. Open the 92665 garage before you finish Chapter 3, or the car and the garage are gone.",
+    },
+  ],
+  related: [
+    { href: "/guides/best-cars-to-steal", title: "Best cars to steal", kind: "vehicle" },
+    { href: "/fastest-cars", title: "Fastest cars", kind: "vehicle" },
+    { href: "/guides/safe-codes", title: "Safe and door codes", kind: "guide" },
+    { href: "/guides/properties-and-garages", title: "Properties and garages", kind: "property" },
+    { href: "/vehicles", title: "All vehicles", kind: "vehicle" },
+  ],
+  replaces: [
+    "wyman-cars",
+    "pegassi-infernus",
+    "declasse-vamos",
+    "red-queen-dubsta",
+    "fast-and-furious-car",
+    "party-house-garage",
+    "la-perle-garage",
+    "red-apple-orchard",
+    "randys-wish-list",
+  ],
+  sources: [
+    { label: "Our PS5 footage: the Leaf Links Dubsta garage" },
+    { label: "Game Rant, safe and garage codes", href: "https://gamerant.com/gta-6-safe-codes-keypad-combinations-door-passwords-list/" },
+    { label: "PC Gamer, laptop password and La Perle garage", href: "https://www.pcgamer.com/games/grand-theft-auto/gta-6-laptop-password-aunties-place-la-perle/" },
+    { label: "Radio Times, Auntie's Place", href: "https://www.radiotimes.com/technology/gaming/gta-6-aunties-place-location-la-perle/" },
+    { label: "Polygon, Declasse Vamos code", href: "https://www.polygon.com/gta-6-declasse-vamos-code-car-location/" },
+    { label: "The Click, apple orchard garage", href: "https://www.theclick.gg/gta-6-apple-orchard-secret-garage/" },
+    { label: "Dexerto, Red Queen Dubsta", href: "https://www.dexerto.com/wikis/gta-6/vehicles/standout/blinged-up/red-queen-dubsta/" },
+    { label: "Polygon, the Fast and Furious Eclipse", href: "https://www.polygon.com/gta-6-mitsubishi-eclipse-fast-and-furious-brian-oconner-car/" },
+    { label: "Dexerto, Paul Walker's Eclipse", href: "https://www.dexerto.com/wikis/gta-6/easter-eggs/paul-walkers-mitsubishi-eclipse/" },
+    { label: "Game Rant, Pegassi Infernus", href: "https://gamerant.com/gta-6-pegassi-infernus-location-randy-wish-list/" },
+    { label: "Radio Times, stealing the Infernus", href: "https://www.radiotimes.com/technology/gaming/gta-6-how-to-steal-pegassi-infernus-explained/" },
+    { label: "Push Square, Randy's wish list", href: "https://www.pushsquare.com/guides/gta-6-randys-wish-list-vehicle-locations" },
+    { label: "Polygon, Randy's wish list", href: "https://www.polygon.com/gta-6-randys-wish-list-cars-locations-how-to-get/" },
+    { label: "Push Square, Wyman's classic cars", href: "https://www.pushsquare.com/guides/gta-6-wymans-classic-car-locations" },
+    { label: "PC Gamer, Riata locations", href: "https://www.pcgamer.com/games/grand-theft-auto/gta-6-riata-locations/" },
+    { label: "The Games Wiki, Wyman's cars", href: "https://thegameswiki.com/gta6/wiki/wymans-cars" },
+  ],
+};

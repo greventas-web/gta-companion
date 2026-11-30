@@ -1,0 +1,70 @@
+/**
+ * Single pages with under 100 words of their own text, from a crawl of the
+ * live site on Nov 28, 2026 (sitemap plus every internal link, 1,839 URLs).
+ * They stay online and linked, but are noindex and out of the sitemap until
+ * they get real text. Re-run `node scripts/thin-audit.mjs` after expanding a
+ * page and remove it from this list.
+ *
+ * Detail sections that are thin as a whole (missions, weapons, vehicles, ...)
+ * are handled by THIN_SECTIONS in lib/thin-content.ts instead.
+ */
+export const THIN_PATH_LIST: readonly string[] = [
+  // Batch 5 (Nov 28 2026): account pages, the member feed and the gallery of
+  // official Rockstar images are not editorial pages.
+  "/login",
+  "/register",
+  "/community",
+  "/media",
+  // Batch 5: utility pages, database hubs whose detail pages are
+  // all noindex, and news recaps that only restate a Rockstar post.
+  // /contact and /terms stay indexable so reviewers can find them.
+  "/partners",
+  "/app",
+  "/updates",
+  "/launch",
+  "/characters",
+  "/businesses",
+  "/clothing",
+  "/animals",
+  "/activities",
+  "/news",
+  "/news/gta-vi-the-album",
+  "/news/gta-vi-out-now",
+  "/news/gta-vi-original-score-justice",
+  "/news/gta-vi-pre-orders",
+  "/brands",
+  "/collectibles/cocaine-flamingos",
+  "/collectibles/race-challenges",
+  "/girlypop",
+  "/gta-6-apps",
+  "/how-long-is-gta-6",
+  "/manufacturers",
+  "/map-locations",
+  "/news/goodtime-state-vice-city-collection",
+  "/news/gta-companion-interactive-map-live",
+  "/news/gta-vi-edition-vehicles",
+  "/news/gta-vi-extended-look",
+  "/news/gta-vi-launch-date",
+  "/news/gta-vi-launch-eve-events",
+  "/news/gta-vi-launch-gallery",
+  "/news/gta-vi-launch-trailer",
+  "/news/gta-vi-preload-begins-november-10",
+  "/news/gta-vi-preload-now",
+  "/news/gta-vi-radio-stations",
+  "/news/gta-vi-rockstar-store-collection",
+  "/news/gta-vi-the-festival",
+  "/news/official-screenshots",
+  "/news/rockstar-releases-trailer-2",
+  "/news/rockstar-website-update",
+  "/phone",
+  "/where-to-find/car-washes",
+  "/where-to-find/clubs",
+  "/where-to-find/electronics-stores",
+  "/where-to-find/gun-stores",
+  "/where-to-find/gyms",
+  "/where-to-find/liquor-stores",
+  "/where-to-find/melee-and-explosives",
+  "/where-to-find/mod-shops",
+  "/where-to-find/pay-n-spray",
+  "/where-to-find/payday-loans",
+];

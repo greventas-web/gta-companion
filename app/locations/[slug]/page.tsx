@@ -7,9 +7,11 @@ import { ExtraDetail } from "@/components/simple/Extras";
 import { extraPages, findExtra } from "@/src/data/launch/expansion";
 import SimpleDetail from "@/components/simple/SimpleDetail";
 import { locations } from "@/data/locations";
+import { OWN_LOCATION_STILLS } from "@/lib/images/ownLocationStills";
 import { staticMapHref } from "@/lib/map/catalog";
 import { detailMetadata } from "@/lib/pages";
 import { shortText } from "@/lib/simple/text";
+import { THIN_ROBOTS } from "@/lib/thin-content";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -21,7 +23,7 @@ export function generateStaticParams() {
 
 export const dynamicParams = false;
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+async function baseMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const item = items.find((entry) => entry.slug === slug);
   if (!item) {
@@ -29,6 +31,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return extra ? detailMetadata(extra.name, extra.summary || extra.name) : {};
   }
   return detailMetadata(item.name, shortText(item.description, 2) || item.name);
+}
+
+/** Thin database page: kept out of search results until it has its own commentary (lib/thin-content.ts). */
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  return { ...(await baseMetadata(props)), robots: THIN_ROBOTS };
 }
 
 export default async function LocationsDetailPage({ params }: Props) {
@@ -39,7 +46,7 @@ export default async function LocationsDetailPage({ params }: Props) {
     if (!extra) notFound();
     return (
       <PageShell>
-        <ExtraDetail category="locations" entry={extra} />
+        <ExtraDetail category="locations" entry={extra} ownImagesOnly />
       </PageShell>
     );
   }
@@ -53,8 +60,9 @@ export default async function LocationsDetailPage({ params }: Props) {
         crumbs={[{ label: "Home", href: "/" }, { label: 'Locations', href: "/locations" }, { label: item.name }]}
         eyebrow={item.type}
         title={item.name}
-        image={item.image}
-        imageAlt={undefined}
+        image={OWN_LOCATION_STILLS[item.slug]?.src}
+        imageAlt={OWN_LOCATION_STILLS[item.slug]?.alt}
+        ownImagesOnly
         summary={item.description}
         facts={[{ label: "Region", value: item.region }, { label: "Type", value: item.type }]}
         mapHref={map}
@@ -62,7 +70,8 @@ export default async function LocationsDetailPage({ params }: Props) {
         related={related.map((entry) => ({
           href: `/locations/${entry.slug}`,
           title: entry.name,
-          image: entry.image,
+          image: OWN_LOCATION_STILLS[entry.slug]?.src,
+          imageAlt: OWN_LOCATION_STILLS[entry.slug]?.alt,
           small: true,
         }))}
       >

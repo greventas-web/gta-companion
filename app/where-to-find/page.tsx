@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 
 import Breadcrumb from "@/components/Breadcrumb";
+import Link from "next/link";
+
 import JsonLd from "@/components/JsonLd";
+import { UpdatedLine } from "@/components/simple/AnchorList";
 import PageShell from "@/components/PageShell";
 import SimpleCard, { CardGrid, SimpleHero } from "@/components/simple/SimpleCard";
 import { pageMetadata } from "@/lib/launch";
@@ -21,10 +24,15 @@ export const metadata: Metadata = {
 
 const more = [
   { href: "/ammu-nation-locations", label: "Ammu-Nation", image: undefined },
-  { href: "/shooting-ranges", label: "Shooting ranges", image: "/images/official/frames/shooting-range.webp" },
+  { href: "/shooting-ranges", label: "Shooting ranges", image: undefined },
   { href: "/collectibles", label: "Collectibles", image: undefined },
   { href: "/properties", label: "Properties", image: undefined },
 ];
+
+function firstSentence(text: string) {
+  const match = text.match(/^.+?[.!?](?=\s|$)/);
+  return match ? match[0] : text;
+}
 
 export default function WhereToFindHubPage() {
   return (
@@ -40,6 +48,11 @@ export default function WhereToFindHubPage() {
       <div className="mt-6">
         <SimpleHero title="Where to find" />
       </div>
+      <UpdatedLine />
+      <p className="mt-6 max-w-3xl text-lg font-semibold leading-8 text-zinc-100">
+        Where to buy, sell, fix or eat in Leonida. Each topic lists every place we could confirm, grouped by area, with a link to its pin on
+        our map. The short answers below are the quickest version; open a topic for the full list.
+      </p>
 
       <CardGrid>
         {whereToFindTopics.map((topic) => {
@@ -60,6 +73,21 @@ export default function WhereToFindHubPage() {
           <SimpleCard key={link.href} href={link.href} title={link.label} image={link.image ?? imageForPath(link.href)?.src} />
         ))}
       </CardGrid>
+      <section className="mt-12 max-w-3xl">
+        <h2 className="text-2xl font-black tracking-[-0.02em] sm:text-3xl">Quick answers</h2>
+        <dl className="mt-5 space-y-4">
+          {whereToFindTopics.map((topic) => (
+            <div key={topic.slug}>
+              <dt className="font-black text-white">
+                <Link href={`/where-to-find/${topic.slug}`} className="hover:text-pink-200">
+                  {topic.label}
+                </Link>
+              </dt>
+              <dd className="mt-1 text-[15px] leading-7 text-zinc-300">{firstSentence(topic.answer)}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
     </PageShell>
   );
 }

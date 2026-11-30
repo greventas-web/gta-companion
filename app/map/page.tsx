@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Suspense } from "react";
 import MapLoader, { MapLoading } from "@/components/map/community/MapLoader";
 import { getStaticPins } from "@/lib/map/catalog";
@@ -30,10 +31,10 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/logo/og-night.jpg",
+        url: "/logo/og-home.jpg",
         width: 1200,
         height: 630,
-        alt: "Unofficial interactive Leonida map with confirmed locations",
+        alt: "GTA Companion, an unofficial GTA 6 fan guide",
       },
     ],
   },
@@ -41,7 +42,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title,
     description,
-    images: ["/logo/og-night.jpg"],
+    images: ["/logo/og-home.jpg"],
   },
 };
 
@@ -75,6 +76,37 @@ export default function MapPage() {
             <MapLoader curated={curated} />
           </Suspense>
         </div>
+
+        <section className="mx-auto mt-10 max-w-3xl space-y-4 text-base leading-8 text-zinc-200">
+          <h2 className="text-2xl font-black tracking-[-0.02em] text-white sm:text-3xl">How to use this map</h2>
+          <p>
+            The map uses the community-made Leonida tiles from gtadb.org, with our own pins on top. We only add a pin once its location is
+            confirmed, and each one keeps a note of the source we used. Anything we can&apos;t place yet stays off the map rather than going
+            in as a guess.
+          </p>
+          <p>
+            Open <strong>Search and layers</strong> to search by name or switch groups of pins on and off: locations, businesses, stores,
+            safehouses, activities, missions, weapons and vehicles. Tap a pin to see what it is and a link to its page on this site. Pins you
+            mark as done are saved in your browser, so you can use the map as a checklist without an account.
+          </p>
+          <p>
+            Every place page here links back with its own map link, which opens the map zoomed to that pin. You can share that link too. If
+            you spot something we&apos;re missing, use <strong>Suggest a location</strong>, drop a pin and add a title. Suggestions are
+            checked by hand before they show up for everyone.
+          </p>
+          <h2 className="pt-4 text-2xl font-black tracking-[-0.02em] text-white sm:text-3xl">Leonida at a glance</h2>
+          <p>
+            Rockstar names six regions: Vice City, the Leonida Keys, the Grassrivers, Port Gellhorn, Ambrosia and Mount Kalaga National Park.
+            The in-game map also prints five county names (Lummox, Kelly, Leonard, Vice-Dale and Mariana) but no county lines. The fog over
+            the map lifts as you visit each area. Flying is the quickest way to clear it, for example in the crop duster at the Key Lento
+            airstrip.
+          </p>
+          <p>
+            For what is where in each region and how it lines up with real Florida, read our{" "}
+            <Link href="/guides/map-regions" className="text-violet-200 underline underline-offset-4">map regions guide</Link> and{" "}
+            <Link href="/guides/leonida-vs-florida" className="text-violet-200 underline underline-offset-4">Leonida vs Florida</Link>.
+          </p>
+        </section>
 
         <SupportCta placement="map" className="max-w-none" />
 

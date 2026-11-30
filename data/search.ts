@@ -4,6 +4,7 @@ import { phoneItems } from "@/data/phone";
 import { properties } from "@/data/properties";
 import { stores } from "@/data/stores";
 import { vehicles } from "@/data/vehicles";
+import { longGuides } from "@/src/data/launch/long-guides";
 import { quickGuides } from "@/src/data/launch/quick-guides";
 
 export type SearchItem = {
@@ -15,6 +16,14 @@ export type SearchItem = {
 };
 
 export const searchIndex: SearchItem[] = [
+  ...longGuides.map((guide) => ({
+    id: `long-guide-${guide.slug}`,
+    title: guide.heading,
+    description: guide.intro[0],
+    category: "Guides",
+    href: guide.path,
+  })),
+
   ...quickGuides.map((guide) => ({
     id: `guide-${guide.slug}`,
     title: guide.heading,

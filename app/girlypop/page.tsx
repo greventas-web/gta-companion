@@ -6,6 +6,7 @@ import PageHero from "@/components/PageHero";
 import PageShell from "@/components/PageShell";
 import SimpleCard, { CardGrid, QuickFacts, SimpleHero } from "@/components/simple/SimpleCard";
 import { launchMetadata } from "@/lib/launch";
+import { withThinRobots } from "@/lib/thin-content";
 import {
   girlypopGroup,
   vehicleCounts,
@@ -14,7 +15,7 @@ import {
 const title = "GTA 6 Girlypop Vehicles Cheat Filter";
 const description = `GTA 6 Girlypop is a Standout vehicle group of ${girlypopGroup.count} vehicles. Finding all of them unlocks a cheat filter. They do not count toward the ${vehicleCounts.neededFor100} base-model scans for 100% completion. Unofficial fan site; game © Rockstar Games.`;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withThinRobots({
   ...launchMetadata(title, description),
   keywords: [
     "GTA 6 Girlypop",
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
     "GTA 6 Standout vehicles",
     "GTA VI Girlypop",
   ],
-};
+});
 
 export default function GirlypopPage() {
   return (
@@ -38,7 +39,7 @@ export default function GirlypopPage() {
         ]}
       />
       <CardGrid heading="Related">
-        <SimpleCard href="/cheats/screen-filter-cheats" title="Screen filter cheats" />
+        <SimpleCard href="/cheats#world" title="Screen filter cheats" />
         <SimpleCard href="/phone/waink" title="WAiNK" line="Scan vehicles to log them." />
         <SimpleCard href="/vehicles" title="Vehicles" image="/images/official/categories/vehicles.webp" />
         <SimpleCard href="/map" title="Map" image="/images/official/locations/vice-city.webp" />

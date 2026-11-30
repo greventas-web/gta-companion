@@ -7,11 +7,16 @@ import JsonLd from "@/components/JsonLd";
 import { faqPageJsonLd } from "@/components/intent/FaqSection";
 import PageShell from "@/components/PageShell";
 import SimpleCard, { CardGrid, SimpleHero } from "@/components/simple/SimpleCard";
+import { hubArticleJsonLd, hubBreadcrumbJsonLd } from "@/lib/article-jsonld";
 import { pageMetadata } from "@/lib/launch";
+import { withRobotsForPath } from "@/lib/thin-content";
 import { getStaticPins } from "@/lib/map/catalog";
 import { itemListJsonLd } from "@/lib/seo";
 import { imageForPin } from "@/lib/simple/pinImage";
 import { imageForPath } from "@/lib/simple/placeImages";
+import FenceGuide from "@/components/guides/FenceGuide";
+import { UpdatedLine } from "@/components/simple/AnchorList";
+import WhereFaq from "@/components/where-to-find/WhereFaq";
 import { findWhereTopic, whereToFindTopics, wherePlaces, type WhereTopic } from "@/src/data/launch/where-to-find";
 
 type Props = {
@@ -28,10 +33,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { topic: slug } = await params;
   const topic = findWhereTopic(slug);
   if (!topic) return {};
-  return {
+  return withRobotsForPath(`/where-to-find/${slug}`, {
     ...pageMetadata(topic.metaTitle, `${topic.metaDescription} Unofficial.`),
     keywords: topic.keywords,
-  };
+  });
 }
 
 /** Fails the build on a pin id the map does not have. */
@@ -57,6 +62,15 @@ export default async function WhereToFindTopicPage({ params }: Props) {
 
   const places = wherePlaces(topic);
   const groups = [...new Set(places.map((place) => place.group))];
+  // Count of each chain ("Podium Sports – Southside" counts as Podium Sports), from the list itself.
+  const chains = Object.entries(
+    places.reduce<Record<string, number>>((acc, place) => {
+      const chain = place.name.split(" – ")[0].trim();
+      acc[chain] = (acc[chain] ?? 0) + 1;
+      return acc;
+    }, {})
+  ).sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0]));
+  const showChains = chains.length >= 2 && chains.some(([, count]) => count > 1);
 
   return (
     <PageShell>
@@ -68,10 +82,39 @@ export default async function WhereToFindTopicPage({ params }: Props) {
         )}
       />
       {topic.faqs.length ? <JsonLd data={faqPageJsonLd(topic.faqs)} /> : null}
+      <JsonLd data={hubArticleJsonLd({ title: topic.metaTitle, description: topic.metaDescription, path: `/where-to-find/${topic.slug}` })} />
+      <JsonLd
+        data={hubBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Where to find", path: "/where-to-find" },
+          { name: topic.label, path: `/where-to-find/${topic.slug}` },
+        ])}
+      />
       <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Where to find", href: "/where-to-find" }, { label: topic.label }]} />
       <div className="mt-6">
         <SimpleHero title={topic.label} />
       </div>
+      <UpdatedLine />
+      <section className="mt-6 max-w-3xl">
+        <p className="text-lg font-semibold leading-8 text-zinc-100">{topic.answer}</p>
+        {topic.facts.length > 0 ? (
+          <ul className="mt-5 list-disc space-y-2 pl-6 text-base leading-7 text-zinc-200 marker:text-pink-300">
+            {topic.facts.map((fact) => (
+              <li key={fact}>{fact}</li>
+            ))}
+          </ul>
+        ) : null}
+        <p className="mt-5 text-base leading-7 text-zinc-300">
+          {places.length} places in total, listed by area below. Tap one for its page and map pin.
+        </p>
+        {showChains ? (
+          <p className="mt-5 text-base leading-7 text-zinc-300">
+            <span className="font-bold text-zinc-100">By name: </span>
+            {chains.map(([chain, count]) => `${chain} (${count})`).join(", ")}.
+          </p>
+        ) : null}
+      </section>
+      {topic.slug === "fences" ? <FenceGuide /> : null}
 
       {groups.map((group, index) => (
         <div key={group}>
@@ -90,6 +133,7 @@ export default async function WhereToFindTopicPage({ params }: Props) {
                     image={image.src}
                     imageAlt={image.alt}
                     eyebrow={place.area}
+                    line={place.tag}
                     price={place.price}
                     small
                   />
@@ -104,6 +148,7 @@ export default async function WhereToFindTopicPage({ params }: Props) {
                       image={image.src}
                       imageAlt={image.alt}
                       eyebrow={place.area}
+                      line={place.tag}
                       price={place.price}
                       small
                     />
@@ -117,6 +162,8 @@ export default async function WhereToFindTopicPage({ params }: Props) {
         </CardGrid>
         </div>
       ))}
+
+      <WhereFaq faqs={topic.faqs} />
 
       <p className="mt-12 text-xs leading-5 text-zinc-500">
         Map positions: gtadb.org and all contributors (CC BY 4.0).

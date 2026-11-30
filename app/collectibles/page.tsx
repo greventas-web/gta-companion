@@ -1,4 +1,7 @@
+import Link from "next/link";
+
 import JsonLd from "@/components/JsonLd";
+import { UpdatedLine } from "@/components/simple/AnchorList";
 import PageShell from "@/components/PageShell";
 import SimpleCard, { CardGrid, SimpleHero } from "@/components/simple/SimpleCard";
 import { pageMetadata } from "@/lib/launch";
@@ -18,12 +21,6 @@ const otherTypes = [
     title: "WAiNK It scans",
     line: "Scan landmarks with your phone.",
     chips: [{ label: "Trophy", value: "100 scans" }],
-  },
-  {
-    href: "/activities/meditation",
-    title: "Meditation spots",
-    line: "Meditate at every spot.",
-    chips: [{ value: "18 spots" }, { label: "100%", value: "15" }],
   },
   {
     href: "/clothing",
@@ -48,6 +45,20 @@ export default function Page() {
         ])}
       />
       <SimpleHero title="Collectibles" />
+      <UpdatedLine />
+      <section className="mt-6 max-w-3xl space-y-4">
+        <p className="text-lg font-semibold leading-8 text-zinc-100">
+          Leonida is packed with things to find, and most of them count toward 100% completion. The big ones are the collectible cards (480
+          cards in 18 sets, of which 15 sets count for 100%) and the Cocaine Flamingos, where any 100 of the 125 count. Each guide below lists
+          every item, where to look and the trophy it feeds.
+        </p>
+        <p className="text-base leading-8 text-zinc-200">
+          You can&apos;t miss anything for good: every collectible can still be picked up after the story. Your progress shows in the pause
+          menu under Progress, Collections, and you can tick items off on these pages as you find them. For the full checklist, including
+          ranges, drone trials and robberies, see the{" "}
+          <Link href="/guides/100-percent-completion" className="text-violet-200 underline underline-offset-4">100% completion guide</Link>.
+        </p>
+      </section>
 
       <CardGrid heading="Collectible guides">
         {collectibleGuides.map((guide) => (
@@ -69,7 +80,7 @@ export default function Page() {
       </CardGrid>
 
       <CardGrid heading="More">
-        <SimpleCard href="/shooting-ranges" title="Shooting ranges" image="/images/official/frames/shooting-range.webp" chips={[{ value: "42 golds" }]} />
+        <SimpleCard href="/shooting-ranges" title="Shooting ranges" kind="range" chips={[{ value: "42 golds" }]} />
       </CardGrid>
       <QuickGuideGrid guides={quickGuideCards(["100-percent-completion", "flamingos", "collectible-cards", "stunt-jumps", "waink-scans", "1010-murals", "shipwrecks", "shooting-ranges", "meditation"])} />
     </PageShell>

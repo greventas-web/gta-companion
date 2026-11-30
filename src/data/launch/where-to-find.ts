@@ -279,7 +279,7 @@ export const whereToFindTopics: WhereTopic[] = [
           { name: "Woodhatch", area: "Capri", detail: "Expanded", areaPin: pin("capri") },
           { name: "Prestige Firearms", area: "Ocean Beach, Vice City", detail: "Expanded", areaPin: pin("ocean-beach") },
           { name: "Black Eagle", area: "Northwest Vice City", detail: "Expanded" },
-          { name: "Iron & Oak", area: "North Vice City", detail: "Expanded" },
+          { name: "Iron & Oak", area: "Stockyard", detail: "Expanded", areaPin: pin("stockyard") },
         ],
       },
       {
@@ -323,7 +323,7 @@ export const whereToFindTopics: WhereTopic[] = [
       { href: "/where-to-find/melee-and-explosives", label: "Melee and explosives" },
       { href: "/shooting-ranges", label: "Shooting ranges" },
       { href: "/where-to-find/clothing-stores", label: "Clothing stores" },
-      { href: "/guides/rocket-launcher", label: "Get a rocket launcher" },
+      { href: "/guides/combat-and-weapons#unique", label: "Get a rocket launcher" },
     ],
   },
   {
@@ -585,7 +585,7 @@ export const whereToFindTopics: WhereTopic[] = [
     ],
     sources: [src.gamespotGarages, src.powerpyxGarages, src.gamespotFirst, src.rockstarKeys, src.bigLead, src.gtadb],
     related: [
-      { href: "/guides/garage-codes", label: "Hidden garage codes" },
+      { href: "/guides/safe-codes#garages", label: "Hidden garage codes" },
       { href: "/properties", label: "Properties" },
       { href: "/where-to-find/fences", label: "Fences" },
       { href: "/where-to-find/mod-shops", label: "Mod shops" },
@@ -655,7 +655,7 @@ export const whereToFindTopics: WhereTopic[] = [
     ],
     sources: [src.pcgamerFences, src.powerpyxFences],
     related: [
-      { href: "/money-methods", label: "Make money" },
+      { href: "/guides/make-money-fast", label: "Make money" },
       { href: "/where-to-find/garages", label: "Garages" },
       { href: "/where-to-find/pay-n-spray", label: "Pay 'n' Spray" },
       { href: "/characters/yasmani-cabrera", label: "Yasmani" },
@@ -750,7 +750,7 @@ export const whereToFindTopics: WhereTopic[] = [
     label: "Melee and explosives",
     metaTitle: "Where to Get Melee Weapons and Explosives in GTA 6",
     metaDescription:
-      "Where to get melee weapons and explosives in GTA 6: Ammu-Nation sells them, how they count on the weapons list, and the named Molotov and Grenade. Unofficial.",
+      "Where to get melee weapons and explosives in GTA 6: Ammu-Nation sells them, how they count on the weapons list, and the named Molotov and Frag Grenade. Unofficial.",
     keywords: [
       "GTA 6 melee weapons",
       "GTA 6 explosives",
@@ -759,7 +759,7 @@ export const whereToFindTopics: WhereTopic[] = [
       "where to get melee GTA 6",
     ],
     answer:
-      "Buy melee weapons and explosives at any Ammu-Nation, or grab one when an enemy drops it. There are 9 melee weapons and 4 explosives, including the Molotov and the Grenade.",
+      "Buy melee weapons and explosives at any Ammu-Nation, or grab one when an enemy drops it. There are 9 melee weapons and 4 explosives, including the Molotov and the Frag Grenade.",
     facts: [
       "The game lists 196 weapon entries: 53 guns, 9 melee, 4 explosives, and 130 variants.",
       "For 100% you need 50 of the 66 standard weapons. Buying one or picking one up both count.",
@@ -772,6 +772,7 @@ export const whereToFindTopics: WhereTopic[] = [
         places: [
           { name: "Phil’s Ammu-Nation", area: "South Vice City", detail: "Expanded", pin: pin("phils-ammu-nation") },
           { name: "Pawn & Gun – Port Gellhorn", area: "Port Gellhorn", detail: "Standard", pin: pin("pawn-and-gun-port-gellhorn") },
+          { name: "Iron & Oak", area: "Stockyard", detail: "Expanded; all 9 melee weapons", areaPin: pin("stockyard") },
           { name: "Chuck’s Tackle & Shot", area: "Key Lento", detail: "Limited; first gun store", areaPin: pin("leonida-keys") },
         ],
       },
@@ -788,7 +789,7 @@ export const whereToFindTopics: WhereTopic[] = [
         answer: "At Ammu-Nation, which also sells packs of explosives. You can also pick one up when an enemy drops it.",
       },
       {
-        question: "Are the Molotov and the Grenade in GTA 6?",
+        question: "Are the Molotov and the Frag Grenade in GTA 6?",
         answer: "Yes. Throwing 100 of either one unlocks a cheat that works after the story.",
       },
     ],
@@ -818,10 +819,10 @@ export const whereToFindTopics: WhereTopic[] = [
     related: [
       { href: "/weapons", label: "Weapons database" },
       { href: "/weapons/molotov", label: "Molotov" },
-      { href: "/weapons/grenade", label: "Grenade" },
+      { href: "/weapons/grenade", label: "Frag Grenade" },
       { href: "/where-to-find/gun-stores", label: "Gun stores" },
       { href: "/ammu-nation-locations", label: "All 24 Ammu-Nation locations" },
-      { href: "/cheats/combat-cheats", label: "Combat cheats" },
+      { href: "/cheats#weapons", label: "Combat cheats" },
     ],
   },
   {
@@ -934,10 +935,10 @@ export const whereToFindTopics: WhereTopic[] = [
       { label: "Insider Gaming, 100% completion", href: "https://insider-gaming.com/gta-6-100-completion-a-long-road-trophy/" },
     ],
     related: [
-      { href: "/guides/jewelry-robbery", label: "Rob a jewelry store" },
+      { href: "/guides/heists-and-robberies#jewelry", label: "Rob a jewelry store" },
       { href: "/where-to-find/fences", label: "Fences" },
       { href: "/where-to-find/payday-loans", label: "Payday Loans" },
-      { href: "/money-methods/jewelry-store-robberies", label: "Jewelry robberies for money" },
+      { href: "/guides/make-money-fast#chapter-3-jewelry", label: "Jewelry robberies for money" },
       { href: "/guides/100-percent-completion", label: "100% checklist" },
       { href: "/characters/yasmani-cabrera", label: "Yasmani" },
     ],
@@ -1002,7 +1003,7 @@ export const whereToFindTopics: WhereTopic[] = [
       { label: "Insider Gaming, 100% completion", href: "https://insider-gaming.com/gta-6-100-completion-a-long-road-trophy/" },
     ],
     related: [
-      { href: "/guides/bank-jobs", label: "Bank jobs" },
+      { href: "/guides/heists-and-robberies#banks", label: "Bank jobs" },
       { href: "/missions/credit-check", label: "Credit Check" },
       { href: "/where-to-find/fences", label: "Fences" },
       { href: "/activities/laundering-marked-bills", label: "Marked bills" },
@@ -1066,9 +1067,9 @@ export const whereToFindTopics: WhereTopic[] = [
     ],
     sources: [{ label: "PowerPyx, all gym locations", href: "https://www.powerpyx.com/gta-6-all-gym-locations-fitness-centers/" }],
     related: [
-      { href: "/guides/workout", label: "Workouts" },
+      { href: "/guides/side-activities#fitness", label: "Workouts" },
       { href: "/activities/gym-workouts", label: "Gym workouts" },
-      { href: "/guides/character-stats", label: "Health and stamina" },
+      { href: "/guides/jason-and-lucia#stats", label: "Health and stamina" },
       { href: "/phone/fitness-app", label: "Fitness app" },
       { href: "/properties/jasons-place", label: "Jason's place" },
     ],
@@ -1189,11 +1190,11 @@ export const whereToFindTopics: WhereTopic[] = [
     ],
     sources: carWashSources,
     related: [
-      { href: "/guides/repair-car", label: "Repair your car" },
+      { href: "/guides/mod-shops-and-customization#repairs", label: "Repair your car" },
       { href: "/where-to-find/pay-n-spray", label: "Pay 'n' Spray" },
       { href: "/where-to-find/mod-shops", label: "Mod shops" },
       { href: "/where-to-find/gas-stations", label: "Gas stations" },
-      { href: "/guides/customize-car", label: "Customize your car" },
+      { href: "/guides/mod-shops-and-customization#all-shops", label: "Customize your car" },
     ],
   },
   {
@@ -1319,9 +1320,9 @@ export const whereToFindTopics: WhereTopic[] = [
     ],
     sources: gasSources,
     related: [
-      { href: "/guides/refuel", label: "How to refuel" },
+      { href: "/guides/mod-shops-and-customization#fuel", label: "How to refuel" },
       { href: "/where-to-find/car-washes", label: "Car washes" },
-      { href: "/guides/repair-car", label: "Repair your car" },
+      { href: "/guides/mod-shops-and-customization#repairs", label: "Repair your car" },
       { href: "/where-to-find/convenience-stores", label: "Convenience stores" },
       { href: "/where-to-find/pay-n-spray", label: "Pay 'n' Spray" },
       { href: "/where-to-find/mod-shops", label: "Mod shops" },
@@ -1655,11 +1656,11 @@ export const whereToFindTopics: WhereTopic[] = [
     ],
     sources: convenienceSources,
     related: [
-      { href: "/guides/how-to-heal", label: "How to heal" },
+      { href: "/guides/combat-and-weapons#healing", label: "How to heal" },
       { href: "/where-to-find/gas-stations", label: "Gas stations" },
       { href: "/where-to-find/liquor-stores", label: "Liquor stores" },
       { href: "/where-to-find/street-food", label: "Street food" },
-      { href: "/guides/rob-store", label: "Rob a store" },
+      { href: "/guides/heists-and-robberies#stores", label: "Rob a store" },
       { href: "/where-to-find/cafes", label: "Cafes & takeout" },
     ],
   },
@@ -1875,7 +1876,7 @@ export const whereToFindTopics: WhereTopic[] = [
       { href: "/where-to-find/fast-food", label: "Fast food" },
       { href: "/where-to-find/convenience-stores", label: "Convenience stores" },
       { href: "/where-to-find/bars", label: "Bars" },
-      { href: "/guides/how-to-heal", label: "How to heal" },
+      { href: "/guides/combat-and-weapons#healing", label: "How to heal" },
       { href: "/where-to-find/cafes", label: "Cafes & takeout" },
     ],
   },
@@ -1944,8 +1945,8 @@ export const whereToFindTopics: WhereTopic[] = [
     ],
     sources: liquorSources,
     related: [
-      { href: "/guides/rob-store", label: "Rob a store" },
-      { href: "/money-methods/store-robberies", label: "Store robberies" },
+      { href: "/guides/heists-and-robberies#stores", label: "Rob a store" },
+      { href: "/guides/make-money-fast#chapter-1", label: "Store robberies" },
       { href: "/where-to-find/bars", label: "Bars" },
       { href: "/where-to-find/convenience-stores", label: "Convenience stores" },
     ],
@@ -2034,7 +2035,7 @@ export const whereToFindTopics: WhereTopic[] = [
       { href: "/where-to-find/street-food", label: "Street food" },
       { href: "/where-to-find/convenience-stores", label: "Convenience stores" },
       { href: "/where-to-find/bars", label: "Bars" },
-      { href: "/guides/how-to-heal", label: "How to heal" },
+      { href: "/guides/combat-and-weapons#healing", label: "How to heal" },
       { href: "/where-to-find/cafes", label: "Cafes & takeout" },
     ],
   },
@@ -2103,8 +2104,8 @@ export const whereToFindTopics: WhereTopic[] = [
     ],
     sources: electronicsSources,
     related: [
-      { href: "/guides/headphones", label: "Headphones" },
-      { href: "/guides/use-phone", label: "Use the phone" },
+      { href: "/guides/controls-and-settings#radio", label: "Headphones" },
+      { href: "/guides/phone-and-apps#basics", label: "Use the phone" },
       { href: "/where-to-find/clothing-stores", label: "Clothing stores" },
       { href: "/where-to-find/footwear-stores", label: "Footwear stores" },
     ],
@@ -2353,7 +2354,7 @@ export const whereToFindTopics: WhereTopic[] = [
       { href: "/where-to-find/street-food", label: "Street food" },
       { href: "/where-to-find/convenience-stores", label: "Convenience stores" },
       { href: "/where-to-find/bars", label: "Bars" },
-      { href: "/guides/how-to-heal", label: "How to heal" },
+      { href: "/guides/combat-and-weapons#healing", label: "How to heal" },
     ],
   },
 ];

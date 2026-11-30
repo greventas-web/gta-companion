@@ -2,9 +2,12 @@ import { MapPin, Sparkles } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
-const HERO_IMAGE = "/images/official/media/artwork-jason-and-lucia-beach-jason-and-lucia-beach-landscape.webp";
+const HERO_IMAGE = "/images/hero/ocean-drive.webp";
+const HERO_IMAGE_SM = "/images/hero/ocean-drive-sm.webp";
+const HERO_ALT =
+  "Original key art of a sports car on a palm-lined ocean drive at sunset, made for GTA Companion";
 
-/** Homepage hero: Jason and Lucia sunset key art, big glowing title, map and updates buttons. */
+/** Homepage hero: original neon ocean-drive key art, big glowing title, map and updates buttons. */
 export default function HomeHero() {
   return (
     <section className="mx-auto max-w-[1600px] px-6 pt-24 sm:px-10 sm:pt-28 lg:px-14">
@@ -12,12 +15,20 @@ export default function HomeHero() {
         <div className="relative min-h-[660px] sm:min-h-[560px] lg:min-h-[680px]">
           <div className="hero-kenburns absolute inset-0">
             <Image
+              src={HERO_IMAGE_SM}
+              alt={HERO_ALT}
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover object-center sm:hidden"
+            />
+            <Image
               src={HERO_IMAGE}
-              alt="Jason and Lucia on a Vice City beach at sunset"
+              alt={HERO_ALT}
               fill
               priority
               sizes="(max-width: 1600px) 100vw, 1600px"
-              className="object-cover object-[62%_center] sm:object-center"
+              className="hidden object-cover object-center sm:block"
             />
           </div>
 
@@ -30,7 +41,7 @@ export default function HomeHero() {
           <div className="pointer-events-none absolute -right-24 -top-32 h-[420px] w-[520px] rounded-full bg-violet-600/40 blur-[130px] mix-blend-screen" />
           <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-pink-400 to-transparent" />
 
-          <div className="relative z-10 flex min-h-[660px] flex-col justify-end p-6 pb-8 sm:min-h-[560px] sm:p-12 lg:min-h-[680px] lg:max-w-[60%] lg:justify-center lg:p-16">
+          <div className="relative z-10 flex min-h-[660px] flex-col justify-end p-6 pb-8 sm:min-h-[560px] sm:p-12 lg:min-h-[680px] lg:max-w-[78%] lg:justify-center lg:p-16">
             <span className="inline-flex w-fit items-center gap-2 rounded-full border border-pink-300/50 bg-pink-500/20 px-3.5 py-1.5 text-[11px] font-black uppercase tracking-[0.28em] text-pink-200 shadow-[0_0_30px_rgba(236,72,153,.45)] backdrop-blur">
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full rounded-full bg-pink-400 opacity-75 motion-safe:animate-ping" />
@@ -39,11 +50,11 @@ export default function HomeHero() {
               Out now
             </span>
 
-            <h1 className="mt-5 font-black leading-[0.85] tracking-[-0.05em]">
-              <span className="block text-[58px] text-white drop-shadow-[0_6px_30px_rgba(0,0,0,.55)] sm:text-[104px] lg:text-[136px]">
+            <h1 className="mt-5 overflow-visible font-black leading-[0.85] tracking-[-0.04em]">
+              <span className="block text-[58px] text-white drop-shadow-[0_6px_30px_rgba(0,0,0,.55)] sm:text-[96px] lg:text-[clamp(4.5rem,8vw,7rem)]">
                 GTA 6
               </span>
-              <span className="block bg-gradient-to-r from-pink-400 via-fuchsia-400 to-violet-400 bg-clip-text pb-2 text-[48px] text-transparent drop-shadow-[0_0_35px_rgba(236,72,153,.55)] sm:text-[88px] lg:text-[112px]">
+              <span className="block bg-gradient-to-r from-pink-400 via-fuchsia-400 to-violet-400 bg-clip-text pb-2 pr-2 text-[48px] text-transparent drop-shadow-[0_0_35px_rgba(236,72,153,.55)] sm:text-[80px] lg:text-[clamp(3.5rem,7vw,6rem)]">
                 Companion
               </span>
             </h1>

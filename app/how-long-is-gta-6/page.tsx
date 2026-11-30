@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import PageShell from "@/components/PageShell";
 import SimpleCard, { CardGrid, QuickFacts, SimpleHero } from "@/components/simple/SimpleCard";
 import { launchMetadata } from "@/lib/launch";
+import { withThinRobots } from "@/lib/thin-content";
 import { storyLength } from "@/src/data/launch/launch-facts";
 import { storyChapters } from "@/src/data/missions";
 import { QuickGuideGrid } from "@/components/guides/QuickGuidePage";
@@ -11,10 +12,10 @@ import { quickGuideCards } from "@/src/data/launch/quick-guides";
 const title = "How Long Is GTA 6? 93 Missions and Story Length";
 const description = `How long is GTA 6? About ${storyLength.pcGamerMissions} to ${storyLength.pressStartMissions} story missions over ${storyLength.chapters} chapters, and roughly 50 to 80 hours for the story. Unofficial fan site.`;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withThinRobots({
   ...launchMetadata(title, description),
   keywords: ["how long is GTA 6", "GTA 6 story length", "GTA 6 how many missions", "GTA 6 93 missions", "GTA VI story length"],
-};
+});
 
 export default function HowLongIsGta6Page() {
   return (

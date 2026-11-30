@@ -31,7 +31,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { mapPinHref } from "@/components/map/MapPinLink";
-import { kindFromHref, resolveCardImage, resolveRealImage } from "@/lib/simple/cardImage";
+import { cardArt, kindFromHref, resolveRealImage } from "@/lib/simple/cardImage";
 import type { CatalogMark } from "@/lib/simple/marks";
 import { imageForPath } from "@/lib/simple/placeImages";
 import { isRadioLogoSrc } from "@/lib/simple/radio";
@@ -103,7 +103,11 @@ export type SimpleCardProps = {
   markLabel?: string;
   /** Fixed 16:10 frame so list cards share one shape. */
   frame?: boolean;
+  /** Link cards: never fall back to official Rockstar art. Shows our own still or our designed card instead. */
+  ownImagesOnly?: boolean;
 };
+
+const isOfficialSrc = (src?: string) => Boolean(src && src.startsWith("/images/official/"));
 
 const ICONS: Record<string, LucideIcon> = {
   guide: BookOpen,
@@ -180,15 +184,20 @@ export default function SimpleCard({
   mark,
   markLabel,
   frame = false,
+  ownImagesOnly = false,
 }: SimpleCardProps) {
   const kind = kindProp ?? kindFromHref(href);
   const shortLine = oneLine(line);
   const place = href ? imageForPath(href.split("#")[0]) : undefined;
-  const real = resolveRealImage({ image: image ?? place?.src, title });
+  const given = image ?? place?.src;
+  const found = resolveRealImage({ image: ownImagesOnly && isOfficialSrc(given) ? undefined : given, title });
+  const real = ownImagesOnly && isOfficialSrc(found.src) ? { source: "none" as const } : found;
   const showMark = !real.src && Boolean(mark);
-  const resolved = showMark ? { src: undefined, source: "none" as const, isArtwork: false, artKey: undefined } : resolveCardImage({ image: image ?? place?.src, title, kind });
+  const resolved = showMark ? { src: undefined, source: "none" as const, isArtwork: false, artKey: undefined } : real.src ? real : cardArt(title, kind);
   const isArt = resolved.source === "art";
   const studioPlate = typeof resolved.src === "string" && resolved.src.endsWith("-designed.webp");
+  // Browse-card art is already graded with its own dark bottom-left, so it gets the light overlay, not the footage one.
+  const browseArt = typeof resolved.src === "string" && resolved.src.startsWith("/images/browse/");
   const meta = [eyebrow, shortLine].filter(Boolean).join(" · ");
   const code = (chips ?? []).find((chip) => /^code$/i.test(chip.label ?? ""))?.value;
   const extra = chipLine(chips);
@@ -237,10 +246,14 @@ export default function SimpleCard({
         <>
           <div
             className={`absolute inset-0 transition-all duration-500 ${
-              isArt ? "bg-black/25 group-hover:bg-black/10" : "bg-black/55 group-hover:bg-black/35"
+              isArt || browseArt ? "bg-black/10 group-hover:bg-transparent" : "bg-black/55 group-hover:bg-black/35"
             }`}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#040404] via-black/30 to-transparent" />
+          <div
+            className={`absolute inset-0 bg-gradient-to-t ${
+              browseArt ? "from-[#040404]/80 via-transparent via-45% to-transparent" : "from-[#040404] via-black/30 to-transparent"
+            }`}
+          />
           <div className="absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-transparent opacity-40 transition-opacity duration-500 group-hover:opacity-70" />
           <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-pink-500/20 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
         </>

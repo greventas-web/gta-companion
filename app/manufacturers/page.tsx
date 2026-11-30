@@ -4,13 +4,14 @@ import SimpleCard, { CardGrid, SimpleHero } from "@/components/simple/SimpleCard
 import { manufacturers } from "@/data/manufacturers";
 import { manufacturerListImage } from "@/lib/media/catalog";
 import { pageMetadata } from "@/lib/launch";
+import { withThinRobots } from "@/lib/thin-content";
 import { staticMapHref } from "@/lib/map/catalog";
 import { itemListJsonLd } from "@/lib/seo";
 
-export const metadata = pageMetadata(
+export const metadata = withThinRobots(pageMetadata(
   'GTA 6 manufacturers',
   'Unofficial GTA 6 vehicle makers, with their cars and pictures. Not affiliated with Rockstar Games.'
-);
+));
 
 const items = manufacturers;
 const groupNames = ["all"];

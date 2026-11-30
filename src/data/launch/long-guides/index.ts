@@ -1,0 +1,70 @@
+import { beginnersGuide } from "./beginners-guide";
+import { clothingHairTattoosGuide } from "./clothing-hair-tattoos";
+import { jasonAndLuciaGuide } from "./jason-and-lucia";
+import { modShopsGuide } from "./mod-shops-and-customization";
+import { phoneAndAppsGuide } from "./phone-and-apps";
+import { sideActivitiesGuide } from "./side-activities";
+import { storyWalkthroughGuide } from "./story-walkthrough";
+import { bestCarsToStealGuide } from "./best-cars-to-steal";
+import { bestEarlyGunsGuide } from "./best-early-guns";
+import { editionsPriceAndPcGuide } from "./editions-price-and-pc";
+import { fastestCarsGuide } from "./fastest-cars";
+import { heistsAndRobberiesGuide } from "./heists-and-robberies";
+import { leonidaVsFloridaGuide } from "./leonida-vs-florida";
+import { makeMoneyFastGuide } from "./make-money-fast";
+import { mapRegionsGuide } from "./map-regions";
+import { propertiesAndGaragesGuide } from "./properties-and-garages";
+import { safeCodesGuide } from "./safe-codes";
+import { controlsAndSettingsGuide } from "./controls-and-settings";
+import { combatAndWeaponsGuide } from "./combat-and-weapons";
+import { hiddenCarsGuide } from "./hidden-cars";
+import { planesBoatsAndBikesGuide } from "./planes-boats-and-bikes";
+import { easterEggsGuide } from "./easter-eggs";
+import { hundredPercentGuide } from "./100-percent-completion";
+import type { LongGuide } from "./types";
+import { wantedSystemGuide } from "./wanted-system";
+
+export type { LongGuide, LongGuideImage, LongGuideSection } from "./types";
+
+/** The long written guides, in the order they are listed on /guides. */
+export const longGuides: LongGuide[] = [
+  beginnersGuide,
+  wantedSystemGuide,
+  makeMoneyFastGuide,
+  fastestCarsGuide,
+  bestEarlyGunsGuide,
+  leonidaVsFloridaGuide,
+  safeCodesGuide,
+  heistsAndRobberiesGuide,
+  bestCarsToStealGuide,
+  propertiesAndGaragesGuide,
+  mapRegionsGuide,
+  editionsPriceAndPcGuide,
+  storyWalkthroughGuide,
+  jasonAndLuciaGuide,
+  modShopsGuide,
+  sideActivitiesGuide,
+  phoneAndAppsGuide,
+  clothingHairTattoosGuide,
+  controlsAndSettingsGuide,
+  combatAndWeaponsGuide,
+  hiddenCarsGuide,
+  planesBoatsAndBikesGuide,
+  easterEggsGuide,
+  hundredPercentGuide,
+];
+
+/** Long guides that live under /guides/[slug]. */
+export const longGuidesUnderGuides = longGuides.filter((guide) => guide.path === `/guides/${guide.slug}`);
+
+export function findLongGuide(slug: string): LongGuide | undefined {
+  return longGuidesUnderGuides.find((guide) => guide.slug === slug);
+}
+
+/** Old quick-guide slug -> the long guide path that replaces it. */
+export const longGuideRedirects: { from: string; to: string }[] = longGuides.flatMap((guide) =>
+  guide.replaces.map((slug) => ({ from: `/guides/${slug}`, to: guide.path }))
+);
+
+/** Every slug that has been folded into a long guide. */
+export const replacedQuickGuideSlugs = new Set(longGuides.flatMap((guide) => guide.replaces));

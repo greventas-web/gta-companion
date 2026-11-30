@@ -22,8 +22,11 @@ export function extraHref(category: ExtraCategory, entry: ExtraEntry) {
   return entry.href ?? `/${category}/${entry.slug}`;
 }
 
-/** Card grids for the extra entries of one Browse category, grouped. */
-export function ExtraGrids({ category }: { category: ExtraCategory }) {
+/**
+ * Card grids for the extra entries of one Browse category, grouped.
+ * ownImagesOnly drops official Rockstar art and falls back to a designed card.
+ */
+export function ExtraGrids({ category, ownImagesOnly = false }: { category: ExtraCategory; ownImagesOnly?: boolean }) {
   return (
     <>
       {extraGroups(category).map((group) => (
@@ -40,6 +43,7 @@ export function ExtraGrids({ category }: { category: ExtraCategory }) {
               mapPin={entry.pin}
               kind={category === "stores" ? kindForStoreGroup(group.name) : undefined}
               small
+              ownImagesOnly={ownImagesOnly}
             />
           ))}
         </CardGrid>
@@ -58,7 +62,7 @@ function kindForStoreGroup(name: string) {
 }
 
 /** Short detail page for an extra entry. */
-export function ExtraDetail({ category, entry }: { category: ExtraCategory; entry: ExtraEntry }) {
+export function ExtraDetail({ category, entry, ownImagesOnly = false }: { category: ExtraCategory; entry: ExtraEntry; ownImagesOnly?: boolean }) {
   const related = extraPages(category)
     .filter((item) => item.group === entry.group && item.slug !== entry.slug)
     .slice(0, 4);
@@ -74,6 +78,7 @@ export function ExtraDetail({ category, entry }: { category: ExtraCategory; entr
       facts={entry.facts}
       mapPin={entry.pin}
       links={entry.links}
+      ownImagesOnly={ownImagesOnly}
       related={related.map((item) => ({
         href: `/${category}/${item.slug}`,
         title: item.name,

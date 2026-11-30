@@ -2,13 +2,14 @@ import PageHero from "@/components/PageHero";
 import PageShell from "@/components/PageShell";
 import InstallCallout from "@/components/pwa/InstallCallout";
 import { pageMetadata } from "@/lib/launch";
+import { withThinRobots } from "@/lib/thin-content";
 import { IMAGE_CREDIT, SITE, UNOFFICIAL_DISCLAIMER } from "@/lib/site";
 
 const title = "GTA 6 Companion App";
 const description =
   "Install the unofficial GTA 6 Companion app on iPhone, Android, and PC. Fan database and community map for Grand Theft Auto VI. Not affiliated with Rockstar Games or Take-Two.";
 
-export const metadata = pageMetadata(title, description);
+export const metadata = withThinRobots(pageMetadata(title, description));
 
 const jsonLd = {
   "@context": "https://schema.org",

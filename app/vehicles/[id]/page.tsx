@@ -10,8 +10,9 @@ import { vehicleImages } from "@/lib/media/catalog";
 import { makerLabel, vehicleMark } from "@/lib/simple/marks";
 import { vehicleCatalog } from "@/lib/simple/vehicleCopy";
 import { detailMetadata } from "@/lib/pages";
+import { THIN_ROBOTS } from "@/lib/thin-content";
 import { cheatList } from "@/src/data/launch/cheat-list";
-import { cheatSlug, groupForCheat } from "@/src/data/launch/cheats";
+import { cheatSlug } from "@/src/data/launch/cheats";
 
 function statBars(stats: NonNullable<(typeof vehicles)[number]["stats"]>) {
   const bars: { label: string; value: number }[] = [];
@@ -37,7 +38,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!vehicle) return {};
   const copy = vehicleCatalog(vehicle);
   const blurb = vehicle.status === "Confirmed" ? [copy.summary, copy.where].filter(Boolean).join(" ") : "Not seen in GTA 6 yet. This name is from earlier GTA games.";
-  return detailMetadata(vehicle.name, blurb);
+  const meta = detailMetadata(vehicle.name, blurb);
+  // Names from earlier GTA games that are not in GTA 6 have no page of their own to index.
+  // Every vehicle page is under 100 words today (Nov 28 crawl), so none is indexed yet.
+  return { ...meta, robots: THIN_ROBOTS };
 }
 
 export default async function VehicleDetailsPage({ params }: Props) {
@@ -76,7 +80,7 @@ export default async function VehicleDetailsPage({ params }: Props) {
         bars={confirmed && vehicle.stats ? statBars(vehicle.stats) : undefined}
         links={[
           ...(maker ? [{ href: `/manufacturers/${maker.slug}`, label: maker.name }] : []),
-          ...(cheat ? [{ href: `/cheats/${groupForCheat(cheat.category).slug}/${cheatSlug(cheat.name)}`, label: "Cheat" }] : []),
+          ...(cheat ? [{ href: `/cheats#${cheatSlug(cheat.name)}`, label: "Cheat" }] : []),
           ...related.map((item) => ({ href: `/vehicles/${item.slug}`, label: item.name })),
         ]}
       >

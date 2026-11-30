@@ -11,7 +11,7 @@ import { SITE, SUPPORT_URL } from "@/lib/site";
 
 export const metadata = pageMetadata(
   "Privacy Policy",
-  `Privacy policy for GTA Companion, covering cookies, Google AdSense, Vercel Analytics, and Stripe when Pro checkout opens. ${SITE.slogan}. Unofficial fan site, not affiliated with Rockstar Games or Take-Two.`
+  `Privacy policy for GTA Companion and the Android app GTA Companion (Unofficial), covering cookies, Google AdSense, AdMob, the Android advertising ID, Vercel Analytics, Firebase sign-in, and Stripe when Pro checkout opens. ${SITE.slogan}. Unofficial fan site, not affiliated with Rockstar Games or Take-Two.`
 );
 
 export default function PrivacyPage() {
@@ -26,7 +26,7 @@ export default function PrivacyPage() {
 
           <PageTitle
             title="Privacy Policy"
-            description="Your privacy is important to us. This page will continue to evolve as GTA Companion grows."
+            description="How GTA Companion handles cookies, analytics, advertising, accounts and payments, on the website and in the Android app."
           />
 
           <Card className="mt-16 rounded-[40px] border-zinc-800 bg-zinc-900 p-6 sm:p-12">
@@ -48,6 +48,10 @@ export default function PrivacyPage() {
                     {SITE.email}
                   </a>
                   .
+                </p>
+                <p className="mt-4 text-lg leading-8 text-zinc-400">
+                  This policy covers the website and the Android app GTA
+                  Companion (Unofficial).
                 </p>
               </div>
 
@@ -234,6 +238,13 @@ export default function PrivacyPage() {
                   Installed app and offline pages
                 </h2>
                 <p className="mt-4 text-lg leading-8 text-zinc-400">
+                  This section describes installing the website from a browser,
+                  including adding it to a home screen (a progressive web app),
+                  and pages a browser saves for offline reading. It does not
+                  describe the Android app GTA Companion (Unofficial), which is
+                  covered in the next section.
+                </p>
+                <p className="mt-4 text-lg leading-8 text-zinc-400">
                   If you install GTA Companion, or use a browser that saves
                   pages for offline reading, a copy of pages you open and the
                   app icon can be stored on your device. That copy stays on
@@ -244,6 +255,100 @@ export default function PrivacyPage() {
                   for offline use. You can remove the saved pages by clearing
                   this site&apos;s data in your browser, or by removing the
                   app from your home screen.
+                </p>
+              </div>
+
+              <div>
+                <h2 className="text-3xl font-black">
+                  Android app
+                </h2>
+                <p className="mt-4 text-lg leading-8 text-zinc-400">
+                  GTA Companion (Unofficial) is an Android app, package
+                  com.gtacompanion.unofficial, that shows this website in a
+                  WebView and adds native tabs. It is an unofficial fan app,
+                  not affiliated with Rockstar Games or Take-Two. Pages opened
+                  in the WebView follow the website sections above. This
+                  section covers what the app itself uses. We do not sell
+                  personal information.
+                </p>
+                <h3 className="mt-8 text-xl font-black text-white">
+                  Firebase Authentication
+                </h3>
+                <p className="mt-4 text-lg leading-8 text-zinc-400">
+                  Sign-in uses Firebase Authentication with email. We store
+                  the email address and the name on the account so you can
+                  sign in and so saved items stay with that account. Firebase
+                  is a Google service. Google describes this in its{" "}
+                  <a
+                    href="https://policies.google.com/privacy"
+                    className="text-pink-400 hover:text-pink-300"
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    Privacy Policy
+                  </a>{" "}
+                  and in{" "}
+                  <a
+                    href="https://firebase.google.com/support/privacy"
+                    className="text-pink-400 hover:text-pink-300"
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    Firebase privacy and security information
+                  </a>
+                  .
+                </p>
+                <h3 className="mt-8 text-xl font-black text-white">
+                  AdMob and the advertising ID
+                </h3>
+                <p className="mt-4 text-lg leading-8 text-zinc-400">
+                  The app shows ads with Google AdMob. AdMob can use the
+                  Android advertising ID to deliver and measure ads, including
+                  ads based on activity associated with that identifier. You
+                  can reset the advertising ID, or opt out of personalized
+                  ads, in Android settings. On many devices that control is
+                  under Settings, then Privacy, then Ads, or under Settings,
+                  then Google, then Ads. Google describes advertising data in
+                  its{" "}
+                  <a
+                    href="https://policies.google.com/technologies/ads"
+                    className="text-pink-400 hover:text-pink-300"
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    advertising technologies policy
+                  </a>
+                  .
+                </p>
+                <h3 className="mt-8 text-xl font-black text-white">
+                  Analytics inside the app
+                </h3>
+                <p className="mt-4 text-lg leading-8 text-zinc-400">
+                  Pages opened in the app WebView use the same measurement as
+                  the website: Google Analytics 4 and Vercel Web Analytics,
+                  described above. A page view can include the page address,
+                  the referring site, browser, operating system, device type,
+                  and country. Cookie choices for the European Economic Area,
+                  the United Kingdom and Switzerland apply to those pages in
+                  the same way. Vercel Web Analytics does not use cookies and
+                  does not collect your name or email.
+                </p>
+                <h3 className="mt-8 text-xl font-black text-white">
+                  Data retention
+                </h3>
+                <p className="mt-4 text-lg leading-8 text-zinc-400">
+                  Email, name, and saved items are kept while the account
+                  exists. When you ask us to delete the account, we delete the
+                  Firebase sign-in, the email, the name, and the saved items.
+                  We aim to finish that within 30 days. Payment records held
+                  by Stripe may be kept where the law requires it. Analytics
+                  and advertising data are kept by Google and Vercel under the
+                  policies linked on this page. The steps to ask for deletion
+                  are on the{" "}
+                  <a href="/delete-account" className="text-pink-400 hover:text-pink-300">
+                    Delete account
+                  </a>{" "}
+                  page.
                 </p>
               </div>
 
@@ -310,7 +415,7 @@ export default function PrivacyPage() {
                   Updates
                 </h2>
                 <p className="mt-4 text-lg leading-8 text-zinc-400">
-                  This policy was updated on November 24, 2026. It will
+                  This policy was updated on 29 November 2026. It will
                   change again if the site starts collecting something new.
                 </p>
               </div>

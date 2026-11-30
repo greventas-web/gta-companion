@@ -3,12 +3,15 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import Breadcrumb from "@/components/Breadcrumb";
-import { faqPageJsonLd, RelatedLinks } from "@/components/intent/FaqSection";
+import FaqSection, { faqPageJsonLd, RelatedLinks } from "@/components/intent/FaqSection";
 import JsonLd from "@/components/JsonLd";
 import { mapPinHref } from "@/components/map/MapPinLink";
 import PageShell from "@/components/PageShell";
+import AnchorList, { UpdatedLine } from "@/components/simple/AnchorList";
 import SimpleCard, { CardGrid, QuickFacts, SimpleHero } from "@/components/simple/SimpleCard";
+import { hubArticleJsonLd, hubBreadcrumbJsonLd } from "@/lib/article-jsonld";
 import { pageMetadata } from "@/lib/launch";
+import { withRobotsForPath } from "@/lib/thin-content";
 import { getStaticPins } from "@/lib/map/catalog";
 import { collectibleGuides, findCollectibleGuide } from "@/src/data/launch/collectible-guides";
 
@@ -34,7 +37,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const guide = findCollectibleGuide(slug);
   if (!guide) return {};
-  return pageMetadata(guide.metaTitle, guide.metaDescription);
+  return withRobotsForPath(`/collectibles/${slug}`, pageMetadata(guide.metaTitle, guide.metaDescription));
 }
 
 export default async function CollectibleGuidePage({ params }: Props) {
@@ -50,6 +53,14 @@ export default async function CollectibleGuidePage({ params }: Props) {
   return (
     <PageShell>
       {guide.faqs.length > 0 ? <JsonLd data={faqPageJsonLd(guide.faqs)} /> : null}
+      <JsonLd data={hubArticleJsonLd({ title: guide.metaTitle, description: guide.metaDescription, path: `/collectibles/${guide.slug}` })} />
+      <JsonLd
+        data={hubBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Collectibles", path: "/collectibles" },
+          { name: guide.title, path: `/collectibles/${guide.slug}` },
+        ])}
+      />
       <Breadcrumb
         items={[
           { label: "Home", href: "/" },
@@ -61,29 +72,42 @@ export default async function CollectibleGuidePage({ params }: Props) {
         <SimpleHero title={guide.heading} image={guide.image} />
       </div>
 
+      <UpdatedLine />
+      <p className="mt-4 max-w-3xl text-lg font-semibold leading-8 text-zinc-100">{guide.intro}</p>
+
       <QuickFacts facts={guide.quick} />
 
-      {guide.groups?.map((group) => (
-        <CardGrid
-          key={group.heading}
-          heading={group.heading}
-          count={group.items.length}
-          dense
-          trackIds={group.itemPages ? group.items.map((item) => `${guide.slug}:${item.slug}`) : undefined}
-        >
-          {group.items.map((item) => (
-            <SimpleCard
-              key={item.slug}
-              href={group.itemPages ? `/collectibles/${guide.slug}/${item.slug}` : undefined}
-              title={item.name}
-              line={item.line}
-              chips={item.value ? [{ value: item.value }] : undefined}
-              small
-              trackId={group.itemPages ? `${guide.slug}:${item.slug}` : undefined}
-            />
-          ))}
-        </CardGrid>
-      ))}
+      {guide.tips && guide.tips.length > 0 ? <QuickFacts heading="Tips" wide facts={guide.tips} /> : null}
+
+      {guide.groups?.map((group) =>
+        group.itemPages ? (
+          <AnchorList
+            key={group.heading}
+            heading={group.heading}
+            entries={group.items.map((item) => ({
+              id: item.slug,
+              name: item.name,
+              value: item.value,
+              line: item.line,
+              facts: item.facts?.filter((fact) => fact.label !== "Track it" && fact.value && fact.value !== item.value.replace(/\D+$/, "")),
+              pin: item.pin,
+              trackId: `${guide.slug}:${item.slug}`,
+            }))}
+          />
+        ) : (
+          <CardGrid key={group.heading} heading={group.heading} count={group.items.length} dense>
+            {group.items.map((item) => (
+              <SimpleCard
+                key={item.slug}
+                title={item.name}
+                line={item.line}
+                chips={item.value ? [{ value: item.value }] : undefined}
+                small
+              />
+            ))}
+          </CardGrid>
+        )
+      )}
 
       {guide.mapLinks.length > 0 ? (
         <section className="mt-10">
@@ -105,6 +129,8 @@ export default async function CollectibleGuidePage({ params }: Props) {
           </div>
         </section>
       ) : null}
+
+      <FaqSection faqs={guide.faqs} />
 
       <RelatedLinks links={guide.related} />
     </PageShell>

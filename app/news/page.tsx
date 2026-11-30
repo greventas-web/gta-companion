@@ -3,13 +3,14 @@ import PageShell from "@/components/PageShell";
 import SimpleCard, { CardGrid, SimpleHero } from "@/components/simple/SimpleCard";
 import { news } from "@/data/news";
 import { pageMetadata } from "@/lib/launch";
+import { withThinRobots } from "@/lib/thin-content";
 import { itemListJsonLd } from "@/lib/seo";
 import { shortDate } from "@/lib/simple/text";
 
-export const metadata = pageMetadata(
+export const metadata = withThinRobots(pageMetadata(
   "GTA 6 news",
   "Unofficial GTA 6 news: Rockstar trailers, the launch, the album and site updates. Not affiliated with Rockstar Games."
-);
+));
 
 export default function NewsPage() {
   return (

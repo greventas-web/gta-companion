@@ -8,6 +8,7 @@ import { QuickGuideGrid } from "@/components/guides/QuickGuidePage";
 import { pageMetadata } from "@/lib/launch";
 import { staticMapHref } from "@/lib/map/catalog";
 import { itemListJsonLd } from "@/lib/seo";
+import { OWN_LOCATION_STILLS } from "@/lib/images/ownLocationStills";
 import { quickGuideCards } from "@/src/data/launch/quick-guides";
 
 export const metadata = pageMetadata(
@@ -16,6 +17,8 @@ export const metadata = pageMetadata(
 );
 
 const items = locations;
+
+/** Our own gameplay stills for the region cards. Regions without one get a designed card. */
 const groupNames = ["all"];
 const groups = groupNames
   .map((name) => ({ name, list: items.filter((item) => "all" === name) }))
@@ -39,16 +42,18 @@ export default function LocationsPage() {
               key={item.slug}
               href={`/locations/${item.slug}`}
               title={item.name}
-              image={item.image}
+              image={OWN_LOCATION_STILLS[item.slug]?.src}
+              imageAlt={OWN_LOCATION_STILLS[item.slug]?.alt}
               eyebrow={item.type}
               line={item.region}
               mapHref={staticMapHref("location", item.slug) ?? undefined}
               small
+              ownImagesOnly
             />
           ))}
         </CardGrid>
       ))}
-      <ExtraGrids category="locations" />
+      <ExtraGrids category="locations" ownImagesOnly />
       <QuickGuideGrid guides={quickGuideCards(["where-is-it-based", "unlock-map", "minimap", "weather", "bigfoot", "ufo", "alien-base", "tommy-vercetti-shirt", "hellspawn-shotgun", "easter-eggs", "kraken", "backrooms", "hyde-island", "marbelle-hotel", "ghost-ship", "jet-ski-dog", "freddie-gibbs", "dexter-apartment", "crab-lab", "missing-tourists", "military-base", "public-transport", "meditation"])} />
     </PageShell>
   );

@@ -253,6 +253,12 @@ export const collectibleGuides: CollectibleGuide[] = [
       { label: "Track them", value: "Progress > Activities > Stunts" },
       { label: "On the map", value: "Exploration > Stunt Spots" },
     ],
+    // Batch 5: from the planes guide and the 100% guide (both fact-checked).
+    tips: [
+      { label: "Counts once", value: "Each stunt counts once, in any mix of the four types" },
+      { label: "Biggest group", value: "Under-the-bridge flights, 202 of the 397" },
+      { label: "Worth knowing", value: "The Mile Zero Air Station Southeast jump on Goose Key clears the fence into the base" },
+    ],
     groups: [
       {
         heading: "Stunt types",
@@ -617,6 +623,14 @@ export const collectibleGuides: CollectibleGuide[] = [
       { label: "Golf", value: "2" },
       { label: "For 100%", value: "2 mini golf courses" },
     ],
+    // Batch 5: from the side-activities guide and the challenge list (both fact-checked).
+    tips: [
+      { label: "How to putt", value: "Hold the left trigger to grip the putter, aim with the right stick, then pull the left stick back and flick it forward" },
+      { label: "Why bother", value: "Mini golf builds Focus for good, and playing it as a couple helps the relationship" },
+      { label: "Golf Rookie", value: "18 holes at King Gator or Frontier Adventure Golf in under 30 minutes, 3 under par or better" },
+      { label: "Golf Pro", value: "18 holes at both King Gator and Frontier Adventure Golf in one day, at par or better" },
+      { label: "Double Hole In One", value: "Two holes in one in a row in one game at King Gator or Frontier" },
+    ],
     groups: [
       {
         heading: "Mini golf",
@@ -767,7 +781,7 @@ export const collectibleGuides: CollectibleGuide[] = [
     related: [
       { href: "/activities/pool", label: "Pool" },
       { href: "/where-to-find/clubs", label: "Clubs" },
-      { href: "/guides/relationship", label: "Relationship" },
+      { href: "/guides/jason-and-lucia#relationship", label: "Relationship" },
       { href: "/guides/100-percent-completion", label: "100% checklist" },
     ],
     faqs: [
@@ -912,7 +926,7 @@ export const collectibleGuides: CollectibleGuide[] = [
     ],
     related: [
       { href: "/collectibles/magazines-books-comics", label: "Magazines, books and comics" },
-      { href: "/guides/waink-scans", label: "WAiNK scans" },
+      { href: "/guides/100-percent-completion#shipwrecks", label: "WAiNK scans" },
       { href: "/collectibles/card-sets", label: "Card sets" },
       { href: "/guides/100-percent-completion", label: "100% checklist" },
     ],
@@ -973,7 +987,7 @@ export const collectibleGuides: CollectibleGuide[] = [
     ],
     related: [
       { href: "/radio", label: "Radio stations" },
-      { href: "/guides/waink-scans", label: "WAiNK scans" },
+      { href: "/guides/100-percent-completion#shipwrecks", label: "WAiNK scans" },
       { href: "/stores/twa-ponya-tattoo", label: "TWA Ponya Tattoo" },
       { href: "/brands/drip-drops", label: "Drip Drops" },
       { href: "/where-to-find/clubs", label: "Clubs" },
@@ -1086,12 +1100,12 @@ export const collectibleGuides: CollectibleGuide[] = [
       { pin: "confirmed:mount-kalaga-national-park", label: "Mount Kalaga" },
     ],
     related: [
-      { href: "/guides/waink-scans", label: "How to scan" },
+      { href: "/guides/100-percent-completion#shipwrecks", label: "How to scan" },
       { href: "/phone/waink", label: "WAiNK app" },
       { href: "/trophies/you-wainker", label: "You WAiNKer! trophy" },
       { href: "/guides/100-percent-completion", label: "100% checklist" },
-      { href: "/guides/1010-murals", label: "1010 Murals and the 1010 Cheetah" },
-      { href: "/guides/ufo", label: "UFO easter egg" },
+      { href: "/guides/easter-eggs#small", label: "1010 Murals and the 1010 Cheetah" },
+      { href: "/guides/easter-eggs#aliens", label: "UFO easter egg" },
       { href: "/collectibles/magazines-books-comics", label: "Magazines, books and comics" },
     ],
     faqs: [
@@ -1276,7 +1290,7 @@ export const collectibleGuides: CollectibleGuide[] = [
       { pin: "confirmed:ambrosia", label: "Ambrosia" },
     ],
     related: [
-      { href: "/guides/street-races", label: "How to unlock street races" },
+      { href: "/guides/side-activities#racing", label: "How to unlock street races" },
       { href: "/collectibles/race-challenges", label: "Race challenges" },
       { href: "/activities/street-races", label: "Street races" },
       { href: "/activities/track-racing", label: "Track racing" },
