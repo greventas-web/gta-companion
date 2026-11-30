@@ -17,9 +17,9 @@ export const safeCodesGuide: LongGuide = {
     "GTA 6 La Perle garage code",
     "GTA 6 jewelry store safe code",
   ],
-  updated: "2026-11-28",
+  updated: "2026-11-30",
   image: "/images/footage/businesses/janjaks-garage.webp",
-  imageAlt: "The front office of JanJak's Garage, with Automobile Parts and Service signs and a Haitian flag over the door",
+  imageAlt: "The front office of Janjak's Garage, with Automobile Parts and Service and Break Repair & Service signs and a Haitian flag over the door",
   kind: "money",
   intro: [
     "GTA 6 has two kinds of safe, and mixing them up is why so many code lists don't work. Gang hideouts, story jobs and hidden garages use fixed codes that are the same in every game. Ordinary shops, pawn shops and banks roll a new code for your save, and sometimes a new one each time you rob the same place.",
@@ -78,7 +78,7 @@ export const safeCodesGuide: LongGuide = {
       id: "other-hideouts",
       heading: "Other gang hideouts and story codes",
       paragraphs: [
-        "The Kingfishers camp at Sunrise RV Park in the Grassrivers uses 6769 on the dockhouse safe. That one gave us $3,704, and the shack and trailer next to it added $2,935 and $935. JanJak's Garage, a San4San spot in Vice City, has 4444 on a note stuck to the fridge.",
+        "The Kingfishers camp at Sunrise RV Park in the Grassrivers uses 6769 on the dockhouse safe. That one gave us $3,704, and the shack and trailer next to it added $2,935 and $935. Janjak's Garage, a San4San spot in La Perle, has 4444 on a note stuck to the fridge. In our run the back-office safe gave two cash pickups, $3,882 and $1,517.",
         "The rest we have not opened ourselves yet. Guides agree on them, so they are safe to try:",
       ],
       bullets: [
@@ -156,6 +156,10 @@ export const safeCodesGuide: LongGuide = {
     {
       question: "What is the La Perle garage code?",
       answer: "92665. It unlocks the garage on Del Rio Boulevard with Vanessa's Pfister Growler, and only before Chapter 3 ends.",
+    },
+    {
+      question: "What is the Janjak's Garage safe code in GTA 6?",
+      answer: "4444. It is on a note stuck to the fridge. In our run the back-office safe gave two cash pickups, $3,882 and $1,517.",
     },
   ],
   related: [

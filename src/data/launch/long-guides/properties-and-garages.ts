@@ -166,7 +166,7 @@ export const propertiesAndGaragesGuide: LongGuide = {
   ],
   related: [
     { href: "/guides/hidden-cars#la-perle", title: "La Perle garage", image: "/images/footage/locations/la-perle.webp", imageAlt: "A street in La Perle", kind: "garage" },
-    { href: "/guides/safe-codes", title: "Safe and garage codes", image: "/images/footage/businesses/janjaks-garage.webp", imageAlt: "JanJak's Garage front office", kind: "money" },
+    { href: "/guides/safe-codes", title: "Safe and garage codes", image: "/images/footage/businesses/janjaks-garage.webp", imageAlt: "Janjak's Garage front office", kind: "money" },
     { href: "/guides/best-cars-to-steal#keeping", title: "Register a car", image: "/images/footage/places/pay-n-spray-key-lento.webp", imageAlt: "Pay 'n' Spray in Key Lento", kind: "vehicle" },
     { href: "/guides/best-cars-to-steal", title: "Best cars to steal early", image: "/images/footage/vehicles/pegassi-charred-toros.webp", imageAlt: "A Pegassi Charred Toros", kind: "vehicle" },
     { href: "/guides/editions-price-and-pc", title: "Editions and bonus garages", image: "/images/footage/locations/watson-bay.webp", imageAlt: "Watson Bay waterfront", kind: "guide" },

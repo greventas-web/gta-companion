@@ -146,7 +146,7 @@ export const mapRegionsGuide: LongGuide = {
     { href: "/guides/leonida-vs-florida", title: "Leonida vs Florida", image: "/images/footage/businesses/the-rusty-anchor.webp", imageAlt: "The Rusty Anchor bar in Key Lento", kind: "location" },
     { href: "/map", title: "Interactive map", image: "/images/footage/locations/watson-bay.webp", imageAlt: "A road sign for Watson Bay and Hamlet", kind: "location" },
     { href: "/guides/beginners-guide", title: "Beginner's guide", image: "/images/footage/locations/key-lento.webp", imageAlt: "Key Lento waterfront", kind: "guide" },
-    { href: "/guides/safe-codes", title: "Safe codes", image: "/images/footage/businesses/janjaks-garage.webp", imageAlt: "JanJak's Garage front office", kind: "money" },
+    { href: "/guides/safe-codes", title: "Safe codes", image: "/images/footage/businesses/janjaks-garage.webp", imageAlt: "Janjak's Garage front office", kind: "money" },
     { href: "/guides/properties-and-garages", title: "Garages to buy", image: "/images/footage/properties/starlet-motel-sign.webp", imageAlt: "The Starlet Motel sign", kind: "property" },
     { href: "/locations", title: "All locations", kind: "location" },
   ],

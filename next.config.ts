@@ -145,6 +145,8 @@ const nextConfig: NextConfig = {
       { source: "/guides/radio-stations-list", destination: "/guides/controls-and-settings", permanent: true },
       { source: "/guides/headphones", destination: "/guides/controls-and-settings", permanent: true },
       { source: "/guides/photo-mode", destination: "/guides/controls-and-settings", permanent: true },
+      { source: "/guides/robberies-map-tab", destination: "/guides/heists-and-robberies", permanent: true },
+      { source: "/guides/activities-map-tab", destination: "/guides/side-activities", permanent: true },
       { source: "/guides/how-to-heal", destination: "/guides/combat-and-weapons", permanent: true },
       { source: "/guides/loadout", destination: "/guides/combat-and-weapons", permanent: true },
       { source: "/guides/focus", destination: "/guides/combat-and-weapons", permanent: true },

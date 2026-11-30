@@ -16,8 +16,10 @@ export const heistsAndRobberiesGuide: LongGuide = {
     "GTA 6 Dye Pack Jammer",
     "GTA 6 armored truck",
     "GTA 6 rob ATM",
+    "GTA 6 Towable ATMs",
+    "GTA 6 Robberies tab",
   ],
-  updated: "2026-11-28",
+  updated: "2026-11-30",
   image: "/images/footage/brands/fleeca.webp",
   imageAlt: "Jason at the counter of a Fleeca Bank branch, with the teller looking up at him",
   kind: "money",
@@ -102,11 +104,22 @@ export const heistsAndRobberiesGuide: LongGuide = {
       id: "atm-truck",
       heading: "ATMs and armored trucks",
       paragraphs: [
-        "ATMs need a truck with a winch. Any Mod Shop sells The Winch under Bodywork, then Towing. Reverse into an ATM until it hooks on, floor it to rip it out of the wall, then blow it open or drag it until it breaks. Yasmani's jobs show you how in Chapter 3, but nothing stops you doing it earlier once you can afford the winch.",
+        "ATMs need a truck with a winch. Any Mod Shop sells The Winch under Bodywork, then Towing. Reverse into an ATM until it hooks on, floor it to rip it out of the wall, then blow it open or drag it until it breaks. Yasmani's jobs show you how in Chapter 3, but nothing stops you doing it earlier once you can afford the winch. On the map, look under Robberies for Towable ATMs.",
         "Armored trucks take sticky bombs. Get in front of one and block the road with a car, shoot the tires if it tries to drive round you, then put a bomb on the back doors and stand clear. Expect three stars, so don't try it next to a police station. You only get A Classic Blitz Play if you escape afterwards, not just for opening the truck.",
       ],
       unconfirmed:
         "We've fought an armored cash truck at three stars, but we haven't timed how much a random one pays. Guides say they're most common around Vice City banks.",
+    },
+    {
+      id: "map-tab",
+      heading: "The Robberies tab on the map",
+      paragraphs: [
+        "Open the map and pick the money bag tab, Robberies. The top of the list is contact jobs: Speak to Yasmani for Work, Fence Stolen Goods, Steal Vehicles for Moses, Randy's Wish List and Take Out Kitty Litter.",
+        "Under Targets you get Illegal Operations, Bank Jobs, Big Bank Jobs, Payday Loans, Smash 'n' Grabs, Towable ATMs and Stick Ups. Pick one to see its spots on the map.",
+        "Yasmani can provide a robbery tip for a fee: call him or stop by. Moses is after a few specific vehicles and will pay extra for them. Randy Kozlov has a list of high-end cars he wants stolen and brought to his showroom, and his card counts the cars you have delivered.",
+        "Tyrone buys stolen goods at his apartment, and for an extra cut he will arrange to pick them up from your garage. His card rates Narcotics as high and Jewelry and Marked Bills as medium. If there is trouble nearby the game says he has locked up due to a disturbance, so come back when things cool down.",
+        "Take Out Kitty Litter is Tyrone's job. The card says Kitty Litter is taking out Tyrone's customers, and he wants all the synthetics labs producing it destroyed. Look for drug containers, smoke and cooking equipment. A counter on the card shows how many labs you have destroyed.",
+      ],
     },
   ],
   faqs: [
@@ -128,11 +141,19 @@ export const heistsAndRobberiesGuide: LongGuide = {
     },
     {
       question: "How do you rob an ATM?",
-      answer: "Fit The Winch to a truck at a Mod Shop, hook the ATM, rip it out and blow it open.",
+      answer: "Fit The Winch to a truck at a Mod Shop, hook the ATM, rip it out and blow it open. On the map these are listed as Towable ATMs under the Robberies tab.",
+    },
+    {
+      question: "What targets are on the GTA 6 robberies map?",
+      answer: "Illegal Operations, Bank Jobs, Big Bank Jobs, Payday Loans, Smash 'n' Grabs, Towable ATMs and Stick Ups. Open the map and pick the money bag tab, Robberies.",
+    },
+    {
+      question: "Why is Tyrone locked in GTA 6?",
+      answer: "The game says Tyrone has locked up due to a disturbance. Come back when things cool down.",
     },
   ],
   related: [
-    { href: "/guides/safe-codes", title: "Safe codes", image: "/images/footage/businesses/janjaks-garage.webp", imageAlt: "JanJak's Garage front office", kind: "money" },
+    { href: "/guides/safe-codes", title: "Safe codes", image: "/images/footage/businesses/janjaks-garage.webp", imageAlt: "Janjak's Garage front office", kind: "money" },
     { href: "/guides/make-money-fast", title: "Make money fast", image: "/images/footage/money-methods/kenton-treasure-diving.webp", imageAlt: "Treasure diving off the Keys", kind: "money" },
     { href: "/wanted-system", title: "Lose the cops", image: "/images/footage/places/wanted-hamlet-police.webp", imageAlt: "Leaving the Hamlet police lot with a cruiser behind", kind: "activity" },
     { href: "/guides/100-percent-completion#ranges", title: "Gang hideouts", kind: "money" },
@@ -140,7 +161,7 @@ export const heistsAndRobberiesGuide: LongGuide = {
     { href: "/guides/best-early-guns", title: "Best early guns", image: "/images/footage/brands/ammu-nation.webp", imageAlt: "Chuck's Tackle & Shot with its Ammu-Nation counter", kind: "weapon" },
     { href: "/guides/make-money-fast#chapter-1", title: "Store robberies", kind: "money" },
   ],
-  replaces: ["rob-store", "jewelry-robbery", "bank-jobs", "armored-truck", "rob-atm"],
+  replaces: ["rob-store", "jewelry-robbery", "bank-jobs", "armored-truck", "rob-atm", "robberies-map-tab"],
   sources: [
     { label: "Our PS5 playthrough: Port Gellhorn check-cashing store and Kolt hideouts, Dunk's jobs, Afternoon Delight, Yasmani's Jewelry Jobs, Saber Shipping, Casa Guardia, Sunrise RV Park, Uncle Jack's Liquor" },
     { label: "Laura's run: pawn shop smash-and-grab, Credit Check with Raul's crew" },

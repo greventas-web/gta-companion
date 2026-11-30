@@ -16,8 +16,10 @@ export const controlsAndSettingsGuide: LongGuide = {
     "GTA 6 first person",
     "GTA 6 radio stations",
     "GTA 6 skip cutscene",
+    "GTA 6 photo mode",
+    "GTA 6 photo studio",
   ],
-  updated: "2026-11-28",
+  updated: "2026-11-30",
   image: "/images/footage/locations/watson-bay.webp",
   imageAlt: "Driving a red sedan on the highway past the Watson Bay exit sign",
   kind: "guide",
@@ -158,7 +160,9 @@ export const controlsAndSettingsGuide: LongGuide = {
       id: "photos",
       heading: "Photo mode",
       paragraphs: [
-        "Pause and pick Photo Studio for the full tool, where you can move the camera around your character. For a quick shot, open the Camera app on the phone. Pictures end up in the phone's Gallery.",
+        "Pause the game and open Photo Studio. It sits in the pause menu between Help and Settings, and you can move the camera around your character.",
+        "The Camera page has Speed, Grid, Roll, Aspect Ratio, Field of View, Depth of Field, Aperture, Focus Distance and Focus Guide. The Overlays page has Gameplay Effects, Filter, Vignette and Color Isolation. The controls list also offers Hide UI, Reset Camera, Restore Default and Save Photo.",
+        "For a quick shot, open the Camera app on the phone. Pictures end up in the phone's Gallery. In our run the Camera page showed Speed at 100%, Roll at 0 degrees, Aperture at f/14.1 and Focus Distance at 0.54 m.",
       ],
     },
   ],
@@ -186,6 +190,14 @@ export const controlsAndSettingsGuide: LongGuide = {
     {
       question: "How do you skip cutscenes?",
       answer: "Hold Cross on PS5 or A on Xbox while the cutscene plays. Tapping doesn't skip.",
+    },
+    {
+      question: "How do you use photo mode in GTA 6?",
+      answer: "Pause the game and open Photo Studio, between Help and Settings. For a quick shot, use the Camera app on your phone. Pictures are saved in the Gallery.",
+    },
+    {
+      question: "What can you change in GTA 6 Photo Studio?",
+      answer: "The Camera page has Speed, Grid, Roll, Aspect Ratio, Field of View, Depth of Field, Aperture, Focus Distance and Focus Guide. The Overlays page has Gameplay Effects, Filter, Vignette and Color Isolation. Hide UI sits with Reset Camera, Restore Default and Save Photo.",
     },
   ],
   related: [

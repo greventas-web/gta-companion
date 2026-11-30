@@ -16,8 +16,10 @@ export const sideActivitiesGuide: LongGuide = {
     "GTA 6 meditation",
     "GTA 6 mini golf",
     "GTA 6 basketball",
+    "GTA 6 activities map",
+    "GTA 6 Catch a Bigger Fish",
   ],
-  updated: "2026-11-28",
+  updated: "2026-11-30",
   image: "/images/footage/activities/treasure-diving.webp",
   imageAlt: "Jason in scuba gear swimming over a coral-covered wreck on a treasure dive",
   kind: "activity",
@@ -108,6 +110,16 @@ export const sideActivitiesGuide: LongGuide = {
         "Walk up to a dog or cat and hold L2 or LT to focus on it. Choose Praise a few times until it calms down and the Pet option appears, then press Triangle or Y. It gives a small Focus boost, once per animal per day, and wild animals can't be petted. The same menu lets you Study an animal you haven't logged yet, which counts toward the 100 animals for 100%.",
       ],
     },
+    {
+      id: "map-tabs",
+      heading: "Activities and Exploration on the map",
+      paragraphs: [
+        "Open the map and pick the dumbbell tab, Activities. It starts with Catch a Bigger Fish and Target Deck: Adrenal Glands and Venison, then groups Racing, Shooting Ranges and Drones.",
+        "Racing lists BMX Stunt Run, Hit 'n' Run VC, Animal Crackers, Thrillbilly Mud Club and Raceways. Shooting Ranges lists Rodgers Ranch and the Griffin Shooting Range. Drones lists Top Fun Drones.",
+        "Catch a Bigger Fish is a Jason-only challenge: Cal challenged you to catch a stoplight parrotfish larger than 2 lbs. Target Deck: Adrenal Glands and Venison sends you to hunt the animals on Bret's target deck.",
+        "The magnifying glass tab, Exploration, lists Pawn a Collectible Card, Gellhorn's Missing Tourists and Search the Dive Sites, plus a few story-linked entries. Below them are Stunt Spots (Stunt Jumps), Collectors (Kenton and Pawn Shops) and Points of Interest (Underwater Discoveries). The Dive Sites card says the coastal waters of Leonida are filled with sunken treasures, and to bring what you find back to Kenton.",
+      ],
+    },
   ],
   faqs: [
     {
@@ -134,6 +146,14 @@ export const sideActivitiesGuide: LongGuide = {
       question: "Can you play mini-golf in GTA 6?",
       answer: "Yes. There are three mini-golf courses: King Gator Adventure Golf, Frontier Adventure Golf and Dino Golf Challenge.",
     },
+    {
+      question: "What is Catch a Bigger Fish in GTA 6?",
+      answer: "A Jason-only challenge on the map's Activities tab. Cal challenged you to catch a stoplight parrotfish larger than 2 lbs.",
+    },
+    {
+      question: "What is on the Exploration tab of the GTA 6 map?",
+      answer: "Pawn a Collectible Card, Gellhorn's Missing Tourists and Search the Dive Sites, plus Stunt Jumps, Kenton, Pawn Shops and Underwater Discoveries.",
+    },
   ],
   related: [
     { href: "/guides/make-money-fast", title: "Make money fast", kind: "money" },
@@ -143,7 +163,7 @@ export const sideActivitiesGuide: LongGuide = {
     { href: "/activities", title: "All activities", kind: "activity" },
     { href: "/guides/mod-shops-and-customization", title: "Mod shops", kind: "mod" },
   ],
-  replaces: ["fishing", "hunting", "workout", "meditation", "basketball", "mini-golf", "street-races", "pet-animals"],
+  replaces: ["fishing", "hunting", "workout", "meditation", "basketball", "mini-golf", "street-races", "pet-animals", "activities-map-tab"],
   sources: [
     { label: "The Games Wiki, interaction system", href: "https://thegameswiki.com/gta6/wiki/interaction-system" },
     { label: "Game Rant, petting animals", href: "https://gamerant.com/gta-6-pet-animals-cats-dogs/" },
