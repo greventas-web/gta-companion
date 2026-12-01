@@ -17,7 +17,7 @@ export const clothingHairTattoosGuide: LongGuide = {
     "GTA 6 discovered styles",
     "GTA 6 barber",
   ],
-  updated: "2026-11-28",
+  updated: "2026-12-01",
   image: "/images/footage/hair-salons/pearl-house-hair-salon.webp",
   imageAlt: "Jason walking across a parking lot towards the Pearl House Hair Salon in Port Gellhorn",
   kind: "clothing",
@@ -97,7 +97,7 @@ export const clothingHairTattoosGuide: LongGuide = {
       heading: "Discovered styles: magazines and watches",
       paragraphs: [
         "Some hairstyles, makeup looks and tattoos aren't in the shops until you find them. Style magazines around Leonida unlock them, and these are different from the magazines and comics you pick up and read. Don't pick them up. Hold Up on the D-pad to open WAiNK and scan the cover with R1 or RB. The new look then shows up at salons or tattoo parlors.",
-        "Luxury watches count as discovered styles too. You pick those up when you see a gold icon, and many sit in gang hideouts. Track the lot under Progress, then Collections, then Discovered Styles.",
+        "Luxury watches count as discovered styles too. You pick those up when you see a gold icon, and many sit in gang hideouts. Track the lot under Progress, then Collections, then Discovered Styles. The full lists of Jason and Lucia's magazine styles, and all 17 tattoo magazines, are on their own pages.",
       ],
       table: {
         caption: "Discovered styles",
@@ -147,6 +147,8 @@ export const clothingHairTattoosGuide: LongGuide = {
     { href: "/guides/phone-and-apps#waink", title: "WAiNK scanner", kind: "phone" },
     { href: "/guides/heists-and-robberies", title: "Heists and robberies", kind: "money" },
     { href: "/guides/100-percent-completion", title: "100% completion", kind: "guide" },
+    { href: "/collectibles/magazine-styles", title: "Magazine styles", kind: "collectible" },
+    { href: "/collectibles/magazine-tattoos", title: "Magazine tattoos", kind: "collectible" },
   ],
   replaces: ["change-clothes", "mask", "haircut", "tattoos", "discovered-styles"],
   sources: [

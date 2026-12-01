@@ -6,7 +6,7 @@ export const safeCodesGuide: LongGuide = {
   title: "GTA 6 Safe Codes and Garage Codes: Every Fixed Code",
   heading: "Every safe and garage code found so far",
   description:
-    "Every fixed GTA 6 safe and garage code found so far, from Kingpin Bowling 0300 and the three Guardia safes to La Perle 92665, plus why store and bank codes from videos won't open your safe. Unofficial.",
+    "Every fixed GTA 6 safe and garage code found so far, from Kingpin Bowling 0300 and the three Guardia safes to La Perle 92665 and the BURG lab safe 80085, plus why store and bank codes from videos won't open your safe. Unofficial.",
   keywords: [
     "GTA 6 safe codes",
     "GTA 6 garage codes",
@@ -17,7 +17,7 @@ export const safeCodesGuide: LongGuide = {
     "GTA 6 La Perle garage code",
     "GTA 6 jewelry store safe code",
   ],
-  updated: "2026-11-30",
+  updated: "2026-12-01",
   image: "/images/footage/businesses/janjaks-garage.webp",
   imageAlt: "The front office of Janjak's Garage, with Automobile Parts and Service and Break Repair & Service signs and a Haitian flag over the door",
   kind: "money",
@@ -32,6 +32,7 @@ export const safeCodesGuide: LongGuide = {
     { label: "La Perle garage", value: "92665, before Chapter 3 ends" },
     { label: "Store and bank safes", value: "Different in every game" },
     { label: "Need the clue first?", value: "No, type the code" },
+    { label: "BURG lab safe", value: "80085, west of Mile Zero Air Station" },
   ],
   sections: [
     {
@@ -94,6 +95,13 @@ export const safeCodesGuide: LongGuide = {
       ],
       unconfirmed:
         "We haven't reached the Marbelle Hotel, the Black Eagle warehouse, the Belville laundry or the Carrier Warehouse in our own game yet. Those codes come from published guides only.",
+    },
+    {
+      id: "underwater-lab",
+      heading: "Underwater lab safe",
+      paragraphs: [
+        "The BURG lab west of Mile Zero Air Station has a safe with code 80085 (the code is on the lab's computer). It holds a meteorite. The other four labs, and the task that meteorite starts, are on the BURG underwater labs page.",
+      ],
     },
     {
       id: "garages",
@@ -161,6 +169,11 @@ export const safeCodesGuide: LongGuide = {
       question: "What is the Janjak's Garage safe code in GTA 6?",
       answer: "4444. It is on a note stuck to the fridge. In our run the back-office safe gave two cash pickups, $3,882 and $1,517.",
     },
+    {
+      question: "What is the BURG safe code in GTA 6?",
+      answer:
+        "80085. The BURG lab west of Mile Zero Air Station has a safe with that code, and the code is on the lab's computer. The safe holds a meteorite.",
+    },
   ],
   related: [
     { href: "/guides/heists-and-robberies", title: "Heists and robberies", image: "/images/footage/brands/fleeca.webp", imageAlt: "A Fleeca bank branch in Vice City", kind: "money" },
@@ -170,6 +183,7 @@ export const safeCodesGuide: LongGuide = {
     { href: "/guides/hidden-cars#clues", title: "Red Apple Orchard", kind: "garage" },
     { href: "/guides/story-walkthrough#chapter-1-late", title: "Lab Fees codes", kind: "mission" },
     { href: "/guides/make-money-fast", title: "Make money fast", image: "/images/footage/money-methods/kenton-treasure-diving.webp", imageAlt: "Treasure diving off the Keys", kind: "money" },
+    { href: "/collectibles/burg-underwater-labs", title: "BURG underwater labs", kind: "collectible" },
   ],
   replaces: ["garage-codes"],
   sources: [
@@ -184,5 +198,7 @@ export const safeCodesGuide: LongGuide = {
     { label: "games.gg, jewelry store safe codes", href: "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-jewelry-stores-guide-locations-codes/" },
     { label: "Output Lag, safe and garage codes", href: "https://outputlag.com/guides/gta-6-safe-garage-codes/" },
     { label: "PC Gamer, La Perle laptop password", href: "https://www.pcgamer.com/games/grand-theft-auto/gta-6-laptop-password-aunties-place-la-perle/" },
+    { label: "Game Rant", href: "https://gamerant.com/gta-6-underwater-meteorite-research-facility-locations-code/" },
+    { label: "Indiatimes", href: "https://www.indiatimes.com/game-guides/gta-6-underwater-meteorite-locations-all-five-burg-research-facilities-and-safe-code-80085/articleshow/136216282.html" },
   ],
 };
