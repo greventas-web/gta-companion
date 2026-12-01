@@ -198,6 +198,13 @@ export function mapFocusHref(entityType: MapEntityType, entitySlug: string): str
   return `/map?${params.toString()}`;
 }
 
+export type PinPhoto = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+};
+
 export type MapPlacement = {
   id: string;
   category: MapCategoryId;
@@ -212,6 +219,12 @@ export type MapPlacement = {
   y: number;
   sourceUrl?: string;
   sourceLabel?: string;
+  /** Own photo of this exact place. Pins without one keep the text popup. */
+  photo?: PinPhoto;
+  /** One sentence on how to reach the place. Shown on photo cards. */
+  howTo?: string;
+  /** YouTube Short, or another short clip, for this place. */
+  shortUrl?: string;
 };
 
 export type CompanionPin = {
@@ -228,6 +241,9 @@ export type CompanionPin = {
   href: string | null;
   sourceUrl?: string;
   sourceLabel?: string;
+  photo?: PinPhoto;
+  howTo?: string;
+  shortUrl?: string;
 };
 
 export type LandmarkRecord = {

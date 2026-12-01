@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import type { Canvas, CircleMarker, DivIcon, LayerGroup, Map as LeafletMap } from "leaflet";
 import * as L from "leaflet";
 import { CategoryMark, pinMarkerHtml } from "@/components/map/community/category-icons";
+import PinPhotoCard from "@/components/map/community/PinPhotoCard";
 import { clusterLandmarks } from "@/lib/map/cluster-landmarks";
 import {
   categoryHasDetailPages,
@@ -539,6 +540,19 @@ export default function CommunityMap({
     [approved, companionPins, curated, landmarks, search, showLandmarks, tags]
   );
 
+  function nextUnfound(pin: CompanionPin): CompanionPin | null {
+    const pool = [...curated, ...approved].filter((item) => item.category === pin.category);
+    const start = pool.findIndex((item) => item.id === pin.id);
+    if (pool.length === 0) return null;
+    const from = start < 0 ? 0 : start;
+    for (let step = 1; step <= pool.length; step += 1) {
+      const candidate = pool[(from + step) % pool.length];
+      if (candidate.id === pin.id) continue;
+      if (!tracked.has(pinTrackId(candidate))) return candidate;
+    }
+    return null;
+  }
+
   function flyTo(x: number, y: number) {
     const map = mapRef.current;
     if (!map) return;
@@ -732,6 +746,16 @@ export default function CommunityMap({
             done={selected.kind === "companion" ? tracked.has(pinTrackId(selected.pin)) : false}
             onToggleDone={
               selected.kind === "companion" ? () => toggleTracked(pinTrackId(selected.pin)) : undefined
+            }
+            hasNext={selected.kind === "companion" ? nextUnfound(selected.pin) !== null : false}
+            onNext={
+              selected.kind === "companion"
+                ? () => {
+                    const next = nextUnfound(selected.pin);
+                    if (!next) return;
+                    openSelection(next.x, next.y, { kind: "companion", pin: next });
+                  }
+                : undefined
             }
             onClose={() => {
               setPicked(null);
@@ -1106,11 +1130,15 @@ function SelectionCard({
   onClose,
   done = false,
   onToggleDone,
+  onNext,
+  hasNext = false,
 }: {
   selection: Selection;
   onClose: () => void;
   done?: boolean;
   onToggleDone?: () => void;
+  onNext?: () => void;
+  hasNext?: boolean;
 }) {
   if (selection.kind === "landmark") {
     const { title, area } = landmarkTitle(selection.landmark.name);
@@ -1134,6 +1162,18 @@ function SelectionCard({
   }
 
   const pin = selection.pin;
+  if (pin.photo) {
+    return (
+      <PinPhotoCard
+        pin={pin}
+        done={done}
+        onToggleDone={onToggleDone}
+        onClose={onClose}
+        onNext={onNext}
+        hasNext={hasNext}
+      />
+    );
+  }
   const category = MAP_CATEGORIES.find((item) => item.id === pin.category);
   return (
     <article className="rounded-2xl border border-violet-300/20 bg-violet-500/10 p-3">

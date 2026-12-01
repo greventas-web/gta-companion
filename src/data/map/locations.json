@@ -925,6 +925,13 @@
         "url": "https://github.com/rolux/gtadb.org/blob/main/map/data/6/landmarks.json"
       }
     ],
+    "photo": {
+      "src": "/images/footage/properties/jasons-place.webp",
+      "alt": "Jason's house in the Keys",
+      "width": 1280,
+      "height": 720
+    },
+    "how_to": "Jason's house on Key Lento. The story starts in the Keys and stays there at first.",
     "notes": "Jason's first hideout, a house on Key Lento in the Leonida Keys. Rockstar's Keys page says Brian is letting Jason stay at one of his properties. GameSpot's launch-day guide says the story starts in Key Lento and stays there for the first part of the game. The Big Lead refers to 'your first safehouse in Key Lento.' The pin is gtadb L266 ('Jason's House, Key Lento'), tagged #safehouse. Hideouts still change later in the story. Listed on GTA Companion /properties."
   },
   {
@@ -1188,6 +1195,13 @@
         "url": "https://www.vicecitytracker.com/landmarks/starlet-motel"
       }
     ],
+    "photo": {
+      "src": "/images/footage/properties/starlet-motel.webp",
+      "alt": "The Starlet Motel sign beside the road, with the motel office behind it",
+      "width": 1600,
+      "height": 900
+    },
+    "how_to": "Chapter 2 motel on Historic Route 628, just east of Port Gellhorn.",
     "notes": "Chapter 2 motel / hideout on Historic Route 628 in Kelly County, just east of Port Gellhorn. The Big Lead's launch-day collectibles guide places a card in the laundry room of the chapter 2 motel in Port Gellhorn. gtadb L304 is named Starlet Motel and tagged #safehouse; Vice City Tracker independently lists the same spot at -5355, 3462. No dedicated property page on GTA Companion yet."
   },
   {
@@ -1367,6 +1381,13 @@
         "url": "https://github.com/rolux/gtadb.org/blob/main/map/data/6/landmarks.json"
       }
     ],
+    "photo": {
+      "src": "/images/footage/businesses/the-rusty-anchor.webp",
+      "alt": "Inside The Rusty Anchor, with a band on stage and the name on the backdrop",
+      "width": 1600,
+      "height": 900
+    },
+    "how_to": "Enterable bar on Key Lento. You can walk in after the tutorial.",
     "notes": "Enterable bar on Key Lento. GameSpot's launch-day 'things to do first' guide names The Rusty Anchor as one of the interiors to visit after the tutorial. The Big Lead uses it as a collectible landmark ('east of The Rusty Anchor', 'south of the Rusty Anchor'). gtadb L325."
   },
   {
@@ -1396,6 +1417,13 @@
         "url": "https://github.com/rolux/gtadb.org/blob/main/map/data/6/landmarks.json"
       }
     ],
+    "photo": {
+      "src": "/images/footage/businesses/delights.webp",
+      "alt": "The Delights Cabaret sign at night, with neon Girls signs and a marquee",
+      "width": 1600,
+      "height": 900
+    },
+    "how_to": "Strip club on Interstate 404 in Port Gellhorn, east of the station garage.",
     "notes": "Port Gellhorn strip club. GameSpot's garage guide places the Port Gellhorn Station Garage 'west of Delights Strip Club.' The Big Lead's collectibles guide puts a Delight Dancers card in a booth in the Port Gellhorn strip club during Chapter 2. gtadb L629 is named Delights on Interstate 404. Linked to the nightlife activity page."
   },
   {
