@@ -4,6 +4,7 @@ import {
   type MapCategoryId,
   type MapEntityType,
   type MapPlacement,
+  type PinPhoto,
 } from "@/lib/map/model";
 
 type SeedPosition = {
@@ -13,6 +14,13 @@ type SeedPosition = {
   gtadb_landmark_id?: string | null;
 };
 
+type SeedPhoto = {
+  src?: string;
+  alt?: string;
+  width?: number;
+  height?: number;
+};
+
 type SeedPlace = {
   id: string;
   name: string;
@@ -20,7 +28,22 @@ type SeedPlace = {
   position: SeedPosition | null;
   linked_site_entity_slug: string | null;
   notes?: string;
+  photo?: SeedPhoto;
+  how_to?: string;
+  short_url?: string;
 };
+
+/**
+ * These places stay on the text popup. A photo field on the row is ignored.
+ * southside-vice-city, watson-bay, peacock-bay, la-perle, hamlet.
+ */
+const NO_PHOTO = new Set([
+  "southside-vice-city",
+  "watson-bay",
+  "peacock-bay",
+  "la-perle",
+  "hamlet",
+]);
 
 const CATEGORY: Record<string, MapCategoryId> = {
   landmark: "locations",
@@ -74,9 +97,49 @@ export function confirmedPlacements(): MapPlacement[] {
         y,
         sourceUrl: "https://gtadb.org",
         sourceLabel: "gtadb.org and all contributors",
+        ...photoFields(place),
       },
     ];
   });
+}
+
+function photoFields(place: SeedPlace): Pick<MapPlacement, "photo" | "howTo" | "shortUrl"> {
+  const photo = pinPhoto(place);
+  if (!photo) return {};
+  return {
+    photo,
+    howTo: oneLine(place.how_to),
+    shortUrl: clipUrl(place.short_url),
+  };
+}
+
+function pinPhoto(place: SeedPlace): PinPhoto | undefined {
+  if (NO_PHOTO.has(place.id)) return undefined;
+  const photo = place.photo;
+  const src = photo?.src?.trim();
+  const alt = photo?.alt?.trim();
+  const width = photo?.width;
+  const height = photo?.height;
+  if (!src || !alt || typeof width !== "number" || typeof height !== "number") return undefined;
+  if (!Number.isFinite(width) || !Number.isFinite(height) || width < 1 || height < 1) return undefined;
+  return { src, alt, width: Math.round(width), height: Math.round(height) };
+}
+
+function oneLine(value?: string): string | undefined {
+  const line = value?.replace(/\s+/g, " ").trim();
+  return line || undefined;
+}
+
+function clipUrl(value?: string): string | undefined {
+  const line = value?.trim();
+  if (!line) return undefined;
+  try {
+    const url = new URL(line);
+    if (url.protocol !== "https:" && url.protocol !== "http:") return undefined;
+    return url.toString();
+  } catch {
+    return undefined;
+  }
 }
 
 function parseLink(path: string | null): { entityType: MapEntityType; entitySlug?: string } | null {

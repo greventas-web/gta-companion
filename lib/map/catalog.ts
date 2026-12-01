@@ -107,5 +107,8 @@ function resolvePlacement(input: MapPlacement): CompanionPin {
     href: hrefForEntity(input.entityType, input.entitySlug),
     sourceUrl: input.sourceUrl,
     sourceLabel: input.sourceLabel,
+    photo: input.photo,
+    howTo: input.howTo,
+    shortUrl: input.shortUrl,
   };
 }
