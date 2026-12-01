@@ -6,7 +6,7 @@ import { useProHint, useTracked } from "@/lib/pro/tracker";
 
 /**
  * Tap-to-check tracking for collectibles and missions, saved on this device.
- * Storage, the mark limit and Pro sync live in lib/pro/tracker.ts.
+ * Storage and Pro sync live in lib/pro/tracker.ts. Local marks have no cap.
  */
 
 export function TrackButton({ id, label, labeled = false }: { id: string; label: string; labeled?: boolean }) {

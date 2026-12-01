@@ -37,8 +37,8 @@ export default function RefundsPage() {
               <div>
                 <h2 className="text-2xl font-black sm:text-3xl">What the payment is for</h2>
                 <p className="mt-4 text-lg leading-8 text-zinc-400">
-                  Pro is a one-time payment for digital tools on your GTA Companion account: no ads, cloud sync,
-                  progress percentages, a what&apos;s-left-near-me map filter, and unlimited marks. It is not a
+                  Pro is a one-time payment for digital tools on your GTA Companion account: no ads, cloud sync
+                  of marks across devices, progress percentages, and a what&apos;s-left-near-me map filter. It is not a
                   subscription. The price is the one shown on the Pro page in the currency you select (€4.99, $4.99, or
                   £4.49). Guides, pins, and checklists stay available whether or not you buy Pro.
                 </p>
