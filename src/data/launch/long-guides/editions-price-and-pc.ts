@@ -16,8 +16,11 @@ export const editionsPriceAndPcGuide: LongGuide = {
     "GTA 6 PS4",
     "GTA 6 Xbox One",
     "GTA 6 physical copy disc",
+    "GTA 6 update 1.003",
+    "GTA 6 patch notes November 30",
+    "GTA 6 title update 930.087.001",
   ],
-  updated: "2026-11-28",
+  updated: "2026-12-01",
   image: "/images/footage/locations/watson-bay.webp",
   imageAlt: "Driving a red convertible under a Route 82 East sign for Watson Bay and Hamlet, with a Grassrivers sign by the road",
   kind: "guide",
@@ -125,14 +128,21 @@ export const editionsPriceAndPcGuide: LongGuide = {
     },
     {
       id: "updates",
-      heading: "Patch notes and online",
+      heading: "Title updates and online",
       paragraphs: [
+        "On November 30, 2026 Rockstar released Title Update 930.087.001 for PS5 and Xbox Series X|S (shown as version 01.003.000). It's a bug-fix update with no new missions, vehicles or modes.",
+        "The notes cover progress blockers across every chapter and optional missions that got stuck, plus story missions that weren't showing up. Rebooting now clears Fully Catered when that mission shows up twice, and it fixes the Chapter 3 problem with switching characters after Missing Tourists. It also covers weather that stuck or changed too fast, a Chapter 2 clock that had stopped, black screens, crashes and audio trouble, false warnings that you were unable to autosave, the wrong frame rate on Xbox Series X|S after you resume, GPS trouble, Ultimate Edition items missing from stores, BuckMe interest that wasn't paying, stunt jumps that weren't registering (which had blocked the reward for finishing them all), Progress Menu entries that weren't updating, and running out of oxygen in scuba gear.",
         "The first update is version 01.002.002 on PS5 and 1.0.2.2 on Xbox, released on November 23, 2026. Rockstar's notes list seven bug fixes: crashes, weather that stayed the same for long stretches, autosaves that didn't save properly, phone calls that didn't come through (including ones that move the story on), a wanted level you couldn't lose, the gym deadlift bar you couldn't use, and partners not handing over bags to sell. It added no new content.",
         "GTA 6 is single player at launch. There's no online mode and no co-op, and Rockstar hasn't given a date for an online mode.",
       ],
     },
   ],
   faqs: [
+    {
+      question: "What is the latest GTA 6 update?",
+      answer:
+        "Title Update 930.087.001, shown as version 01.003.000, released on November 30, 2026 for PS5 and Xbox Series X|S. It is bug fixes only, with no new missions, vehicles or modes.",
+    },
     {
       question: "Does GTA 6 have a 60 fps mode?",
       answer: "No. It targets 30 fps on every console, including PS5 Pro, and Rockstar has said a performance mode isn't planned.",
@@ -189,5 +199,9 @@ export const editionsPriceAndPcGuide: LongGuide = {
     { label: "Push Square, patch notes", href: "https://www.pushsquare.com/guides/gta-6-patch-notes" },
     { label: "VICE, patch notes and phone call fix", href: "https://www.vice.com/en/article/gta-6-patch-notes-update-phone-call-fix/" },
     { label: "Polygon, update 01.002.002", href: "https://www.polygon.com/gta-6-update-today-ver-01002002-where-is-ps5-xbox-download-size-patch-notes/" },
+    { label: "Rockstar Support", href: "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s" },
+    { label: "Rockstar Support", href: "https://x.com/RockstarSupport/status/2127437872064037302" },
+    { label: "Game Rant", href: "https://gamerant.com/new-gta-6-update-patch-notes-november-30-2026/" },
+    { label: "VICE", href: "https://www.vice.com/en/article/gta-6-update-1-003-000-patch-notes/" },
   ],
 };

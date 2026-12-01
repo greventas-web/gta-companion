@@ -17,6 +17,8 @@ import {
 } from "./batch3-sources";
 import { bookSwapSources, playlistSources, poolSources, videoGameSources } from "./batch4-sources";
 import { magazineSources, raceSources, wainkSources } from "./batch5-sources";
+import { batch18CollectibleGuides } from "./batch18-collectibles";
+import { stuntJumpFixSource } from "./batch18-sources";
 
 export type CollectibleSet = {
   name: string;
@@ -258,6 +260,7 @@ export const collectibleGuides: CollectibleGuide[] = [
       { label: "Counts once", value: "Each stunt counts once, in any mix of the four types" },
       { label: "Biggest group", value: "Under-the-bridge flights, 202 of the 397" },
       { label: "Worth knowing", value: "The Mile Zero Air Station Southeast jump on Goose Key clears the fence into the base" },
+      { label: "Update fix", value: "The Nov 30 update fixed jumps not counting, which had blocked the reward for finishing them all" },
     ],
     groups: [
       {
@@ -321,7 +324,7 @@ export const collectibleGuides: CollectibleGuide[] = [
         sources: stuntSources,
       },
     ],
-    sources: stuntSources,
+    sources: [...stuntSources, stuntJumpFixSource],
   },
   {
     slug: "meditation-spots",
@@ -1107,6 +1110,8 @@ export const collectibleGuides: CollectibleGuide[] = [
       { href: "/guides/easter-eggs#small", label: "1010 Murals and the 1010 Cheetah" },
       { href: "/guides/easter-eggs#aliens", label: "UFO easter egg" },
       { href: "/collectibles/magazines-books-comics", label: "Magazines, books and comics" },
+      { href: "/collectibles/magazine-styles", label: "Magazine styles" },
+      { href: "/collectibles/magazine-tattoos", label: "Magazine tattoos" },
     ],
     faqs: [
       {
@@ -1151,7 +1156,7 @@ export const collectibleGuides: CollectibleGuide[] = [
     tips: [
       { label: "Missable spots", value: "Jason's house (Chapter 1), Starlet Motel (Chapter 2), Bayside apartment (Chapter 3)" },
       { label: "Heads up", value: "The game doesn't show which ones you've read, so note them as you go" },
-      { label: "Not these", value: "Style magazines you scan with WAiNK are a different collection: Discovered Styles" },
+      { label: "Not these", value: "Style magazines you scan with WAiNK are a different collection: Discovered Styles. The lists are on the magazine styles and magazine tattoos pages" },
     ],
     groups: [
       {
@@ -1205,6 +1210,8 @@ export const collectibleGuides: CollectibleGuide[] = [
       { href: "/properties/jasons-place", label: "Jason's place" },
       { href: "/collectibles/waink-locations", label: "WAiNK locations" },
       { href: "/collectibles/card-sets", label: "Card sets" },
+      { href: "/collectibles/magazine-styles", label: "Magazine styles" },
+      { href: "/collectibles/magazine-tattoos", label: "Magazine tattoos" },
     ],
     faqs: [
       {
@@ -1323,6 +1330,7 @@ export const collectibleGuides: CollectibleGuide[] = [
     ],
     sources: raceSources,
   },
+  ...batch18CollectibleGuides,
 ];
 
 export function findCollectibleGuide(slug: string) {

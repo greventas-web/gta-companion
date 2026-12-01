@@ -12,7 +12,7 @@ import { quickGuideCards } from "@/src/data/launch/quick-guides";
 
 export const metadata = pageMetadata(
   "GTA 6 collectibles",
-  "GTA 6 collectibles: card sets, Cocaine Flamingos, stunt jumps, meditation spots, drone races, race challenges, golf courses, WAiNK It scans, styles, and vehicle discovery, with counts and trophies. Unofficial fan site."
+  "GTA 6 collectibles: card sets, Cocaine Flamingos, stunt jumps, meditation spots, drone races, magazine tattoos and styles, Bret's Target Decks, BURG underwater labs, and WAiNK scans, with counts and trophies. Unofficial fan site."
 );
 
 const otherTypes = [
@@ -57,6 +57,13 @@ export default function Page() {
           menu under Progress, Collections, and you can tick items off on these pages as you find them. For the full checklist, including
           ranges, drone trials and robberies, see the{" "}
           <Link href="/guides/100-percent-completion" className="text-violet-200 underline underline-offset-4">100% completion guide</Link>.
+        </p>
+        <p className="text-base leading-8 text-zinc-200">
+          Newer lists cover the{" "}
+          <Link href="/collectibles/magazine-tattoos" className="text-violet-200 underline underline-offset-4">17 magazine tattoos</Link>,{" "}
+          <Link href="/collectibles/magazine-styles" className="text-violet-200 underline underline-offset-4">Jason and Lucia magazine styles</Link>,{" "}
+          <Link href="/collectibles/target-decks" className="text-violet-200 underline underline-offset-4">Bret&apos;s 15 Target Decks</Link> and the{" "}
+          <Link href="/collectibles/burg-underwater-labs" className="text-violet-200 underline underline-offset-4">five BURG underwater labs</Link>.
         </p>
       </section>
 

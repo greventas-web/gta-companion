@@ -6,7 +6,7 @@ export const hiddenCarsGuide: LongGuide = {
   title: "GTA 6 Hidden and Rare Cars: Locations and Garage Codes",
   heading: "Hidden and rare cars: where they are and how to get in",
   description:
-    "Every hidden and one-off GTA 6 car we've documented through Chapter 3: the five garage codes, the Red Queen Dubsta, the Fast and Furious Penumbra FF, the Pegassi Infernus at the police station, Wyman's classic cars and all 20 cars on Randy's wish list. Unofficial.",
+    "Every hidden and one-off GTA 6 car we've documented through Chapter 3: the five garage codes, the Red Queen Dubsta, the Fast and Furious Penumbra FF, the Pegassi Infernus at the police station, Wyman's five classic cars (including the Revival Kit Car and the '72 Deviant) and all 20 cars on Randy's wish list. Unofficial.",
   keywords: [
     "GTA 6 hidden cars",
     "GTA 6 rare cars",
@@ -16,8 +16,12 @@ export const hiddenCarsGuide: LongGuide = {
     "GTA 6 Pegassi Infernus",
     "GTA 6 Wyman cars",
     "GTA 6 Randy wish list",
+    "GTA 6 Reynolds Kit Car",
+    "GTA 6 Kit Car locations",
+    "GTA 6 Deviant",
+    "GTA 6 Wyman Deviant",
   ],
-  updated: "2026-11-28",
+  updated: "2026-12-01",
   image: "/images/footage/vehicles/imponte-phoenix.webp",
   imageAlt: "An orange Imponte Phoenix parked outside an open garage with tyres stacked by the door",
   kind: "vehicle",
@@ -31,7 +35,7 @@ export const hiddenCarsGuide: LongGuide = {
     { label: "Same codes every game?", value: "Yes" },
     { label: "No code", value: "Red Queen Dubsta, Penumbra FF" },
     { label: "Randy's list", value: "20 cars, from Chapter 3" },
-    { label: "Wyman's cars", value: "Ultimate Edition, from Chapter 2" },
+    { label: "Wyman's cars", value: "Ultimate Edition, from Chapter 2; five cars" },
   ],
   sections: [
     {
@@ -109,11 +113,24 @@ export const hiddenCarsGuide: LongGuide = {
     },
     {
       id: "wyman",
-      heading: "Wyman's classic cars (Ultimate Edition)",
+      heading: "Wyman's five classic cars (Ultimate Edition)",
       paragraphs: [
-        "Wyman's Classic Car Collection only comes with the Ultimate Edition. It starts in Chapter 2: after Thrillbillies, collect the '67 Dominator from Paradise Garage in Watson Bay and Wyman texts about the first car. Track it on the map under Exploration, then scan each wreck with WAiNK (hold D-pad Up, then R1 or RB). After the last scan, pay Wyman $1,500 through BuckMe and collect the car at his scrapyard.",
-        "The '67 Transgressor needs three wrecks, all in Port Gellhorn. The '70 Riata needs three across Key Lento, Southwind and the Shoeless Keys. The '64 Mamba GT needs four across Kelly County and Moreau. Register each one or park it in a garage you own; if you don't, it waits at Wyman's scrapyard.",
+        "Wyman's Classic Car Collection only comes with the Ultimate Edition. It starts in Chapter 2: after Thrillbillies, collect the '67 Dominator from Paradise Garage in Watson Bay and Wyman texts about the first car. There are five cars in all, four rebuilds plus the '72 Deviant, and 15 wrecks to scan. Track each job on the map under Exploration, then scan each wreck with WAiNK (hold D-pad Up, then R1 or RB). After the last scan on a rebuild, pay Wyman through BuckMe and collect the car at his scrapyard.",
+        "The '67 Transgressor needs three wrecks, all in Port Gellhorn. The '70 Riata needs three across Key Lento, Southwind and the Shoeless Keys. The '64 Mamba GT needs four across Kelly County and Moreau. The fourth car is the Reynolds Kit Car. Scan its five wrecks with WAiNK, pay Wyman $1,500 on BuckMe, and collect the Revival Kit Car at his scrapyard near Capri.",
+        "Those five Kit Car wrecks are spread out. Break into the locked garage in Salton near Vice City Firearms, and be ready for an alarm. One sits in a driveway behind a brown wooden gate on the north side of Casanova Island. One is inside the yellow Scoop container on the beach at Wild Hog Point, west of Port Gellhorn, and you need the Cut-Off Tool from the Chapter 3 mission Meet the Heders to open it. One is behind Donnie's Auto Repair, next to the Watson Bay Pay 'n' Spray. The last is a locked garage at a white house in north-west Capri.",
+        "The fifth and last car is the '72 Deviant, and there is nothing to scan for it. After the Kit Car, wait for Wyman's call, pay his BuckMe request and pick the car up at his scrapyard. Guides differ on the fee, $1,000 or $1,500, so check the amount BuckMe shows. Register each car or park it in a garage you own; if you don't, it waits at Wyman's scrapyard.",
       ],
+      table: {
+        caption: "Wyman's five cars",
+        head: ["Car", "Wrecks", "Where"],
+        rows: [
+          ["'67 Transgressor", "3", "All in Port Gellhorn"],
+          ["'70 Riata", "3", "Key Lento, Southwind and the Shoeless Keys"],
+          ["'64 Mamba GT", "4", "Kelly County and Moreau"],
+          ["Reynolds Kit Car", "5", "Salton, Casanova Island, Wild Hog Point, Watson Bay and Capri. You collect the Revival Kit Car"],
+          ["'72 Deviant", "None", "Wyman's scrapyard, after his call"],
+        ],
+      },
     },
   ],
   faqs: [
@@ -140,6 +157,16 @@ export const hiddenCarsGuide: LongGuide = {
     {
       question: "Can you miss Vanessa's Growler?",
       answer: "Yes. Open the 92665 garage before you finish Chapter 3, or the car and the garage are gone.",
+    },
+    {
+      question: "Where are the Reynolds Kit Car wrecks in GTA 6?",
+      answer:
+        "Five wrecks, scanned with WAiNK. A locked garage in Salton near Vice City Firearms (breaking in can trip an alarm), a driveway behind a brown wooden gate on the north side of Casanova Island, the yellow Scoop container on the beach at Wild Hog Point west of Port Gellhorn (you need the Cut-Off Tool from the Chapter 3 mission Meet the Heders), behind Donnie's Auto Repair next to the Watson Bay Pay 'n' Spray, and a locked garage at a white house in north-west Capri. Then pay Wyman $1,500 on BuckMe and collect the Revival Kit Car at his scrapyard near Capri.",
+    },
+    {
+      question: "How do you get the '72 Deviant in GTA 6?",
+      answer:
+        "It is Wyman's fifth and last car, and there is nothing to scan. After the Kit Car, wait for his call, pay the BuckMe request and pick it up at his scrapyard. Guides differ on the fee, $1,000 or $1,500, so check the amount in BuckMe.",
     },
   ],
   related: [
@@ -174,8 +201,12 @@ export const hiddenCarsGuide: LongGuide = {
     { label: "Radio Times, stealing the Infernus", href: "https://www.radiotimes.com/technology/gaming/gta-6-how-to-steal-pegassi-infernus-explained/" },
     { label: "Push Square, Randy's wish list", href: "https://www.pushsquare.com/guides/gta-6-randys-wish-list-vehicle-locations" },
     { label: "Polygon, Randy's wish list", href: "https://www.polygon.com/gta-6-randys-wish-list-cars-locations-how-to-get/" },
-    { label: "Push Square, Wyman's classic cars", href: "https://www.pushsquare.com/guides/gta-6-wymans-classic-car-locations" },
+    { label: "Push Square, Wyman's classic cars and the Deviant", href: "https://www.pushsquare.com/guides/gta-6-wymans-classic-car-locations" },
     { label: "PC Gamer, Riata locations", href: "https://www.pcgamer.com/games/grand-theft-auto/gta-6-riata-locations/" },
     { label: "The Games Wiki, Wyman's cars", href: "https://thegameswiki.com/gta6/wiki/wymans-cars" },
+    { label: "PowerPyx", href: "https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/" },
+    { label: "GamesRadar+", href: "https://www.gamesradar.com/games/grand-theft-auto/gta-6-reynolds-locations-wyman/" },
+    { label: "Game Rant", href: "https://gamerant.com/gta-6-reynolds-kit-car-locations-where-find/" },
+    { label: "VGC", href: "https://www.videogameschronicle.com/guide/gta-6-find-cars-wyman-mission-walkthrough/" },
   ],
 };

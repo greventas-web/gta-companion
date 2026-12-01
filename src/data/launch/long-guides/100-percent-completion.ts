@@ -17,7 +17,7 @@ export const hundredPercentGuide: LongGuide = {
     "GTA 6 shooting ranges",
     "GTA 6 cheats",
   ],
-  updated: "2026-11-28",
+  updated: "2026-12-01",
   image: "/images/footage/money-methods/kenton-treasure-diving.webp",
   imageAlt: "Jason diving over a wreck on the seabed on one of Kenton's treasure dives",
   kind: "guide",
@@ -38,7 +38,7 @@ export const hundredPercentGuide: LongGuide = {
       id: "checklist",
       heading: "The full checklist",
       paragraphs: [
-        "The lists that need every entry are the robberies (gang operations, bank jobs, Payday Loans and vaults), underwater discoveries, shooting ranges, drone time trials and Bret's target decks. Everything else is partial. Animals only need studying through binoculars, not hunting, and every breed of dog and cat counts separately.",
+        "The lists that need every entry are the robberies (gang operations, bank jobs, Payday Loans and vaults), underwater discoveries, shooting ranges, drone time trials and Bret's target decks. Everything else is partial. Animals only need studying through binoculars, not hunting, and every breed of dog and cat counts separately. Bret's 15 Target Decks, the Discovered Styles magazines and the five BURG underwater labs each have their own collectible page.",
       ],
       table: {
         head: ["Task", "Needed"],
@@ -147,6 +147,10 @@ export const hundredPercentGuide: LongGuide = {
     { href: "/cheats", title: "Cheats", kind: "guide" },
     { href: "/guides/easter-eggs", title: "Easter eggs and secrets", kind: "guide" },
     { href: "/guides/side-activities", title: "Side activities", kind: "activity" },
+    { href: "/collectibles/magazine-tattoos", title: "Magazine tattoos", kind: "collectible" },
+    { href: "/collectibles/magazine-styles", title: "Magazine styles", kind: "collectible" },
+    { href: "/collectibles/target-decks", title: "Bret's Target Decks", kind: "collectible" },
+    { href: "/collectibles/burg-underwater-labs", title: "BURG underwater labs", kind: "collectible" },
   ],
   replaces: [
     "collectible-cards",

@@ -19,7 +19,7 @@ export const sideActivitiesGuide: LongGuide = {
     "GTA 6 activities map",
     "GTA 6 Catch a Bigger Fish",
   ],
-  updated: "2026-11-30",
+  updated: "2026-12-01",
   image: "/images/footage/activities/treasure-diving.webp",
   imageAlt: "Jason in scuba gear swimming over a coral-covered wreck on a treasure dive",
   kind: "activity",
@@ -81,7 +81,7 @@ export const sideActivitiesGuide: LongGuide = {
       heading: "Hunting with Bret",
       paragraphs: [
         "Hunting opens in Chapter 2, after Coffee Break, when Bret texts Jason. Meet Bret showed up in our optional Story list as a Jason-only job. Go alone to the marker in Lummox County and finish his first job to unlock hunting.",
-        "Bret only buys animals in good or pristine condition. Use the rifle he recommends for that species and put one shot in the head or heart. Every extra shot drops the quality. Carry small animals yourself, load bigger ones into a vehicle, and drop them off at his place, Killtelligence Provisions, to get paid.",
+        "Bret only buys animals in good or pristine condition. Use the rifle he recommends for that species and put one shot in the head or heart. Every extra shot drops the quality. Smaller animals go in your vehicle and then to his place, Killtelligence Provisions. Big animals can't be carried, so take a photo and Bret collects them. Bret's job list is 15 Target Decks, and finishing them ends with Bret's Rebel.",
       ],
       image: {
         src: "/images/footage/animals/american-alligator.webp",
@@ -162,6 +162,7 @@ export const sideActivitiesGuide: LongGuide = {
     { href: "/guides/100-percent-completion#ranges", title: "Shooting ranges", kind: "activity" },
     { href: "/activities", title: "All activities", kind: "activity" },
     { href: "/guides/mod-shops-and-customization", title: "Mod shops", kind: "mod" },
+    { href: "/collectibles/target-decks", title: "Bret's Target Decks", kind: "collectible" },
   ],
   replaces: ["fishing", "hunting", "workout", "meditation", "basketball", "mini-golf", "street-races", "pet-animals", "activities-map-tab"],
   sources: [
@@ -180,6 +181,8 @@ export const sideActivitiesGuide: LongGuide = {
     { label: "Complete GTA 6, hunting and Bret", href: "https://completegta6.com/how-to/gta-6-hunting-unlock-bret-track-sell-animals/" },
     { label: "Radio Times, hunting guide", href: "https://www.radiotimes.com/technology/gaming/gta-6-hunting-guide/" },
     { label: "Game Rant, hunting unlock", href: "https://gamerant.com/gta-6-hunting-unlock-guide/" },
+    { label: "PowerPyx", href: "https://www.powerpyx.com/gta-6-all-brets-target-decks-locations-brets-hunts/" },
+    { label: "Game Rant", href: "https://gamerant.com/gta-6-bret-target-decks-animals-locations/" },
     { label: "Tech4Gamers, street race locations", href: "https://gta.tech4gamers.com/gta-6/guides/race-locations/" },
     { label: "PowerPyx, all 40 unique race locations", href: "https://www.powerpyx.com/gta-6-all-unique-race-locations-racing-activities/" },
     { label: "iplaygta6, all 40 street races", href: "https://www.iplaygta6.com/2026/11/street-races-guide.html" },
