@@ -5,7 +5,7 @@ import { CATEGORY_COLOR, type MapCategoryId } from "@/lib/map/model";
  * Each glyph is a 24×24 SVG fragment using currentColor.
  */
 const stroke =
-  'fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"';
+  'fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"';
 
 export const CATEGORY_GLYPH: Record<MapCategoryId, string> = {
   locations: `<path ${stroke} d="M4 19.5V11l3.2-3.2V19.5M7.2 19.5V7.6L12.5 4v15.5M12.5 19.5V10l4.2 2.1v7.4M16.7 19.5V13H21v6.5"/>`,
@@ -39,9 +39,12 @@ export function CategoryMark({ id }: { id: MapCategoryId }) {
   );
 }
 
+/** Colored category marker. Large enough to read when the whole island is on screen. */
+export const PIN_MARKER_PX = 42;
+
 /** Screen-space marker markup. Grey and faded in CSS when the pin is done. */
 export function pinMarkerHtml(id: MapCategoryId, done: boolean): string {
   const color = done ? "#a1a1aa" : CATEGORY_COLOR[id];
-  const ring = done ? "#e4e4e7" : "#ffffff";
-  return `<span class="companion-pin${done ? " is-done" : ""}"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="${color}" stroke="${ring}" stroke-width="2"/><g transform="translate(16 16) scale(0.62) translate(-12 -12)" color="#160818">${CATEGORY_GLYPH[id]}</g></svg></span>`;
+  const ring = done ? "#f4f4f5" : "#ffffff";
+  return `<span class="companion-pin${done ? " is-done" : ""}"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="${PIN_MARKER_PX}" height="${PIN_MARKER_PX}" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="${color}" stroke="${ring}" stroke-width="3"/><g transform="translate(20 20) scale(0.92) translate(-12 -12)" color="#160818">${CATEGORY_GLYPH[id]}</g></svg></span>`;
 }
