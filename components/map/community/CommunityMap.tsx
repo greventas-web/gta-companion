@@ -11,6 +11,9 @@ import {
   LANDMARK_FILTERS,
   landmarkTitle,
   MAP_CATEGORIES,
+  MAP_ISLAND_BOUNDS,
+  MAP_OCEAN,
+  MAP_POSTER_EAST,
   MAP_WORLD_HALF,
   tileBaseUrl,
   tileMaxNativeZoom,
@@ -87,6 +90,7 @@ export default function CommunityMap({
 }: Props) {
   const frameRef = useRef<HTMLDivElement>(null);
   const asideRef = useRef<HTMLElement>(null);
+  const focusRef = useRef({ pin: focusPin, entity: focusEntity, slug: focusSlug });
   const mapRef = useRef<LeafletMap | null>(null);
   const landmarkLayer = useRef<LayerGroup | null>(null);
   const companionLayer = useRef<LayerGroup | null>(null);
@@ -160,6 +164,7 @@ export default function CommunityMap({
   }, [suggesting]);
 
   useEffect(() => {
+    focusRef.current = { pin: focusPin, entity: focusEntity, slug: focusSlug };
     onDraftRef.current = (x, y) => setDraft({ x, y });
     onMoveRef.current = (x, y) => setCenter({ x, y });
   });
@@ -198,10 +203,10 @@ export default function CommunityMap({
       minZoom: 0,
       maxZoom: Math.max(6, nativeZoom),
       maxBounds: L.latLngBounds(
-        [-MAP_WORLD_HALF - 400, -MAP_WORLD_HALF - 400],
-        [MAP_WORLD_HALF + 400, MAP_WORLD_HALF + 400]
+        [MAP_ISLAND_BOUNDS.south - 1200, MAP_ISLAND_BOUNDS.west - 1200],
+        [MAP_ISLAND_BOUNDS.north + 1200, MAP_POSTER_EAST]
       ),
-      maxBoundsViscosity: 0.85,
+      maxBoundsViscosity: 1,
       zoomControl: false,
       attributionControl: true,
       zoomSnap: 0.25,
@@ -216,7 +221,7 @@ export default function CommunityMap({
       noWrap: true,
       bounds: L.latLngBounds(
         [-MAP_WORLD_HALF, -MAP_WORLD_HALF],
-        [MAP_WORLD_HALF, MAP_WORLD_HALF]
+        [MAP_WORLD_HALF, MAP_POSTER_EAST]
       ),
       errorTileUrl: "/maps/empty-tile.png",
       attribution:
@@ -231,10 +236,41 @@ export default function CommunityMap({
     pinPane.style.zIndex = "640";
     pinPane.style.pointerEvents = "none";
     landmarkRenderer.current = L.canvas({ padding: 0.5 });
-    map.fitBounds(L.latLngBounds([-8200, -10000], [9100, 3400]), {
-      padding: [28, 28],
-      maxZoom: 3,
-    });
+    // Cover the poster's legend sheet. It shares tiles with the east water,
+    // so a tile bound alone still paints the left edge of the panel.
+    const maskPane = map.createPane("oceanMask");
+    maskPane.style.zIndex = "250";
+    maskPane.style.pointerEvents = "none";
+    L.rectangle(
+      [
+        [-MAP_WORLD_HALF, MAP_POSTER_EAST],
+        [MAP_WORLD_HALF, MAP_WORLD_HALF],
+      ],
+      {
+        pane: "oceanMask",
+        stroke: false,
+        fillColor: MAP_OCEAN,
+        fillOpacity: 1,
+        interactive: false,
+      }
+    ).addTo(map);
+    const frameIsland = () => {
+      const size = map.getSize();
+      if (size.x < 40 || size.y < 40) return;
+      const desktop = size.x >= 768;
+      map.fitBounds(
+        L.latLngBounds(
+          [MAP_ISLAND_BOUNDS.south, MAP_ISLAND_BOUNDS.west],
+          [MAP_ISLAND_BOUNDS.north, MAP_ISLAND_BOUNDS.east]
+        ),
+        {
+          paddingTopLeft: L.point(desktop ? 372 : 16, desktop ? 52 : 58),
+          paddingBottomRight: L.point(16, desktop ? 20 : 72),
+          animate: false,
+        }
+      );
+    };
+    frameIsland();
     map.on("click", (event) => {
       if (!suggestingRef.current) return;
       onDraftRef.current(event.latlng.lng, event.latlng.lat);
@@ -250,7 +286,12 @@ export default function CommunityMap({
     map.on("zoomend", publishZoom);
     publishZoom();
     mapRef.current = map;
-    requestAnimationFrame(() => map?.invalidateSize());
+    requestAnimationFrame(() => {
+      if (!mapRef.current) return;
+      map.invalidateSize();
+      const focus = focusRef.current;
+      if (!focus.pin && !(focus.entity && focus.slug)) frameIsland();
+    });
     setReady(true);
 
     return () => {
@@ -607,7 +648,7 @@ export default function CommunityMap({
   }, [approved, curated, enabled, tracked]);
 
   return (
-    <div className="companion-map relative isolate z-0 h-full w-full overflow-hidden bg-[#123a5c]">
+    <div className="companion-map relative isolate z-0 h-full w-full overflow-hidden bg-[#2c66a5]">
       <div ref={frameRef} className="absolute inset-0" aria-label="Leonida map" role="application" />
 
       <div className="pointer-events-none absolute left-2 right-16 top-2 z-[400] md:left-[364px]">
@@ -966,7 +1007,7 @@ export default function CommunityMap({
         .companion-map .leaflet-container {
           height: 100%;
           width: 100%;
-          background: #143e66;
+          background: #2c66a5;
           font: inherit;
         }
         .companion-map .leaflet-control-attribution {
