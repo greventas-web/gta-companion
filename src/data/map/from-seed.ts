@@ -92,7 +92,7 @@ export function confirmedPlacements(): MapPlacement[] {
         entitySlug: link?.entitySlug,
         title: place.name,
         description: describe(place),
-        role: place.position?.placement === "gtadb-region-centroid" ? "area" : undefined,
+        role: isAreaPlacement(place.position?.placement) ? "area" : undefined,
         x,
         y,
         sourceUrl: "https://gtadb.org",
@@ -151,13 +151,16 @@ function parseLink(path: string | null): { entityType: MapEntityType; entitySlug
   return { entityType, entitySlug: slug };
 }
 
+function isAreaPlacement(placement?: string): boolean {
+  return placement === "gtadb-region-centroid" || placement === "area";
+}
+
 function describe(place: SeedPlace): string {
   const sentence = place.notes?.split(/(?<=\.)\s/)[0]?.trim() ?? "";
   const safe = /\bfree\b/i.test(sentence) ? "" : sentence;
   const trimmed = safe.length > 240 ? `${safe.slice(0, 237).trim()}…` : safe;
-  const kind =
-    place.position?.placement === "gtadb-region-centroid"
-      ? "Area center from gtadb.org landmarks."
-      : "Pin from a gtadb.org landmark.";
+  const kind = isAreaPlacement(place.position?.placement)
+    ? "Area pin. The exact building is not published, so this marks the area we have."
+    : "Pin from a gtadb.org landmark.";
   return [trimmed, kind].filter(Boolean).join(" ");
 }

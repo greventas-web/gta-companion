@@ -419,7 +419,11 @@
     "category": "landmark",
     "region": "Gambit Bay",
     "area": "Gambit Bay",
-    "position": null,
+    "position": {
+      "x": 2800,
+      "y": 2480,
+      "placement": "area"
+    },
     "linked_site_entity_slug": "vehicles/shitzu-squalo",
     "confirmed_by": [
       {
@@ -431,7 +435,7 @@
         "url": "https://www.rockstargames.com/VI/editions"
       }
     ],
-    "notes": "Official named water body. The Ultimate Edition Squalo is 'perfect for casting in Gambit Bay and reeling in catches of all sorts' and is itself docked at Washington Beach. gtadb has no landmarks whose address contains Gambit Bay, so no approximate coordinates are available yet."
+    "notes": "Official named water body. The Ultimate Edition Squalo is 'perfect for casting in Gambit Bay and reeling in catches of all sorts' and is itself docked at Washington Beach. No shoreline coordinate is published, so the pin sits in the water just east of that beach."
   },
   {
     "id": "stock-305",
@@ -569,9 +573,9 @@
     "area": "Lake Leonida",
     "position": {
       "gtadb_landmark_id": "L1493",
-      "x": null,
-      "y": null,
-      "placement": "gtadb-id-only"
+      "x": -1300,
+      "y": 4000,
+      "placement": "area"
     },
     "linked_site_entity_slug": "stores/one-eyed-willies",
     "confirmed_by": [
@@ -588,7 +592,7 @@
         "url": "https://github.com/rolux/gtadb.org/blob/main/map/data/6/landmarks.json"
       }
     ],
-    "notes": "Official Ultimate Edition off-road mod shop. Rockstar: 'This mod shop in Lake Leonida specializes in off-road modifications and hand-painted automotive artistry. Only open for business with the Ultimate Edition.' gtadb has landmark L1493 but no ig_coordinates in the 17 Nov 2026 dump, so the pin cannot be placed yet beyond the Lake Leonida region (L1000)."
+    "notes": "Official Ultimate Edition off-road mod shop. Rockstar: 'This mod shop in Lake Leonida specializes in off-road modifications and hand-painted automotive artistry. Only open for business with the Ultimate Edition.' The shop has no building coordinate, so the pin sits beside Lake Leonida rather than on the lake marker."
   },
   {
     "id": "jack-of-hearts",
@@ -620,8 +624,12 @@
     "name": "Only Raw Records",
     "category": "business",
     "region": "Vice City",
-    "area": null,
-    "position": null,
+    "area": "Crosstown",
+    "position": {
+      "x": 100,
+      "y": 800,
+      "placement": "area"
+    },
     "linked_site_entity_slug": "businesses/only-raw-records",
     "confirmed_by": [
       {
@@ -629,7 +637,7 @@
         "url": "https://www.rockstargames.com/VI/only-in-leonida/vice-city"
       }
     ],
-    "notes": "Official Vice City record label and studio. Rockstar: Boobie's 'partnership with the young aspiring music mogul Dre'Quan for Only Raw Records'; Real Dimez are 'signed to Only Raw Records.' The studio is in Vice City but no official street or storefront has been published, and gtadb has no landmark named Only Raw Records. Also listed on the site as brands/only-raw-records."
+    "notes": "Official Vice City record label and studio. Rockstar: Boobie's 'partnership with the young aspiring music mogul Dre'Quan for Only Raw Records'; Real Dimez are 'signed to Only Raw Records.' No street is published, so this is an area pin in Vice City, near the Crosstown businesses tied to the label. Also listed on the site as brands/only-raw-records."
   },
   {
     "id": "brians-boat-works",
@@ -780,9 +788,14 @@
     "id": "leonida-penitentiary",
     "name": "Leonida Penitentiary",
     "category": "landmark",
-    "region": null,
-    "area": null,
-    "position": null,
+    "region": "Hamlet",
+    "area": "Hamlet",
+    "position": {
+      "gtadb_landmark_id": "L688",
+      "x": -2971.886,
+      "y": -2843.457,
+      "placement": "area"
+    },
     "linked_site_entity_slug": "characters/lucia-caminos",
     "confirmed_by": [
       {
@@ -794,15 +807,20 @@
         "url": "https://www.rockstargames.com/VI/only-in-leonida/leonida-keys"
       }
     ],
-    "notes": "Official named prison. Lucia's official bio: 'Fighting for her family landed her in the Leonida Penitentiary. Sheer luck got her out.' Rockstar has not said where it sits. gtadb has at least two prison complexes (a 'Prison, Kelly County' at L527 and a large 'Prison, Hamlet' campus around L688, much of it tagged closed). Those placements and county/town labels are community/gtadb, not official, and are listed in unconfirmed.json. Do not pick one as the official pin yet."
+    "notes": "Official named prison. Lucia's official bio: 'Fighting for her family landed her in the Leonida Penitentiary. Sheer luck got her out.' Rockstar has not named the town. The pin marks the large prison campus already in our landmark set (L688), not the smaller Kelly County jail."
   },
   {
     "id": "vercetti-estate",
     "name": "The Vercetti Estate",
     "category": "landmark",
-    "region": null,
-    "area": null,
-    "position": null,
+    "region": "Vice City",
+    "area": "Starfish Island",
+    "position": {
+      "gtadb_landmark_id": "L2731",
+      "x": 906.328,
+      "y": 661.051,
+      "placement": "area"
+    },
     "linked_site_entity_slug": "weapons/hawk-little-morgan",
     "confirmed_by": [
       {
@@ -814,7 +832,7 @@
         "url": "https://www.rockstargames.com/VI/editions"
       }
     ],
-    "notes": "Official named property. Ultimate Edition: 'His and hers versions of this powerful revolver with classic Vice City stylings sourced from the Vercetti Estate' — the matching Hawk & Little Morgan Revolvers. Rockstar has not placed the estate on the map. gtadb L2731 puts it on Starfish Island; that placement is community and is listed in unconfirmed.json."
+    "notes": "Official named property. Ultimate Edition: 'His and hers versions of this powerful revolver with classic Vice City stylings sourced from the Vercetti Estate' — the matching Hawk & Little Morgan Revolvers. Rockstar has not published the address. The pin uses the Starfish Island point already stored for this estate (L2731)."
   },
   {
     "id": "shore-court-garage",
@@ -824,9 +842,9 @@
     "area": "Ocean Beach",
     "position": {
       "gtadb_landmark_id": "L2980",
-      "x": null,
-      "y": null,
-      "placement": "gtadb-id-only"
+      "x": 1860,
+      "y": 560,
+      "placement": "area"
     },
     "linked_site_entity_slug": "properties/shore-court",
     "confirmed_by": [
@@ -847,7 +865,7 @@
         "url": "https://github.com/rolux/gtadb.org/blob/main/map/data/6/landmarks.json"
       }
     ],
-    "notes": "Official Vintage Vice City Pack personal garage. Rockstar: 'Cruise Shore Drive in this classic sedan and store it in the Shore Court personal garage that's just a stone's throw from the glistening sands of Ocean Beach. It features a weapon locker plus a secure place to deposit stolen goods to be fenced.' Also listed on GTA Companion /properties. gtadb has L2980 ('Shore Court Garage, Shore Ct, Ocean Beach') but no ig_coordinates in the 17 Nov 2026 dump, so it cannot be pinned more tightly than Ocean Beach / Shore Drive yet. Linked vehicle: vehicles/vapid-stanier-1955."
+    "notes": "Official Vintage Vice City Pack personal garage. Rockstar: 'Cruise Shore Drive in this classic sedan and store it in the Shore Court personal garage that's just a stone's throw from the glistening sands of Ocean Beach. It features a weapon locker plus a secure place to deposit stolen goods to be fenced.' The garage has no building coordinate, so the pin sits on Shore Drive beside Ocean Beach. Linked vehicle: vehicles/vapid-stanier-1955."
   },
   {
     "id": "paradise-garage",

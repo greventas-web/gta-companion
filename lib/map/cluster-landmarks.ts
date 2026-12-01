@@ -6,13 +6,14 @@ export type LandmarkBucket = {
   items: LandmarkRecord[];
 };
 
-/** Meters per cell. 0 means draw each landmark on its own. */
+/**
+ * Meters per cell. 0 means draw each landmark on its own.
+ * The map opens near zoom 1. Clustering there collapsed the island into a
+ * few faint dots, so each landmark stays its own marker until zoomed far out.
+ */
 export function landmarkCellMeters(zoom: number): number {
-  if (zoom >= 3.25) return 0;
-  if (zoom >= 2.5) return 550;
-  if (zoom >= 1.75) return 1100;
-  if (zoom >= 1) return 2000;
-  return 3600;
+  if (zoom >= 0.75) return 0;
+  return 2800;
 }
 
 /**

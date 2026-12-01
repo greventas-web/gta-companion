@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import type { Canvas, CircleMarker, DivIcon, LayerGroup, Map as LeafletMap } from "leaflet";
 import * as L from "leaflet";
-import { CategoryMark, pinMarkerHtml } from "@/components/map/community/category-icons";
+import { CategoryMark, PIN_MARKER_PX, pinMarkerHtml } from "@/components/map/community/category-icons";
 import PinPhotoCard from "@/components/map/community/PinPhotoCard";
 import { clusterLandmarks } from "@/lib/map/cluster-landmarks";
 import {
@@ -56,9 +56,9 @@ function companionIcon(category: MapCategoryId, done: boolean): DivIcon {
   const icon = L.divIcon({
     className: "companion-pin-icon",
     html: pinMarkerHtml(category, done),
-    iconSize: [30, 30],
-    iconAnchor: [15, 15],
-    tooltipAnchor: [0, -14],
+    iconSize: [PIN_MARKER_PX, PIN_MARKER_PX],
+    iconAnchor: [PIN_MARKER_PX / 2, PIN_MARKER_PX / 2],
+    tooltipAnchor: [0, -18],
   });
   markerIcons.set(key, icon);
   return icon;
@@ -90,6 +90,7 @@ export default function CommunityMap({
   focusSlug,
 }: Props) {
   const frameRef = useRef<HTMLDivElement>(null);
+  const curatedRef = useRef(curated);
   const asideRef = useRef<HTMLElement>(null);
   const focusRef = useRef({ pin: focusPin, entity: focusEntity, slug: focusSlug });
   const mapRef = useRef<LeafletMap | null>(null);
@@ -165,6 +166,7 @@ export default function CommunityMap({
   }, [suggesting]);
 
   useEffect(() => {
+    curatedRef.current = curated;
     focusRef.current = { pin: focusPin, entity: focusEntity, slug: focusSlug };
     onDraftRef.current = (x, y) => setDraft({ x, y });
     onMoveRef.current = (x, y) => setCenter({ x, y });
@@ -215,6 +217,8 @@ export default function CommunityMap({
     });
     L.control.zoom({ position: "topright" }).addTo(map);
     L.tileLayer(`${tileBaseUrl()}/{z}/{z},{y},{x}.jpg`, {
+      className: "companion-tiles",
+      opacity: 1,
       tileSize: 256,
       minZoom: 0,
       maxZoom: Math.max(6, nativeZoom),
@@ -255,23 +259,38 @@ export default function CommunityMap({
         interactive: false,
       }
     ).addTo(map);
-    const frameIsland = () => {
+    // Fit every companion pin, not the extra ocean around the island. The wider
+    // frame was zoomed out onto the flat low-zoom water, which read as a pale map.
+    const framePins = () => {
       const size = map.getSize();
       if (size.x < 40 || size.y < 40) return;
       const desktop = size.x >= 768;
-      map.fitBounds(
-        L.latLngBounds(
-          [MAP_ISLAND_BOUNDS.south, MAP_ISLAND_BOUNDS.west],
-          [MAP_ISLAND_BOUNDS.north, MAP_ISLAND_BOUNDS.east]
-        ),
-        {
-          paddingTopLeft: L.point(desktop ? 372 : 16, desktop ? 52 : 58),
-          paddingBottomRight: L.point(16, desktop ? 20 : 72),
-          animate: false,
-        }
-      );
+      const points = curatedRef.current.map((pin) => L.latLng(pin.y, pin.x));
+      const bounds =
+        points.length > 0
+          ? L.latLngBounds(points).pad(0.08)
+          : L.latLngBounds(
+              [MAP_ISLAND_BOUNDS.south, MAP_ISLAND_BOUNDS.west],
+              [MAP_ISLAND_BOUNDS.north, MAP_ISLAND_BOUNDS.east]
+            );
+      map.fitBounds(bounds, {
+        paddingTopLeft: L.point(desktop ? 340 : 20, desktop ? 28 : 48),
+        paddingBottomRight: L.point(28, desktop ? 24 : 72),
+        animate: false,
+        maxZoom: 3,
+      });
     };
-    frameIsland();
+    framePins();
+    requestAnimationFrame(() => {
+      // Strict mode remounts the map. Ignore a callback whose map is gone.
+      if (mapRef.current !== map) return;
+      map.invalidateSize(false);
+      const focus = focusRef.current;
+      if (focus.pin || (focus.entity && focus.slug)) return;
+      const pane = map.getPane("mapPane") as (HTMLElement & { _leaflet_pos?: unknown }) | undefined;
+      if (!pane?._leaflet_pos) return;
+      framePins();
+    });
     map.on("click", (event) => {
       if (!suggestingRef.current) return;
       onDraftRef.current(event.latlng.lng, event.latlng.lat);
@@ -287,12 +306,6 @@ export default function CommunityMap({
     map.on("zoomend", publishZoom);
     publishZoom();
     mapRef.current = map;
-    requestAnimationFrame(() => {
-      if (!mapRef.current) return;
-      map.invalidateSize();
-      const focus = focusRef.current;
-      if (!focus.pin && !(focus.entity && focus.slug)) frameIsland();
-    });
     setReady(true);
 
     return () => {
@@ -369,11 +382,11 @@ export default function CommunityMap({
           const landmark = bucket.items[0];
           const marker = L.circleMarker([landmark.y, landmark.x], {
             renderer,
-            radius: zoom >= 4 ? 3.4 : 2.4,
+            radius: 4,
             weight: 1,
-            color: "#ede9fe",
-            fillColor: "#c4b5fd",
-            fillOpacity: 0.5,
+            color: "#ddd6fe",
+            fillColor: "#7c3aed",
+            fillOpacity: 0.9,
           });
           const name = landmarkTitle(landmark.name).title;
           marker.on("mouseover", (event) => {
@@ -397,11 +410,11 @@ export default function CommunityMap({
         }
         const marker = L.circleMarker([bucket.y, bucket.x], {
           renderer,
-          radius: Math.min(6, 2.4 + Math.log2(count)),
+          radius: Math.min(8, 4 + Math.log2(count)),
           weight: 1,
           color: "#ddd6fe",
-          fillColor: "#a78bfa",
-          fillOpacity: 0.42,
+          fillColor: "#7c3aed",
+          fillOpacity: 0.9,
         });
         marker.on("mouseover", (event) => {
           tip.setLatLng(event.latlng).setContent(`${count} landmarks`);
@@ -1001,7 +1014,7 @@ export default function CommunityMap({
           <p className="mt-1 text-[11px] text-zinc-500">
             {landmarksReady
               ? tags.length === 0
-                ? "Small dots. They group together when you zoom out."
+                ? "Colored dots, one per landmark. They group only when zoomed all the way out."
                 : "Showing the tags you picked. Dots stay small."
               : "Loading landmarks…"}
           </p>
@@ -1031,8 +1044,16 @@ export default function CommunityMap({
         .companion-map .leaflet-container {
           height: 100%;
           width: 100%;
-          background: #2c66a5;
+          background: #143e66;
           font: inherit;
+        }
+        .companion-map .leaflet-tile-pane,
+        .companion-map .leaflet-tile-container,
+        .companion-map .companion-tiles,
+        .companion-map .leaflet-tile {
+          opacity: 1;
+          filter: none;
+          mix-blend-mode: normal;
         }
         .companion-map .leaflet-control-attribution {
           max-width: min(100% - 1rem, 28rem);
