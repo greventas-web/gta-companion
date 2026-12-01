@@ -81,7 +81,7 @@ export default function TermsPage() {
                 </h2>
                 <div className="mt-4 space-y-4 text-lg leading-8 text-zinc-400">
                   <p>
-                    GTA Companion Pro is an optional one-time purchase of tools on this unofficial fan site: no ads, cloud sync, progress percentages, a what&apos;s-left-near-me map filter, and unlimited marks. Guides, pins, and checklists stay available to everyone. Pro is not a subscription and it is not a Rockstar Games or Take-Two product.
+                    GTA Companion Pro is an optional one-time purchase of tools on this unofficial fan site: no ads, cloud sync of marks across devices, progress percentages, and a what&apos;s-left-near-me map filter. Guides, pins, and checklists stay available to everyone. Marking items done on this device has no cap. Pro is not a subscription and it is not a Rockstar Games or Take-Two product.
                   </p>
                   <p>
                     The price is shown on the Pro page before you pay: €4.99, $4.99, or £4.49, depending on the currency you select. Seller details are available on request at{" "}

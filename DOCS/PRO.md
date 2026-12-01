@@ -8,7 +8,7 @@
 | Cloud sync of tracked marks across devices | `components/pro/ProRuntime.tsx`, `/api/pro/sync` |
 | Progress % (per section and overall) | `/pro`, `TrackProgress` badges |
 | "What's left near me" map filter | `/map` sidebar (`CommunityMap.tsx`) |
-| Unlimited marks (others: 50 per device) | `lib/pro/tracker.ts` (`BASIC_MARK_LIMIT`) |
+| Local marks with no cap (cloud sync of those marks is the Pro part) | `lib/pro/tracker.ts` |
 
 The brand star other surfaces can reuse is `components/pro/ProBadge.tsx` (`proBrandFill` and `proBrandEdge`).
 

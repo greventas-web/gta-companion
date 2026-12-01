@@ -14,6 +14,24 @@
 export const MAP_WORLD_HALF = 16384;
 export const MAP_TILE_SIZE = 256;
 
+/** Flat water color in the yanis tiles. Used to cover the poster legend. */
+export const MAP_OCEAN = "#2c66a5";
+
+/**
+ * The yanis,17 sheet draws a legend (elevation, credits, frame thumbnails)
+ * on the water east of Leonida. Land ends near x = 3300 and the sheet starts
+ * near x = 3970. East of this line is not the game map.
+ */
+export const MAP_POSTER_EAST = 3700;
+
+/** Island plus a margin of water. The east edge stops short of the legend. */
+export const MAP_ISLAND_BOUNDS = {
+  south: -9100,
+  west: -10500,
+  north: 10300,
+  east: 3450,
+} as const;
+
 export const MAP_CATEGORIES = [
   {
     id: "locations",

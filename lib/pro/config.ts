@@ -1,9 +1,10 @@
 /**
  * GTA Companion Pro: shared settings (safe for the browser).
  *
- * Every guide, pin and checklist stays readable for everyone. Pro only adds
- * our own tools: cloud sync, progress %, the "what's left near me" map
- * filter, unlimited marks and no ads.
+ * Every guide, pin and checklist stays readable for everyone. Marking things
+ * done is saved on this device with no cap. Pro adds cloud sync of those
+ * marks, progress % on guide lists, the "what's left near me" map filter,
+ * and no ads.
  */
 export const PRO_NAME = "GTA Companion Pro";
 
@@ -81,9 +82,6 @@ export function currencyFromLocales(locales: readonly string[]): ProCurrency {
   }
   return PRO_CURRENCY;
 }
-
-/** Marks one device can hold without Pro. Existing marks above it are kept. */
-export const BASIC_MARK_LIMIT = 50;
 
 /** Radius of the "what's left near me" filter, in GTA meters. */
 export const NEAR_ME_RADIUS_M = 1500;

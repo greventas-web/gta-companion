@@ -85,9 +85,10 @@ export default function MapPage() {
             in as a guess.
           </p>
           <p>
-            Open <strong>Search and layers</strong> to search by name or switch groups of pins on and off: locations, businesses, stores,
-            safehouses, activities, missions, weapons and vehicles. Tap a pin to see what it is and a link to its page on this site. Pins you
-            mark as done are saved in your browser, so you can use the map as a checklist without an account.
+            Open <strong>Checklist</strong> to search by name, turn layers on or off, or keep just one category. Choosing a result zooms to
+            that pin and opens it. Tap a pin for its name and a link to its page. Mark done saves on this device, with no account and no
+            limit. The panel counts how many pins in the layers you have on are done. Hide found takes those off the map, and until then
+            they stay on the map in grey.
           </p>
           <p>
             Every place page here links back with its own map link, which opens the map zoomed to that pin. You can share that link too. If

@@ -102,7 +102,7 @@ export async function createCheckoutSession(input: {
     params.set("line_items[0][price_data][product_data][name]", `${PRO_NAME} (unofficial fan tool)`);
     params.set(
       "line_items[0][price_data][product_data][description]",
-      "No ads, cloud sync, progress %, near-me map filter, unlimited marks. One-time."
+      "No ads, cloud sync of marks, progress %, near-me map filter. One-time."
     );
   }
   params.set("line_items[0][quantity]", "1");

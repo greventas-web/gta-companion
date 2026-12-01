@@ -8,7 +8,6 @@ import ProBadge, { proBrandFill } from "@/components/pro/ProBadge";
 import ProWaitlist from "@/components/pro/ProWaitlist";
 import { useProStatus } from "@/lib/pro/client";
 import {
-  BASIC_MARK_LIMIT,
   currencyFromLocales,
   isProCurrency,
   LAST_SYNC_KEY,
@@ -62,7 +61,7 @@ const FAQ = [
   },
   {
     q: "What happens to marks already on this device?",
-    a: `They stay on this device. Saved progress across devices is planned for Pro and is not here yet. A device holds ${BASIC_MARK_LIMIT} marks today, and marks already saved above that stay put.`,
+    a: "They stay on this device, with no limit on how many you can mark. Saving the same marks across devices is part of Pro and is not here yet.",
   },
 ];
 

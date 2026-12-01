@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
-import { BASIC_MARK_LIMIT, PRO_CHANGE_EVENT, PRO_HINT_KEY } from "@/lib/pro/config";
+import { PRO_CHANGE_EVENT, PRO_HINT_KEY } from "@/lib/pro/config";
 import type { Marks } from "@/lib/pro/marks";
 
 /**
@@ -13,7 +13,6 @@ import type { Marks } from "@/lib/pro/marks";
 export const TRACK_KEY = "gta-companion-tracked";
 const META_KEY = "gta-companion-tracked-meta";
 export const TRACK_EVENT = "gta-companion-tracked-change";
-export const LIMIT_EVENT = "gta-companion-mark-limit";
 
 function readIds(): Set<string> {
   try {
@@ -74,11 +73,11 @@ export function readProHint(): boolean {
   }
 }
 
-export type ToggleResult = "marked" | "unmarked" | "limit";
+export type ToggleResult = "marked" | "unmarked";
 
 /**
- * Toggle one id. Without Pro, a new mark past BASIC_MARK_LIMIT is refused
- * and a LIMIT_EVENT is raised so the Pro card can show.
+ * Toggle one id. Local marks are unlimited on this device. Cloud sync of the
+ * same marks stays a Pro feature.
  */
 export function toggleMark(id: string): ToggleResult {
   const ids = readIds();
@@ -89,10 +88,6 @@ export function toggleMark(id: string): ToggleResult {
     meta[id] = [0, now];
     save(ids, meta);
     return "unmarked";
-  }
-  if (!readProHint() && ids.size >= BASIC_MARK_LIMIT) {
-    window.dispatchEvent(new Event(LIMIT_EVENT));
-    return "limit";
   }
   ids.add(id);
   meta[id] = [1, now];
