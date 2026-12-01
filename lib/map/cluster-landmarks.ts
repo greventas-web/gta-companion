@@ -8,12 +8,15 @@ export type LandmarkBucket = {
 
 /**
  * Meters per cell. 0 means draw each landmark on its own.
- * The map opens near zoom 1. Clustering there collapsed the island into a
- * few faint dots, so each landmark stays its own marker until zoomed far out.
+ * The map opens near zoom 1 on a desktop and near zoom 0.2 on a phone.
+ * Clustering there hid the icons, so each landmark stays its own marker
+ * until the visitor zooms out past the opening view.
  */
 export function landmarkCellMeters(zoom: number): number {
-  if (zoom >= 0.75) return 0;
-  return 2800;
+  // Opening view is held at zoom 0.25 or closer. Cluster only if the
+  // visitor zooms out past that.
+  if (zoom >= 0.25) return 0;
+  return 3200;
 }
 
 /**
