@@ -215,6 +215,8 @@ export const batch18CollectibleGuides: CollectibleGuide[] = [
     related: [
       { href: "/collectibles/magazine-styles", label: "Magazine styles" },
       { href: "/guides/clothing-hair-tattoos#styles", label: "Discovered styles" },
+      { href: "/collectibles/luxury-watches", label: "Luxury watches" },
+      { href: "/guides/permanent-stat-upgrades", label: "Permanent stat upgrades" },
       { href: "/collectibles/magazines-books-comics", label: "Magazines, books and comics" },
       { href: "/collectibles/waink-locations", label: "WAiNK locations" },
       { href: "/guides/100-percent-completion", label: "100% checklist" },
@@ -276,7 +278,7 @@ export const batch18CollectibleGuides: CollectibleGuide[] = [
       },
       {
         label: "Watches",
-        value: "34 luxury watches are picked up in the world, many at gang hideouts, and worn from the wardrobe at home under Accessories. We'll list each spot once those locations are confirmed",
+        value: "31 of the 34 luxury watch spots are confirmed on the luxury watches page, and you wear them from the wardrobe at home under Accessories",
       },
     ],
     groups: [
@@ -522,7 +524,7 @@ export const batch18CollectibleGuides: CollectibleGuide[] = [
             slug: "luxury-watches",
             name: "Luxury watches",
             value: "34",
-            line: "There are 34 luxury watches, picked up out in the world with many of them at gang hideouts, worn from the wardrobe at home under Accessories, and each spot will be listed once those locations are confirmed.",
+            line: "31 of the 34 luxury watch spots are confirmed on the luxury watches page, and you wear them from the wardrobe at home under Accessories.",
             facts: [{ label: "Count", value: "34" }, { label: "Worn from", value: "Wardrobe at home, Accessories" }],
           },
         ],
@@ -547,6 +549,8 @@ export const batch18CollectibleGuides: CollectibleGuide[] = [
     ],
     related: sibling.filter((link) => link.href !== "/collectibles/magazine-styles").concat([
       { href: "/guides/clothing-hair-tattoos#styles", label: "Clothes, hair and tattoos" },
+      { href: "/collectibles/luxury-watches", label: "Luxury watches" },
+      { href: "/guides/permanent-stat-upgrades", label: "Permanent stat upgrades" },
       { href: "/collectibles/magazines-books-comics", label: "Magazines, books and comics" },
       { href: "/collectibles/waink-locations", label: "WAiNK locations" },
       { href: "/guides/100-percent-completion", label: "100% checklist" },
@@ -574,7 +578,7 @@ export const batch18CollectibleGuides: CollectibleGuide[] = [
       {
         question: "Where are the luxury watches in GTA 6?",
         answer:
-          "There are 34. You pick them up in the world, and many are at gang hideouts. Wear one from the wardrobe at home under Accessories. This page will list each spot once those locations are confirmed.",
+          "31 of the 34 spots are confirmed on the luxury watches page, and you wear them from the wardrobe at home under Accessories.",
         sources: magazineStyleSources,
       },
       {

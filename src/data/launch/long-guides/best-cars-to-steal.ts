@@ -17,7 +17,7 @@ export const bestCarsToStealGuide: LongGuide = {
     "GTA 6 car trackers",
     "GTA 6 buy a car",
   ],
-  updated: "2026-11-28",
+  updated: "2026-12-02",
   image: "/images/footage/vehicles/pegassi-charred-toros.webp",
   imageAlt: "A yellow Pegassi Charred Toros SUV parked on concrete, seen from above",
   kind: "vehicle",
@@ -56,7 +56,7 @@ export const bestCarsToStealGuide: LongGuide = {
       paragraphs: [
         "An unlocked parked car just needs hotwiring: climb in and move both sticks until each one finds its sweet spot and the bars fill. If it's locked, smash a window, which sets off the alarm on alarmed cars, or use the slim jim. Moses gives you that in the Chapter 2 mission Moses, right after Girls' Trip, and it pops the door without the alarm.",
         "Carjacking is often quicker in a chase. Walk up to an occupied car and pull the driver out, but be ready to win the struggle, because plenty fight back and some are armed. The slim jim doesn't work on a car with someone in it.",
-        "Keyless cars can't be hotwired or slim-jimmed. They need the key cloner from Steal The Zorrusso For Randy in Chapter 3, and many of them carry an advanced tracker.",
+        "Keyless cars can't be hotwired or slim-jimmed. They need the key cloner from Steal The Zorrusso For Randy in Chapter 3, and many of them carry an advanced tracker. The gold Blinged Up cars, and which of them carry an Advanced Tracker, are under gold cars in the hidden cars guide.",
       ],
     },
     {
@@ -167,6 +167,7 @@ export const bestCarsToStealGuide: LongGuide = {
     { href: "/guides/properties-and-garages", title: "Garages to buy", image: "/images/footage/properties/starlet-motel-sign.webp", imageAlt: "The Starlet Motel sign", kind: "property" },
     { href: "/guides/hidden-cars#codes", title: "Party house garage", image: "/images/footage/locations/key-lento.webp", imageAlt: "Key Lento waterfront", kind: "garage" },
     { href: "/guides/hidden-cars#no-code", title: "Fast and Furious car", kind: "vehicle" },
+    { href: "/guides/hidden-cars#gold-cars", title: "Gold cars", kind: "vehicle" },
   ],
   replaces: ["car-trackers", "buy-a-car", "register-car", "impounded-car", "slim-jim", "hotwire", "carjack", "key-cloner", "sell-cars", "rob-police-car"],
   sources: [

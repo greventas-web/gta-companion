@@ -17,7 +17,7 @@ export const safeCodesGuide: LongGuide = {
     "GTA 6 La Perle garage code",
     "GTA 6 jewelry store safe code",
   ],
-  updated: "2026-12-01",
+  updated: "2026-12-02",
   image: "/images/footage/businesses/janjaks-garage.webp",
   imageAlt: "The front office of Janjak's Garage, with Automobile Parts and Service and Break Repair & Service signs and a Haitian flag over the door",
   kind: "money",
@@ -91,6 +91,7 @@ export const safeCodesGuide: LongGuide = {
         "Abandoned laundry in Belville: 62412",
         "Leonida Carrier Warehouse, Balsero: 9256",
         "Marbelle Hotel, south Crosstown: 955214, note on the roof",
+        "Hidden bunker hatch (brainwashing quest): 085355",
         "Black Eagle warehouse, Balsero: door 789987, safe 031462",
       ],
       unconfirmed:

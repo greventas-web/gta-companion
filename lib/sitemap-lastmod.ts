@@ -35,7 +35,12 @@ const SECTION_FILES: Record<string, string[]> = {
   missions: ["src/data/missions/index.ts", "src/data/missions/fill.ts", "app/missions/page.tsx", "app/missions/[slug]/page.tsx"],
   trophies: ["src/data/trophies/index.ts", "app/trophies/page.tsx", "app/trophies/[slug]/page.tsx"],
   "where-to-find": ["src/data/launch/where-to-find.ts", "app/where-to-find/page.tsx", "app/where-to-find/[topic]/page.tsx"],
-  collectibles: ["src/data/launch/collectible-guides.ts", "app/collectibles/page.tsx", "app/collectibles/[slug]/page.tsx"],
+  collectibles: [
+    "src/data/launch/collectible-guides.ts",
+    "src/data/launch/batch19-collectibles.ts",
+    "app/collectibles/page.tsx",
+    "app/collectibles/[slug]/page.tsx",
+  ],
   "shooting-ranges": ["src/data/launch/shooting-ranges.ts", "app/shooting-ranges/page.tsx"],
   challenges: ["src/data/launch/challenges.ts", "app/challenges/page.tsx", "app/challenges/[slug]/page.tsx"],
   "ammu-nation-locations": ["lib/simple/ammu.ts", "app/ammu-nation-locations/page.tsx", "app/ammu-nation-locations/[slug]/page.tsx"],
