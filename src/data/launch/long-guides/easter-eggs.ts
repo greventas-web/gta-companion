@@ -17,7 +17,7 @@ export const easterEggsGuide: LongGuide = {
     "GTA 6 Tommy Vercetti shirt",
     "GTA 6 secrets",
   ],
-  updated: "2026-11-28",
+  updated: "2026-12-02",
   image: "/images/footage/properties/starlet-motel-sign.webp",
   imageAlt: "The neon Starlet Motel sign by the road in Kelly County",
   kind: "guide",
@@ -47,7 +47,7 @@ export const easterEggsGuide: LongGuide = {
       paragraphs: [
         "After Chapter 1, go alone to the road north-west of the Starlet Motel in Kelly County after 2:00 AM. Look for a stranded car with flashing lights and follow the trail beside it toward a blue light in the woods. The UFO drops a woman it was taking. Offer to help, walk back to her car, and the aliens take you instead.",
         "Then keep sleeping as the character who was taken. After a few nights they dream of the ship. Spin the Earth in the orb room to see the place, count the lines above the keypad for your code (it differs between games, so write it down), solve the light puzzle and do the doors: skip the middle one, which is full of radiation, take the milk from the left room and load it into the machine on the right.",
-        "The real place is South Point Airfield in the Pelican Valley swamp, south of Hamlet. Climb the fence on the left where there's no barbed wire, drop through the roof hatch and enter your code. Repeat the dream's steps, carry the alien out before the gas fills the lab, and you get permanent boosts to health, stamina and Focus.",
+        "The real place is South Point Airfield in the Pelican Valley swamp, south of Hamlet. Climb the fence on the left where there's no barbed wire, drop through the roof hatch and enter your code. Repeat the dream's steps, carry the alien out before the gas fills the lab, and you get permanent boosts to health, stamina and Focus. Those boosts, and the other one-off upgrades, are on the permanent stat upgrades guide.",
       ],
     },
     {
@@ -101,7 +101,7 @@ export const easterEggsGuide: LongGuide = {
         "These are quicker, or pay off in something other than a fight.",
       ],
       bullets: [
-        "The Final Flush: scan a No Flusher poster in a public bathroom with WAiNK and reply TRUTH. Meet Dr. Merle at Frank's Waffles in Tequesta, help him at the sewage plant, and you wake up with more maximum stamina. From Chapter 1.",
+        "The Final Flush: scan a No Flusher poster in a public bathroom with WAiNK and reply TRUTH. Meet Dr. Merle at Frank's Waffles in Tequesta, help him at the sewage plant, and you wake up with more maximum stamina. From Chapter 1. The permanent stamina boost is on the permanent stat upgrades guide.",
         "Missing tourists: in Chapter 2, look at the poster in the Starlet Motel reception, then the photos in the warehouse across from Moses' garage. Find the trailer park under the rusted water tower, the sunken car in the marsh lake and the pink PRTYGRL car in the junkyard.",
         "The 1010 Murals: photograph five artworks in Rockridge, Downtown, Ocean Beach and Crosstown. They unlock Southside Storage in Salton, code 1010, with the 1010 Cheetah inside. They don't count toward 100%.",
         "The UFO house from a photo in the San Andreas Definitive Edition is a real cream bungalow in Belville. By day, its garage wall reads \"IT'S A SIMULATION\".",
@@ -139,6 +139,8 @@ export const easterEggsGuide: LongGuide = {
     { href: "/guides/hidden-cars", title: "Hidden and rare cars", kind: "vehicle" },
     { href: "/guides/safe-codes", title: "Safe and door codes", kind: "guide" },
     { href: "/guides/100-percent-completion", title: "100% completion", kind: "guide" },
+    { href: "/guides/permanent-stat-upgrades", title: "Permanent stat upgrades", kind: "guide" },
+    { href: "/collectibles/luxury-watches", title: "Luxury watches", kind: "collectible" },
     { href: "/guides/planes-boats-and-bikes#scuba", title: "Scuba gear", kind: "vehicle" },
   ],
   replaces: [

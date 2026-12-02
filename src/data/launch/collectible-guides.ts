@@ -18,6 +18,7 @@ import {
 import { bookSwapSources, playlistSources, poolSources, videoGameSources } from "./batch4-sources";
 import { magazineSources, raceSources, wainkSources } from "./batch5-sources";
 import { batch18CollectibleGuides } from "./batch18-collectibles";
+import { batch19CollectibleGuides } from "./batch19-collectibles";
 import { stuntJumpFixSource } from "./batch18-sources";
 
 export type CollectibleSet = {
@@ -1331,6 +1332,7 @@ export const collectibleGuides: CollectibleGuide[] = [
     sources: raceSources,
   },
   ...batch18CollectibleGuides,
+  ...batch19CollectibleGuides,
 ];
 
 export function findCollectibleGuide(slug: string) {

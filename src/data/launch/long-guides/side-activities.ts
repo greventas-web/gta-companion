@@ -19,7 +19,7 @@ export const sideActivitiesGuide: LongGuide = {
     "GTA 6 activities map",
     "GTA 6 Catch a Bigger Fish",
   ],
-  updated: "2026-12-01",
+  updated: "2026-12-02",
   image: "/images/footage/activities/treasure-diving.webp",
   imageAlt: "Jason in scuba gear swimming over a coral-covered wreck on a treasure dive",
   kind: "activity",
@@ -63,7 +63,7 @@ export const sideActivitiesGuide: LongGuide = {
       heading: "Gyms and workouts",
       paragraphs: [
         "Open the Fitness app on the phone to see your workout window. Most finished exercises add about 11% to strength or cardio, up to 33% a day, and each stat goes to level 4. Cardio is running, cycling, swimming, kayaking or the treadmill, bike and punching bag at a gym. Strength is the weights: bench press, kettlebells, pull-ups.",
-        "Jason's balcony has gear at the start. Gyms are on the map under Activities, then Fitness, and you buy a membership at the front desk. A protein bar or shake from the gym vending machine halves the wait for the next window. Finish the whole set before the window closes or the gains are lost.",
+        "Jason's balcony has gear at the start. Gyms are on the map under Activities, then Fitness, and you buy a membership at the front desk. A protein bar or shake from the gym vending machine halves the wait for the next window. Finish the whole set before the window closes or the gains are lost. For the one-off permanent boosts to max health, stamina and Focus, see the permanent stat upgrades guide.",
       ],
     },
     {
@@ -163,6 +163,8 @@ export const sideActivitiesGuide: LongGuide = {
     { href: "/activities", title: "All activities", kind: "activity" },
     { href: "/guides/mod-shops-and-customization", title: "Mod shops", kind: "mod" },
     { href: "/collectibles/target-decks", title: "Bret's Target Decks", kind: "collectible" },
+    { href: "/guides/permanent-stat-upgrades", title: "Permanent stat upgrades", kind: "guide" },
+    { href: "/collectibles/luxury-watches", title: "Luxury watches", kind: "collectible" },
   ],
   replaces: ["fishing", "hunting", "workout", "meditation", "basketball", "mini-golf", "street-races", "pet-animals", "activities-map-tab"],
   sources: [

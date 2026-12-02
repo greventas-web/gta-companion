@@ -17,7 +17,7 @@ export const jasonAndLuciaGuide: LongGuide = {
     "GTA 6 call partner",
     "GTA 6 stats",
   ],
-  updated: "2026-11-28",
+  updated: "2026-12-02",
   image: "/images/footage/phone/fitness-app.webp",
   imageAlt: "Lucia's Fitness app showing Strength, Cardio and Focus at level 1 of 4 and an open workout window",
   kind: "character",
@@ -100,7 +100,7 @@ export const jasonAndLuciaGuide: LongGuide = {
       paragraphs: [
         "The Fitness app on the phone tracks three stats, each from level 1 to 4: strength for health, cardio for stamina, and Focus. Jason and Lucia don't share them. Our early Lucia screen showed all three at 1 of 4, with a workout window open and a Hungry warning.",
         "Strength and cardio train during workout windows. Most finished exercises add about 11%, with a cap of 33% a day, so a level takes three separate days. Cardio covers running, cycling, swimming and the treadmill. Strength covers weights like the bench press and pull-ups. Jason's balcony has gear at the start, and gyms are under Activities, then Fitness, on the map. A protein bar or shake halves the wait for the next window, and if your partner is with you at the gym they train alongside you. Food and drink only give short boosts.",
-        "Focus has no window or daily cap. Meditation, fishing, pool, mini-golf and shooting-range challenges all raise it. Our side activities guide covers each one.",
+        "Focus has no window or daily cap. Meditation, fishing, pool, mini-golf and shooting-range challenges all raise it. Our side activities guide covers each one. The one-off activities that permanently raise max health, stamina or Focus are on the permanent stat upgrades guide.",
       ],
     },
   ],
@@ -137,6 +137,8 @@ export const jasonAndLuciaGuide: LongGuide = {
     { href: "/wanted-system", title: "Wanted system", kind: "activity" },
     { href: "/guides/combat-and-weapons#focus", title: "Focus", kind: "activity" },
     { href: "/characters", title: "Characters", kind: "character" },
+    { href: "/guides/permanent-stat-upgrades", title: "Permanent stat upgrades", kind: "guide" },
+    { href: "/collectibles/luxury-watches", title: "Luxury watches", kind: "collectible" },
   ],
   replaces: ["switch-characters", "partner-drive", "call-partner", "relationship", "criminal-profile", "character-stats"],
   sources: [

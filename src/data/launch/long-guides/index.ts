@@ -1,6 +1,7 @@
 import { beginnersGuide } from "./beginners-guide";
 import { clothingHairTattoosGuide } from "./clothing-hair-tattoos";
 import { jasonAndLuciaGuide } from "./jason-and-lucia";
+import { permanentStatUpgradesGuide } from "./permanent-stat-upgrades";
 import { modShopsGuide } from "./mod-shops-and-customization";
 import { phoneAndAppsGuide } from "./phone-and-apps";
 import { sideActivitiesGuide } from "./side-activities";
@@ -42,6 +43,7 @@ export const longGuides: LongGuide[] = [
   editionsPriceAndPcGuide,
   storyWalkthroughGuide,
   jasonAndLuciaGuide,
+  permanentStatUpgradesGuide,
   modShopsGuide,
   sideActivitiesGuide,
   phoneAndAppsGuide,

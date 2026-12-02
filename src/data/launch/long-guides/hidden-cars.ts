@@ -1,4 +1,5 @@
 import type { LongGuide } from "./types";
+import { goldCarSources } from "../batch19-sources";
 
 export const hiddenCarsGuide: LongGuide = {
   slug: "hidden-cars",
@@ -6,7 +7,7 @@ export const hiddenCarsGuide: LongGuide = {
   title: "GTA 6 Hidden and Rare Cars: Locations and Garage Codes",
   heading: "Hidden and rare cars: where they are and how to get in",
   description:
-    "Every hidden and one-off GTA 6 car we've documented through Chapter 3: the five garage codes, the Red Queen Dubsta, the Fast and Furious Penumbra FF, the Pegassi Infernus at the police station, Wyman's five classic cars (including the Revival Kit Car and the '72 Deviant) and all 20 cars on Randy's wish list. Unofficial.",
+    "Every hidden and one-off GTA 6 car we've documented through Chapter 3: the five garage codes, the Red Queen Dubsta, the Fast and Furious Penumbra FF, the Pegassi Infernus at the police station, the Blinged Up gold cars, Wyman's five classic cars (including the Revival Kit Car and the '72 Deviant) and all 20 cars on Randy's wish list. Unofficial.",
   keywords: [
     "GTA 6 hidden cars",
     "GTA 6 rare cars",
@@ -20,8 +21,13 @@ export const hiddenCarsGuide: LongGuide = {
     "GTA 6 Kit Car locations",
     "GTA 6 Deviant",
     "GTA 6 Wyman Deviant",
+    "GTA 6 gold cars",
+    "GTA 6 gold Lamborghini",
+    "GTA 6 Lustrous Toros",
+    "GTA 6 Gold Rush Tempesta",
+    "GTA 6 gold vehicles",
   ],
-  updated: "2026-12-01",
+  updated: "2026-12-02",
   image: "/images/footage/vehicles/imponte-phoenix.webp",
   imageAlt: "An orange Imponte Phoenix parked outside an open garage with tyres stacked by the door",
   kind: "vehicle",
@@ -36,6 +42,7 @@ export const hiddenCarsGuide: LongGuide = {
     { label: "No code", value: "Red Queen Dubsta, Penumbra FF" },
     { label: "Randy's list", value: "20 cars, from Chapter 3" },
     { label: "Wyman's cars", value: "Ultimate Edition, from Chapter 2; five cars" },
+    { label: "Gold cars", value: "Six, from Casanova Island to Waning Sands" },
   ],
   sections: [
     {
@@ -94,6 +101,51 @@ export const hiddenCarsGuide: LongGuide = {
       paragraphs: [
         "The first supercar Randy asks for is locked in the car park of the Crosstown Police Station on NW 9th St. The side door to the right of the guard booth, half hidden behind trees, takes the code 5270. Sneak up the stairs to Level 7, clone the key, then drive up to Level 9 and take the stunt jump off the roof. It has a tracker, so keep your speed up, and fix any dents at the gas station across from Randy's before you deliver.",
       ],
+    },
+    {
+      id: "gold-cars",
+      heading: "Gold cars: the Blinged Up Standouts",
+      paragraphs: [
+        "The gold cars belong to the Blinged Up group of Standout vehicles, the same group as the Red Queen Dubsta above.",
+        "Most of them need the Key Cloner from Steal The Zorrusso For Randy in Chapter 3. Several also carry an Advanced Tracker, and those can't be registered early. Trackers and registration are covered in the best cars to steal guide.",
+        "The Pegassi Gold Rush Tempesta is in the upper covered parking at Crimson Palms Condominiums in Washington Beach. Take the ramp on the right. Sources differ on a second spot: it is also reported outside Cirque de Cuisine on Shore Drive in Ocean Beach, so check there if the car park is empty. The Maibatsu Nugget Boomazoom sits in front of a mansion on the islands between Vice City and Vice Beach, and only during the day. Sources differ on the island. One guide names Catalan Island.",
+      ],
+      table: {
+        caption: "Blinged Up gold cars",
+        head: ["Car", "Where", "Notes"],
+        rows: [
+          [
+            "Pegassi Lustrous Toros",
+            "Locked garage of a large mansion on Casanova Island, off the southern road",
+            "Key Cloner. Alarm and Advanced Tracker",
+          ],
+          [
+            "Pegassi Gold Rush Tempesta",
+            "Upper covered parking, Crimson Palms Condominiums, Washington Beach",
+            "Key Cloner and Advanced Tracker. Also reported at Cirque de Cuisine, Ocean Beach",
+          ],
+          [
+            "Pegassi Gold Rope Infernus",
+            "Outside a small waterside house on Reservoir Street, Ambrosia",
+            "Key Cloner and Advanced Tracker",
+          ],
+          [
+            "Benefactor Gilded Dubsta",
+            "Mansion garage on Starfish Island, next to two gold jet skis",
+            "Key Cloner. Heavily guarded",
+          ],
+          [
+            "Maibatsu Nugget Boomazoom",
+            "In front of a mansion on the islands between Vice City and Vice Beach",
+            "Daytime only. One guide names Catalan Island",
+          ],
+          [
+            "Glamour Candy",
+            "Electric-vehicle car park left of a small green building in Waning Sands",
+            "Gold golf cart",
+          ],
+        ],
+      },
     },
     {
       id: "randy",
@@ -168,9 +220,21 @@ export const hiddenCarsGuide: LongGuide = {
       answer:
         "It is Wyman's fifth and last car, and there is nothing to scan. After the Kit Car, wait for his call, pay the BuckMe request and pick it up at his scrapyard. Guides differ on the fee, $1,000 or $1,500, so check the amount in BuckMe.",
     },
+    {
+      question: "Where are the gold cars in GTA 6?",
+      answer:
+        "Six Blinged Up Standouts. The Pegassi Lustrous Toros is in a locked mansion garage on Casanova Island, off the southern road. The Pegassi Gold Rush Tempesta is in the upper covered parking at Crimson Palms Condominiums in Washington Beach, and sources differ on a second spot outside Cirque de Cuisine on Shore Drive in Ocean Beach. The Pegassi Gold Rope Infernus is outside a waterside house on Reservoir Street in Ambrosia. The Benefactor Gilded Dubsta is in a mansion garage on Starfish Island, next to two gold jet skis. The Maibatsu Nugget Boomazoom is in front of a mansion on the islands between Vice City and Vice Beach, daytime only, and one guide names Catalan Island. The Glamour Candy gold golf cart is in the electric-vehicle car park left of a small green building in Waning Sands.",
+    },
+    {
+      question: "Where is the gold Lamborghini in GTA 6?",
+      answer:
+        "The Pegassi Lustrous Toros, a gold SUV, is inside the locked garage of a large mansion on Casanova Island, off the southern road. The Pegassi Gold Rush Tempesta, a gold supercar, is in the upper covered parking at Crimson Palms Condominiums in Washington Beach. Take the ramp on the right. Both need the Key Cloner, and both carry an Advanced Tracker.",
+    },
   ],
   related: [
     { href: "/guides/best-cars-to-steal", title: "Best cars to steal", kind: "vehicle" },
+    { href: "/collectibles/luxury-watches", title: "Luxury watches", kind: "collectible" },
+    { href: "/guides/permanent-stat-upgrades", title: "Permanent stat upgrades", kind: "guide" },
     { href: "/fastest-cars", title: "Fastest cars", kind: "vehicle" },
     { href: "/guides/safe-codes", title: "Safe and door codes", kind: "guide" },
     { href: "/guides/properties-and-garages", title: "Properties and garages", kind: "property" },
@@ -208,5 +272,6 @@ export const hiddenCarsGuide: LongGuide = {
     { label: "GamesRadar+", href: "https://www.gamesradar.com/games/grand-theft-auto/gta-6-reynolds-locations-wyman/" },
     { label: "Game Rant", href: "https://gamerant.com/gta-6-reynolds-kit-car-locations-where-find/" },
     { label: "VGC", href: "https://www.videogameschronicle.com/guide/gta-6-find-cars-wyman-mission-walkthrough/" },
+    ...goldCarSources,
   ],
 };
