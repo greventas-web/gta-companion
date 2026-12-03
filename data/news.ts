@@ -23,6 +23,129 @@ const keyArtAlt =
 
 export const news: NewsArticle[] = [
   {
+    id: 24,
+    slug: "gta-vi-title-update-930",
+    title: "Title Update 930.087.001 fixes progress blockers",
+    image: "/images/official/news/launch-gallery.webp",
+    imageAlt:
+      "Jason and Lucia in a convertible at night, neon on the windshield. Official Launch Gallery artwork.",
+    summary:
+      "On November 30, 2026 Rockstar Support published Title Update 930.087.001 for PlayStation 5 and Xbox Series X|S. The notes are bug fixes, including story blockers, stuck weather, and impound alarms that were not sounding. VICE reports the PS5 version as 1.003.000.",
+    date: "2026-11-30",
+    category: "Updates",
+    paragraphs: [
+      "Rockstar Support posted GTAVI Title Update 930.087.001 Notes for PlayStation 5 and Xbox Series X|S, last updated November 30, 2026. VICE reports that the PlayStation copy shows as version 1.003.000. The support article uses the 930.087.001 title and does not list a download size. VICE puts the download at 1.178 GB on PS5 and 2.34 GB on Xbox Series X|S, and says the PS5 update reached players in three waves, finished by 8 a.m. PT / 11 a.m. ET that day. VICE credits those size and timing details to dataminer Tex2, so they are not a Rockstar figure.",
+      "The notes do not add a mission, a vehicle, or a mode. They open with progress. Rockstar says it fixed a significant number of issues across all chapters that were blocking progress, optional missions that could get stuck, and story missions that were not showing up. One mission can appear twice and then refuse to complete. The support notes call it Fully Catered, and they say rebooting the game after you install the update clears that case. VICE's write-up of the same note called the mission Catering Truck. The name in Rockstar's article is Fully Catered.",
+      "The notes also name three other story snags without describing the jobs. After the Chapter 3 mission Missing Tourists, some players could not switch characters. The map blip for It's a Date could vanish. Jason could lose the bag that holds Lucia's clothes. We are not describing what those missions ask you to do.",
+      "Weather could stay stuck or change very quickly. In Chapter 2 the time of day could stop advancing. Players could sit on a black screen, the game could crash, and audio could drop out or fall out of sync. An 'unable to autosave' warning could appear when a save was still possible. On Xbox Series X and Series S, the frame rate could be wrong after you resumed the game. Using the in-game phone could leave you stuck in a first-person view. That line is a bug fix. It is not a new first-person mode.",
+      "GPS could announce a turn too early, point at the wrong destination, or hide the direction line on the minimap. Some Ultimate Edition items were missing from in-game stores and businesses, and some tiles on the store menu did not draw. The reduced-vehicle-damage setting could still produce damage that did not match the setting. Interest payments on BuckMe balances could be blocked. Collision and map edges had their own fixes.",
+      "For day-to-day play, a few lines are worth knowing. Impound-lot alarms were not sounding when you opened a lot, and that is fixed, so a silent break-in was a bug. Wanted levels could be applied with no witness, or rise and fall when they should not. A robbed store could stay shut too long or not close at all. Pay 'n' Sprays could be unavailable, some weapons could not be bought, and clothes could disappear from the wardrobe. Stunt jumps could fail to count, which blocked the reward for completing all of them. You could run out of oxygen in scuba gear, fall off the boat while fishing, or find pool and mini-golf aiming broken. Partners could block a character swap, skip combat, or refuse cover. The full list, including graphics, traffic, and phone-camera bugs, is on the support page.",
+      "Nothing in these notes is a PC date or an online mode. A longer plain-language read of both patches, the sales figures, and what is still unannounced is in our since-launch guide.",
+      "Unofficial fan note. Grand Theft Auto VI is by Rockstar Games. GTA Companion is not affiliated with Rockstar Games or Take-Two Interactive.",
+    ],
+    sources: [
+      {
+        label: "Rockstar Support, Title Update 930.087.001",
+        href: "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s",
+      },
+      {
+        label: "VICE, update 1.003.000 (Nov 30)",
+        href: "https://www.vice.com/en/article/gta-6-update-1-003-000-patch-notes/",
+      },
+    ],
+  },
+  {
+    id: 23,
+    slug: "gta-vi-playstation-launch-figures",
+    title: "Sony: 39 million PS5 players in four days",
+    image: "/images/official/gta-vi-the-festival.webp",
+    imageAlt:
+      "Official key art for Grand Theft Auto VI: The Festival, presented by Rockstar Games and PlayStation.",
+    summary:
+      "PlayStation Blog says more than 39 million unique PS5 players started Grand Theft Auto VI between November 19 and November 22, 2026, logging 683 million hours. Sony did not publish the concurrent peak.",
+    date: "2026-11-23",
+    category: "Official News",
+    paragraphs: [
+      "On November 23, 2026, PlayStation Blog said Grand Theft Auto VI was the biggest game launch in PlayStation history, across three decades and five console generations. The post is by Tim Turi, content communications manager at Sony Interactive Entertainment. Every figure in it is Sony's internal data for November 19 through November 22, 2026.",
+      "More than 39 million unique players had started Jason and Lucia's story on PlayStation 5. Across PS5 they logged 683 million hours, which Sony averages to 17.4 hours each. The game set a record for the highest number of concurrent players of any game on PlayStation, passing earlier records in multiplayer, free-to-play, and single-player. Sony did not print the peak itself, so any specific concurrent number you see elsewhere is not from this post.",
+      "Sony also says that single day saw the most newly connected PS5 consoles since the hardware launched, leaving out end-of-year holidays, and that Grand Theft Auto VI was the first game played on 70 percent of new PS5 consoles after the game's launch. The post mentions two limited-edition DualSense controllers inspired by Vice City. It does not give prices, color names, or how many were made.",
+      "The same post refers to Grand Theft Auto VI: The Festival in Miami as a live event from that weekend, which lines up with the November 21 date Rockstar had announced. Sony does not recap the lineup or the crowd.",
+      "These PlayStation numbers are not the same as Take-Two's sales release from November 20. Take-Two said 32.5 million units sold before release, on every platform, through the end of November 19, and $3.79 billion in day-one retail sales on the company's own estimate. Sony's 39 million counts unique PS5 players over four days. One household can put more than one player on one copy, and Xbox players are not in Sony's total. Adding the two figures double-counts. Microsoft had not posted a matching Xbox player count in the articles we read.",
+      "Unofficial fan note. The figures above are Sony's and Take-Two's. GTA Companion is not affiliated with Sony, Rockstar Games, or Take-Two Interactive.",
+    ],
+    sources: [
+      {
+        label: "PlayStation Blog (Nov 23, 2026)",
+        href: "https://blog.playstation.com/2026/11/23/thank-you-for-making-grand-theft-auto-vi-the-biggest-launch-in-playstation-history/",
+      },
+      {
+        label: "Take-Two, day-one retail sales (Nov 20, 2026)",
+        href: "https://taketwointeractivesoftwareinc.gcs-web.com/news-releases/news-release-details/grand-theft-auto-vi-shatters-entertainment-box-office-records/",
+      },
+    ],
+  },
+  {
+    id: 22,
+    slug: "gta-vi-update-01-002-002",
+    title: "First post-launch update, version 01.002.002",
+    image: "/images/official/news/preload-now.webp",
+    imageAlt: "Official artwork of Jason and Lucia on a balcony, with the November 19, 2026 date.",
+    summary:
+      "On November 23, 2026 Rockstar's first post-launch update reached PlayStation 5 as version 01.002.002. Polygon lists seven fixes, including story phone calls, autosave, weather, and a wanted level that would not clear.",
+    date: "2026-11-23",
+    category: "Updates",
+    paragraphs: [
+      "Four days after launch, Grand Theft Auto VI received its first post-release update. Polygon identifies it as version 01.002.002 and says the download was 603.8 MB on PlayStation 5 and 1.6 GB on Xbox. VICE gives the Xbox Series X|S version as 1.0.2.2. Polygon says the patch rolled out in stages through November 23, so a console that did not offer it in the morning could still receive it later that day.",
+      "Polygon prints seven items from Rockstar's notes. The game was crashing. Weather could go a long time without changing. Autosave was not saving correctly. Phone calls were not triggering, including calls that advance the story or unlock mission content. Players could be unable to lose a wanted level. The deadlift bar in the gym could not be used. Partners were not handing over bags so players could sell them to a fence. The update did not add missions or a mode.",
+      "VICE focuses on the phone-call bug, because a call that never arrives can leave the next mission locked. Rockstar did not name the characters or missions involved. The notes also do not say whether a call you already missed will fire on its own once the update is installed. If you are waiting on a story call, install the update and load the save again, and treat a still-silent phone as something the notes do not promise to repair by themselves.",
+      "A second, much larger update followed on November 30. That one is Title Update 930.087.001. The November 23 patch is the smaller of the two, and it is the one that covers the deadlift bar, the fence bags, and the story calls.",
+      "Unofficial fan note. GTA Companion is not affiliated with Rockstar Games or Take-Two Interactive.",
+    ],
+    sources: [
+      {
+        label: "Polygon, update 01.002.002 (Nov 23)",
+        href: "https://www.polygon.com/gta-6-update-today-ver-01002002-where-is-ps5-xbox-download-size-patch-notes/",
+      },
+      {
+        label: "VICE, phone-call fix (Nov 23)",
+        href: "https://www.vice.com/en/article/gta-6-patch-notes-update-phone-call-fix/",
+      },
+    ],
+  },
+  {
+    id: 21,
+    slug: "gta-vi-day-one-sales",
+    title: "Take-Two: $3.79 billion on day one",
+    image: "/images/official/media/artwork-official-cover-art-official-cover-art-landscape.webp",
+    imageAlt: "The official Grand Theft Auto VI cover art.",
+    summary:
+      "Take-Two says Grand Theft Auto VI day-one retail sales reached $3.79 billion, from company estimates through the end of November 19, 2026, and that 32.5 million units sold before release.",
+    date: "2026-11-20",
+    category: "Official News",
+    paragraphs: [
+      "On November 20, 2026, Take-Two Interactive said Grand Theft Auto VI day-one retail sales reached $3.79 billion. The release calls that a record for entertainment across any medium and the biggest entertainment launch in history. The asterisk is specific: the number is a company estimate through the end of November 19, worldwide, not an audited third-party total.",
+      "Take-Two also says the game sold 32.5 million units before release, which it calls a record across all platforms, and that it launched with a score of 99 on Metacritic. We checked Metacritic again on December 3, 2026. The page still showed 99, from 157 critic reviews, all of them counted positive. The user score on that same visit was 6.0 from 121,059 ratings, which Metacritic labeled mixed. User totals change, so the 6.0 is the figure on the page that day.",
+      "Sam Houser, president and founder of Rockstar Games, said it was with immense gratitude that the studio entered a new chapter, and that the team was humbled by the response from players. The release points buyers to the PlayStation Store, the Microsoft Store, the Rockstar Games Store, and other retailers. It repeats the ESRB rating, M for Mature.",
+      "In the company background of the same release, Take-Two says Grand Theft Auto V has sold-in nearly 235 million units. That line is about the 2013 game, not about GTA 6's first day. It is the comparison Take-Two chose to print next to the new record.",
+      "PlayStation published its own opening-weekend figures three days later: more than 39 million unique PS5 players and 683 million hours from November 19 through November 22. That count is players on one platform over four days. It is not a second sales total, and it should not be added to the 32.5 million.",
+      "Unofficial fan note. The dollar and unit figures are Take-Two's. GTA Companion is not affiliated with Rockstar Games or Take-Two Interactive.",
+    ],
+    sources: [
+      {
+        label: "Take-Two news release (Nov 20, 2026)",
+        href: "https://taketwointeractivesoftwareinc.gcs-web.com/news-releases/news-release-details/grand-theft-auto-vi-shatters-entertainment-box-office-records/",
+      },
+      {
+        label: "Metacritic, Grand Theft Auto VI (checked Dec 3, 2026)",
+        href: "https://www.metacritic.com/game/grand-theft-auto-vi/",
+      },
+      {
+        label: "PlayStation Blog (Nov 23, 2026)",
+        href: "https://blog.playstation.com/2026/11/23/thank-you-for-making-grand-theft-auto-vi-the-biggest-launch-in-playstation-history/",
+      },
+    ],
+  },
+  {
     id: 20,
     slug: "gta-vi-out-now",
     title: "Grand Theft Auto VI is out now",

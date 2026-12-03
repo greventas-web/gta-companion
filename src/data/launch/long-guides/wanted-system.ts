@@ -17,7 +17,7 @@ export const wantedSystemGuide: LongGuide = {
     "GTA 6 heat icons",
     "GTA 6 police scanner",
   ],
-  updated: "2026-11-28",
+  updated: "2026-12-03",
   image: "/images/footage/places/wanted-hamlet-police.webp",
   imageAlt: "Jason driving a red Imponte Phoenix out of the Hamlet Police Department lot with a cruiser behind",
   kind: "activity",
@@ -123,6 +123,7 @@ export const wantedSystemGuide: LongGuide = {
       paragraphs: [
         "Jason and Lucia each have a criminal profile with five tiers: Professional, Hardened, Violent, Psycho and Irredeemable. Cleaner jobs push you toward Professional and cruelty pushes you toward Psycho. You can move between the first four, but Irredeemable is permanent, and it changes how civilians and police treat you.",
         "If it goes wrong anyway, being Wasted or Busted costs the cash you are carrying, while money in the bank stays. Your car may also end up in the police impound; the Scooter Bros app gets it back for a fee. That is why we deposit at an ATM before starting anything that might end in a six-star chase.",
+        "The November 30 notes also cover the wanted level itself. Rockstar says levels could be applied with no witnesses, or rise and fall when they should not, and that impound alarms were not sounding when a lot was opened. The November 23 update is the one that fixed a wanted level you could not lose at all. Install both before you judge a chase that will not end or a lot that stays quiet.",
       ],
       image: {
         src: "/images/footage/guides/police-impound-hamlet.webp",
@@ -171,5 +172,13 @@ export const wantedSystemGuide: LongGuide = {
     { label: "GamesRadar+, wanted levels and heat explained", href: "https://www.gamesradar.com/games/grand-theft-auto/gta-6-wanted-levels-heat/" },
     { label: "Madara GTA6 guide, heat icons", href: "https://gta6-madara.com/en/game-system/heat/" },
     { label: "Leonida Streets, police scanner", href: "https://leonidastreets.com/gta-6-police-radio/" },
+    {
+      label: "Rockstar Support, Title Update 930.087.001",
+      href: "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s",
+    },
+    {
+      label: "Polygon, update 01.002.002",
+      href: "https://www.polygon.com/gta-6-update-today-ver-01002002-where-is-ps5-xbox-download-size-patch-notes/",
+    },
   ],
 };

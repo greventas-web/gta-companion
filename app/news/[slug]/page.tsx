@@ -5,6 +5,7 @@ import PageShell from "@/components/PageShell";
 import SimpleDetail from "@/components/simple/SimpleDetail";
 import { news } from "@/data/news";
 import { detailMetadata } from "@/lib/pages";
+import { UNOFFICIAL_DISCLAIMER } from "@/lib/site";
 import { shortText } from "@/lib/simple/text";
 import { withRobotsForPath } from "@/lib/thin-content";
 
@@ -48,6 +49,7 @@ export default async function NewsArticlePage({ params }: Props) {
         imageAlt={article.imageAlt}
         summary={article.summary}
         facts={[{ label: "Type", value: article.category }]}
+        links={[{ href: "/guides/since-launch", label: "Since launch" }, { href: "/timeline", label: "Timeline" }]}
         related={others.map((item) => ({
           href: `/news/${item.slug}`,
           title: item.title,
@@ -57,7 +59,44 @@ export default async function NewsArticlePage({ params }: Props) {
           kind: "news",
         }))}
         relatedHeading="More news"
-      />
+      >
+        {article.paragraphs && article.paragraphs.length > 0 ? (
+          <div className="mt-10 max-w-3xl space-y-4">
+            {article.paragraphs.map((paragraph) => (
+              <p key={paragraph} className="text-base leading-8 text-zinc-200 sm:text-lg">
+                {paragraph}
+              </p>
+            ))}
+          </div>
+        ) : null}
+        {article.points && article.points.length > 0 ? (
+          <ul className="mt-8 max-w-3xl list-disc space-y-2 pl-6 text-base leading-7 text-zinc-200 marker:text-pink-300 sm:text-lg">
+            {article.points.map((point) => (
+              <li key={point}>{point}</li>
+            ))}
+          </ul>
+        ) : null}
+        {article.sources && article.sources.length > 0 ? (
+          <section className="mt-10 max-w-3xl">
+            <h2 className="text-xs font-black uppercase tracking-[0.18em] text-zinc-500">Sources</h2>
+            <ul className="mt-3 space-y-2">
+              {article.sources.map((source) => (
+                <li key={source.href}>
+                  <a
+                    href={source.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm leading-6 text-zinc-300 underline decoration-white/20 underline-offset-4 hover:text-pink-200"
+                  >
+                    {source.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
+        <p className="mt-8 max-w-3xl text-sm leading-6 text-zinc-500">{UNOFFICIAL_DISCLAIMER}</p>
+      </SimpleDetail>
     </PageShell>
   );
 }

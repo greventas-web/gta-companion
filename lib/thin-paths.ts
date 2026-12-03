@@ -18,6 +18,9 @@ export const THIN_PATH_LIST: readonly string[] = [
   // Batch 5: utility pages, database hubs whose detail pages are
   // all noindex, and news recaps that only restate a Rockstar post.
   // /contact and /terms stay indexable so reviewers can find them.
+  // Dec 3, 2026: /news and the posts that now render a full article
+  // (launch day, the map, launch eve, the festival, the extended look)
+  // are no longer listed here.
   "/partners",
   "/app",
   "/updates",
@@ -27,9 +30,7 @@ export const THIN_PATH_LIST: readonly string[] = [
   "/clothing",
   "/animals",
   "/activities",
-  "/news",
   "/news/gta-vi-the-album",
-  "/news/gta-vi-out-now",
   "/news/gta-vi-original-score-justice",
   "/news/gta-vi-pre-orders",
   "/brands",
@@ -41,18 +42,14 @@ export const THIN_PATH_LIST: readonly string[] = [
   "/manufacturers",
   "/map-locations",
   "/news/goodtime-state-vice-city-collection",
-  "/news/gta-companion-interactive-map-live",
   "/news/gta-vi-edition-vehicles",
-  "/news/gta-vi-extended-look",
   "/news/gta-vi-launch-date",
-  "/news/gta-vi-launch-eve-events",
   "/news/gta-vi-launch-gallery",
   "/news/gta-vi-launch-trailer",
   "/news/gta-vi-preload-begins-november-10",
   "/news/gta-vi-preload-now",
   "/news/gta-vi-radio-stations",
   "/news/gta-vi-rockstar-store-collection",
-  "/news/gta-vi-the-festival",
   "/news/official-screenshots",
   "/news/rockstar-releases-trailer-2",
   "/news/rockstar-website-update",
