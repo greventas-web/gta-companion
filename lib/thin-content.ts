@@ -44,8 +44,6 @@ export const THIN_SECTIONS: ReadonlySet<string> = new Set([
 
 /** Single pages kept out of the sitemap: status pages, the Pro waitlist, and pages under 100 words. */
 export const THIN_PAGES: ReadonlySet<string> = new Set([
-  "/roadmap",
-  "/changelog",
   "/pro",
   ...THIN_PATH_LIST,
 ]);

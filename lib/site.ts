@@ -7,7 +7,7 @@ export const SITE = {
   email: "contact@gta-companion.com",
   launchLabel: "November 19, 2026",
   version: "1.0",
-  launchStatus: "Pre-Launch",
+  launchStatus: "Live",
   officialOnly: true,
 } as const;
 

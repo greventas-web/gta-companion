@@ -10,8 +10,8 @@ export const keyLentoCarsGuide: LongGuide = {
     "Where Polygon found all 12 Key Lento standout cars, including the Spiderweb Coquette garage code. Scan them with WAiNK. Unofficial.",
   keywords: ["GTA 6 Key Lento cars", "GTA 6 Spiderweb Coquette", "GTA 6 standout vehicles Key Lento"],
   updated: "2026-12-03",
-  image: "/images/footage/locations/key-lento.webp",
-  imageAlt: "Key Lento waterfront",
+  image: "/images/house/news-drive.webp",
+  imageAlt: "A palm-lined ocean drive at sunset",
   kind: "vehicle",
   intro: [
     "Polygon's November 25, 2026 survey lists 12 standout vehicles in Key Lento, and says finding them counts toward 100 percent. The site-wide total they give is 280 standout vehicles.",

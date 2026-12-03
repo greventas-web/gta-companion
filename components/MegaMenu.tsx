@@ -37,9 +37,8 @@ const groups = [
     ],
   },
   {
-    title: "Launch",
+    title: "Play",
     links: [
-      { title: "Unlock times", href: "/gta-6-launch" },
       { title: "Guides", href: "/guides" },
       { title: "Money", href: "/guides/make-money-fast" },
       { title: "Fastest Cars", href: "/fastest-cars" },

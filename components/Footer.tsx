@@ -41,10 +41,6 @@ export default function Footer() {
                 Home
               </Link>
 
-              <Link href="/gta-6-launch" className="block rounded-md text-sm text-zinc-300 transition hover:text-pink-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-400">
-                Launch hub
-              </Link>
-
               <Link href="/news" className="block rounded-md text-sm text-zinc-300 transition hover:text-pink-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-400">
                 News
               </Link>

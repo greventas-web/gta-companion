@@ -20,8 +20,8 @@ export const northViceCityCarsGuide: LongGuide = {
     "GTA 6 La Perle cars",
   ],
   updated: "2026-12-03",
-  image: "/images/footage/vehicles/pegassi-charred-toros.webp",
-  imageAlt: "A yellow and black Pegassi Charred Toros parked at a gas station",
+  image: "/images/browse/vehicles.webp",
+  imageAlt: "Vehicles on a neon ocean drive at sunset",
   kind: "vehicle",
   intro: [
     "North Vice City, the neighborhoods above the highway that runs east to west, is one of the densest pockets of standout cars in Leonida. Polygon published a survey of 21 of them on December 2, 2026, covering Rockridge, Crosstown, Balsero, La Perle, Bayside, Stockyard and the Decor District.",

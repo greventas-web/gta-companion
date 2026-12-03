@@ -23,7 +23,7 @@ export const THIN_PATH_LIST: readonly string[] = [
   // are no longer listed here.
   "/partners",
   "/app",
-  "/updates",
+  // Dec 3, 2026: /updates is a short changelog of shipped work, not a status stub.
   "/launch",
   "/characters",
   "/businesses",

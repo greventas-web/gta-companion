@@ -26,8 +26,8 @@ export const news: NewsArticle[] = [
     id: 26,
     slug: "key-lento-and-port-gellhorn-standout-cars",
     title: "Polygon maps 43 more standout cars",
-    image: "/images/footage/locations/key-lento.webp",
-    imageAlt: "Key Lento waterfront",
+    image: "/images/house/news-drive.webp",
+    imageAlt: "A palm-lined ocean drive at sunset",
     summary:
       "Polygon lists 12 standout vehicles in Key Lento (Nov 25) and 31 around Port Gellhorn (Nov 30). Scan them with WAiNK. Some spots are not always spawned.",
     date: "2026-11-30",

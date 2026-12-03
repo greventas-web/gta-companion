@@ -18,10 +18,7 @@ export const PWA_ICONS = {
   apple: "/icons/apple-touch-icon-night.png",
 } as const;
 
-/**
- * Home-screen shortcuts. There is no separate checklist page; unlock times
- * live on /gta-6-launch.
- */
+/** Home-screen shortcuts. */
 export const PWA_SHORTCUTS = [
   {
     name: "Map",
@@ -30,10 +27,10 @@ export const PWA_SHORTCUTS = [
     url: "/map",
   },
   {
-    name: "GTA 6 launch",
-    short_name: "Launch",
-    description: "Unlock times, install size, and platforms. The game is out.",
-    url: "/gta-6-launch",
+    name: "Since launch",
+    short_name: "Since launch",
+    description: "Sales, patches, and what Rockstar has not announced.",
+    url: "/guides/since-launch",
   },
   {
     name: "Vehicles",
