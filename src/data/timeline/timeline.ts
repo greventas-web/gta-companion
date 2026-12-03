@@ -364,6 +364,21 @@ export const timeline: TimelineEvent[] = [
     },
   },
   {
+    date: "November 20, 2026",
+    title: "Day-one sales",
+    description:
+      "Take-Two says day-one retail sales reached $3.79 billion, from company estimates through the end of November 19, and that 32.5 million units sold before release. The release also cites a Metacritic score of 99.",
+    sourceLabel: "Take-Two (Nov 20)",
+    sourceHref:
+      "https://taketwointeractivesoftwareinc.gcs-web.com/news-releases/news-release-details/grand-theft-auto-vi-shatters-entertainment-box-office-records/",
+    moreSources: [
+      {
+        label: "Metacritic",
+        href: "https://www.metacritic.com/game/grand-theft-auto-vi/",
+      },
+    ],
+  },
+  {
     date: "November 21, 2026",
     title: "The Festival",
     description:
@@ -383,5 +398,44 @@ export const timeline: TimelineEvent[] = [
       width: 1600,
       height: 900,
     },
+  },
+  {
+    date: "November 23, 2026",
+    title: "PlayStation opening-weekend figures",
+    description:
+      "PlayStation Blog says more than 39 million unique PS5 players started the game from November 19 through November 22, logging 683 million hours (17.4 hours on average). Sony says it set a PlayStation concurrent-player record and does not publish the peak. The same post says the game was the first played on 70 percent of new PS5 consoles.",
+    sourceLabel: "PlayStation Blog (Nov 23)",
+    sourceHref:
+      "https://blog.playstation.com/2026/11/23/thank-you-for-making-grand-theft-auto-vi-the-biggest-launch-in-playstation-history/",
+  },
+  {
+    date: "November 23, 2026",
+    title: "Update 01.002.002",
+    description:
+      "Version 01.002.002 on PS5 fixes crashes, stuck weather, autosave, story phone calls, a wanted level that would not clear, the gym deadlift, and fence bags a partner would not hand over. Polygon puts the download at 603.8 MB on PS5 and 1.6 GB on Xbox. VICE gives the Xbox version as 1.0.2.2.",
+    sourceLabel: "Polygon (Nov 23)",
+    sourceHref:
+      "https://www.polygon.com/gta-6-update-today-ver-01002002-where-is-ps5-xbox-download-size-patch-notes/",
+    moreSources: [
+      {
+        label: "VICE",
+        href: "https://www.vice.com/en/article/gta-6-patch-notes-update-phone-call-fix/",
+      },
+    ],
+  },
+  {
+    date: "November 30, 2026",
+    title: "Title Update 930.087.001",
+    description:
+      "Bug-fix notes for PS5 and Xbox Series X|S: progress blockers, Fully Catered if it appears twice, stuck weather, crashes, and impound alarms that were silent. VICE says PS5 shows version 1.003.000. No new missions or online mode are in the notes.",
+    sourceLabel: "Rockstar Support",
+    sourceHref:
+      "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s",
+    moreSources: [
+      {
+        label: "VICE",
+        href: "https://www.vice.com/en/article/gta-6-update-1-003-000-patch-notes/",
+      },
+    ],
   },
 ];

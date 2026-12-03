@@ -17,7 +17,7 @@ export const bestCarsToStealGuide: LongGuide = {
     "GTA 6 car trackers",
     "GTA 6 buy a car",
   ],
-  updated: "2026-12-02",
+  updated: "2026-12-03",
   image: "/images/footage/vehicles/pegassi-charred-toros.webp",
   imageAlt: "A yellow Pegassi Charred Toros SUV parked on concrete, seen from above",
   kind: "vehicle",
@@ -123,7 +123,7 @@ export const bestCarsToStealGuide: LongGuide = {
       id: "impound",
       heading: "Impounded cars and robbing a police car",
       paragraphs: [
-        "If you're Wasted or Busted in a registered car, or ditch it during a chase, the police impound it. Open Scooter Bros on the phone, pick the car and pay to have it brought back. Guides report around $550 to $700 depending on distance. Or find the impound lot on the map's Personal tab and steal it back, which brings a wanted level. In Chapter 1, before Scooter Bros, call Joey.",
+        "If you're Wasted or Busted in a registered car, or ditch it during a chase, the police impound it. Open Scooter Bros on the phone, pick the car and pay to have it brought back. Guides report around $550 to $700 depending on distance. Or find the impound lot on the map's Personal tab and steal it back, which brings a wanted level. Title Update 930.087.001, on November 30, fixed lots whose alarms were not sounding when you opened them, so a silent entry was a launch bug rather than a trick. In Chapter 1, before Scooter Bros, call Joey.",
         "Parked police cars are worth a look once you have the slim jim. Find one with no officers nearby, slim-jim the driver's door, and sitting inside switches off the trunk alarm. Get out and open the trunk for a gun, usually an assault rifle and sometimes a shotgun, plus ammo and body armor.",
       ],
       image: {
@@ -138,7 +138,8 @@ export const bestCarsToStealGuide: LongGuide = {
   faqs: [
     {
       question: "How do you get an impounded car back?",
-      answer: "Pay through the Scooter Bros app to have it delivered, or steal it back from the impound lot shown on the map's Personal tab.",
+      answer:
+        "Pay through the Scooter Bros app to have it delivered, or steal it back from the impound lot on the map's Personal tab. Since the November 30 update, opening an impound lot is supposed to sound the alarm.",
     },
     {
       question: "Can you buy cars in GTA 6?",
@@ -188,5 +189,9 @@ export const bestCarsToStealGuide: LongGuide = {
     { label: "GTA6Ops, Scooter Bros", href: "https://gta6ops.com/guides/scooter-bros/" },
     { label: "gta.guide, where to sell stolen cars", href: "https://gta.guide/gta-6/guides/where-to-sell-stolen-cars" },
     { label: "Leonipedia, all 19 Pay 'n' Sprays", href: "https://leonipedia.com/guides/pay-n-spray/" },
+    {
+      label: "Rockstar Support, Title Update 930.087.001",
+      href: "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s",
+    },
   ],
 };

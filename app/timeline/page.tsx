@@ -3,7 +3,7 @@ import { pageMetadata } from "@/lib/launch";
 
 export const metadata = pageMetadata(
   "GTA 6 timeline",
-  "Unofficial GTA 6 timeline: every trailer, the release date, pre-orders, radio, pre-load, launch week and The Festival."
+  "Unofficial GTA 6 timeline: trailers, launch week, day-one sales, PlayStation's opening figures, and the first two patches."
 );
 
 export default function Page() {

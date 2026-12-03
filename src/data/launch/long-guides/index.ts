@@ -1,4 +1,5 @@
 import { beginnersGuide } from "./beginners-guide";
+import { sinceLaunchGuide } from "./since-launch";
 import { clothingHairTattoosGuide } from "./clothing-hair-tattoos";
 import { jasonAndLuciaGuide } from "./jason-and-lucia";
 import { permanentStatUpgradesGuide } from "./permanent-stat-upgrades";
@@ -29,6 +30,7 @@ export type { LongGuide, LongGuideImage, LongGuideSection } from "./types";
 
 /** The long written guides, in the order they are listed on /guides. */
 export const longGuides: LongGuide[] = [
+  sinceLaunchGuide,
   beginnersGuide,
   wantedSystemGuide,
   makeMoneyFastGuide,
