@@ -37,7 +37,7 @@ export default function ChallengesPage() {
         )}
       />
       <JsonLd data={faqPageJsonLd(challengeFaqs)} />
-      <SimpleHero title="Challenges">
+      <SimpleHero title="Challenges" kind="challenge">
         <TrackProgress ids={allIds} />
       </SimpleHero>
 

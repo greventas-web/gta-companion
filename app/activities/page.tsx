@@ -32,7 +32,7 @@ export default function ActivitiesPage() {
           [...items.map((item) => ({ name: item.name, url: `/activities/${item.slug}` })), ...extras.activities.map((entry) => ({ name: entry.name, url: extraHref("activities", entry) }))]
         )}
       />
-      <SimpleHero title='Activities' />
+      <SimpleHero title="Activities" kind="activity" />
       {groups.map((group) => (
         <CardGrid key={group.name} heading={groups.length > 1 ? group.name : "Featured"} count={group.list.length} dense>
           {group.list.map((item) => (

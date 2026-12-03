@@ -92,7 +92,7 @@ export default async function WhereToFindTopicPage({ params }: Props) {
       />
       <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Where to find", href: "/where-to-find" }, { label: topic.label }]} />
       <div className="mt-6">
-        <SimpleHero title={topic.label} />
+        <SimpleHero title={topic.label} kind="store" />
       </div>
       <UpdatedLine />
       <section className="mt-6 max-w-3xl">

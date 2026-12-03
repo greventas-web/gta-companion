@@ -45,20 +45,18 @@ export default function PropertiesPage() {
         )}
       />
       <JsonLd data={faqPageJsonLd(faqs)} />
-      <SimpleHero title='Properties' />
+      <SimpleHero title="Properties" kind="property" />
       <UpdatedLine />
-      <section className="mt-6 max-w-3xl space-y-4">
-        <p className="text-lg font-semibold leading-8 text-zinc-100">
-          You can&apos;t buy a house in GTA 6. Your safehouses come with the story: Jason&apos;s house in Key Lento, the Starlet Motel in Port
-          Gellhorn and an apartment in Bayside in Chapter 3. What you can buy is garages, and there are eight of them.
+      <p className="mt-6 max-w-3xl text-lg font-semibold leading-8 text-zinc-100">
+        You can&apos;t buy a house. Safehouses come with the story, and the eight garages are what you can buy.
+      </p>
+      <details className="mt-4 max-w-3xl rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-4">
+        <summary className="cursor-pointer text-sm font-bold text-pink-200">Prices and when they unlock</summary>
+        <p className="mt-3 text-base leading-7 text-zinc-300">
+          Jason&apos;s house in Key Lento, the Starlet Motel in Port Gellhorn and an apartment in Bayside in Chapter 3 are story safehouses. Garages open after Daily Driver in Chapter 2, which adds the Vice City Real Estate app. The cheapest is Mitchell Auto Center in Kelly County at $5,000, or $4,000 with BuckMe Gold. Buying all eight is the Little Boxes trophy. There are no businesses that earn money. Prices and what each garage holds are in the{" "}
+          <Link href="/guides/properties-and-garages" className="text-pink-200 underline decoration-white/20 underline-offset-4">properties and garages guide</Link>.
         </p>
-        <p className="text-base leading-8 text-zinc-200">
-          Garages open up after Daily Driver in Chapter 2, which adds the Vice City Real Estate app to your phone. The cheapest is Mitchell Auto
-          Center in Kelly County at $5,000, or $4,000 with BuckMe Gold. Buying all eight is what the Little Boxes trophy asks for. There are no
-          businesses that earn money. The full breakdown, with prices and what each garage holds, is in our{" "}
-          <Link href="/guides/properties-and-garages" className="text-violet-200 underline underline-offset-4">properties and garages guide</Link>.
-        </p>
-      </section>
+      </details>
       {groups.map((group) => (
         <CardGrid key={group.name} heading={groups.length > 1 ? group.name : undefined} count={group.list.length} dense>
           {group.list.map((item) => (

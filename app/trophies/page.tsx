@@ -52,7 +52,7 @@ export default function TrophiesPage() {
           trophies.map((trophy) => ({ name: trophy.name, url: `/trophies/${trophy.slug}` }))
         )}
       />
-      <SimpleHero title="Trophies">
+      <SimpleHero title="Trophies" kind="trophy">
         <TrackProgress ids={trophies.map((trophy) => trackId(trophy.slug))} />
       </SimpleHero>
       <UpdatedLine />

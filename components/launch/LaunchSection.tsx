@@ -24,7 +24,7 @@ function firstSentence(text: string) {
 export function LaunchIndex({ badge, title, description, basePath, entries, emptyBody, children }: IndexProps) {
   return (
     <PageShell>
-      <SimpleHero badge={badge} title={title} intro={description} />
+      <SimpleHero badge={badge} title={title} intro={description} kind="guide" />
 
       {entries.length === 0 ? (
         <CardGrid>

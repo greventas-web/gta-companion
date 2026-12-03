@@ -43,7 +43,7 @@ export const metadata: Metadata = withThinRobots({
 export default function Gta6AppsPage() {
   return (
     <PageShell>
-      <SimpleHero title="Phone apps" />
+      <SimpleHero title="Phone apps" kind="phone" />
       <CardGrid>
         {apps.map(({ item, href, heading, line }) => (
           <SimpleCard key={item.slug} href={href} title={heading} eyebrow={item.kind} line={line} />

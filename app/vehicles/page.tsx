@@ -67,7 +67,7 @@ export default function VehiclesPage() {
           confirmed.map((vehicle) => ({ name: vehicle.name, url: `/vehicles/${vehicle.slug}` }))
         )}
       />
-      <SimpleHero title="Vehicles" image="/images/official/categories/vehicles.webp" />
+      <SimpleHero title="Vehicles" kind="vehicle" />
 
       <QuickFacts
         facts={[

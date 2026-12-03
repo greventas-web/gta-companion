@@ -20,7 +20,7 @@ const hubs: { href: string; title: string; image?: string; line?: string; kind?:
 export default function MapLocationsPage() {
   return (
     <PageShell>
-      <SimpleHero title="Map locations" />
+      <SimpleHero title="Map locations" kind="location" />
       {mapLocations.length > 0 ? (
         <CardGrid count={mapLocations.length}>
           {mapLocations.map((entry) => (

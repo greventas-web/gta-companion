@@ -119,20 +119,19 @@ export default function RadioPage() {
       <JsonLd data={hubBreadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Radio stations", path: "/radio" }])} />
       <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Radio stations" }]} />
       <div className="mt-6">
-        <SimpleHero title="GTA 6 radio stations" />
+        <SimpleHero title="GTA 6 radio stations" kind="radio" image="/images/house/news-radio.webp" imageAlt="A radio and headphones on a balcony above a neon bay at sunset" />
       </div>
       <UpdatedLine />
 
-      <section className="mt-6 max-w-3xl space-y-4">
-        <p className="text-lg font-semibold leading-8 text-zinc-100">
-          GTA 6 launched with 22 radio stations: 20 music stations and two talk stations. Rockstar only showed six of them before release, and it kept
-          the hosts quiet until the credits rolled. The surprise is how many real artists play themselves or a thinly veiled version of themselves.
+      <p className="mt-6 max-w-3xl text-lg font-semibold leading-8 text-zinc-100">
+        22 stations at launch: 20 music and two talk. Rockstar named six before release and kept the hosts quiet until the credits.
+      </p>
+      <details className="mt-4 max-w-3xl rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-4">
+        <summary className="cursor-pointer text-sm font-bold text-pink-200">What each listing includes</summary>
+        <p className="mt-3 text-base leading-7 text-zinc-300">
+          Every station below has its on-air DJ names, the people who voice them, the music it plays and Rockstar&apos;s own description where one exists. Further down: the radio controls, listening on foot, and the two hidden playlists you unlock with the WAiNK app. A lot of real artists play themselves, or a thinly veiled version of themselves.
         </p>
-        <p className="text-base leading-8 text-zinc-200 sm:text-lg">
-          Below is every station with its on-air DJ names, the people who voice them, the music it plays and Rockstar&apos;s own description where
-          one exists. We also cover how the radio controls work, how to listen on foot and the two hidden playlists you unlock with the WAiNK app.
-        </p>
-      </section>
+      </details>
 
       <QuickFacts
         facts={[

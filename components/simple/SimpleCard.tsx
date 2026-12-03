@@ -32,6 +32,7 @@ import Link from "next/link";
 
 import { mapPinHref } from "@/components/map/MapPinLink";
 import { cardArt, kindFromHref, resolveRealImage } from "@/lib/simple/cardImage";
+import { houseSrc, isHouseSrc } from "@/lib/simple/house";
 import type { CatalogMark } from "@/lib/simple/marks";
 import { imageForPath } from "@/lib/simple/placeImages";
 import { isRadioLogoSrc } from "@/lib/simple/radio";
@@ -197,7 +198,7 @@ export default function SimpleCard({
   const isArt = resolved.source === "art";
   const studioPlate = typeof resolved.src === "string" && resolved.src.endsWith("-designed.webp");
   // Browse-card art is already graded with its own dark bottom-left, so it gets the light overlay, not the footage one.
-  const browseArt = typeof resolved.src === "string" && resolved.src.startsWith("/images/browse/");
+  const browseArt = isHouseSrc(resolved.src);
   const meta = [eyebrow, shortLine].filter(Boolean).join(" · ");
   const code = (chips ?? []).find((chip) => /^code$/i.test(chip.label ?? ""))?.value;
   const extra = chipLine(chips);
@@ -421,6 +422,7 @@ export function SimpleHero({
   imageAlt = "",
   children,
   aspect,
+  kind,
 }: {
   title: string;
   image?: string;
@@ -430,11 +432,14 @@ export function SimpleHero({
   /** Ignored. Pages carry no intro text. */
   intro?: string;
   badge?: string;
+  /** Card kind. Used for the house photo when the page has no gameplay still. */
+  kind?: string;
   /** Match a 16:10 still so the banner shows the whole frame. */
   aspect?: "16/10";
 }) {
-  const resolvedHero = image ? resolveRealImage({ image, title }) : null;
-  const photo = resolvedHero?.src ? { src: resolvedHero.src } : null;
+  const given = image && !isOfficialSrc(image) ? image : houseSrc(kind, title);
+  const resolvedHero = resolveRealImage({ image: given, title });
+  const photo = resolvedHero.src ? { src: resolvedHero.src } : { src: given };
   const framed = Boolean(photo && aspect === "16/10");
   return (
     <header

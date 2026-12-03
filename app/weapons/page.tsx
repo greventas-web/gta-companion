@@ -52,7 +52,7 @@ export default function WeaponsPage() {
           weapons.map((weapon) => ({ name: weapon.name, url: `/weapons/${weapon.slug}` }))
         )}
       />
-      <SimpleHero title="Weapons" />
+      <SimpleHero title="Weapons" kind="weapon" />
 
       <nav className="mt-6 flex flex-wrap gap-2">
         {groups.map((group) => (

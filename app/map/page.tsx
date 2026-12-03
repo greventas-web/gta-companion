@@ -54,7 +54,7 @@ export default function MapPage() {
       <div className="mx-auto w-full max-w-[1700px] px-3 pb-10 pt-28 sm:px-6 sm:pt-32">
         <div className="flex min-w-0 flex-wrap items-end justify-between gap-3">
           <div className="min-w-0">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-violet-300">
+            <p className="text-[11px] font-black uppercase tracking-[0.28em] text-pink-300">
               Unofficial
             </p>
             <h1 className="text-3xl font-black tracking-tight sm:text-4xl">Leonida map</h1>
@@ -64,14 +64,14 @@ export default function MapPage() {
           </div>
           <p className="max-w-xl min-w-0 text-xs leading-5 text-zinc-400">
             Map tiles and landmarks by{" "}
-            <a className="text-violet-200 underline" href="https://gtadb.org">
+            <a className="text-pink-200 underline" href="https://gtadb.org">
               gtadb.org and all contributors
             </a>{" "}
             (CC BY 4.0).
           </p>
         </div>
 
-        <div className="relative mt-3 h-[calc(100dvh-9.5rem)] min-h-[560px] w-full overflow-hidden rounded-[28px] border border-violet-400/20">
+        <div className="relative mt-3 h-[calc(100dvh-9.5rem)] min-h-[560px] w-full overflow-hidden rounded-[28px] border border-pink-400/20">
           <Suspense fallback={<MapLoading />}>
             <MapLoader curated={curated} />
           </Suspense>
@@ -104,8 +104,8 @@ export default function MapPage() {
           </p>
           <p>
             For what is where in each region and how it lines up with real Florida, read our{" "}
-            <Link href="/guides/map-regions" className="text-violet-200 underline underline-offset-4">map regions guide</Link> and{" "}
-            <Link href="/guides/leonida-vs-florida" className="text-violet-200 underline underline-offset-4">Leonida vs Florida</Link>.
+            <Link href="/guides/map-regions" className="text-pink-200 underline underline-offset-4">map regions guide</Link> and{" "}
+            <Link href="/guides/leonida-vs-florida" className="text-pink-200 underline underline-offset-4">Leonida vs Florida</Link>.
           </p>
         </section>
 

@@ -2,7 +2,7 @@ import Link from "next/link";
 
 import JsonLd from "@/components/JsonLd";
 import PageShell from "@/components/PageShell";
-import SimpleCard, { CardGrid, SimpleHero } from "@/components/simple/SimpleCard";
+import SimpleCard, { CardGrid, QuickFacts, SimpleHero } from "@/components/simple/SimpleCard";
 import { news } from "@/data/news";
 import { pageMetadata } from "@/lib/launch";
 import { itemListJsonLd } from "@/lib/seo";
@@ -24,25 +24,39 @@ export default function NewsPage() {
           news.map((article) => ({ name: article.title, url: `/news/${article.slug}` }))
         )}
       />
-      <SimpleHero title="News" />
-      <section className="mx-auto mt-8 max-w-3xl space-y-4">
-        <p className="text-lg leading-8 text-zinc-200">
-          Grand Theft Auto VI has been out since November 19, 2026, on PlayStation 5 and Xbox Series X|S. This page keeps the dated reports: what Take-Two, Sony, and Rockstar have published, then the earlier trailers and Newswire posts.
-        </p>
-        <p className="text-base leading-8 text-zinc-300">
-          On November 20, Take-Two said day-one retail sales reached $3.79 billion, from company estimates through the end of November 19, and that 32.5 million units had sold before release. On November 23, PlayStation said more than 39 million unique PS5 players started the game between November 19 and November 22 and logged 683 million hours. Those counts are not the same thing. One is copies, across every platform, before release. The other is PlayStation accounts over four days. They should not be added together.
-        </p>
-        <p className="text-base leading-8 text-zinc-300">
-          Rockstar has shipped two patches and, in the notes, no new missions or modes. The November 23 update is version 01.002.002 on PS5. It covers crashes, weather that would not change, autosave, story phone calls, a wanted level that would not clear, the gym deadlift, and partners who would not hand over fence bags. On November 30, Title Update 930.087.001 fixed progress blockers across the chapters, weather and the Chapter 2 clock, crashes, and a long list of smaller bugs, including impound alarms that were not sounding. PlayStation shows that update as version 1.003.000, according to VICE. Rockstar has not announced a PC version or an online mode.
-        </p>
-        <p className="text-sm leading-6 text-zinc-500">
-          The practical write-up, with the caveats on download sizes and mission names, is the{" "}
-          <Link href="/guides/since-launch" className="text-zinc-300 underline decoration-white/20 underline-offset-4 hover:text-pink-200">
-            since-launch guide
-          </Link>
-          . {UNOFFICIAL_DISCLAIMER}
-        </p>
-      </section>
+      <SimpleHero title="News" kind="news" />
+      <p className="mt-6 max-w-3xl text-lg font-semibold leading-8 text-zinc-100">
+        Out since November 19, 2026 on PlayStation 5 and Xbox Series X|S. The cards below are what Take-Two, Sony and Rockstar have published, then the earlier trailers.
+      </p>
+      <QuickFacts
+        wide
+        facts={[
+          { label: "Day-one sales", value: "$3.79 billion, Take-Two estimate" },
+          { label: "Units before release", value: "32.5 million" },
+          { label: "PS5 players, 4 days", value: "39 million+" },
+          { label: "Hours on PS5", value: "683 million" },
+          { label: "Latest notes", value: "Title Update 930.087.001" },
+          { label: "PC and online", value: "No date announced" },
+        ]}
+      />
+      <details className="mt-4 max-w-3xl rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-4">
+        <summary className="cursor-pointer text-sm font-bold text-pink-200">What those numbers mean</summary>
+        <div className="mt-3 space-y-3 text-base leading-7 text-zinc-300">
+          <p>
+            Take-Two&apos;s $3.79 billion is a company estimate of day-one retail sales through the end of November 19, and the 32.5 million is units sold before release on every platform. Sony&apos;s 39 million is unique PlayStation 5 players from November 19 through November 22, who logged 683 million hours. Do not add the two counts together.
+          </p>
+          <p>
+            Rockstar has shipped two patches and, in the notes, no new missions or modes. The November 23 update is version 01.002.002 on PS5: crashes, weather that would not change, autosave, story phone calls, a wanted level that would not clear, the gym deadlift, and fence bags a partner would not hand over. On November 30, Title Update 930.087.001 fixed progress blockers, weather, the Chapter 2 clock, crashes, and impound alarms that were not sounding. VICE says PlayStation shows that update as 1.003.000. Rockstar has not announced a PC version or an online mode.
+          </p>
+          <p>
+            The practical write-up is the{" "}
+            <Link href="/guides/since-launch" className="text-pink-200 underline decoration-white/20 underline-offset-4">
+              since-launch guide
+            </Link>
+            . {UNOFFICIAL_DISCLAIMER}
+          </p>
+        </div>
+      </details>
       <CardGrid count={news.length}>
         {news.map((article) => (
           <SimpleCard

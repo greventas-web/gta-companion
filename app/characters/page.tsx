@@ -32,7 +32,7 @@ export default function CharactersPage() {
           [...items.map((item) => ({ name: item.name, url: `/characters/${item.slug}` })), ...extras.characters.map((entry) => ({ name: entry.name, url: extraHref("characters", entry) }))]
         )}
       />
-      <SimpleHero title='Characters' />
+      <SimpleHero title="Characters" kind="character" />
       {groups.map((group) => (
         <CardGrid key={group.name} heading={groups.length > 1 ? group.name : "Main cast"} count={group.list.length} dense>
           {group.list.map((item) => (

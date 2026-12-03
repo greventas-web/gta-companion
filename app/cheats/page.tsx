@@ -54,17 +54,24 @@ export default function CheatsPage() {
       <JsonLd data={hubBreadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Cheats", path: "/cheats" }])} />
       <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Cheats" }]} />
       <div className="mt-6">
-        <SimpleHero title="Cheats" />
+        <SimpleHero title="Cheats" kind="cheat" image="/images/browse/cheats.webp" imageAlt="A game controller over a neon ocean drive at sunset" />
       </div>
       <UpdatedLine />
 
-      <section className="mt-8 max-w-3xl space-y-4">
-        {cheatIntro.map((paragraph) => (
-          <p key={paragraph} className="text-base leading-7 text-zinc-200">
-            {paragraph}
-          </p>
-        ))}
-      </section>
+      <p className="mt-6 max-w-3xl text-lg font-semibold leading-8 text-zinc-100">
+        61 cheats: 10 player, 11 combat, 21 vehicles, 3 time or weather, and 16 screen filters. They stay locked until the story is finished, and a code turns off saves and trophies for that session.
+      </p>
+
+      <details className="mt-4 max-w-3xl rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-4">
+        <summary className="cursor-pointer text-sm font-bold text-pink-200">How codes, unlocks and saves work</summary>
+        <div className="mt-3 space-y-3">
+          {cheatIntro.map((paragraph) => (
+            <p key={paragraph} className="text-base leading-7 text-zinc-300">
+              {paragraph}
+            </p>
+          ))}
+        </div>
+      </details>
 
       <aside
         role="note"

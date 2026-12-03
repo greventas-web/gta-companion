@@ -6,7 +6,7 @@ import { timeline } from "../../src/data/timeline/timeline";
 export default function TimelinePage() {
   return (
     <PageShell>
-      <SimpleHero title="Timeline" />
+      <SimpleHero title="Timeline" kind="news" />
       <CardGrid count={timeline.length}>
         {timeline.map((event) => (
           <SimpleCard
@@ -16,6 +16,7 @@ export default function TimelinePage() {
             imageAlt={event.image?.alt}
             eyebrow={event.date}
             line={event.description}
+            kind="news"
           />
         ))}
       </CardGrid>
