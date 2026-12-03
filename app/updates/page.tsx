@@ -1,70 +1,73 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 
 import PageShell from "@/components/PageShell";
 import ProBadge from "@/components/pro/ProBadge";
-import MilestoneList from "@/components/updates/MilestoneList";
+import { SimpleHero } from "@/components/simple/SimpleCard";
 import { pageMetadata } from "@/lib/launch";
-import { withThinRobots } from "@/lib/thin-content";
-import { IMAGE_CREDIT, SOCIAL_PROFILES, UNOFFICIAL_DISCLAIMER } from "@/lib/site";
-import { comingSoon, milestones } from "@/lib/updates";
+import { SOCIAL_PROFILES, UNOFFICIAL_DISCLAIMER } from "@/lib/site";
+import { comingSoon, formatUpdateDate, updateGroups, type SiteUpdate } from "@/lib/updates";
 
 const description =
-  "GTA Companion is updated daily with new guides, map pins, real in-game stills, and fixes. Unofficial fan site for Grand Theft Auto VI. Not affiliated with Rockstar Games or Take-Two.";
+  "What has shipped on GTA Companion: post-launch news, the site design, car guides, and the Leonida map. Unofficial fan site. Not affiliated with Rockstar Games or Take-Two.";
 
 const base = pageMetadata("Updates", description);
 
-export const metadata: Metadata = withThinRobots({
+export const metadata: Metadata = {
   ...base,
   alternates: { canonical: "/updates" },
   openGraph: {
     ...base.openGraph,
     url: "/updates",
   },
-});
+};
 
 const discord = SOCIAL_PROFILES.find((profile) => profile.id === "discord");
+
+const cardClass = "flex h-full flex-col rounded-[24px] border border-white/5 bg-[#08080A] p-6";
+const linkCardClass = `${cardClass} transition hover:border-pink-500/40`;
+
+function UpdateCard({ entry }: { entry: SiteUpdate }) {
+  const body = (
+    <>
+      <time dateTime={entry.date} className="text-[11px] font-black uppercase tracking-[0.16em] text-pink-300">
+        {formatUpdateDate(entry.date)}
+      </time>
+      <h3 className="mt-3 text-2xl font-black tracking-[-0.03em] text-white">{entry.title}</h3>
+      <p className="mt-3 leading-7 text-zinc-300">{entry.body}</p>
+    </>
+  );
+  if (!entry.href) return <article className={cardClass}>{body}</article>;
+  return (
+    <Link href={entry.href} className={linkCardClass}>
+      {body}
+    </Link>
+  );
+}
 
 export default function UpdatesPage() {
   return (
     <PageShell>
-      <header className="relative overflow-hidden rounded-[28px] border border-white/10 bg-black sm:rounded-[36px]">
-        <div className="relative min-h-[440px] sm:min-h-[520px]">
-          <Image
-            src="/images/footage/locations/southside-vice-city.webp"
-            alt="Driving into Vice City past the Southside and Peacock Bay sign, from our own GTA 6 footage"
-            fill
-            priority
-            sizes="(min-width: 1280px) 1400px, 100vw"
-            className="object-cover object-center"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#040404] via-[#040404]/80 to-black/25" />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent" />
-          <div className="relative z-10 flex min-h-[440px] flex-col justify-end p-6 sm:min-h-[520px] sm:p-10 lg:p-14">
-            <p className="text-[11px] font-black uppercase tracking-[0.28em] text-pink-300">Daily updates</p>
-            <h1 className="mt-4 max-w-4xl text-4xl font-black tracking-[-0.04em] text-white sm:text-6xl lg:text-7xl">
-              Updates
-            </h1>
-            <p className="mt-5 max-w-2xl text-lg font-medium leading-8 text-zinc-100 sm:text-xl sm:leading-9">
-              GTA Companion is updated daily with new guides, map pins, real in-game stills, and fixes.
-            </p>
-            <p className="mt-4 max-w-2xl text-sm leading-6 text-zinc-300">
-              {UNOFFICIAL_DISCLAIMER} Grand Theft Auto VI is by Rockstar Games. {IMAGE_CREDIT}.
-            </p>
-          </div>
-        </div>
-      </header>
+      <SimpleHero
+        title="Updates"
+        image="/images/house/news-drive.webp"
+        imageAlt="A palm-lined ocean drive at sunset"
+      />
+      <p className="mt-6 max-w-3xl text-lg font-semibold leading-8 text-zinc-100">
+        The bigger changes on this site, newest first.
+      </p>
+      <p className="mt-3 max-w-3xl text-sm leading-6 text-zinc-400">{UNOFFICIAL_DISCLAIMER}</p>
 
-      {milestones.length > 0 ? (
-        <section id="milestones" className="mt-14 scroll-mt-36 sm:mt-16">
-          <p className="text-[11px] font-black uppercase tracking-[0.28em] text-pink-400">Milestones</p>
-          <h2 className="mt-3 text-3xl font-black tracking-[-0.03em] sm:text-4xl">Sections at 100%</h2>
-          <div className="mt-6">
-            <MilestoneList milestones={milestones} />
+      {updateGroups.map((group) => (
+        <section key={group.id} id={group.id} className="mt-14 scroll-mt-36 sm:mt-16">
+          <h2 className="text-3xl font-black tracking-[-0.03em] sm:text-4xl">{group.title}</h2>
+          <div className="mt-6 grid gap-4 md:grid-cols-2">
+            {group.entries.map((entry) => (
+              <UpdateCard key={`${entry.date}-${entry.title}`} entry={entry} />
+            ))}
           </div>
         </section>
-      ) : null}
+      ))}
 
       <section id="coming-soon" className="mt-20 scroll-mt-36">
         <p className="text-[11px] font-black uppercase tracking-[0.28em] text-pink-400">Site features</p>
@@ -96,14 +99,12 @@ export default function UpdatesPage() {
                 <p className="mt-4 leading-7 text-zinc-300">{item.body}</p>
               </>
             );
-            const className =
-              "flex flex-col rounded-[28px] border border-pink-500/20 bg-gradient-to-br from-[#1a1020] via-[#100c14] to-black p-6 transition sm:p-8";
             return item.href ? (
-              <Link key={item.id} href={item.href} className={`${className} hover:border-pink-400/50`}>
+              <Link key={item.id} href={item.href} className={linkCardClass}>
                 {card}
               </Link>
             ) : (
-              <article key={item.id} className={className}>
+              <article key={item.id} className={cardClass}>
                 {card}
               </article>
             );
@@ -120,21 +121,13 @@ export default function UpdatesPage() {
           Send the place name or what went wrong. The contact page and Discord both reach the people who update the site.
         </p>
         <div className="mt-8 grid gap-4 md:grid-cols-2">
-          <Link
-            href="/contact"
-            className="rounded-[28px] border border-white/10 bg-gradient-to-br from-[#141418] to-black p-6 transition hover:border-pink-400/40 sm:p-8"
-          >
+          <Link href="/contact" className={linkCardClass}>
             <p className="text-[11px] font-black uppercase tracking-[0.18em] text-pink-300">Contact</p>
             <p className="mt-3 text-2xl font-black">contact@gta-companion.com</p>
             <p className="mt-3 leading-7 text-zinc-400">Missing pin, wrong detail, or a broken page.</p>
           </Link>
           {discord ? (
-            <a
-              href={discord.href}
-              className="rounded-[28px] border border-white/10 bg-gradient-to-br from-[#141418] to-black p-6 transition hover:border-pink-400/40 sm:p-8"
-              rel="noopener noreferrer"
-              target="_blank"
-            >
+            <a href={discord.href} className={linkCardClass} rel="noopener noreferrer" target="_blank">
               <p className="text-[11px] font-black uppercase tracking-[0.18em] text-pink-300">Discord</p>
               <p className="mt-3 text-2xl font-black">Join the Discord</p>
               <p className="mt-3 leading-7 text-zinc-400">Post the location or the bug in the community.</p>

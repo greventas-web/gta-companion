@@ -1,30 +1,89 @@
 /**
- * Milestones for /updates.
+ * Copy for /updates.
  *
- * Add a row only when a whole section is finished: every entry has verified
- * info and a real gameplay photo. One date, one short headline, one link.
- * Newest first. Do not log single pages or daily batches.
- *
- * Progress bars are omitted. The catalogs do not share one honest
- * complete/total pair (legacy names sit beside confirmed ones, and Rockstar's
- * own radio note says the published dial is not a promise it ends there).
+ * Changelog rows are the bigger things that actually shipped, taken from git.
+ * One short title, one date, one or two sentences. Group them. Do not log
+ * single-page fixes or daily batches.
  *
  * Do not use the word "free". Do not spoil anything past Chapter 3.
+ * Do not change the platform facts or the Pro price.
  */
 
-export type Milestone = {
+export type SiteUpdate = {
   /** YYYY-MM-DD */
   date: string;
-  /** One short headline. The whole line links to `href`. */
-  headline: string;
-  href: string;
+  title: string;
+  /** One or two sentences. */
+  body: string;
+  /** Set when the card should open a page. */
+  href?: string;
 };
 
-/** How many milestones stay on screen before "Show older". */
-export const MILESTONES_VISIBLE = 7;
+export type UpdateGroup = {
+  id: string;
+  title: string;
+  entries: readonly SiteUpdate[];
+};
 
-/** Empty until a section is actually complete. */
-export const milestones: readonly Milestone[] = [];
+/**
+ * Newest group first. Within a day, the order is the order the work landed.
+ */
+export const updateGroups: readonly UpdateGroup[] = [
+  {
+    id: "december-3",
+    title: "December 3",
+    entries: [
+      {
+        date: "2026-12-03",
+        title: "Post-launch news",
+        href: "/news",
+        body: "Day-one sales, PlayStation 5 player figures, and both patches, plus the Since launch guide.",
+      },
+      {
+        date: "2026-12-03",
+        title: "One design for the site",
+        href: "/",
+        body: "Hubs, news, and start here share the ocean-drive cards. Intros are a short lead, with the rest of the facts lower on the page.",
+      },
+      {
+        date: "2026-12-03",
+        title: "Standout cars and weapon notes",
+        href: "/vehicles",
+        body: "43 car pages, and guides for Key Lento, north Vice City, and Port Gellhorn. Weapon pages say how the early guns unlock.",
+      },
+      {
+        date: "2026-12-03",
+        title: "Detail pages, menus, and mobile",
+        href: "/guides",
+        body: "Detail pages use the same heroes, short leads, and fact chips as the hubs. The menus and the mobile layout match.",
+      },
+    ],
+  },
+  {
+    id: "earlier",
+    title: "Earlier",
+    entries: [
+      {
+        date: "2026-12-01",
+        title: "Map pins and checklists",
+        href: "/map",
+        body: "Pins got types and icons, a checklist, and a photo when the place has a still. Missing markers were put back on Leonida.",
+      },
+      {
+        date: "2026-11-28",
+        title: "Long guides",
+        href: "/guides",
+        body: "Four batches of full guides. The short guide pages were folded into them.",
+      },
+      {
+        date: "2026-11-17",
+        title: "Leonida map",
+        href: "/map",
+        body: "The interactive Leonida map went live.",
+      },
+    ],
+  },
+];
 
 export type ComingSoonItem = {
   id: string;
@@ -66,28 +125,34 @@ export const comingSoon: readonly ComingSoonItem[] = [
   },
 ];
 
-const updateCopy = JSON.stringify({ milestones, comingSoon });
+const updateCopy = JSON.stringify({ updateGroups, comingSoon });
 
 if (/\bfree\b/i.test(updateCopy)) {
   throw new Error("Updates copy must not use the word free.");
 }
 
-for (const milestone of milestones) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(milestone.date)) {
-    throw new Error(`Bad milestone date: ${milestone.date}`);
+const entries = updateGroups.flatMap((group) => group.entries);
+
+for (const entry of entries) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(entry.date)) {
+    throw new Error(`Bad update date: ${entry.date}`);
   }
-  if (!milestone.href.startsWith("/")) {
-    throw new Error(`Milestone link must stay on the site: ${milestone.href}`);
+  if (entry.href && !entry.href.startsWith("/")) {
+    throw new Error(`Update link must stay on the site: ${entry.href}`);
   }
-  const words = milestone.headline.trim().split(/\s+/).length;
-  if (words < 2 || words > 18) {
-    throw new Error(`Milestone headline should be one short line: ${milestone.headline}`);
+  const words = entry.title.trim().split(/\s+/).length;
+  if (words < 2 || words > 8) {
+    throw new Error(`Update title should be one short line: ${entry.title}`);
+  }
+  const sentences = entry.body.split(/[.!?]+/).filter((part) => part.trim().length > 0);
+  if (sentences.length < 1 || sentences.length > 2) {
+    throw new Error(`Update body should be one or two sentences: ${entry.title}`);
   }
 }
 
-const dates = milestones.map((milestone) => milestone.date);
+const dates = entries.map((entry) => entry.date);
 if (dates.some((date, index) => index > 0 && date > dates[index - 1])) {
-  throw new Error("Milestones must be newest first.");
+  throw new Error("Updates must be newest first.");
 }
 
 export function formatUpdateDate(isoDate: string) {
