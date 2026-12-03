@@ -123,7 +123,7 @@ function weaponCard(slug: string) {
 export default function LaunchPage() {
   return (
     <PageShell>
-      <SimpleHero title="GTA 6 Editions" image="/images/official/editions/ultimate_edition_rideout_customs_01.webp" />
+      <SimpleHero title="GTA 6 Editions" kind="vehicle" />
 
       <QuickFacts
         facts={[

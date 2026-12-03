@@ -41,11 +41,7 @@ export default function Gta6LaunchPage() {
 
   return (
     <PageShell>
-      <SimpleHero
-        title="GTA 6 is out"
-        image="/images/official/locations/leonida-keys.webp"
-        imageAlt="The Leonida Keys and the Vice City skyline, official Rockstar still"
-      />
+      <SimpleHero title="GTA 6 is out" kind="location" image="/images/house/news-drive.webp" imageAlt="A palm-lined ocean drive at sunset" />
       <Gta6LaunchBrief />
       <CardGrid heading="Start here">
         {next.map((item) => (

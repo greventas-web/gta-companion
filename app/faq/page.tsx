@@ -97,7 +97,7 @@ export default function FAQPage() {
       <JsonLd data={hubBreadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "FAQ", path: "/faq" }])} />
       <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "FAQ" }]} />
       <div className="mt-6">
-        <SimpleHero title="Quick answers" />
+        <SimpleHero title="Quick answers" kind="guide" />
       </div>
       <UpdatedLine />
       <p className="mt-6 max-w-3xl text-lg font-semibold leading-8 text-zinc-100">

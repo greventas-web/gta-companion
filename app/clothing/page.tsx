@@ -31,11 +31,7 @@ export default function ClothingPage() {
           [...items.map((item) => ({ name: item.name, url: `/clothing/${item.slug}` })), ...extras.clothing.map((entry) => ({ name: entry.name, url: extraHref("clothing", entry) }))]
         )}
       />
-      <SimpleHero
-        title="Clothing"
-        image="/images/official/editions/ultimate_edition_vice_city_style_01.webp"
-        imageAlt="Jason and Lucia in Vice City Style looks, official Rockstar still"
-      />
+      <SimpleHero title="Clothing" kind="clothing" />
       {groups.map((group) => (
         <CardGrid key={group.name} heading={groups.length > 1 ? group.name : "Editions and looks"} count={group.list.length} dense>
           {group.list.map((item) => (

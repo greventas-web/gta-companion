@@ -29,7 +29,7 @@ export const metadata: Metadata = withThinRobots({
 export default function GirlypopPage() {
   return (
     <PageShell>
-      <SimpleHero title="Girlypop vehicles" />
+      <SimpleHero title="Girlypop vehicles" kind="vehicle" />
       <QuickFacts
         facts={[
           { label: "Vehicles", value: `${girlypopGroup.count}` },

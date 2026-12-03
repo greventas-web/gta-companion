@@ -32,8 +32,9 @@ export default function PhonePage() {
       />
       <SimpleHero
         title="Phone"
+        kind="phone"
         image="/images/footage/phone/phone-home.webp"
-        imageAlt="Phone"
+        imageAlt="The in-game phone home screen"
         aspect="16/10"
       />
       {groups.map((group) => (

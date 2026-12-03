@@ -29,7 +29,7 @@ export default function ManufacturersPage() {
           items.map((item) => ({ name: item.name, url: `/manufacturers/${item.slug}` }))
         )}
       />
-      <SimpleHero title='Manufacturers' />
+      <SimpleHero title="Manufacturers" kind="vehicle" />
       {groups.map((group) => (
         <CardGrid key={group.name} heading={groups.length > 1 ? group.name : undefined} count={group.list.length} dense>
           {group.list.map((item) => {

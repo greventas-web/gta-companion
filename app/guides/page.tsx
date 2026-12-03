@@ -30,7 +30,7 @@ const hubs = pickHubs([
 export default function GuidesPage() {
   return (
     <PageShell>
-      <SimpleHero title="Guides" />
+      <SimpleHero title="Guides" kind="guide" />
       <CardGrid heading="Full guides" count={longGuides.length}>
         {longGuides.map((guide) => (
           <SimpleCard key={guide.path} href={guide.path} title={guide.heading} image={guide.image} imageAlt={guide.imageAlt} line={guide.intro[0].split(". ")[0] + "."} kind={guide.kind} ownImagesOnly />

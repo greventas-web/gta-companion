@@ -1,6 +1,7 @@
 import { isPlaceholderSrc } from "@/lib/media/catalog";
 
 import artManifest from "./artManifest.json";
+import { houseSrc } from "./house";
 import paintedArtManifest from "./paintedArtManifest.json";
 
 /**
@@ -72,7 +73,6 @@ function pick(list: string[], seed: string) {
   return list[h % list.length];
 }
 
-const ART_ITEMS = new Set<string>(artManifest.items);
 const ART_KINDS = new Set<string>(artManifest.kinds);
 const PAINTED_ITEMS = new Set<string>(paintedArtManifest.items);
 /** Card kinds whose art falls back to another kind's look. */
@@ -99,19 +99,16 @@ export function artKind(kind?: string) {
   return ART_KINDS.has(k) ? k : "location";
 }
 
-/** Artwork for an item with no real image: its painted scene, its own poster, or one from its kind's pool. */
+/**
+ * Artwork for an item with no real image.
+ * Painted scenes stay (they are drawn for that item). Everything else uses the
+ * ocean-drive house set, not the older neon icon posters.
+ */
 export function cardArt(title: string, kind?: string): CardImage {
   const theme = artKind(kind);
   const key = `${theme}/${artSlug(title)}`;
   if (PAINTED_ITEMS.has(key)) return { src: `/images/art/painted-v2/${key}.webp`, source: "art", imageKind: "art", artKey: key, isArtwork: true };
-  const file = ART_ITEMS.has(key) ? key : `${theme}/_pool-${(seedOf(title) % artManifest.pool) + 1}`;
-  return { src: `/images/art/${file}.webp`, source: "art", imageKind: "art", artKey: key };
-}
-
-function seedOf(seed: string) {
-  let h = 0;
-  for (let i = 0; i < seed.length; i++) h = (h * 31 + seed.charCodeAt(i)) >>> 0;
-  return h;
+  return { src: houseSrc(theme, title), source: "art", imageKind: "art", artKey: key };
 }
 
 /** Real image when there is one; never designed art. */

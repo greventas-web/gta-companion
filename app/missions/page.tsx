@@ -29,7 +29,7 @@ export default function MissionsPage() {
           missions.map((mission) => ({ name: mission.name, url: `/missions/${mission.slug}` }))
         )}
       />
-      <SimpleHero title="Missions">
+      <SimpleHero title="Missions" kind="mission">
         <TrackProgress ids={storyChapters.flatMap((chapter) => chapter.missions.map((mission) => `mission:${mission.slug}`))} />
       </SimpleHero>
 
