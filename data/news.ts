@@ -23,6 +23,61 @@ const keyArtAlt =
 
 export const news: NewsArticle[] = [
   {
+    id: 26,
+    slug: "key-lento-and-port-gellhorn-standout-cars",
+    title: "Polygon maps 43 more standout cars",
+    image: "/images/footage/locations/key-lento.webp",
+    imageAlt: "Key Lento waterfront",
+    summary:
+      "Polygon lists 12 standout vehicles in Key Lento (Nov 25) and 31 around Port Gellhorn (Nov 30). Scan them with WAiNK. Some spots are not always spawned.",
+    date: "2026-11-30",
+    category: "Guides",
+    paragraphs: [
+      "Polygon's Key Lento survey, published November 25, 2026, lists 12 standout vehicles and says the map holds 280 standouts in total. That 280 is Polygon's count. The Spiderweb Coquette sits in a party-house garage in north Key Lento. The keypad code on the wall photo is 092319.",
+      "The Port Gellhorn survey, published November 30, lists 31 more, including Draper Island, Wild Hog Point, Gellhorn Raceway and a sliver of Frogswater. The Applesauce Bobcat garage at Red Apple Orchard uses 360782, taken from a barn magazine: issue 36, July 1982. Three Scoop-crate cars need the cut-off tool from Meet the Heders.",
+      "Both articles say some cars are not always there. The full tables are on the Key Lento and Port Gellhorn standout guides.",
+      "Unofficial fan note. GTA Companion is not affiliated with Rockstar Games or Polygon.",
+    ],
+    sources: [
+      {
+        label: "Polygon, Key Lento standouts (Nov 25, 2026)",
+        href: "https://www.polygon.com/gta-6-standout-vehicles-key-lento-locations-list-grand-theft-auto/",
+      },
+      {
+        label: "Polygon, Port Gellhorn standouts (Nov 30, 2026)",
+        href: "https://www.polygon.com/gta-6-standout-vehicles-port-gellhorn-locations-list-grand-theft-auto/",
+      },
+    ],
+  },
+  {
+    id: 25,
+    slug: "north-vice-city-standout-cars",
+    title: "21 standout cars mapped in north Vice City",
+    image: "/images/house/news-car.webp",
+    imageAlt: "A sports car on a wet ocean drive at sunset, GTA Companion artwork",
+    summary:
+      "Polygon's December 2, 2026 survey lists 21 standout cars north of Vice City's east-west highway. Some spots are not permanent. Scan them with WAiNK.",
+    date: "2026-12-02",
+    category: "Guides",
+    paragraphs: [
+      "Polygon published a location survey on December 2, 2026 covering the part of Vice City above the highway that runs east to west: Rockridge, Crosstown, Balsero, La Perle, Bayside, Stockyard and the Decor District. The count is 21 standout cars. You log one by scanning it with the WAiNK app.",
+      "The same article says the team checked the spots and still found that some cars are not always there. Two of them, the Kinetic Dominator at Synergy Plaza and the Pop Art Cypher at Panos Plaza, only showed up at night in Polygon's visits. The Venturas BLVD Elegy is described as a GTA+ car that you own when you open a Crosstown garage, not a car parked on a curb.",
+      "A few of the named spots are easy to use on a first drive through La Perle. The Charred Toros is outside a San4San house next to the fire station. The Blood Fever Sovereign is in that station's rear garage on Del Rio Blvd. The DIY Chavos is outside Tyrone's apartment block by I-97.",
+      "Our north Vice City cars guide paraphrases the full table, and it adds the Randy payouts WastedKit printed on December 1 for cars that at least two other guides place in the same spot. Those dollar figures are what Randy pays for a car in good condition, not a dealer price.",
+      "Unofficial fan note. GTA Companion is not affiliated with Rockstar Games, Take-Two, or Polygon.",
+    ],
+    sources: [
+      {
+        label: "Polygon, north Vice City standout vehicles (Dec 2, 2026)",
+        href: "https://www.polygon.com/gta-6-standout-vehicles-vice-city-north-locations-list-grand-theft-auto/",
+      },
+      {
+        label: "WastedKit, rare car locations (Dec 1, 2026)",
+        href: "https://wastedkit.com/tools/car-finder/",
+      },
+    ],
+  },
+  {
     id: 24,
     slug: "gta-vi-title-update-930",
     title: "Title Update 930.087.001 fixes progress blockers",
