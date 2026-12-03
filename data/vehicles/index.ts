@@ -28,6 +28,30 @@ import {
   launchVehicles,
 } from "./launch";
 import { fillConfirmed, vehicleFill } from "./fill";
+import { standoutVehicles } from "./standouts";
+
+const priorSlugs = new Set(
+  [
+    ...aircraftVehicles,
+    ...bikeVehicles,
+    ...boatVehicles,
+    ...commercialVehicles,
+    ...compactVehicles,
+    ...coupeVehicles,
+    ...muscleVehicles,
+    ...offRoadVehicles,
+    ...sedanVehicles,
+    ...sportsVehicles,
+    ...superVehicles,
+    ...suvVehicles,
+    ...truckVehicles,
+    ...utilityVehicles,
+    ...vanVehicles,
+    ...launchVehicles,
+  ].map((vehicle) => vehicle.slug),
+);
+
+const addedStandouts = standoutVehicles.filter((car) => !priorSlugs.has(car.slug));
 
 const baseCatalog = [
   ...aircraftVehicles,
@@ -46,9 +70,13 @@ const baseCatalog = [
   ...utilityVehicles,
   ...vanVehicles,
   ...launchVehicles,
+  ...addedStandouts,
 ];
 
-const launchSlugs = new Set(launchVehicles.map((vehicle) => vehicle.slug));
+const launchSlugs = new Set([
+  ...launchVehicles.map((vehicle) => vehicle.slug),
+  ...addedStandouts.map((vehicle) => vehicle.slug),
+]);
 
 const ingameBySlug = new Map(ingameVehicles.map((entry) => [entry.slug, entry]));
 

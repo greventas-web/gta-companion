@@ -14,6 +14,7 @@ import {
   type LaunchWeapon,
 } from "@/src/data/weapons/launch-weapons";
 import { fillSources } from "@/src/data/launch/fill-sources";
+import { gtaPlaybookWeapons, shopNotes } from "@/src/data/weapons/shop-notes";
 
 const PRICE_SOURCES = [fillSources.gameChecklistsWeapons, fillSources.clutchbaseWeapons];
 
@@ -84,7 +85,34 @@ function article(word: string) {
   return /^[aeiou]/i.test(word) ? "an" : "a";
 }
 
+function priceAmount(price?: string) {
+  if (!price) return 0;
+  const amount = Number(price.replace(/[^0-9]/g, ""));
+  return Number.isFinite(amount) ? amount : 0;
+}
+
+function withShopNote(weapon: LaunchWeapon, text: string, sources: { label: string; href: string }[]) {
+  const bits = [text];
+  const note = shopNotes[weapon.slug];
+  if (note) bits.push(note);
+  if (priceAmount(weapon.price) >= 1050) {
+    bits.push("GTA Playbook says a price of $1,050 or more is charged to a BuckMe account, which the mission Buck Me opens. Pocket cash covers up to $999.");
+  }
+  const next = note || priceAmount(weapon.price) >= 1050 ? [...sources, gtaPlaybookWeapons] : sources;
+  return { text: bits.join(" "), sources: next };
+}
+
 function howToGet(weapon: LaunchWeapon): {
+  text: string;
+  links: { href: string; label: string }[];
+  sources: { label: string; href: string }[];
+} {
+  const result = howToGetBase(weapon);
+  const noted = withShopNote(weapon, result.text, result.sources);
+  return { ...result, text: noted.text, sources: noted.sources };
+}
+
+function howToGetBase(weapon: LaunchWeapon): {
   text: string;
   links: { href: string; label: string }[];
   sources: { label: string; href: string }[];

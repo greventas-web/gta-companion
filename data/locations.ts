@@ -65,7 +65,7 @@ export const locations: Location[] = [
     type: "Town",
     image: "/images/official/locations/port-gellhorn.webp",
     description:
-      "Leonida's forgotten coast: a once-popular vacation spot of cheap motels, shut-down attractions, and empty strip malls, now running on malt liquor, painkillers, and truck stop energy drinks.",
+      "Leonida's forgotten coast: a once-popular vacation spot of cheap motels, shut-down attractions, and empty strip malls, now running on malt liquor, painkillers, and truck stop energy drinks. Polygon's Nov 30 survey lists 31 standout vehicles in town and on Draper Island, Wild Hog Point and Gellhorn Raceway.",
     firstAppearance: "Trailer 2",
     gallery: [],
     x: 69,

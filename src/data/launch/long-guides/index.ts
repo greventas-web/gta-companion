@@ -21,6 +21,8 @@ import { controlsAndSettingsGuide } from "./controls-and-settings";
 import { combatAndWeaponsGuide } from "./combat-and-weapons";
 import { hiddenCarsGuide } from "./hidden-cars";
 import { northViceCityCarsGuide } from "./north-vice-city-cars";
+import { keyLentoCarsGuide } from "./key-lento-cars";
+import { portGellhornCarsGuide } from "./port-gellhorn-cars";
 import { planesBoatsAndBikesGuide } from "./planes-boats-and-bikes";
 import { easterEggsGuide } from "./easter-eggs";
 import { hundredPercentGuide } from "./100-percent-completion";
@@ -55,6 +57,8 @@ export const longGuides: LongGuide[] = [
   combatAndWeaponsGuide,
   hiddenCarsGuide,
   northViceCityCarsGuide,
+  keyLentoCarsGuide,
+  portGellhornCarsGuide,
   planesBoatsAndBikesGuide,
   easterEggsGuide,
   hundredPercentGuide,

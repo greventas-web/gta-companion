@@ -23,6 +23,33 @@ const keyArtAlt =
 
 export const news: NewsArticle[] = [
   {
+    id: 26,
+    slug: "key-lento-and-port-gellhorn-standout-cars",
+    title: "Polygon maps 43 more standout cars",
+    image: "/images/footage/locations/key-lento.webp",
+    imageAlt: "Key Lento waterfront",
+    summary:
+      "Polygon lists 12 standout vehicles in Key Lento (Nov 25) and 31 around Port Gellhorn (Nov 30). Scan them with WAiNK. Some spots are not always spawned.",
+    date: "2026-11-30",
+    category: "Guides",
+    paragraphs: [
+      "Polygon's Key Lento survey, published November 25, 2026, lists 12 standout vehicles and says the map holds 280 standouts in total. That 280 is Polygon's count. The Spiderweb Coquette sits in a party-house garage in north Key Lento. The keypad code on the wall photo is 092319.",
+      "The Port Gellhorn survey, published November 30, lists 31 more, including Draper Island, Wild Hog Point, Gellhorn Raceway and a sliver of Frogswater. The Applesauce Bobcat garage at Red Apple Orchard uses 360782, taken from a barn magazine: issue 36, July 1982. Three Scoop-crate cars need the cut-off tool from Meet the Heders.",
+      "Both articles say some cars are not always there. The full tables are on the Key Lento and Port Gellhorn standout guides.",
+      "Unofficial fan note. GTA Companion is not affiliated with Rockstar Games or Polygon.",
+    ],
+    sources: [
+      {
+        label: "Polygon, Key Lento standouts (Nov 25, 2026)",
+        href: "https://www.polygon.com/gta-6-standout-vehicles-key-lento-locations-list-grand-theft-auto/",
+      },
+      {
+        label: "Polygon, Port Gellhorn standouts (Nov 30, 2026)",
+        href: "https://www.polygon.com/gta-6-standout-vehicles-port-gellhorn-locations-list-grand-theft-auto/",
+      },
+    ],
+  },
+  {
     id: 25,
     slug: "north-vice-city-standout-cars",
     title: "21 standout cars mapped in north Vice City",
