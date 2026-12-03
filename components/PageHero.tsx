@@ -20,7 +20,7 @@ export default function PageHero({
   imageAlt = "",
 }: Props) {
   return (
-    <section className={`relative mb-10 overflow-hidden rounded-[32px] border border-white/10 bg-gradient-to-br from-[#121216] via-[#0B0B0D] to-black px-6 py-8 shadow-[0_40px_120px_rgba(0,0,0,.45)] sm:px-10 sm:py-10 ${image ? "min-h-[240px] sm:min-h-[320px]" : ""}`}>
+    <section className="relative mb-10 min-h-[240px] overflow-hidden rounded-[28px] border border-white/10 bg-[#08080A] px-6 py-8 shadow-[0_40px_120px_rgba(0,0,0,.45)] sm:min-h-[320px] sm:px-10 sm:py-10">
 
       {image ? (
         <>
@@ -37,10 +37,13 @@ export default function PageHero({
           <div className="absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-transparent opacity-40" />
         </>
       ) : (
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(236,72,153,.08),transparent_55%)]" />
+        <>
+          <Image src="/images/hero/ocean-drive.webp" alt="" fill priority sizes="(max-width: 1600px) 100vw, 1600px" className="object-cover object-[center_30%]" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#07020f] via-[#07020f]/75 to-[#07020f]/35" />
+        </>
       )}
 
-      <div className={`relative ${image ? "flex min-h-[200px] flex-col justify-end sm:min-h-[260px]" : ""}`}>
+      <div className="relative z-10 flex min-h-[200px] flex-col justify-end sm:min-h-[260px]">
 
         <div className="flex w-fit max-w-full items-center gap-2 rounded-full border border-pink-500/30 bg-pink-500/10 px-4 py-2 text-pink-400 backdrop-blur-xl">
 
@@ -56,7 +59,7 @@ export default function PageHero({
           {title}
         </h1>
 
-        <p className="mt-4 max-w-3xl text-lg leading-8 text-zinc-400">
+        <p className="mt-4 max-w-3xl text-lg leading-8 text-zinc-100">
           {description}
         </p>
 

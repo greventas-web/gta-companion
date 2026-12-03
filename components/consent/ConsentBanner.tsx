@@ -87,7 +87,7 @@ export default function ConsentBanner() {
         aria-modal="false"
         aria-labelledby={titleId}
         aria-describedby={descId}
-        className="pointer-events-auto w-full max-w-3xl rounded-[28px] border border-violet-300/30 bg-[#14081f] p-4 text-white shadow-[0_24px_80px_rgba(109,40,217,0.45)] sm:p-5"
+        className="pointer-events-auto w-full max-w-3xl rounded-[28px] border border-pink-300/25 bg-[#120810] p-4 text-white shadow-[0_24px_80px_rgba(0,0,0,.55)] sm:p-5"
       >
         <h2 id={titleId} className="text-base font-semibold text-white">
           Cookie settings
@@ -98,7 +98,7 @@ export default function ConsentBanner() {
           choose. You can change this anytime. Read the{" "}
           <Link
             href="/privacy"
-            className="font-semibold text-violet-200 underline decoration-violet-200/60 underline-offset-2 hover:text-white"
+            className="font-semibold text-pink-200 underline decoration-pink-200/50 underline-offset-2 hover:text-white"
           >
             Privacy Policy
           </Link>
@@ -118,7 +118,7 @@ export default function ConsentBanner() {
                 type="checkbox"
                 checked
                 disabled
-                className="h-5 w-5 shrink-0 accent-[#6d28d9]"
+                className="h-5 w-5 shrink-0 accent-pink-400"
               />
             </label>
             <label className="flex min-h-11 items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm">
@@ -138,7 +138,7 @@ export default function ConsentBanner() {
                     analytics: event.target.checked,
                   }))
                 }
-                className="h-5 w-5 shrink-0 accent-[#6d28d9]"
+                className="h-5 w-5 shrink-0 accent-pink-400"
               />
             </label>
             <label className="flex min-h-11 items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm">
@@ -157,13 +157,13 @@ export default function ConsentBanner() {
                     ad: event.target.checked,
                   }))
                 }
-                className="h-5 w-5 shrink-0 accent-[#6d28d9]"
+                className="h-5 w-5 shrink-0 accent-pink-400"
               />
             </label>
             <div className="flex flex-col gap-2 sm:flex-row">
               <button
                 type="button"
-                className={`${buttonBase} bg-[#6d28d9] text-white hover:bg-[#7c3aed]`}
+                className={`${buttonBase} bg-gradient-to-r from-pink-500 to-violet-600 text-white hover:brightness-110`}
                 onClick={() => choose(draft)}
               >
                 Save choices
@@ -181,7 +181,7 @@ export default function ConsentBanner() {
           <div className="mt-4 flex flex-col gap-2 sm:flex-row">
             <button
               type="button"
-              className={`${buttonBase} bg-[#6d28d9] text-white hover:bg-[#7c3aed]`}
+              className={`${buttonBase} bg-gradient-to-r from-pink-500 to-violet-600 text-white hover:brightness-110`}
               onClick={() => choose(CONSENT_ACCEPTED)}
             >
               Accept
@@ -195,7 +195,7 @@ export default function ConsentBanner() {
             </button>
             <button
               type="button"
-              className={`${buttonBase} border border-violet-200/50 bg-transparent text-white hover:bg-white/10`}
+              className={`${buttonBase} border border-white/20 bg-transparent text-white hover:bg-white/10`}
               onClick={openManage}
             >
               Manage

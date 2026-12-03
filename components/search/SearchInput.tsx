@@ -15,21 +15,22 @@ export default function SearchInput({
     <div className="relative">
       <Search
         size={22}
-        className="pointer-events-none absolute left-6 top-1/2 -translate-y-1/2 text-pink-400 transition-colors duration-300"
+        className="pointer-events-none absolute left-5 top-1/2 -translate-y-1/2 text-pink-300"
       />
 
       <input
         autoFocus
-        type="text"
+        type="search"
         value={value}
-        placeholder="Search vehicles, characters, stores, clothing, locations..."
+        aria-label="Search GTA Companion"
+        placeholder="Search vehicles, places, guides"
         onChange={(e) => onChange(e.target.value)}
         spellCheck={false}
         autoComplete="off"
-        className="h-16 w-full rounded-[24px] border border-white/10 bg-gradient-to-b from-white/[0.06] to-white/[0.03] pl-16 pr-28 text-lg font-medium text-white outline-none backdrop-blur-2xl transition-all duration-300 placeholder:font-normal placeholder:text-zinc-500 focus:border-pink-500/60 focus:bg-white/[0.07] focus:shadow-[0_0_50px_rgba(236,72,153,.18)]"
+        className="h-14 w-full rounded-full border border-white/10 bg-white/[0.04] pl-14 pr-4 text-base font-medium text-white outline-none transition placeholder:font-normal placeholder:text-zinc-400 focus:border-pink-400/70 focus-visible:ring-2 focus-visible:ring-pink-400 sm:pr-20 sm:text-lg"
       />
 
-      <div className="pointer-events-none absolute right-5 top-1/2 -translate-y-1/2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-1 text-xs font-semibold tracking-wide text-zinc-400 backdrop-blur-xl">
+      <div className="pointer-events-none absolute right-4 top-1/2 hidden -translate-y-1/2 rounded-full border border-white/10 bg-black/40 px-2.5 py-1 text-[10px] font-bold tracking-[0.14em] text-zinc-400 sm:block">
         ESC
       </div>
     </div>

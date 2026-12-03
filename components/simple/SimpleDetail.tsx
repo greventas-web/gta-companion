@@ -1,19 +1,18 @@
 import Link from "next/link";
+import Image from "next/image";
 
 import AdSlot from "@/components/ads/AdSlot";
 import Breadcrumb from "@/components/Breadcrumb";
-import ItemImage from "@/components/ItemImage";
 import { mapPinHref } from "@/components/map/MapPinLink";
-import Image from "next/image";
-import { cardArt, kindFromHref, resolveCardImage, resolveRealImage } from "@/lib/simple/cardImage";
+import { cardArt, kindFromHref, resolveRealImage } from "@/lib/simple/cardImage";
+import { houseSrc } from "@/lib/simple/house";
 import type { CatalogMark } from "@/lib/simple/marks";
 import { isRadioLogoSrc } from "@/lib/simple/radio";
 import { shortText } from "@/lib/simple/text";
 import { IMAGE_CREDIT } from "@/lib/site";
 
 import { RadioLogoPanel } from "./RadioLogo";
-import Silhouette from "./Silhouette";
-import SimpleCard, { ArtworkTag, CardGrid, PriceChip, type SimpleCardProps } from "./SimpleCard";
+import SimpleCard, { ArtworkTag, CardGrid, PriceChip, QuickFacts, type SimpleCardProps } from "./SimpleCard";
 import { TrackButton } from "./Track";
 
 export type Fact = { label: string; value: string };
@@ -104,22 +103,22 @@ export default function SimpleDetail({
   ownImagesOnly = false,
 }: SimpleDetailProps) {
   const mapHref = mapLink ?? (mapPin ? mapPinHref(mapPin) : null);
-  const text = shortText(summary, 3);
+  const text = shortText(summary, 2);
   const crumbHref = [...crumbs].reverse().find((crumb) => crumb.href && crumb.href !== "/")?.href;
   const kind = kindProp ?? kindFromHref(crumbHref);
   const given = ownImagesOnly && isOfficialSrc(image) ? undefined : image;
   const found = resolveRealImage({ image: given, title });
   const real = ownImagesOnly && isOfficialSrc(found.src) ? { source: "none" as const, src: undefined } : found;
   const logo = isRadioLogoSrc(real.src);
-  const showMark = !real.src && !visual && Boolean(mark);
-  const resolved =
-    real.src || visual || showMark ? real : ownImagesOnly ? cardArt(title, kind) : resolveCardImage({ image, title, kind });
-  const hasImage = Boolean(visual) || Boolean(real.src) || showMark || Boolean(resolved.src);
-  const isArt = !real.src && !visual && !showMark && resolved.source === "art";
+  // Class silhouettes read as toy icons. The hero uses a real photo, painted
+  // art, or the shared ocean-drive set instead.
+  const resolved = real.src ? real : cardArt(title, kind);
+  const backdrop = logo ? houseSrc(kind, title) : resolved.src || houseSrc(kind, title);
+  const isArt = resolved.source === "art";
   const factList = (facts ?? []).filter((fact) => fact.value && !UNKNOWN_VALUE.test(fact.value.trim()));
   const barList = (bars ?? []).filter((bar) => typeof bar.value === "number" && Number.isFinite(bar.value));
   const stepClass =
-    "rounded-[20px] border border-white/10 bg-white/[0.03] px-5 py-4 transition hover:border-violet-400/40";
+    "rounded-[20px] border border-white/10 bg-white/[0.03] px-5 py-4 transition hover:border-pink-400/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-400";
   const credit = real.src
     ? IMAGE_CREDIT
     : visual && visualCredit
@@ -129,129 +128,129 @@ export default function SimpleDetail({
           ? "GTA Companion artwork, not a game screenshot"
           : "GTA Companion artwork"
         : "";
+  const heroAlt = visual || logo ? "" : isArt ? `Artwork: ${title}` : imageAlt || title;
+
+  const actionClass =
+    "inline-flex min-h-11 items-center justify-center rounded-full px-5 py-2.5 text-sm font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-400 active:scale-[0.98]";
 
   return (
     <section className="mx-auto max-w-[1400px]">
       <Breadcrumb items={crumbs} />
 
-      <div className={hasImage ? `mt-8 grid gap-8 lg:gap-12 ${compactVisual ? "lg:grid-cols-[minmax(16rem,22rem)_minmax(0,1fr)]" : "lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]"}` : "mt-6 max-w-3xl"}>
-        {hasImage ? (
-          <div className={`self-start overflow-hidden rounded-[28px] border border-white/10 bg-black ${compactVisual ? "lg:max-w-md" : ""}`}>
-            {logo && real.src ? (
-              <div className="relative">
-                <RadioLogoPanel src={real.src} alt={imageAlt || title} priority />
-                {trackId ? <TrackButton id={trackId} label={title} /> : null}
-              </div>
-            ) : (
-            <div className={compactVisual ? "relative" : "relative aspect-[16/10]"}>
-              {visual ? (
-                visual
-              ) : showMark && mark ? (
-                <Silhouette mark={mark} label={markLabel} />
-              ) : (
-                ownImagesOnly && resolved.src ? (
-                  <Image src={resolved.src} alt={isArt ? `Artwork: ${title}` : imageAlt || title} fill priority sizes="(max-width: 1024px) 100vw, 60vw" className="object-cover" data-img-source={resolved.source} />
-                ) : (
-                  <ItemImage src={image} alt={isArt ? `Artwork: ${title}` : imageAlt || title} name={title} kind={kind} fill priority sizes="(max-width: 1024px) 100vw, 60vw" className="object-cover" />
-                )
-              )}
-              {isArt && resolved.isArtwork ? <ArtworkTag className="absolute right-3 top-3 z-[2]" /> : null}
-              {trackId && !compactVisual ? <TrackButton id={trackId} label={title} /> : null}
-            </div>
-            )}
-            {credit ? (
-              <p className="px-4 py-2 text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-500">{credit}</p>
-            ) : null}
-          </div>
-        ) : null}
-
-        <div>
-          {eyebrow ? (
-            <p className="text-xs font-black uppercase tracking-[0.25em] text-pink-300">{eyebrow}</p>
-          ) : null}
-          <div className="flex flex-wrap items-center gap-3">
-            <h1 className="mt-3 break-words text-4xl font-black tracking-[-0.03em] sm:text-5xl">{title}</h1>
-            {trackId && (!hasImage || compactVisual) ? (
-              <div className="mt-3">
-                <TrackButton id={trackId} label={title} labeled />
-              </div>
-            ) : null}
-          </div>
-          {price || badge ? (
-            <div className="mt-5 flex flex-wrap items-center gap-2">
-              {price ? <PriceChip price={price} className="px-4 py-1.5 text-lg" /> : null}
-              {badge ? (
-                <span className="inline-flex items-center rounded-full border border-violet-300/30 bg-violet-500/15 px-4 py-1.5 text-lg font-black text-violet-100">
-                  {badge}
-                </span>
-              ) : null}
-            </div>
-          ) : null}
-          {text ? <p className="mt-5 text-lg leading-8 text-zinc-300">{text}</p> : null}
-
-          {factList.length > 0 ? (
-            <dl className="mt-6 divide-y divide-white/10 overflow-hidden rounded-[20px] border border-white/10 bg-white/[0.03]">
-              {factList.map((fact) => (
-                <div key={fact.label} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-5 py-3">
-                  <dt className="text-xs font-bold uppercase tracking-[0.18em] text-zinc-500">{fact.label}</dt>
-                  <dd className="text-right font-semibold text-white">{fact.value}</dd>
-                </div>
-              ))}
-            </dl>
-          ) : null}
-
-          {barList.length > 0 ? (
-            <div className="mt-6 grid gap-3 rounded-[20px] border border-white/10 bg-white/[0.03] p-5">
-              {barList.map((bar) => (
-                <div key={bar.label}>
-                  <div className="flex justify-between text-xs font-bold uppercase tracking-[0.18em] text-zinc-400">
-                    <span>{bar.label}</span>
-                  </div>
-                  <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-white/10">
-                    <div
-                      className="h-full rounded-full bg-gradient-to-r from-violet-500 to-pink-500"
-                      style={{ width: `${Math.max(0, Math.min(100, bar.value * 10))}%` }}
-                    />
-                  </div>
-                </div>
-              ))}
-            </div>
-          ) : null}
-
-          {mapHref || (links && links.length > 0) ? (
-            <div className="mt-6 flex flex-wrap gap-2">
-              {mapHref ? (
-                <Link
-                  href={mapHref}
-                  className="rounded-full bg-violet-600 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-violet-500 active:scale-95"
-                >
-                  {mapLabel}
-                </Link>
-              ) : null}
-              {links?.map((link) => (
-                <Link
-                  key={link.href + link.label}
-                  href={link.href}
-                  className="rounded-full border border-white/10 bg-white/[0.05] px-4 py-2 text-sm font-semibold text-zinc-200 transition hover:border-violet-400/40"
-                >
-                  {link.label}
-                </Link>
-              ))}
-            </div>
-          ) : null}
+      <header
+        data-img-source={resolved.source}
+        data-mark={mark}
+        data-maker={markLabel || undefined}
+        className="relative mt-5 overflow-hidden rounded-[28px] border border-white/10 bg-[#08080A]"
+      >
+        <div className="absolute inset-0">
+          <Image
+            src={backdrop}
+            alt={heroAlt}
+            fill
+            priority
+            sizes="(max-width: 1400px) 100vw, 1400px"
+            className={`object-cover object-[center_30%] ${visual || logo ? "opacity-45" : ""}`}
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#07020f] via-[#07020f]/75 to-[#07020f]/20" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#07020f]/80 via-transparent to-transparent" />
         </div>
-      </div>
+
+        <div className={`relative z-10 flex min-h-[300px] flex-col justify-end gap-4 p-5 sm:min-h-[380px] sm:p-8 ${compactVisual ? "lg:min-h-[340px]" : "lg:min-h-[440px]"}`}>
+          {logo && real.src ? (
+            <div className="mb-2 max-w-xs overflow-hidden rounded-2xl border border-white/10 bg-[#07070c]">
+              <RadioLogoPanel src={real.src} alt={imageAlt || title} priority />
+            </div>
+          ) : visual ? (
+            <div className={`mb-2 overflow-hidden rounded-2xl border border-white/15 shadow-[0_20px_60px_rgba(0,0,0,.45)] ${compactVisual ? "max-w-md" : "max-w-xl"}`}>
+              {visual}
+            </div>
+          ) : null}
+
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div className="min-w-0">
+              {eyebrow ? (
+                <p className="text-[11px] font-black uppercase tracking-[0.22em] text-pink-200">{eyebrow}</p>
+              ) : null}
+              <div className="mt-2 flex flex-wrap items-center gap-3">
+                <h1 className="max-w-4xl break-words text-4xl font-black leading-[0.95] tracking-[-0.04em] text-white sm:text-6xl">
+                  {title}
+                </h1>
+                {trackId ? <TrackButton id={trackId} label={title} labeled /> : null}
+              </div>
+              {price || badge ? (
+                <div className="mt-4 flex flex-wrap items-center gap-2">
+                  {price ? <PriceChip price={price} /> : null}
+                  {badge ? (
+                    <span className="inline-flex items-center rounded-full border border-pink-300/30 bg-pink-500/15 px-3 py-1 text-sm font-black text-pink-100">
+                      {badge}
+                    </span>
+                  ) : null}
+                </div>
+              ) : null}
+            </div>
+            {isArt && resolved.isArtwork ? <ArtworkTag /> : null}
+          </div>
+        </div>
+        {credit ? (
+          <p className="relative z-10 px-5 pb-3 text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-400 sm:px-8">
+            {credit}
+          </p>
+        ) : null}
+      </header>
+
+      {text ? <p className="mt-6 max-w-3xl text-lg font-medium leading-8 text-zinc-100 sm:text-xl">{text}</p> : null}
+
+      {factList.length > 0 ? <QuickFacts wide className="mt-6" facts={factList} /> : null}
+
+      {barList.length > 0 ? (
+        <div className="mt-6 grid gap-4 rounded-[20px] border border-white/10 bg-white/[0.03] p-5 sm:grid-cols-3">
+          {barList.map((bar) => {
+            const width = Math.max(0, Math.min(100, bar.value * 10));
+            return (
+              <div key={bar.label}>
+                <div className="flex items-baseline justify-between gap-3 text-xs font-bold uppercase tracking-[0.16em] text-zinc-300">
+                  <span>{bar.label}</span>
+                  <span className="text-sm font-black tracking-normal text-white">{bar.value}</span>
+                </div>
+                <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/10" role="img" aria-label={`${bar.label} ${bar.value} out of 10`}>
+                  <div className="h-full rounded-full bg-gradient-to-r from-pink-500 to-violet-400" style={{ width: `${width}%` }} />
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      ) : null}
+
+      {mapHref || (links && links.length > 0) ? (
+        <div className="mt-6 flex flex-wrap gap-2">
+          {mapHref ? (
+            <Link href={mapHref} className={`${actionClass} bg-gradient-to-r from-pink-500 to-violet-600 text-white shadow-[0_10px_30px_rgba(236,72,153,.35)] hover:brightness-110`}>
+              {mapLabel}
+            </Link>
+          ) : null}
+          {links?.map((link) => (
+            <Link
+              key={link.href + link.label}
+              href={link.href}
+              className={`${actionClass} border border-white/10 bg-white/[0.05] text-zinc-100 hover:border-pink-400/40`}
+            >
+              {link.label}
+            </Link>
+          ))}
+        </div>
+      ) : null}
 
       {where ? (
-        <p className="mt-6 max-w-3xl text-zinc-300">
-          <span className="font-semibold text-white">Where to find it: </span>
-          {where}
+        <p className="mt-6 max-w-3xl rounded-[20px] border border-white/10 border-l-2 border-l-pink-400 bg-white/[0.03] px-5 py-4 text-zinc-200">
+          <span className="block text-[11px] font-black uppercase tracking-[0.16em] text-pink-200">Where to find it</span>
+          <span className="mt-1 block leading-7">{where}</span>
         </p>
       ) : null}
       {tip ? (
-        <p className="mt-6 max-w-3xl rounded-[20px] border border-white/10 bg-white/[0.03] px-5 py-4 text-zinc-300">
-          <span className="font-semibold text-white">Before you start. </span>
-          {tip}
+        <p className="mt-4 max-w-3xl rounded-[20px] border border-amber-300/30 bg-amber-400/10 px-5 py-4 text-amber-50">
+          <span className="block text-[11px] font-black uppercase tracking-[0.16em] text-amber-200">Before you start</span>
+          <span className="mt-1 block leading-7">{tip}</span>
         </p>
       ) : null}
       {nav?.prev || nav?.next ? (

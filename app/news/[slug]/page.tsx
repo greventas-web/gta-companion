@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import PageShell from "@/components/PageShell";
+import Fold from "@/components/simple/Fold";
 import SimpleDetail from "@/components/simple/SimpleDetail";
 import { news } from "@/data/news";
 import { detailMetadata } from "@/lib/pages";
@@ -47,6 +48,8 @@ export default async function NewsArticlePage({ params }: Props) {
         title={article.title}
         image={article.image}
         imageAlt={article.imageAlt}
+        kind="news"
+        ownImagesOnly
         summary={article.summary}
         facts={[{ label: "Type", value: article.category }]}
         links={[{ href: "/guides/since-launch", label: "Since launch" }, { href: "/timeline", label: "Timeline" }]}
@@ -60,21 +63,34 @@ export default async function NewsArticlePage({ params }: Props) {
         }))}
         relatedHeading="More news"
       >
-        {article.paragraphs && article.paragraphs.length > 0 ? (
-          <div className="mt-10 max-w-3xl space-y-4">
-            {article.paragraphs.map((paragraph) => (
-              <p key={paragraph} className="text-base leading-8 text-zinc-200 sm:text-lg">
-                {paragraph}
-              </p>
-            ))}
-          </div>
-        ) : null}
         {article.points && article.points.length > 0 ? (
-          <ul className="mt-8 max-w-3xl list-disc space-y-2 pl-6 text-base leading-7 text-zinc-200 marker:text-pink-300 sm:text-lg">
+          <ul className="mt-8 max-w-3xl space-y-2">
             {article.points.map((point) => (
-              <li key={point}>{point}</li>
+              <li key={point} className="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-base leading-7 text-zinc-100">
+                {point}
+              </li>
             ))}
           </ul>
+        ) : null}
+        {article.paragraphs && article.paragraphs.length > 0 ? (
+          <div className="mt-8 max-w-3xl space-y-4">
+            <p className="text-base leading-8 text-zinc-200 sm:text-lg">{article.paragraphs[0]}</p>
+            {article.paragraphs.length > 2 ? (
+              <Fold label="Full story">
+                {article.paragraphs.slice(1).map((paragraph) => (
+                  <p key={paragraph} className="text-base leading-8 text-zinc-200 sm:text-lg">
+                    {paragraph}
+                  </p>
+                ))}
+              </Fold>
+            ) : (
+              article.paragraphs.slice(1).map((paragraph) => (
+                <p key={paragraph} className="text-base leading-8 text-zinc-200 sm:text-lg">
+                  {paragraph}
+                </p>
+              ))
+            )}
+          </div>
         ) : null}
         {article.sources && article.sources.length > 0 ? (
           <section className="mt-10 max-w-3xl">

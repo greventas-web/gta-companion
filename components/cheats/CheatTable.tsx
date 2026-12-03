@@ -12,8 +12,8 @@ export default function CheatTable() {
   );
 
   return (
-    <div className="mt-10 overflow-x-auto rounded-[24px] border border-white/10">
-      <table className="w-full min-w-[760px] border-collapse text-left text-sm">
+    <div className="table-scroll mt-10 overflow-x-auto rounded-[24px] border border-white/10">
+      <table className="site-table w-full min-w-[760px] border-collapse text-left text-sm">
         <caption className="border-b border-white/10 px-4 py-3 text-left text-base font-black text-white">
           All {rows.length} cheat codes
         </caption>
