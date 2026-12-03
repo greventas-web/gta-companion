@@ -72,7 +72,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const allRoutes = [
     "",
     "/app",
-    "/gta-6-launch",
     "/updates",
     "/about",
     "/news",
@@ -117,8 +116,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/gta-6-apps",
     "/girlypop",
     "/radio",
-    "/changelog",
-    "/roadmap",
     ...launchPaths,
     ...detailPaths,
   ];
@@ -131,7 +128,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const routes = allRoutes.filter((route) => !isThinPath(route) && !notInGame.has(route));
 
   const highPriority = new Set([
-    "/gta-6-launch",
     "/updates",
     "/map",
     "/missions",
@@ -160,8 +156,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/refunds",
     "/cookies",
     "/partners",
-    "/changelog",
-    "/roadmap",
   ]);
 
   return routes.map((route) => {

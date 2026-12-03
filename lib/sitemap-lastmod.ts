@@ -46,7 +46,6 @@ const SECTION_FILES: Record<string, string[]> = {
   "ammu-nation-locations": ["lib/simple/ammu.ts", "app/ammu-nation-locations/page.tsx", "app/ammu-nation-locations/[slug]/page.tsx"],
   radio: ["lib/simple/radio.ts", "data/radio.ts", "app/radio/page.tsx"],
   map: ["app/map/page.tsx", "src/data/map/locations.json", "src/data/map/from-seed.ts", "src/data/map/placements.ts"],
-  "gta-6-launch": ["app/gta-6-launch/page.tsx", "src/data/launch/gta6-launch.ts"],
   updates: ["app/updates/page.tsx", "lib/updates.ts"],
   launch: ["app/launch/page.tsx"],
   timeline: ["app/timeline/page.tsx", "src/data/timeline/timeline.ts"],

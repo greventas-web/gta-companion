@@ -38,11 +38,6 @@ export type ComingSoonItem = {
   href?: string;
 };
 
-export type WhatsNextItem = {
-  title: string;
-  body: string;
-};
-
 /**
  * Platform features. Community is live for signed-in members.
  * Pro and the star seal are still planned.
@@ -71,23 +66,7 @@ export const comingSoon: readonly ComingSoonItem[] = [
   },
 ];
 
-/** Content still being added. No dates, no story details. */
-export const whatsNext: readonly WhatsNextItem[] = [
-  {
-    title: "Optional finds",
-    body: "More guides for optional finds.",
-  },
-  {
-    title: "Map locations",
-    body: "More places on the Leonida map.",
-  },
-  {
-    title: "Stills",
-    body: "More real in-game stills on the pages they belong to.",
-  },
-];
-
-const updateCopy = JSON.stringify({ milestones, comingSoon, whatsNext });
+const updateCopy = JSON.stringify({ milestones, comingSoon });
 
 if (/\bfree\b/i.test(updateCopy)) {
   throw new Error("Updates copy must not use the word free.");

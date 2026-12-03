@@ -59,6 +59,11 @@ const nextConfig: NextConfig = {
         destination: "/",
         permanent: true,
       },
+      // Unlock-times hub. The game is out. Keep old search links working.
+      { source: "/gta-6-launch", destination: "/guides/since-launch", statusCode: 301 },
+      // Stub roadmap and changelog from the pre-launch site.
+      { source: "/roadmap", destination: "/updates", statusCode: 301 },
+      { source: "/changelog", destination: "/updates", statusCode: 301 },
       // Pre-launch stand-in weapon pages superseded by named release-build entries.
       { source: "/weapons/standard-pistol", destination: "/weapons", permanent: true },
       { source: "/weapons/compact-pistol", destination: "/weapons", permanent: true },

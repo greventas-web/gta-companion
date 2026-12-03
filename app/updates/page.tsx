@@ -8,7 +8,7 @@ import MilestoneList from "@/components/updates/MilestoneList";
 import { pageMetadata } from "@/lib/launch";
 import { withThinRobots } from "@/lib/thin-content";
 import { IMAGE_CREDIT, SOCIAL_PROFILES, UNOFFICIAL_DISCLAIMER } from "@/lib/site";
-import { comingSoon, milestones, whatsNext } from "@/lib/updates";
+import { comingSoon, milestones } from "@/lib/updates";
 
 const description =
   "GTA Companion is updated daily with new guides, map pins, real in-game stills, and fixes. Unofficial fan site for Grand Theft Auto VI. Not affiliated with Rockstar Games or Take-Two.";
@@ -108,22 +108,6 @@ export default function UpdatesPage() {
               </article>
             );
           })}
-        </div>
-      </section>
-
-      <section id="whats-next" className="mt-20">
-        <p className="text-[11px] font-black uppercase tracking-[0.28em] text-pink-400">Ongoing work</p>
-        <h2 className="mt-3 text-3xl font-black tracking-[-0.03em] sm:text-4xl">More of the guide</h2>
-        <p className="mt-4 max-w-2xl leading-7 text-zinc-400">
-          The same daily work, with no date attached and no story details.
-        </p>
-        <div className="mt-8 grid gap-4 md:grid-cols-3">
-          {whatsNext.map((item) => (
-            <article key={item.title} className="rounded-[28px] border border-white/10 bg-white/[0.03] p-6">
-              <h3 className="text-xl font-black">{item.title}</h3>
-              <p className="mt-3 leading-7 text-zinc-300">{item.body}</p>
-            </article>
-          ))}
         </div>
       </section>
 
