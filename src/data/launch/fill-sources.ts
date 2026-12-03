@@ -40,6 +40,14 @@ export const fillSources = {
     label: "Game-Checklists, vehicles checklist",
     href: "https://game-checklists.com/gta6/vehicles-checklist/",
   },
+  polygonNorthVice: {
+    label: "Polygon, north Vice City standout vehicles (Dec 2, 2026)",
+    href: "https://www.polygon.com/gta-6-standout-vehicles-vice-city-north-locations-list-grand-theft-auto/",
+  },
+  wastedKitCars: {
+    label: "WastedKit, rare car locations (Dec 1, 2026)",
+    href: "https://wastedkit.com/tools/car-finder/",
+  },
   sportskeedaExpensive: {
     label: "Sportskeeda, most expensive cars (WAiNK values)",
     href: "https://www.sportskeeda.com/esports/expensive-cars-gta-6-prices",

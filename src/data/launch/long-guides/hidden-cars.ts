@@ -232,6 +232,7 @@ export const hiddenCarsGuide: LongGuide = {
     },
   ],
   related: [
+    { href: "/guides/north-vice-city-cars", title: "North Vice City standouts", kind: "vehicle" },
     { href: "/guides/best-cars-to-steal", title: "Best cars to steal", kind: "vehicle" },
     { href: "/collectibles/luxury-watches", title: "Luxury watches", kind: "collectible" },
     { href: "/guides/permanent-stat-upgrades", title: "Permanent stat upgrades", kind: "guide" },

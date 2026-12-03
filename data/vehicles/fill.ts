@@ -18,9 +18,10 @@ const UE = [fs.powerpyxUltimate, fs.pushSquareUltimate];
 export const vehicleFill: Record<string, VehicleFill> = {
   "bravado-banshee": {
     stats: { speed: 6, acceleration: 6.3, handling: 5.8 },
+    price: "About $3,150 from Randy, in good condition",
     whereToFind:
-      "One of the cars on Randy's Wish List: steal one and drop it with Randy at Leonida Auto World in west Vice City. Push Square spotted one outside the Sweetbay Inn on East Buckley Dr, Capri, at about 3 AM.",
-    sources: [...STAT, fs.gameChecklistsVehicles],
+      "On Randy's Wish List. WastedKit, citing Polygon, Push Square, GTABase, PowerPyx and VGC, places a blue one with a white stripe in the Sunrise Premium Autos showroom in Southside during the day. Driving it out through the window is tied to the Capital Offense trophy. Push Square also spotted one outside the Sweetbay Inn on East Buckley Dr, Capri, at about 3 AM.",
+    sources: [...STAT, fs.gameChecklistsVehicles, fs.wastedKitCars],
   },
   "nagasaki-carbon-rs": {
     stats: { speed: 6.7, acceleration: 7.7, handling: 7.6 },
@@ -110,16 +111,34 @@ export const vehicleFill: Record<string, VehicleFill> = {
   },
   "pegassi-tempesta": {
     description:
-      "A Pegassi supercar on Randy's Wish List. Steal one and drop it with Randy at Leonida Auto World in west Vice City. Keyless cars like this need the Key Cloner from Chapter 3.",
+      "A Pegassi supercar on Randy's Wish List. Keyless cars like this need the Key Cloner from Chapter 3.",
+    price: "About $16,300 from Randy, in good condition",
     stats: { speed: 7.6, acceleration: 7.8, handling: 6.9 },
-    sources: [...STAT, fs.gameChecklistsVehicles],
+    whereToFind:
+      "WastedKit, citing Polygon, GTABase and VGC, places one at the Tallaloko resort in the north of the map, in the second cabin past the tennis court. The way in they describe is a gap in the wall where a stream flows. Deliver it to Randy.",
+    sources: [...STAT, fs.gameChecklistsVehicles, fs.wastedKitCars],
   },
   "bravado-gauntlet-hellfire": {
     description:
       "The fastest muscle car by the in-game Speed bar so far (7.8 out of 10), and one of the cars on Randy's Wish List.",
+    price: "About $9,200 from Randy, in good condition",
     stats: { speed: 7.8, acceleration: 7.8 },
-    whereToFind: "Push Square found one at the M7 junkyard east of Boone Speedway, on Galerina St in Hamlet.",
-    sources: [...STAT, fs.gameChecklistsVehicles],
+    whereToFind:
+      "WastedKit, citing Polygon, GTABase and VGC, places one on the south side of the Nova Auto Junkyard in Hamlet, an M7 hideout where members attack on sight. Push Square found one at the M7 junkyard east of Boone Speedway, on Galerina St. A second spot, from GTABase and PowerPyx via WastedKit, is covered parking at a hotel in Capri, southwest of Hair by Clair.",
+    sources: [...STAT, fs.gameChecklistsVehicles, fs.wastedKitCars],
+  },
+  "pegassi-charred-toros": {
+    description: "A Pegassi standout in the Donks set. Polygon lists it among the north Vice City cars you scan with WAiNK.",
+    whereToFind:
+      "Polygon's Dec 2 survey parks one outside a San4San house in La Perle, next door to the fire station. The same survey says some north Vice City standouts are not always there, so come back if the spot is empty.",
+    sources: [fs.polygonNorthVice],
+  },
+  "truffade-thrax": {
+    description:
+      "Radio Times and GameSpot, as collected by WastedKit, call the Truffade Thrax the fastest car in GTA 6. A cheat also spawns one after the story. Unlock: complete all shopping challenges.",
+    whereToFind:
+      "Two spots that WastedKit says two guides agree on: Randy's Thrax in the Dalton Island Club car park on south Dalton Island, only after Randy calls about that job, and Andrew Node's Thrax in his mansion garage on Starfish Island. A Thrax can also show up at random on a trailer at the south side of Boone Speedway in Hamlet. That trailer is not always a Thrax.",
+    sources: [fs.wastedKitCars, fs.gameChecklistsVehicles],
   },
   "buckingham-maverick": {
     description: "A civilian helicopter. Launch-week checklists place one in the Leonida Keys.",

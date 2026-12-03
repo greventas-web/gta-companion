@@ -20,6 +20,7 @@ import { safeCodesGuide } from "./safe-codes";
 import { controlsAndSettingsGuide } from "./controls-and-settings";
 import { combatAndWeaponsGuide } from "./combat-and-weapons";
 import { hiddenCarsGuide } from "./hidden-cars";
+import { northViceCityCarsGuide } from "./north-vice-city-cars";
 import { planesBoatsAndBikesGuide } from "./planes-boats-and-bikes";
 import { easterEggsGuide } from "./easter-eggs";
 import { hundredPercentGuide } from "./100-percent-completion";
@@ -53,6 +54,7 @@ export const longGuides: LongGuide[] = [
   controlsAndSettingsGuide,
   combatAndWeaponsGuide,
   hiddenCarsGuide,
+  northViceCityCarsGuide,
   planesBoatsAndBikesGuide,
   easterEggsGuide,
   hundredPercentGuide,

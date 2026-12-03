@@ -9,7 +9,7 @@ export const locations: Location[] = [
     type: "City",
     image: "/images/official/locations/vice-city.webp",
     description:
-      "The vibrant heart of Leonida, inspired by Miami and serving as the main setting of Grand Theft Auto VI.",
+      "The vibrant heart of Leonida, inspired by Miami and serving as the main setting of Grand Theft Auto VI. North of the east-west highway, Polygon's December 2, 2026 survey counted 21 standout cars across Rockridge, Crosstown, Balsero, La Perle, Bayside, Stockyard and the Decor District. Some of those cars are not always spawned.",
     firstAppearance: "Trailer 1",
     gallery: [],
     x: 84,
