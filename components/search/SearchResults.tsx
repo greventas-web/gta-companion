@@ -1,4 +1,15 @@
+import Link from "next/link";
+
 import SearchResultCard from "./SearchResultCard";
+
+const starts = [
+  { href: "/map", title: "Leonida map" },
+  { href: "/guides", title: "Guides" },
+  { href: "/vehicles", title: "Vehicles" },
+  { href: "/weapons", title: "Weapons" },
+  { href: "/missions", title: "Missions" },
+  { href: "/cheats", title: "Cheats" },
+];
 
 type Result = {
   title: string;
@@ -16,25 +27,30 @@ type Props = {
 export default function SearchResults({ query, results }: Props) {
   if (!query.trim()) {
     return (
-      <div className="rounded-[32px] border border-white/10 bg-white/[0.03] px-8 py-16 text-center">
-        <h3 className="text-2xl font-bold text-white">
-          Search GTA Companion
-        </h3>
-        <p className="mx-auto mt-3 max-w-md text-sm leading-7 text-zinc-400">
-          Look up a vehicle, character, store, outfit, location, business, weapon, mission, or official news article.
+      <div className="px-1 py-2">
+        <h3 className="text-lg font-black tracking-[-0.02em] text-white">Search GTA Companion</h3>
+        <p className="mt-2 max-w-md text-sm leading-6 text-zinc-300">
+          Look up a vehicle, character, store, outfit, location, business, weapon, mission, or news article.
         </p>
+        <div className="mt-4 flex flex-wrap gap-2">
+          {starts.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="inline-flex min-h-11 items-center rounded-full border border-white/10 bg-white/[0.04] px-4 text-sm font-semibold text-zinc-100 hover:border-pink-400/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-400"
+            >
+              {item.title}
+            </Link>
+          ))}
+        </div>
       </div>
     );
   }
 
   if (!results.length) {
     return (
-      <div className="rounded-[32px] border border-white/10 bg-gradient-to-b from-white/[0.05] to-white/[0.02] px-8 py-20 text-center backdrop-blur-2xl">
-        <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-3xl border border-pink-500/20 bg-gradient-to-br from-pink-500/20 to-fuchsia-500/10 shadow-[0_0_50px_rgba(236,72,153,0.2)]">
-          <span className="text-4xl">🔍</span>
-        </div>
-
-        <h3 className="mt-8 text-2xl font-bold tracking-tight text-white">
+      <div className="rounded-[24px] border border-white/10 bg-white/[0.03] px-6 py-12 text-center">
+        <h3 className="text-2xl font-black tracking-tight text-white">
           No results found
         </h3>
 

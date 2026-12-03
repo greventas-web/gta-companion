@@ -4,12 +4,12 @@ import { trophies, trophyPlatformLabel } from "@/src/data/trophies";
 
 export default function TrophyTable() {
   return (
-    <div className="mt-10 overflow-x-auto rounded-[32px] border border-white/10 bg-[#0B0B0D]">
-      <table className="w-full min-w-[760px] text-left text-sm">
+    <div className="table-scroll mt-10 overflow-x-auto rounded-[24px] border border-white/10 bg-[#0B0B0D]">
+      <table className="site-table w-full min-w-[760px] text-left text-sm">
         <caption className="sr-only">
           GTA 6 trophies and achievements. Empty until an official list is published.
         </caption>
-        <thead className="border-b border-white/10 text-xs font-black uppercase tracking-[0.16em] text-violet-300">
+        <thead className="border-b border-white/10 text-xs font-black uppercase tracking-[0.16em] text-pink-200">
           <tr>
             <th scope="col" className="px-5 py-4">Name</th>
             <th scope="col" className="px-5 py-4">Description</th>
@@ -32,7 +32,7 @@ export default function TrophyTable() {
                 <th scope="row" className="px-5 py-4 font-semibold text-white">
                   <Link
                     href={`/trophies/${trophy.slug}`}
-                    className="underline decoration-white/20 underline-offset-4 hover:text-violet-200"
+                    className="underline decoration-white/20 underline-offset-4 hover:text-pink-200"
                   >
                     {trophy.name}
                   </Link>

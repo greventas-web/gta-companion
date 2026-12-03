@@ -41,7 +41,8 @@ export default function Navbar() {
 
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobilePath, setMobilePath] = useState<string | null>(null);
+  const mobileOpen = mobilePath === pathname;
 
   const menuRef = useRef<HTMLDivElement>(null);
 
@@ -90,7 +91,7 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-[100] overflow-visible px-4 pt-4 sm:px-6 sm:pt-5">
+      <header className="fixed inset-x-0 top-0 z-[160] overflow-visible px-4 pt-4 sm:px-6 sm:pt-5">
 
         <div
           className={`mx-auto flex h-20 w-full min-w-0 max-w-[1700px] items-center justify-between gap-2 rounded-[32px] border transition-all duration-500 ${
@@ -122,23 +123,18 @@ export default function Navbar() {
 
             <NavLink href="/">Home</NavLink>
 
-            <NavLink href="/guides" accent>
-              Guides
-            </NavLink>
+            <NavLink href="/guides">Guides</NavLink>
+
+            <NavLink href="/map">Map</NavLink>
 
             <NavLink href="/cheats">Cheats</NavLink>
 
+            <div className="hidden xl:contents">
+              <NavLink href="/news">News</NavLink>
+            </div>
+
             <div className="hidden min-[1440px]:contents">
               <NavLink href="/updates">Updates</NavLink>
-            </div>
-
-            <div className="hidden min-[1680px]:contents">
-              <NavLink href="/map">Map</NavLink>
-            </div>
-
-            <div className="hidden min-[1920px]:contents">
-              <NavLink href="/news">News</NavLink>
-              <NavLink href="/timeline">Timeline</NavLink>
             </div>
 
             <NavLink href="/community">Community</NavLink>
@@ -166,7 +162,7 @@ export default function Navbar() {
               type="button"
               aria-label="Open search"
               onClick={open}
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.05] text-white min-[1440px]:hidden"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.05] text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-400 min-[1440px]:hidden"
             >
               <Search size={18} />
             </button>
@@ -175,8 +171,8 @@ export default function Navbar() {
               type="button"
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileOpen}
-              onClick={() => setMobileOpen((value) => !value)}
-              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.05] text-white lg:hidden"
+              onClick={() => setMobilePath((value) => (value === pathname ? null : pathname))}
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.05] text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-400 lg:hidden"
             >
               {mobileOpen ? <X size={18} /> : <Menu size={18} />}
             </button>
@@ -202,8 +198,11 @@ export default function Navbar() {
                 className="relative hidden shrink-0 lg:block"
               >
                 <button
+                  type="button"
+                  aria-haspopup="menu"
+                  aria-expanded={menuOpen}
                   onClick={() => setMenuOpen(!menuOpen)}
-                  className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.05] px-4 py-3 transition hover:border-pink-500/40"
+                  className="flex items-center gap-3 rounded-full border border-white/10 bg-white/[0.05] px-3 py-2 transition hover:border-pink-500/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-400"
                 >
                   <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-r from-pink-500 to-violet-500 font-bold text-white">
                     {(user.displayName ?? user.email ?? "U")
@@ -310,20 +309,21 @@ export default function Navbar() {
             <ProPill
               href="/pro"
               current={proActive}
-              onClick={() => setMobileOpen(false)}
+              onClick={() => setMobilePath(null)}
               className="mb-3 h-12 w-full text-sm"
             >
               GTA Companion Pro
             </ProPill>
             ) : null}
             <SupportLink
-              onClick={() => setMobileOpen(false)}
+              onClick={() => setMobilePath(null)}
               className="mb-2 flex items-center gap-2 rounded-2xl border border-white/10 px-4 py-3 text-[15px] font-semibold text-pink-300 transition hover:bg-white/[0.06] hover:text-pink-200"
             />
             <div className="grid gap-1 sm:grid-cols-2">
               {[
                 { title: "Home", href: "/" },
                 { title: "Guides", href: "/guides" },
+                { title: "Map", href: "/map" },
                 { title: "Cheats", href: "/cheats" },
                 { title: "Updates", href: "/updates" },
                 { title: "Community", href: "/community" },
@@ -335,16 +335,22 @@ export default function Navbar() {
                     list.findIndex((entry) => entry.href === item.href) ===
                     index
                 )
-                .map((item) => (
+                .map((item) => {
+                  const current = item.href === "/" ? pathname === "/" : pathname === item.href || pathname.startsWith(`${item.href}/`);
+                  return (
                 <Link
                   key={item.href + item.title}
                   href={item.href}
-                  onClick={() => setMobileOpen(false)}
-                  className="rounded-2xl px-4 py-3 text-[15px] font-semibold text-white transition hover:bg-white/[0.06]"
+                  aria-current={current ? "page" : undefined}
+                  onClick={() => setMobilePath(null)}
+                  className={`min-h-11 rounded-2xl px-4 py-3 text-[15px] font-semibold transition hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-400 ${
+                    current ? "bg-white/[0.06] text-pink-200" : "text-white"
+                  }`}
                 >
                   {item.title}
                 </Link>
-              ))}
+                  );
+                })}
             </div>
           </nav>
         )}

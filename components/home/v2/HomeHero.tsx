@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 
 const HERO_IMAGE = "/images/hero/ocean-drive.webp";
-const HERO_IMAGE_SM = "/images/hero/ocean-drive-sm.webp";
 const HERO_ALT =
   "Original key art of a sports car on a palm-lined ocean drive at sunset, made for GTA Companion";
 
@@ -12,23 +11,15 @@ export default function HomeHero() {
   return (
     <section className="mx-auto max-w-[1600px] px-6 pt-24 sm:px-10 sm:pt-28 lg:px-14">
       <div className="relative isolate overflow-hidden rounded-[32px] border border-pink-400/20 shadow-[0_40px_140px_-30px_rgba(236,72,153,.45)] sm:rounded-[40px]">
-        <div className="relative min-h-[660px] sm:min-h-[560px] lg:min-h-[680px]">
+        <div className="relative min-h-[520px] sm:min-h-[560px] lg:min-h-[640px]">
           <div className="hero-kenburns absolute inset-0">
-            <Image
-              src={HERO_IMAGE_SM}
-              alt={HERO_ALT}
-              fill
-              priority
-              sizes="100vw"
-              className="object-cover object-center sm:hidden"
-            />
             <Image
               src={HERO_IMAGE}
               alt={HERO_ALT}
               fill
               priority
               sizes="(max-width: 1600px) 100vw, 1600px"
-              className="hidden object-cover object-center sm:block"
+              className="object-cover object-center"
             />
           </div>
 
@@ -41,7 +32,7 @@ export default function HomeHero() {
           <div className="pointer-events-none absolute -right-24 -top-32 h-[420px] w-[520px] rounded-full bg-violet-600/40 blur-[130px] mix-blend-screen" />
           <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-pink-400 to-transparent" />
 
-          <div className="relative z-10 flex min-h-[660px] flex-col justify-end p-6 pb-8 sm:min-h-[560px] sm:p-12 lg:min-h-[680px] lg:max-w-[78%] lg:justify-center lg:p-16">
+          <div className="relative z-10 flex min-h-[520px] flex-col justify-end p-6 pb-36 sm:min-h-[560px] sm:p-12 sm:pb-12 lg:min-h-[640px] lg:max-w-[78%] lg:justify-center lg:p-16">
             <span className="inline-flex w-fit items-center gap-2 rounded-full border border-pink-300/50 bg-pink-500/20 px-3.5 py-1.5 text-[11px] font-black uppercase tracking-[0.28em] text-pink-200 shadow-[0_0_30px_rgba(236,72,153,.45)] backdrop-blur">
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full rounded-full bg-pink-400 opacity-75 motion-safe:animate-ping" />
@@ -59,21 +50,21 @@ export default function HomeHero() {
               </span>
             </h1>
 
-            <p className="mt-3 max-w-xl text-lg font-bold leading-snug text-white/90 sm:text-2xl">
-              GTA Companion is the unofficial GTA 6 companion, with a live, community-edited map.
+            <p className="mt-3 max-w-xl text-lg font-semibold leading-snug text-white/90 sm:text-xl">
+              The unofficial GTA 6 companion, with a live map you can edit.
             </p>
 
             <div className="mt-6 flex w-full flex-col gap-3 sm:mt-7 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
               <Link
                 href="/map"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-transparent bg-gradient-to-r from-pink-500 to-violet-600 px-4 py-3 text-[15px] font-black text-white shadow-[0_12px_40px_rgba(236,72,153,.55)] transition hover:brightness-110 active:scale-[0.97] sm:w-auto sm:px-7 sm:py-3.5 sm:text-base"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-transparent bg-gradient-to-r from-pink-500 to-violet-600 px-4 py-3 text-[15px] font-black text-white shadow-[0_12px_40px_rgba(236,72,153,.55)] transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-200 active:scale-[0.97] sm:w-auto sm:px-7 sm:py-3.5 sm:text-base"
               >
                 <MapPin size={18} aria-hidden />
                 Open the map
               </Link>
               <Link
                 href="/updates"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/30 bg-white/10 px-4 py-3 text-[15px] font-black text-white shadow-[inset_0_1px_0_rgba(255,255,255,.28)] backdrop-blur-md transition hover:border-pink-300/60 hover:bg-white/15 active:scale-[0.97] sm:w-auto sm:px-7 sm:py-3.5 sm:text-base"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/30 bg-white/10 px-4 py-3 text-[15px] font-black text-white shadow-[inset_0_1px_0_rgba(255,255,255,.28)] transition hover:border-pink-300/60 hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-200 active:scale-[0.97] sm:w-auto sm:px-7 sm:py-3.5 sm:text-base"
               >
                 <Sparkles size={18} className="text-pink-200" aria-hidden />
                 What&apos;s new

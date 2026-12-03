@@ -47,24 +47,28 @@ export default function SearchDialog({
 
   return (
     <div
-      className="fixed inset-0 z-[999] flex items-start justify-center bg-black/80 px-6 pt-24 backdrop-blur-2xl"
+      className="fixed inset-0 z-[200] flex items-start justify-center bg-black/80 px-3 pt-24 sm:px-6"
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-5xl overflow-hidden rounded-[36px] border border-white/10 bg-gradient-to-b from-zinc-900/95 via-zinc-950/95 to-black/95 shadow-[0_40px_140px_rgba(0,0,0,.75),0_0_80px_rgba(236,72,153,.12)]"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="site-search-title"
+        className="relative w-full max-w-3xl overflow-hidden rounded-[28px] border border-white/10 bg-[#0c0c10] shadow-[0_40px_120px_rgba(0,0,0,.7)]"
         onClick={(event) => event.stopPropagation()}
       >
-        <div className="pointer-events-none absolute -left-32 -top-32 h-72 w-72 rounded-full bg-pink-500/15 blur-[120px]" />
-        <div className="pointer-events-none absolute -right-32 top-12 h-72 w-72 rounded-full bg-fuchsia-500/10 blur-[140px]" />
+        <h2 id="site-search-title" className="sr-only">
+          Search GTA Companion
+        </h2>
 
-        <div className="relative border-b border-white/10 bg-white/[0.02] p-8">
+        <div className="relative border-b border-white/10 p-4 sm:p-6">
           <SearchInput
             value={query}
             onChange={setQuery}
           />
         </div>
 
-        <div className="relative max-h-[70vh] overflow-y-auto p-8">
+        <div className="relative max-h-[70vh] overflow-y-auto p-4 sm:p-6">
           <SearchResults
             query={query}
             results={results}

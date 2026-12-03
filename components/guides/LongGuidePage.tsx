@@ -1,12 +1,13 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
-import Link from "next/link";
 
 import AdSlot from "@/components/ads/AdSlot";
+import Breadcrumb from "@/components/Breadcrumb";
 import { faqPageJsonLd } from "@/components/intent/FaqSection";
 import JsonLd from "@/components/JsonLd";
 import PageShell from "@/components/PageShell";
 import { SourceList } from "@/components/SourceLink";
+import Fold from "@/components/simple/Fold";
 import SimpleCard, { CardGrid, QuickFacts } from "@/components/simple/SimpleCard";
 import SupportCta from "@/components/support/SupportCta";
 import { SITE } from "@/lib/site";
@@ -47,15 +48,28 @@ function breadcrumbJsonLd(guide: LongGuide) {
 }
 
 function Section({ section }: { section: LongGuideSection }) {
+  const [lead, ...rest] = section.paragraphs;
+  const fold = rest.length >= 2;
   return (
-    <section id={section.id} className="mt-12 max-w-3xl scroll-mt-24">
-      <h2 className="text-2xl font-black tracking-[-0.02em] text-white sm:text-3xl">{section.heading}</h2>
+    <section id={section.id} className="mt-12 max-w-3xl scroll-mt-28">
+      <h2 className="border-l-2 border-pink-400 pl-4 text-2xl font-black tracking-[-0.02em] text-white sm:text-3xl">{section.heading}</h2>
       <div className="mt-4 space-y-4">
-        {section.paragraphs.map((paragraph) => (
-          <p key={paragraph} className="text-base leading-8 text-zinc-200 sm:text-lg">
-            {paragraph}
-          </p>
-        ))}
+        {lead ? <p className="text-lg font-medium leading-8 text-zinc-100">{lead}</p> : null}
+        {fold ? (
+          <Fold label="Keep reading">
+            {rest.map((paragraph) => (
+              <p key={paragraph} className="text-base leading-8 text-zinc-200 sm:text-lg">
+                {paragraph}
+              </p>
+            ))}
+          </Fold>
+        ) : (
+          rest.map((paragraph) => (
+            <p key={paragraph} className="text-base leading-8 text-zinc-200 sm:text-lg">
+              {paragraph}
+            </p>
+          ))
+        )}
       </div>
       {section.steps ? (
         <ol className="mt-5 list-decimal space-y-2 pl-6 text-base leading-7 text-zinc-200 marker:font-bold marker:text-pink-300 sm:text-lg">
@@ -72,8 +86,8 @@ function Section({ section }: { section: LongGuideSection }) {
         </ul>
       ) : null}
       {section.table ? (
-        <div className="mt-6 overflow-x-auto rounded-2xl border border-white/10">
-          <table className="w-full min-w-[520px] text-left text-sm sm:text-base">
+        <div className="table-scroll mt-6 overflow-x-auto rounded-2xl border border-white/10">
+          <table className="site-table w-full min-w-[520px] text-left text-sm sm:text-base">
             {section.table.caption ? (
               <caption className="px-4 pt-3 text-left text-xs font-bold uppercase tracking-[0.16em] text-zinc-500">
                 {section.table.caption}
@@ -136,38 +150,53 @@ export default function LongGuidePage({ guide, children }: { guide: LongGuide; c
       <JsonLd data={articleJsonLd(guide)} />
       <JsonLd data={faqPageJsonLd(guide.faqs)} />
       <JsonLd data={breadcrumbJsonLd(guide)} />
-      <header className="relative min-h-[240px] overflow-hidden rounded-[28px] border border-white/5 bg-[#08080A] sm:min-h-[340px]">
-        <Image src={guide.image} alt={guide.imageAlt} fill priority sizes="100vw" className="object-cover" />
-        <div className="absolute inset-0 bg-black/45" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#040404] via-black/30 to-transparent" />
-        <div className="relative z-20 flex min-h-[240px] flex-col justify-end gap-3 p-6 sm:min-h-[340px] sm:p-8">
-          <Link href="/guides" className="w-fit text-xs font-black uppercase tracking-[0.2em] text-pink-300 hover:text-pink-200">
-            Guides
-          </Link>
-          <h1 className="break-words text-3xl font-black leading-none tracking-[-0.03em] text-white sm:text-5xl">{guide.heading}</h1>
+      <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Guides", href: "/guides" }, { label: guide.heading }]} />
+      <header className="relative mt-5 min-h-[280px] overflow-hidden rounded-[28px] border border-white/10 bg-[#08080A] sm:min-h-[400px]">
+        <Image src={guide.image} alt={guide.imageAlt} fill priority sizes="(max-width: 1600px) 100vw, 1600px" className="object-cover object-[center_30%]" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#07020f] via-[#07020f]/55 to-[#07020f]/15" />
+        <div className="relative z-20 flex min-h-[280px] flex-col justify-end gap-3 p-5 sm:min-h-[400px] sm:p-8">
+          <p className="text-[11px] font-black uppercase tracking-[0.22em] text-pink-200">Guide</p>
+          <h1 className="max-w-4xl break-words text-4xl font-black leading-[0.95] tracking-[-0.04em] text-white sm:text-6xl">{guide.heading}</h1>
         </div>
       </header>
 
-      <p className="mt-6 max-w-3xl text-sm font-semibold text-zinc-400">
+      <p className="mt-5 max-w-3xl text-sm font-semibold text-zinc-400">
         Unofficial fan guide · <time dateTime={guide.updated}>Last updated {formatDate(guide.updated)}</time> · No spoilers past Chapter 3
       </p>
 
-      <section className="mt-6 max-w-3xl space-y-4">
-        {guide.intro.map((paragraph) => (
-          <p key={paragraph} className="text-lg font-semibold leading-8 text-zinc-100 sm:text-xl">
-            {paragraph}
-          </p>
-        ))}
+      <section className="mt-5 max-w-3xl space-y-4">
+        {guide.intro[0] ? <p className="text-lg font-medium leading-8 text-zinc-100 sm:text-xl">{guide.intro[0]}</p> : null}
+        {guide.intro.length > 3 ? (
+          <>
+            {guide.intro[1] ? <p className="text-base leading-8 text-zinc-200 sm:text-lg">{guide.intro[1]}</p> : null}
+            <Fold label="Keep reading">
+              {guide.intro.slice(2).map((paragraph) => (
+                <p key={paragraph} className="text-base leading-8 text-zinc-200 sm:text-lg">
+                  {paragraph}
+                </p>
+              ))}
+            </Fold>
+          </>
+        ) : (
+          guide.intro.slice(1).map((paragraph) => (
+            <p key={paragraph} className="text-base leading-8 text-zinc-200 sm:text-lg">
+              {paragraph}
+            </p>
+          ))
+        )}
       </section>
 
       {guide.facts ? <QuickFacts wide facts={guide.facts} /> : null}
 
-      <nav aria-label="On this page" className="mt-10 max-w-3xl rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-4">
-        <p className="text-[11px] font-black uppercase tracking-[0.18em] text-zinc-500">On this page</p>
-        <ol className="mt-3 grid gap-2 text-[15px] font-semibold sm:grid-cols-2">
+      <nav aria-label="On this page" className="mt-8 max-w-3xl">
+        <p className="text-[11px] font-black uppercase tracking-[0.18em] text-zinc-400">On this page</p>
+        <ol className="mt-3 flex flex-wrap gap-2">
           {guide.sections.map((section) => (
             <li key={section.id}>
-              <a href={`#${section.id}`} className="text-zinc-200 underline-offset-4 hover:text-pink-200 hover:underline">
+              <a
+                href={`#${section.id}`}
+                className="inline-flex min-h-11 items-center rounded-full border border-white/10 bg-white/[0.04] px-3 py-2 text-sm font-semibold text-zinc-100 hover:border-pink-400/40 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-400"
+              >
                 {section.heading}
               </a>
             </li>

@@ -1,13 +1,16 @@
 import Image from "next/image";
-import Link from "next/link";
 
 import AdSlot from "@/components/ads/AdSlot";
+import Breadcrumb from "@/components/Breadcrumb";
 import { faqPageJsonLd } from "@/components/intent/FaqSection";
 import JsonLd from "@/components/JsonLd";
 import PageShell from "@/components/PageShell";
 import { SourceList } from "@/components/SourceLink";
-import SimpleCard, { BlankSurface, CardGrid, PriceChip, QuickFacts } from "@/components/simple/SimpleCard";
+import Fold from "@/components/simple/Fold";
+import SimpleCard, { CardGrid, PriceChip, QuickFacts } from "@/components/simple/SimpleCard";
 import SupportCta from "@/components/support/SupportCta";
+import { isOfficialImage } from "@/lib/simple/cardImage";
+import { houseSrc } from "@/lib/simple/house";
 import { SITE } from "@/lib/site";
 import { type QuickGuide, quickGuides } from "@/src/data/launch/quick-guides";
 
@@ -35,26 +38,20 @@ function moreGuides(guide: QuickGuide, count = 4) {
  * sentences, key facts and card links. Built for players searching one question.
  */
 export default function QuickGuidePage({ guide }: { guide: QuickGuide }) {
+  const photo = guide.image && !isOfficialImage(guide.image) ? guide.image : houseSrc(guide.kind, guide.heading);
+  const [lead, ...rest] = guide.answer;
+  const fold = rest.length >= 3;
   return (
     <PageShell>
       <JsonLd data={faqPageJsonLd(guide.faqs)} />
       <JsonLd data={breadcrumbJsonLd(guide)} />
-      <header className="relative min-h-[240px] overflow-hidden rounded-[28px] border border-white/5 bg-[#08080A] sm:min-h-[340px]">
-        {guide.image ? (
-          <>
-            <Image src={guide.image} alt={guide.imageAlt || guide.heading} fill priority sizes="100vw" className="object-cover" />
-            <div className="absolute inset-0 bg-black/45" />
-          </>
-        ) : (
-          <BlankSurface />
-        )}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#040404] via-black/30 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-transparent opacity-40" />
-        <div className="relative z-20 flex min-h-[240px] flex-col justify-end gap-3 p-6 sm:min-h-[340px] sm:p-8">
-          <Link href="/guides" className="w-fit text-xs font-black uppercase tracking-[0.2em] text-pink-300 hover:text-pink-200">
-            Guides
-          </Link>
-          <h1 className="break-words text-3xl font-black leading-none tracking-[-0.03em] text-white sm:text-5xl">{guide.heading}</h1>
+      <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Guides", href: "/guides" }, { label: guide.heading }]} />
+      <header className="relative mt-5 min-h-[280px] overflow-hidden rounded-[28px] border border-white/10 bg-[#08080A] sm:min-h-[380px]">
+        <Image src={photo} alt={guide.imageAlt || `Artwork: ${guide.heading}`} fill priority sizes="(max-width: 1600px) 100vw, 1600px" className="object-cover object-[center_30%]" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#07020f] via-[#07020f]/60 to-[#07020f]/20" />
+        <div className="relative z-20 flex min-h-[280px] flex-col justify-end gap-3 p-5 sm:min-h-[380px] sm:p-8">
+          <p className="text-[11px] font-black uppercase tracking-[0.22em] text-pink-200">Quick answer</p>
+          <h1 className="max-w-4xl break-words text-4xl font-black leading-[0.95] tracking-[-0.04em] text-white sm:text-6xl">{guide.heading}</h1>
           {guide.price ? <PriceChip price={guide.price} className="w-fit" /> : null}
         </div>
       </header>
@@ -70,12 +67,23 @@ export default function QuickGuidePage({ guide }: { guide: QuickGuide }) {
         </aside>
       ) : null}
 
-      <section className="mt-8 max-w-3xl space-y-3">
-        {guide.answer.map((sentence) => (
-          <p key={sentence} className="text-lg font-semibold leading-8 text-zinc-100 sm:text-xl">
-            {sentence}
-          </p>
-        ))}
+      <section className="mt-6 max-w-3xl space-y-3">
+        {lead ? <p className="text-lg font-medium leading-8 text-zinc-100 sm:text-xl">{lead}</p> : null}
+        {fold ? (
+          <Fold label="The rest of the answer">
+            {rest.map((sentence) => (
+              <p key={sentence} className="text-base leading-8 text-zinc-200 sm:text-lg">
+                {sentence}
+              </p>
+            ))}
+          </Fold>
+        ) : (
+          rest.map((sentence) => (
+            <p key={sentence} className="text-base leading-8 text-zinc-200 sm:text-lg">
+              {sentence}
+            </p>
+          ))
+        )}
       </section>
 
       {guide.youtubeId ? (
@@ -86,6 +94,7 @@ export default function QuickGuidePage({ guide }: { guide: QuickGuide }) {
             title={guide.heading}
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen
+            loading="lazy"
           />
           <figcaption className="px-4 py-3 text-sm font-semibold text-zinc-400">Our short of this find.</figcaption>
         </figure>

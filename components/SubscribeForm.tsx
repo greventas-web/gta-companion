@@ -55,7 +55,7 @@ export default function SubscribeForm() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3">
-      <div className="flex flex-col gap-3 sm:flex-row">
+      <div className="flex flex-col gap-3">
         <input
           type="email"
           name="email"
@@ -65,13 +65,13 @@ export default function SubscribeForm() {
           placeholder="Enter your email..."
           aria-label="Email address"
           autoComplete="email"
-          className="min-w-0 w-full flex-1 rounded-xl border border-white/10 bg-[#0B0B0D] px-4 py-3 text-white outline-none placeholder:text-zinc-500 focus:border-pink-500"
+          className="min-h-11 w-full rounded-full border border-white/10 bg-[#0B0B0D] px-4 text-white outline-none placeholder:text-zinc-400 focus:border-pink-400 focus-visible:ring-2 focus-visible:ring-pink-400"
         />
 
         <button
           type="submit"
           disabled={pending}
-          className="rounded-xl bg-gradient-to-r from-pink-500 to-fuchsia-500 px-6 font-semibold text-white transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
+          className="min-h-11 rounded-full bg-gradient-to-r from-pink-500 to-violet-600 px-6 font-bold text-white transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-300 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {pending ? "Saving..." : "Subscribe"}
         </button>

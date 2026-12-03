@@ -8,7 +8,7 @@ import { X } from "lucide-react";
 import { useInstallPrompt } from "@/hooks/useInstallPrompt";
 
 const buttonClass =
-  "inline-flex min-h-11 items-center justify-center rounded-2xl bg-[#6d28d9] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#7c3aed]";
+  "inline-flex min-h-11 items-center justify-center rounded-full bg-gradient-to-r from-pink-500 to-violet-600 px-4 py-2.5 text-sm font-bold text-white transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-300";
 
 export default function InstallPrompt() {
   const pathname = usePathname();
@@ -19,11 +19,11 @@ export default function InstallPrompt() {
   if (pathname === "/app" || pathname.startsWith("/map") || pathname.startsWith("/community/admin")) return null;
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-[130] flex justify-center px-4 pb-[max(1rem,env(safe-area-inset-bottom))] print:hidden">
+    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-[80] flex justify-center px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] print:hidden">
       <section
         aria-label="Install the app"
         data-testid="install-prompt"
-        className="pointer-events-auto w-full max-w-xl rounded-[28px] border border-violet-300/30 bg-[#1a0a2e]/95 p-4 text-white shadow-[0_24px_80px_rgba(109,40,217,0.45)] backdrop-blur-xl"
+        className="pointer-events-auto w-full max-w-xl rounded-[24px] border border-pink-300/25 bg-[#140812]/95 p-3 text-white shadow-[0_18px_50px_rgba(0,0,0,.55)] sm:p-4"
       >
         <div className="flex items-start gap-3">
           <Image

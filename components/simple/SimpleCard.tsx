@@ -39,7 +39,6 @@ import { isRadioLogoSrc } from "@/lib/simple/radio";
 import { oneLine } from "@/lib/simple/text";
 
 import RadioLogo from "./RadioLogo";
-import Silhouette from "./Silhouette";
 import { TrackButton, TrackProgress } from "./Track";
 
 export type Chip = { label?: string; value: string };
@@ -193,8 +192,8 @@ export default function SimpleCard({
   const given = image ?? place?.src;
   const found = resolveRealImage({ image: ownImagesOnly && isOfficialSrc(given) ? undefined : given, title });
   const real = ownImagesOnly && isOfficialSrc(found.src) ? { source: "none" as const } : found;
-  const showMark = !real.src && Boolean(mark);
-  const resolved = showMark ? { src: undefined, source: "none" as const, isArtwork: false, artKey: undefined } : real.src ? real : cardArt(title, kind);
+  // A real photo, a painted scene, or the ocean-drive set. Class silhouettes stay off the cards.
+  const resolved = real.src ? real : cardArt(title, kind);
   const isArt = resolved.source === "art";
   const studioPlate = typeof resolved.src === "string" && resolved.src.endsWith("-designed.webp");
   // Browse-card art is already graded with its own dark bottom-left, so it gets the light overlay, not the footage one.
@@ -205,11 +204,12 @@ export default function SimpleCard({
   const mapHref = mapLink ?? (mapPin ? mapPinHref(mapPin) : null);
   const logo = isRadioLogoSrc(resolved.src);
   const logoAlt = imageAlt || title;
-  const clearStill = !logo && !showMark && !isArt && Boolean(real.src) && kind === "phone";
+  const clearStill = !logo && !isArt && Boolean(real.src) && kind === "phone";
 
   const body = (
     <article
-      data-img-source={showMark ? "mark" : resolved.source}
+      data-img-source={resolved.source}
+      data-mark={mark}
       data-maker={markLabel || undefined}
       data-art-key={isArt ? resolved.artKey : undefined}
       data-artwork={resolved.isArtwork ? "painted" : undefined}
@@ -217,9 +217,7 @@ export default function SimpleCard({
         logo ? "flex flex-col bg-[#07070c]" : frame ? "aspect-[16/10] min-h-[8.75rem]" : small ? "min-h-[148px]" : "min-h-[184px] sm:min-h-[200px]"
       }`}
     >
-      {showMark && mark ? (
-        <Silhouette mark={mark} />
-      ) : logo && resolved.src ? (
+      {logo && resolved.src ? (
         <div className={`flex items-center justify-center bg-[#07070c] ${small ? "px-3 pt-3" : "px-4 pt-4"}`}>
           <RadioLogo src={resolved.src} alt={logoAlt} compact={small} />
         </div>
@@ -236,9 +234,7 @@ export default function SimpleCard({
       ) : (
         <BlankSurface />
       )}
-      {logo ? null : showMark ? (
-        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#07070b] via-[#07070b]/80 to-transparent" />
-      ) : studioPlate ? (
+      {logo ? null : studioPlate ? (
         <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#07070b] via-[#07070b]/75 to-transparent" />
       ) : (
         clearStill ? (
@@ -272,7 +268,7 @@ export default function SimpleCard({
       <div className={logo
         ? `relative z-20 flex flex-col bg-[#07070c] ${small ? "px-4 pb-4 pt-2" : "px-5 pb-4 pt-2"}`
         : `absolute inset-0 z-20 flex flex-col justify-end ${frame || small ? "p-4" : "p-5"} ${trackId ? "pt-14" : price || tag ? "pt-12" : ""}`}>
-        {frame || showMark || logo ? null : <KindIcon kind={kind} small={small} />}
+        {frame || logo ? null : <KindIcon kind={kind} small={small} />}
         <h3
           className={`w-full min-w-0 shrink-0 break-words font-black tracking-[-0.03em] text-white ${
             frame ? "line-clamp-2 min-h-[2.5em] text-[13px] leading-[1.25] sm:text-sm" : small ? "text-lg leading-tight sm:text-xl" : "text-2xl leading-none"

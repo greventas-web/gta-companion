@@ -108,7 +108,7 @@ export default function MegaMenu() {
           }
           setOpen((value) => !value);
         }}
-        className="flex items-center gap-2 text-[15px] font-semibold text-zinc-300 transition hover:text-white"
+        className="flex items-center gap-2 rounded-full px-2 text-[15px] font-semibold text-zinc-300 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-400"
       >
         Explore
         <ChevronDown
@@ -132,7 +132,7 @@ export default function MegaMenu() {
           <div className="grid grid-cols-2 gap-6 xl:grid-cols-4">
             {groups.map((group) => (
               <div key={group.title}>
-                <div className="mb-3 text-[11px] font-black uppercase tracking-[0.35em] text-pink-400">
+                <div className="mb-3 text-[11px] font-black uppercase tracking-[0.18em] text-pink-300">
                   {group.title}
                 </div>
 

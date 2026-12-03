@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import PageShell from "@/components/PageShell";
+import { Paragraphs } from "@/components/simple/Fold";
 import SimpleDetail from "@/components/simple/SimpleDetail";
 import { pageMetadata } from "@/lib/launch";
 import { ammuStores, findAmmuStore } from "@/lib/simple/ammu";
@@ -13,8 +14,8 @@ import { imageForPath } from "@/lib/simple/placeImages";
 function PriceTable({ caption, rows }: { caption: string; rows: StockRow[] }) {
   if (rows.length === 0) return null;
   return (
-    <div className="mt-8 overflow-x-auto rounded-[24px] border border-white/10">
-      <table className="w-full min-w-[640px] border-collapse text-left text-sm">
+    <div className="table-scroll mt-8 overflow-x-auto rounded-[24px] border border-white/10">
+      <table className="site-table w-full min-w-[640px] border-collapse text-left text-sm">
         <caption className="border-b border-white/10 px-4 py-3 text-left text-base font-black text-white">{caption}</caption>
         <thead className="bg-white/[0.04] text-xs font-black uppercase tracking-[0.14em] text-zinc-400">
           <tr>
@@ -101,13 +102,7 @@ export default async function AmmuStorePage({ params }: Props) {
         }))}
         relatedHeading={`More in ${store.county}`}
       >
-        <div className="mt-8 max-w-3xl space-y-4">
-          {storeParagraphs(store).map((paragraph) => (
-            <p key={paragraph} className="text-base leading-7 text-zinc-200">
-              {paragraph}
-            </p>
-          ))}
-        </div>
+        <Paragraphs paragraphs={storeParagraphs(store)} />
         {store.inventory === "Expanded" ? (
           <PriceTable caption={`Expanded-only guns at ${store.name}`} rows={expandedStock} />
         ) : null}
