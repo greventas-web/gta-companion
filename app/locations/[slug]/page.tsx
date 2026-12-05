@@ -6,8 +6,10 @@ import PageShell from "@/components/PageShell";
 import { ExtraDetail } from "@/components/simple/Extras";
 import { extraPages, findExtra } from "@/src/data/launch/expansion";
 import SimpleDetail from "@/components/simple/SimpleDetail";
+import ShotGallery from "@/components/media/ShotGallery";
 import { locations } from "@/data/locations";
 import { OWN_LOCATION_STILLS } from "@/lib/images/ownLocationStills";
+import { LOCATION_GALLERY, LOCATION_HERO } from "@/lib/vehicles/photos";
 import { staticMapHref } from "@/lib/map/catalog";
 import { detailMetadata } from "@/lib/pages";
 import { shortText } from "@/lib/simple/text";
@@ -53,6 +55,8 @@ export default async function LocationsDetailPage({ params }: Props) {
   
   const map = staticMapHref("location", item.slug);
   const related = items.filter((entry) => entry.slug !== item.slug && true).slice(0, 4);
+  const hero = LOCATION_HERO[item.slug];
+  const own = OWN_LOCATION_STILLS[item.slug];
 
   return (
     <PageShell>
@@ -60,9 +64,10 @@ export default async function LocationsDetailPage({ params }: Props) {
         crumbs={[{ label: "Home", href: "/" }, { label: 'Locations', href: "/locations" }, { label: item.name }]}
         eyebrow={item.type}
         title={item.name}
-        image={OWN_LOCATION_STILLS[item.slug]?.src}
-        imageAlt={OWN_LOCATION_STILLS[item.slug]?.alt}
-        ownImagesOnly
+        image={hero?.src ?? own?.src}
+        imageAlt={hero?.alt ?? own?.alt}
+        allowOfficial={Boolean(hero)}
+        ownImagesOnly={!hero}
         summary={item.description}
         facts={[{ label: "Region", value: item.region }, { label: "Type", value: item.type }]}
         mapHref={map}
@@ -76,7 +81,7 @@ export default async function LocationsDetailPage({ params }: Props) {
         }))}
       >
         {map ? null : <ViewOnMap entityType="location" entitySlug={item.slug} />}
-        
+        <ShotGallery shots={LOCATION_GALLERY[item.slug] ?? []} />
       </SimpleDetail>
     </PageShell>
   );

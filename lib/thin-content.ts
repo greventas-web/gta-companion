@@ -16,6 +16,9 @@ import type { Metadata } from "next";
 import { fenceGuidePaths } from "@/src/data/launch/fence-guide";
 
 import { THIN_PATH_LIST } from "./thin-paths";
+import { isIndexableMissionSlug } from "@/src/data/missions/depth";
+import { isIndexableVehicleSlug } from "./vehicles/quality";
+import { isIndexableWeaponSlug } from "./weapons/depth";
 
 /** Fence place pages that now have their own guide text. */
 const INDEXED_PATHS: ReadonlySet<string> = new Set(fenceGuidePaths);
@@ -63,6 +66,10 @@ export function isThinPath(path: string): boolean {
   if (parts[0] === "where-to-find" && parts.length >= 3) return true;
   // Community member profiles and individual posts have no editorial text.
   if (parts[0] === "community" && (parts[1] === "u" || parts[1] === "p")) return true;
+  // Vehicle pages stay noindex until they clear the quality bar in lib/vehicles/quality.ts.
+  if (parts[0] === "vehicles" && parts.length === 2 && isIndexableVehicleSlug(parts[1])) return false;
+  if (parts[0] === "weapons" && parts.length === 2 && isIndexableWeaponSlug(parts[1])) return false;
+  if (parts[0] === "missions" && parts.length === 2 && isIndexableMissionSlug(parts[1])) return false;
   return parts.length >= 2 && THIN_SECTIONS.has(parts[0]);
 }
 

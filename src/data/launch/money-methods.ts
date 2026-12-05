@@ -26,7 +26,7 @@ export const moneyMethods: LaunchEntry[] = [
     sources: [src.powerpyxMoney, src.powerpyxPersonalCar, src.gamespotMoney],
     links: [
       { href: "/where-to-find/garages", label: "Garages and prices" },
-      { href: "/gta-6-apps", label: "Phone apps (WAiNK)" },
+      { href: "/guides/phone-and-apps", label: "Phone apps (WAiNK)" },
     ],
   },
   {

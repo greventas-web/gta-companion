@@ -25,18 +25,18 @@ export const news: NewsArticle[] = [
   {
     id: 26,
     slug: "key-lento-and-port-gellhorn-standout-cars",
-    title: "Polygon maps 43 more standout cars",
+    title: "43 more standout cars mapped",
     image: "/images/house/news-drive.webp",
     imageAlt: "A palm-lined ocean drive at sunset",
     summary:
-      "Polygon lists 12 standout vehicles in Key Lento (Nov 25) and 31 around Port Gellhorn (Nov 30). Scan them with WAiNK. Some spots are not always spawned.",
+      "A November survey lists 12 standout vehicles in Key Lento (Nov 25) and 31 around Port Gellhorn (Nov 30). Scan them with WAiNK. Some spots are not always spawned.",
     date: "2026-11-30",
     category: "Guides",
     paragraphs: [
-      "Polygon's Key Lento survey, published November 25, 2026, lists 12 standout vehicles and says the map holds 280 standouts in total. That 280 is Polygon's count. The Spiderweb Coquette sits in a party-house garage in north Key Lento. The keypad code on the wall photo is 092319.",
+      "A Key Lento survey, published November 25, 2026, lists 12 standout vehicles and says the map holds 280 standouts in total. That 280 is the survey's count. The Spiderweb Coquette sits in a party-house garage in north Key Lento. The keypad code on the wall photo is 092319.",
       "The Port Gellhorn survey, published November 30, lists 31 more, including Draper Island, Wild Hog Point, Gellhorn Raceway and a sliver of Frogswater. The Applesauce Bobcat garage at Red Apple Orchard uses 360782, taken from a barn magazine: issue 36, July 1982. Three Scoop-crate cars need the cut-off tool from Meet the Heders.",
       "Both articles say some cars are not always there. The full tables are on the Key Lento and Port Gellhorn standout guides.",
-      "Unofficial fan note. GTA Companion is not affiliated with Rockstar Games or Polygon.",
+      "Unofficial fan note. GTA Companion is not affiliated with Rockstar Games.",
     ],
     sources: [
       {
@@ -56,15 +56,15 @@ export const news: NewsArticle[] = [
     image: "/images/house/news-car.webp",
     imageAlt: "A sports car on a wet ocean drive at sunset, GTA Companion artwork",
     summary:
-      "Polygon's December 2, 2026 survey lists 21 standout cars north of Vice City's east-west highway. Some spots are not permanent. Scan them with WAiNK.",
+      "A December 2, 2026 survey lists 21 standout cars north of Vice City's east-west highway. Some spots are not permanent. Scan them with WAiNK.",
     date: "2026-12-02",
     category: "Guides",
     paragraphs: [
-      "Polygon published a location survey on December 2, 2026 covering the part of Vice City above the highway that runs east to west: Rockridge, Crosstown, Balsero, La Perle, Bayside, Stockyard and the Decor District. The count is 21 standout cars. You log one by scanning it with the WAiNK app.",
-      "The same article says the team checked the spots and still found that some cars are not always there. Two of them, the Kinetic Dominator at Synergy Plaza and the Pop Art Cypher at Panos Plaza, only showed up at night in Polygon's visits. The Venturas BLVD Elegy is described as a GTA+ car that you own when you open a Crosstown garage, not a car parked on a curb.",
+      "A location survey published on December 2, 2026 covers the part of Vice City above the highway that runs east to west: Rockridge, Crosstown, Balsero, La Perle, Bayside, Stockyard and the Decor District. The count is 21 standout cars. You log one by scanning it with the WAiNK app.",
+      "The same article says the team checked the spots and still found that some cars are not always there. Two of them, the Kinetic Dominator at Synergy Plaza and the Pop Art Cypher at Panos Plaza, only showed up at night on the visits in that survey. The Venturas BLVD Elegy is described as a GTA+ car that you own when you open a Crosstown garage, not a car parked on a curb.",
       "A few of the named spots are easy to use on a first drive through La Perle. The Charred Toros is outside a San4San house next to the fire station. The Blood Fever Sovereign is in that station's rear garage on Del Rio Blvd. The DIY Chavos is outside Tyrone's apartment block by I-97.",
-      "Our north Vice City cars guide paraphrases the full table, and it adds the Randy payouts WastedKit printed on December 1 for cars that at least two other guides place in the same spot. Those dollar figures are what Randy pays for a car in good condition, not a dealer price.",
-      "Unofficial fan note. GTA Companion is not affiliated with Rockstar Games, Take-Two, or Polygon.",
+      "Our north Vice City cars guide paraphrases the full table, and it adds the Randy payouts printed on December 1 for cars that at least two other guides place in the same spot. Those dollar figures are what Randy pays for a car in good condition, not a dealer price.",
+      "Unofficial fan note. GTA Companion is not affiliated with Rockstar Games or Take-Two.",
     ],
     sources: [
       {
@@ -85,11 +85,11 @@ export const news: NewsArticle[] = [
     imageAlt:
       "Jason and Lucia in a convertible at night, neon on the windshield. Official Launch Gallery artwork.",
     summary:
-      "On November 30, 2026 Rockstar Support published Title Update 930.087.001 for PlayStation 5 and Xbox Series X|S. The notes are bug fixes, including story blockers, stuck weather, and impound alarms that were not sounding. VICE reports the PS5 version as 1.003.000.",
+      "On November 30, 2026 Rockstar Support published Title Update 930.087.001 for PlayStation 5 and Xbox Series X|S. The notes are bug fixes, including story blockers, stuck weather, and impound alarms that were not sounding. The PS5 version is reported as 1.003.000.",
     date: "2026-11-30",
     category: "Updates",
     paragraphs: [
-      "Rockstar Support posted GTAVI Title Update 930.087.001 Notes for PlayStation 5 and Xbox Series X|S, last updated November 30, 2026. VICE reports that the PlayStation copy shows as version 1.003.000. The support article uses the 930.087.001 title and does not list a download size. VICE puts the download at 1.178 GB on PS5 and 2.34 GB on Xbox Series X|S, and says the PS5 update reached players in three waves, finished by 8 a.m. PT / 11 a.m. ET that day. VICE credits those size and timing details to dataminer Tex2, so they are not a Rockstar figure.",
+      "Rockstar Support posted GTAVI Title Update 930.087.001 Notes for PlayStation 5 and Xbox Series X|S, last updated November 30, 2026. The PlayStation copy is reported as version 1.003.000. The support article uses the 930.087.001 title and does not list a download size. The download is reported at 1.178 GB on PS5 and 2.34 GB on Xbox Series X|S, and says the PS5 update reached players in three waves, finished by 8 a.m. PT / 11 a.m. ET that day. VICE credits those size and timing details to dataminer Tex2, so they are not a Rockstar figure.",
       "The notes do not add a mission, a vehicle, or a mode. They open with progress. Rockstar says it fixed a significant number of issues across all chapters that were blocking progress, optional missions that could get stuck, and story missions that were not showing up. One mission can appear twice and then refuse to complete. The support notes call it Fully Catered, and they say rebooting the game after you install the update clears that case. VICE's write-up of the same note called the mission Catering Truck. The name in Rockstar's article is Fully Catered.",
       "The notes also name three other story snags without describing the jobs. After the Chapter 3 mission Missing Tourists, some players could not switch characters. The map blip for It's a Date could vanish. Jason could lose the bag that holds Lucia's clothes. We are not describing what those missions ask you to do.",
       "Weather could stay stuck or change very quickly. In Chapter 2 the time of day could stop advancing. Players could sit on a black screen, the game could crash, and audio could drop out or fall out of sync. An 'unable to autosave' warning could appear when a save was still possible. On Xbox Series X and Series S, the frame rate could be wrong after you resumed the game. Using the in-game phone could leave you stuck in a first-person view. That line is a bug fix. It is not a new first-person mode.",
@@ -146,13 +146,13 @@ export const news: NewsArticle[] = [
     image: "/images/official/news/preload-now.webp",
     imageAlt: "Official artwork of Jason and Lucia on a balcony, with the November 19, 2026 date.",
     summary:
-      "On November 23, 2026 Rockstar's first post-launch update reached PlayStation 5 as version 01.002.002. Polygon lists seven fixes, including story phone calls, autosave, weather, and a wanted level that would not clear.",
+      "On November 23, 2026 Rockstar's first post-launch update reached PlayStation 5 as version 01.002.002. The notes list seven fixes, including story phone calls, autosave, weather, and a wanted level that would not clear.",
     date: "2026-11-23",
     category: "Updates",
     paragraphs: [
-      "Four days after launch, Grand Theft Auto VI received its first post-release update. Polygon identifies it as version 01.002.002 and says the download was 603.8 MB on PlayStation 5 and 1.6 GB on Xbox. VICE gives the Xbox Series X|S version as 1.0.2.2. Polygon says the patch rolled out in stages through November 23, so a console that did not offer it in the morning could still receive it later that day.",
-      "Polygon prints seven items from Rockstar's notes. The game was crashing. Weather could go a long time without changing. Autosave was not saving correctly. Phone calls were not triggering, including calls that advance the story or unlock mission content. Players could be unable to lose a wanted level. The deadlift bar in the gym could not be used. Partners were not handing over bags so players could sell them to a fence. The update did not add missions or a mode.",
-      "VICE focuses on the phone-call bug, because a call that never arrives can leave the next mission locked. Rockstar did not name the characters or missions involved. The notes also do not say whether a call you already missed will fire on its own once the update is installed. If you are waiting on a story call, install the update and load the save again, and treat a still-silent phone as something the notes do not promise to repair by themselves.",
+      "Four days after launch, Grand Theft Auto VI received its first post-release update. It is version 01.002.002, and the download is reported at 603.8 MB on PlayStation 5 and 1.6 GB on Xbox. The Xbox Series X|S version is reported as 1.0.2.2. The patch rolled out in stages through November 23, so a console that did not offer it in the morning could still receive it later that day.",
+      "Rockstar's notes list seven items. The game was crashing. Weather could go a long time without changing. Autosave was not saving correctly. Phone calls were not triggering, including calls that advance the story or unlock mission content. Players could be unable to lose a wanted level. The deadlift bar in the gym could not be used. Partners were not handing over bags so players could sell them to a fence. The update did not add missions or a mode.",
+      "The phone-call bug matters, because a call that never arrives can leave the next mission locked. Rockstar did not name the characters or missions involved. The notes also do not say whether a call you already missed will fire on its own once the update is installed. If you are waiting on a story call, install the update and load the save again, and treat a still-silent phone as something the notes do not promise to repair by themselves.",
       "A second, much larger update followed on November 30. That one is Title Update 930.087.001. The November 23 patch is the smaller of the two, and it is the one that covers the deadlift bar, the fence bags, and the story calls.",
       "Unofficial fan note. GTA Companion is not affiliated with Rockstar Games or Take-Two Interactive.",
     ],

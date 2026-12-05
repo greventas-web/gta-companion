@@ -329,7 +329,7 @@ export { TrackProgress };
 export function ArtworkTag({ className = "" }: { className?: string }) {
   return (
     <span
-      title="GTA Companion artwork, not a game screenshot"
+      title="Artwork"
       className={`pointer-events-none rounded-full border border-white/15 bg-black/55 px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.18em] text-white/75 backdrop-blur ${className}`}
     >
       Artwork

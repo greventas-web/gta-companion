@@ -412,7 +412,7 @@ export const timeline: TimelineEvent[] = [
     date: "November 23, 2026",
     title: "Update 01.002.002",
     description:
-      "Version 01.002.002 on PS5 fixes crashes, stuck weather, autosave, story phone calls, a wanted level that would not clear, the gym deadlift, and fence bags a partner would not hand over. Polygon puts the download at 603.8 MB on PS5 and 1.6 GB on Xbox. VICE gives the Xbox version as 1.0.2.2.",
+      "Version 01.002.002 on PS5 fixes crashes, stuck weather, autosave, story phone calls, a wanted level that would not clear, the gym deadlift, and fence bags a partner would not hand over. The download is reported at 603.8 MB on PS5 and 1.6 GB on Xbox. The Xbox version is reported as 1.0.2.2.",
     sourceLabel: "Polygon (Nov 23)",
     sourceHref:
       "https://www.polygon.com/gta-6-update-today-ver-01002002-where-is-ps5-xbox-download-size-patch-notes/",
@@ -427,7 +427,7 @@ export const timeline: TimelineEvent[] = [
     date: "November 30, 2026",
     title: "Title Update 930.087.001",
     description:
-      "Bug-fix notes for PS5 and Xbox Series X|S: progress blockers, Fully Catered if it appears twice, stuck weather, crashes, and impound alarms that were silent. VICE says PS5 shows version 1.003.000. No new missions or online mode are in the notes.",
+      "Bug-fix notes for PS5 and Xbox Series X|S: progress blockers, Fully Catered if it appears twice, stuck weather, crashes, and impound alarms that were silent. PS5 is reported to show version 1.003.000. No new missions or online mode are in the notes.",
     sourceLabel: "Rockstar Support",
     sourceHref:
       "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s",

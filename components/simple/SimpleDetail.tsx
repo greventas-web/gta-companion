@@ -9,7 +9,6 @@ import { houseSrc } from "@/lib/simple/house";
 import type { CatalogMark } from "@/lib/simple/marks";
 import { isRadioLogoSrc } from "@/lib/simple/radio";
 import { shortText } from "@/lib/simple/text";
-import { IMAGE_CREDIT } from "@/lib/site";
 
 import { RadioLogoPanel } from "./RadioLogo";
 import SimpleCard, { ArtworkTag, CardGrid, PriceChip, QuickFacts, type SimpleCardProps } from "./SimpleCard";
@@ -63,6 +62,8 @@ export type SimpleDetailProps = {
   compactVisual?: boolean;
   /** Never show an official Rockstar image: our own still, or the designed card. */
   ownImagesOnly?: boolean;
+  /** Use a passed official Rockstar image and credit it. */
+  allowOfficial?: boolean;
   children?: React.ReactNode;
 };
 
@@ -101,14 +102,17 @@ export default function SimpleDetail({
   badge,
   compactVisual = false,
   ownImagesOnly = false,
+  allowOfficial = false,
 }: SimpleDetailProps) {
   const mapHref = mapLink ?? (mapPin ? mapPinHref(mapPin) : null);
   const text = shortText(summary, 2);
   const crumbHref = [...crumbs].reverse().find((crumb) => crumb.href && crumb.href !== "/")?.href;
   const kind = kindProp ?? kindFromHref(crumbHref);
-  const given = ownImagesOnly && isOfficialSrc(image) ? undefined : image;
-  const found = resolveRealImage({ image: given, title });
-  const real = ownImagesOnly && isOfficialSrc(found.src) ? { source: "none" as const, src: undefined } : found;
+  const given = !allowOfficial && ownImagesOnly && isOfficialSrc(image) ? undefined : image;
+  const found = allowOfficial && given
+    ? { source: "own" as const, src: given }
+    : resolveRealImage({ image: given && (allowOfficial || !isOfficialSrc(given)) ? given : undefined, title });
+  const real = !allowOfficial && ownImagesOnly && isOfficialSrc(found.src) ? { source: "none" as const, src: undefined } : found;
   const logo = isRadioLogoSrc(real.src);
   // Class silhouettes read as toy icons. The hero uses a real photo, painted
   // art, or the shared ocean-drive set instead.
@@ -119,15 +123,11 @@ export default function SimpleDetail({
   const barList = (bars ?? []).filter((bar) => typeof bar.value === "number" && Number.isFinite(bar.value));
   const stepClass =
     "rounded-[20px] border border-white/10 bg-white/[0.03] px-5 py-4 transition hover:border-pink-400/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-400";
-  const credit = real.src
-    ? IMAGE_CREDIT
+  const credit = isOfficialSrc(real.src)
+    ? "Image: Rockstar Games"
     : visual && visualCredit
       ? visualCredit
-      : isArt
-        ? resolved.isArtwork
-          ? "GTA Companion artwork, not a game screenshot"
-          : "GTA Companion artwork"
-        : "";
+      : "";
   const heroAlt = visual || logo ? "" : isArt ? `Artwork: ${title}` : imageAlt || title;
 
   const actionClass =

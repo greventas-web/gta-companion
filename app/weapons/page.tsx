@@ -1,6 +1,7 @@
 import JsonLd from "@/components/JsonLd";
 import PageShell from "@/components/PageShell";
 import SimpleCard, { CardGrid, SimpleHero } from "@/components/simple/SimpleCard";
+import WeaponStatsTable, { type WeaponStatRow } from "@/components/weapons/WeaponStatsTable";
 import { weapons } from "@/data/weapons";
 import { makerLabel, weaponMark } from "@/lib/simple/marks";
 import { pageMetadata } from "@/lib/launch";
@@ -37,6 +38,23 @@ function categoryAnchor(category: string) {
   return plural(category).toLowerCase().replace(/[^a-z0-9]+/g, "-");
 }
 
+const statRows: WeaponStatRow[] = weapons
+  .filter((weapon) => weapon.stats)
+  .map((weapon) => ({
+    slug: weapon.slug,
+    name: weapon.name,
+    manufacturer: makerLabel(weapon.manufacturer),
+    category: weapon.category,
+    damage: weapon.stats?.damage,
+    accuracy: weapon.stats?.accuracy,
+    handling: weapon.stats?.handling,
+    range: weapon.stats?.range,
+    fireMode: weapon.fireMode,
+    caliber: weapon.caliber,
+    magazine: weapon.magazine,
+    price: weapon.price,
+  }));
+
 const groups = [
   ...ORDER.map((category) => ({ category, items: weapons.filter((weapon) => weapon.category === category) })),
   { category: "Other", items: weapons.filter((weapon) => !ORDER.includes(weapon.category)) },
@@ -53,6 +71,8 @@ export default function WeaponsPage() {
         )}
       />
       <SimpleHero title="Weapons" kind="weapon" />
+
+      <WeaponStatsTable rows={statRows} />
 
       <nav className="mt-6 flex flex-wrap gap-2">
         {groups.map((group) => (

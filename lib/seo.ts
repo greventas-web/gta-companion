@@ -25,12 +25,46 @@ export type ItemListEntry = {
   url?: string;
 };
 
-function absoluteUrl(path: string) {
+export function absoluteUrl(path: string) {
   if (path.startsWith("http://") || path.startsWith("https://")) {
     return path;
   }
 
   return `${SITE.url}${path.startsWith("/") ? path : `/${path}`}`;
+}
+
+export function vehicleJsonLd(input: {
+  name: string;
+  path: string;
+  description: string;
+  image?: string;
+  manufacturer?: string;
+  category?: string;
+  registerCost?: string;
+}) {
+  const price = input.registerCost?.match(/^\$[\d,]+$/);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Vehicle",
+    name: input.name,
+    description: input.description,
+    url: absoluteUrl(input.path),
+    ...(input.image ? { image: absoluteUrl(input.image) } : {}),
+    ...(input.category ? { vehicleConfiguration: input.category } : {}),
+    ...(input.manufacturer
+      ? { brand: { "@type": "Brand", name: input.manufacturer } }
+      : {}),
+    ...(price
+      ? {
+          offers: {
+            "@type": "Offer",
+            priceCurrency: "USD",
+            price: price[0].replace(/[$,]/g, ""),
+            description: "Cost to register",
+          },
+        }
+      : {}),
+  };
 }
 
 export function itemListJsonLd(

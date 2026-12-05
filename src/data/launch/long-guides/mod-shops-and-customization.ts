@@ -119,7 +119,7 @@ export const modShopsGuide: LongGuide = {
       heading: "Fuel and gas stations",
       paragraphs: [
         "Yes, cars use gas. The same D-pad Down press shows a pump icon: green is fine, yellow is low and red is empty. Gas stations are in the map's Vehicles tab. Stop beside a pump, press X or A, and a Services menu offers Refuel and Repair. Ours showed Refuel at $47, and Jason holds the nozzle while the tank fills.",
-        "Fuel lasts a long time; PC Gamer called refueling barely necessary. The pump's repair option is the more useful half of that menu.",
+        "Fuel lasts a long time, and refueling is barely necessary. The pump's repair option is the more useful half of that menu.",
       ],
       image: {
         src: "/images/footage/guides/gas-station-services.webp",

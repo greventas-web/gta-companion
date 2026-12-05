@@ -9,7 +9,7 @@ export const locations: Location[] = [
     type: "City",
     image: "/images/official/locations/vice-city.webp",
     description:
-      "The vibrant heart of Leonida, inspired by Miami and serving as the main setting of Grand Theft Auto VI. North of the east-west highway, Polygon's December 2, 2026 survey counted 21 standout cars across Rockridge, Crosstown, Balsero, La Perle, Bayside, Stockyard and the Decor District. Some of those cars are not always spawned.",
+      "The vibrant heart of Leonida, inspired by Miami and the main city in Grand Theft Auto VI. North of the east-west highway, a December 2026 count found 21 standout cars across Rockridge, Crosstown, Balsero, La Perle, Bayside, Stockyard and the Decor District. Some of those cars are not always spawned.",
     firstAppearance: "Trailer 1",
     gallery: [],
     x: 84,
@@ -65,7 +65,7 @@ export const locations: Location[] = [
     type: "Town",
     image: "/images/official/locations/port-gellhorn.webp",
     description:
-      "Leonida's forgotten coast: a once-popular vacation spot of cheap motels, shut-down attractions, and empty strip malls, now running on malt liquor, painkillers, and truck stop energy drinks. Polygon's Nov 30 survey lists 31 standout vehicles in town and on Draper Island, Wild Hog Point and Gellhorn Raceway.",
+      "Leonida's forgotten coast: a once-popular vacation spot of cheap motels, shut-down attractions, and empty strip malls, now running on malt liquor, painkillers, and truck stop energy drinks. A late November 2026 count lists 31 standout vehicles in town and on Draper Island, Wild Hog Point and Gellhorn Raceway.",
     firstAppearance: "Trailer 2",
     gallery: [],
     x: 69,

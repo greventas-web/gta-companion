@@ -20,7 +20,7 @@ export const vehicleFill: Record<string, VehicleFill> = {
     stats: { speed: 6, acceleration: 6.3, handling: 5.8 },
     price: "About $3,150 from Randy, in good condition",
     whereToFind:
-      "On Randy's Wish List. WastedKit, citing Polygon, Push Square, GTABase, PowerPyx and VGC, places a blue one with a white stripe in the Sunrise Premium Autos showroom in Southside during the day. Driving it out through the window is tied to the Capital Offense trophy. Push Square also spotted one outside the Sweetbay Inn on East Buckley Dr, Capri, at about 3 AM.",
+      "On Randy's Wish List. A blue one with a white stripe is in the Sunrise Premium Autos showroom in Southside during the day. Driving it out through the window is tied to the Capital Offense trophy. Another can spawn outside the Sweetbay Inn on East Buckley Dr, Capri, around 3 AM.",
     sources: [...STAT, fs.gameChecklistsVehicles, fs.wastedKitCars],
   },
   "nagasaki-carbon-rs": {
@@ -115,7 +115,7 @@ export const vehicleFill: Record<string, VehicleFill> = {
     price: "About $16,300 from Randy, in good condition",
     stats: { speed: 7.6, acceleration: 7.8, handling: 6.9 },
     whereToFind:
-      "WastedKit, citing Polygon, GTABase and VGC, places one at the Tallaloko resort in the north of the map, in the second cabin past the tennis court. The way in they describe is a gap in the wall where a stream flows. Deliver it to Randy.",
+      "One is at the Tallaloko resort in the north of the map, in the second cabin past the tennis court. The way in is a gap in the wall where a stream flows. Deliver it to Randy.",
     sources: [...STAT, fs.gameChecklistsVehicles, fs.wastedKitCars],
   },
   "bravado-gauntlet-hellfire": {
@@ -124,20 +124,20 @@ export const vehicleFill: Record<string, VehicleFill> = {
     price: "About $9,200 from Randy, in good condition",
     stats: { speed: 7.8, acceleration: 7.8 },
     whereToFind:
-      "WastedKit, citing Polygon, GTABase and VGC, places one on the south side of the Nova Auto Junkyard in Hamlet, an M7 hideout where members attack on sight. Push Square found one at the M7 junkyard east of Boone Speedway, on Galerina St. A second spot, from GTABase and PowerPyx via WastedKit, is covered parking at a hotel in Capri, southwest of Hair by Clair.",
+      "One spot is the south side of the Nova Auto Junkyard in Hamlet, an M7 hideout where members attack on sight. Another description puts it at the M7 junkyard east of Boone Speedway, on Galerina St. Those two may be the same yard. A further spot is covered parking at a hotel in Capri, southwest of Hair by Clair.",
     sources: [...STAT, fs.gameChecklistsVehicles, fs.wastedKitCars],
   },
   "pegassi-charred-toros": {
-    description: "A Pegassi standout in the Donks set. Polygon lists it among the north Vice City cars you scan with WAiNK.",
+    description: "A Pegassi standout in the Donks set. It is one of the north Vice City cars you scan with WAiNK.",
     whereToFind:
-      "Polygon's Dec 2 survey parks one outside a San4San house in La Perle, next door to the fire station. The same survey says some north Vice City standouts are not always there, so come back if the spot is empty.",
+      "One is parked outside a San4San house in La Perle, next door to the fire station. Some north Vice City standouts are not always there, so come back if the spot is empty.",
     sources: [fs.polygonNorthVice],
   },
   "truffade-thrax": {
     description:
-      "Radio Times and GameSpot, as collected by WastedKit, call the Truffade Thrax the fastest car in GTA 6. A cheat also spawns one after the story. Unlock: complete all shopping challenges.",
+      "Published speed rankings call the Truffade Thrax the fastest car in GTA 6. A cheat also spawns one after the story. Unlock: complete all shopping challenges.",
     whereToFind:
-      "Two spots that WastedKit says two guides agree on: Randy's Thrax in the Dalton Island Club car park on south Dalton Island, only after Randy calls about that job, and Andrew Node's Thrax in his mansion garage on Starfish Island. A Thrax can also show up at random on a trailer at the south side of Boone Speedway in Hamlet. That trailer is not always a Thrax.",
+      "Two spots that more than one guide agrees on: Randy's Thrax in the Dalton Island Club car park on south Dalton Island, only after Randy calls about that job, and Andrew Node's Thrax in his mansion garage on Starfish Island. A Thrax can also show up at random on a trailer at the south side of Boone Speedway in Hamlet. That trailer is not always a Thrax.",
     sources: [fs.wastedKitCars, fs.gameChecklistsVehicles],
   },
   "buckingham-maverick": {

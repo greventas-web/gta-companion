@@ -28,12 +28,10 @@ const groups = [
   {
     title: "More",
     links: [
-      { title: "GTA 6 Editions", href: "/launch" },
+      { title: "Editions and price", href: "/guides/editions-price-and-pc" },
       { title: "Radio", href: "/radio" },
       { title: "News", href: "/news" },
-      { title: "Timeline", href: "/timeline" },
       { title: "About", href: "/about" },
-      { title: "Partners", href: "/partners" },
     ],
   },
   {
@@ -42,7 +40,6 @@ const groups = [
       { title: "Guides", href: "/guides" },
       { title: "Money", href: "/guides/make-money-fast" },
       { title: "Fastest Cars", href: "/fastest-cars" },
-      { title: "Map Locations", href: "/map-locations" },
       { title: "Missions", href: "/missions" },
       { title: "Challenges", href: "/challenges" },
       { title: "Trophies", href: "/trophies" },

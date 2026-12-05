@@ -27,6 +27,8 @@ import {
   launchConfirmedExisting,
   launchVehicles,
 } from "./launch";
+import { vehicleDepth } from "./depth";
+import { featuredVehicles } from "./featured";
 import { fillConfirmed, vehicleFill } from "./fill";
 import { standoutVehicles } from "./standouts";
 
@@ -228,7 +230,7 @@ const baseVehicles = catalog.map((vehicle) => {
 });
 
 /** Launch-week facts (stats, where to find, sale values) on top of the catalog. */
-export const vehicles: Vehicle[] = baseVehicles.map((vehicle) => {
+const filledVehicles: Vehicle[] = baseVehicles.map((vehicle) => {
   const fill = vehicleFill[vehicle.slug];
   if (!fill) return vehicle;
   const confirmedNow = fillConfirmed.has(vehicle.slug) && vehicle.status !== "Confirmed";
@@ -241,6 +243,18 @@ export const vehicles: Vehicle[] = baseVehicles.map((vehicle) => {
     sources: [...(vehicle.sources ?? []), ...(fill.sources ?? [])].filter(
       (source, index, all) => all.findIndex((item) => item.href === source.href) === index
     ),
+  };
+});
+
+export const vehicles: Vehicle[] = [...filledVehicles, ...featuredVehicles].map((vehicle) => {
+  const depth = vehicleDepth[vehicle.slug];
+  if (!depth) return vehicle;
+  return {
+    ...vehicle,
+    ...depth,
+    stats: { ...vehicle.stats, ...depth.stats },
+    paragraphs: depth.paragraphs ?? vehicle.paragraphs,
+    faqs: depth.faqs ?? vehicle.faqs,
   };
 });
 

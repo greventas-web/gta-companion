@@ -96,7 +96,7 @@ function withShopNote(weapon: LaunchWeapon, text: string, sources: { label: stri
   const note = shopNotes[weapon.slug];
   if (note) bits.push(note);
   if (priceAmount(weapon.price) >= 1050) {
-    bits.push("GTA Playbook says a price of $1,050 or more is charged to a BuckMe account, which the mission Buck Me opens. Pocket cash covers up to $999.");
+    bits.push("A price of $1,050 or more is charged to a BuckMe account, which the mission Buck Me opens. Pocket cash covers up to $999.");
   }
   const next = note || priceAmount(weapon.price) >= 1050 ? [...sources, gtaPlaybookWeapons] : sources;
   return { text: bits.join(" "), sources: next };

@@ -56,11 +56,54 @@ export interface Vehicle {
 
   relatedVehicles?: string[];
 
-  /** In-game stat panel bars, out of 10 (launch-week guides, not measured speeds). */
-  stats?: { speed?: number; acceleration?: number; handling?: number };
+  /** In-game stat panel bars, out of 10. Not measured speeds. */
+  stats?: {
+    speed?: number;
+    acceleration?: number;
+    /** Asphalt / road handling when a card splits the two. */
+    handling?: number;
+    offRoadHandling?: number;
+    strength?: number;
+  };
 
   /** Plain-language "where to find it" answer. */
   whereToFind?: string;
+
+  /** Longer original prose. Indexed only when this clears the quality bar. */
+  paragraphs?: string[];
+
+  howToGetSteps?: string[];
+
+  faqs?: { question: string; answer: string }[];
+
+  locations?: { name: string; detail: string; href?: string }[];
+
+  sellValue?: string;
+
+  registerCost?: string;
+
+  storage?: number;
+
+  gears?: string;
+
+  mass?: string;
+
+  standoutSet?: string;
+
+  era?: string;
+
+  security?: string;
+
+  tracker?: string;
+
+  roadRating?: string;
+
+  offRoadRating?: string;
+
+  realLifeBasis?: string;
+
+  /** Shown on the page. Not a guess at a model year we did not verify. */
+  updated?: string;
 
   /** Every source behind the filled facts. */
   sources?: { label: string; href: string }[];

@@ -141,7 +141,7 @@ export const properties: PropertyRecord[] = [
     links: [
       { href: "/vehicles/vapid-stanier-1955", label: "'55 Vapid Stanier" },
       { href: "/locations/vice-city", label: "Vice City" },
-      { href: "/launch", label: "Editions" },
+      { href: "/guides/editions-price-and-pc", label: "Editions" },
     ],
     sources: [rockstarEditions, rockstarUltimate, rockstarSupportEditions],
     map: {
@@ -170,7 +170,7 @@ export const properties: PropertyRecord[] = [
     ],
     links: [
       { href: "/vehicles/vapid-dominator-buggy", label: "'67 Vapid Dominator Buggy" },
-      { href: "/launch", label: "Editions" },
+      { href: "/guides/editions-price-and-pc", label: "Editions" },
     ],
     sources: [rockstarUltimate, rockstarEditions, rockstarSupportEditions],
     map: { kind: "entity" },

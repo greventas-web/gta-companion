@@ -6,6 +6,8 @@ import { MissionPlate } from "@/components/simple/MissionCard";
 import SimpleDetail from "@/components/simple/SimpleDetail";
 import SpoilerReveal from "@/components/SpoilerReveal";
 import { detailMetadata } from "@/lib/pages";
+import { THIN_ROBOTS } from "@/lib/thin-content";
+import { isIndexableMissionSlug, missionDepth } from "@/src/data/missions/depth";
 import { longGuides } from "@/src/data/launch/long-guides";
 import { findQuickGuide, missionGuides } from "@/src/data/launch/quick-guides";
 import { findMission, missions } from "@/src/data/missions";
@@ -33,7 +35,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const mission = findMission(slug);
   if (!mission) return {};
-  return detailMetadata(`${mission.name} — GTA 6 missions`, missionLead(mission));
+  const meta = detailMetadata(`${mission.name} — GTA 6 missions`, missionLead(mission));
+  return isIndexableMissionSlug(mission.slug) ? meta : { ...meta, robots: THIN_ROBOTS };
 }
 
 export default async function MissionPage({ params }: Props) {
@@ -87,10 +90,33 @@ export default async function MissionPage({ params }: Props) {
           ...(guide ? [guide] : []),
           ...(mission.characterSlug ? [{ href: `/characters/${mission.characterSlug}`, label: mission.character ?? "Character" }] : []),
           ...(mission.regionSlug ? [{ href: `/locations/${mission.regionSlug}`, label: mission.region }] : []),
-          ...(mission.edition ? [{ href: "/launch", label: "Editions" }] : []),
+          ...(mission.edition ? [{ href: "/guides/editions-price-and-pc", label: "Editions" }] : []),
           ...(mission.type === "side" ? [{ href: "/trophies/strangers-freaks", label: "Strangers & Freaks" }, { href: "/missions#strangers", label: "All side missions" }] : []),
         ]}
       >
+        {missionDepth[mission.slug] ? (
+          <div className="mt-8 max-w-3xl">
+            {missionDepth[mission.slug].paragraphs.map((paragraph) => (
+              <p key={paragraph.slice(0, 48)} className="mt-4 leading-8 text-zinc-200">{paragraph}</p>
+            ))}
+            <ol className="mt-6 grid gap-3">
+              {missionDepth[mission.slug].steps.map((step, index) => (
+                <li key={step} className="flex gap-4 rounded-[20px] border border-white/10 bg-white/[0.03] p-5">
+                  <span className="font-black text-pink-200">{index + 1}</span>
+                  <span className="leading-7 text-zinc-100">{step}</span>
+                </li>
+              ))}
+            </ol>
+            <div className="mt-6 grid gap-3">
+              {missionDepth[mission.slug].faqs.map((item) => (
+                <details key={item.question} className="rounded-[20px] border border-white/10 bg-white/[0.03] px-5 py-4">
+                  <summary className="cursor-pointer font-black text-white">{item.question}</summary>
+                  <p className="mt-3 leading-7 text-zinc-200">{item.answer}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        ) : null}
         {mission.spoiler ? (
           <div className="mt-10">
             <SpoilerReveal {...(mission.type === "side" ? { showLabel: "Show job names", hideLabel: "Hide job names" } : {})}>

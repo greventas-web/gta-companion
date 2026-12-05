@@ -19,7 +19,7 @@ export const standoutVehicles: Vehicle[] = rows.map((car, index) => {
     manufacturer: "Not named",
     category: "Standout",
     image: "",
-    description: `A ${car.set} standout in ${car.region}. Scan it with the WAiNK app. Polygon says some of these spots are not always spawned.`,
+    description: `A ${car.set} standout in ${car.region}. Scan it with the WAiNK app. Some of these spots are not always spawned.`,
     whereToFind: car.where,
     firstAppearance: "Grand Theft Auto VI",
     status: "Confirmed",
