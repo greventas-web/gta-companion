@@ -7,6 +7,8 @@ import SimpleDetail from "@/components/simple/SimpleDetail";
 import { weapons } from "@/data/weapons";
 import { makerLabel, weaponMark } from "@/lib/simple/marks";
 import { detailMetadata } from "@/lib/pages";
+import { THIN_ROBOTS } from "@/lib/thin-content";
+import { isIndexableWeaponSlug, weaponArticle } from "@/lib/weapons/depth";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -22,7 +24,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const weapon = weapons.find((item) => item.slug === slug);
   if (!weapon) return {};
-  return detailMetadata(weapon.name, weapon.description);
+  const meta = detailMetadata(weapon.name, weapon.description);
+  return isIndexableWeaponSlug(weapon.slug) ? meta : { ...meta, robots: THIN_ROBOTS };
 }
 
 export default async function WeaponPage({ params }: Props) {
@@ -30,6 +33,7 @@ export default async function WeaponPage({ params }: Props) {
   const weapon = weapons.find((item) => item.slug === slug);
   if (!weapon) notFound();
 
+  const article = weaponArticle(weapon);
   const related = weapons
     .filter((w) => w.slug !== weapon.slug && (w.category === weapon.category || w.manufacturer === weapon.manufacturer))
     .slice(0, 4);
@@ -72,6 +76,23 @@ export default async function WeaponPage({ params }: Props) {
         ]}
       >
         <ViewOnMap entityType="weapon" entitySlug={weapon.slug} />
+        {article ? (
+          <div className="mt-8 max-w-3xl">
+            {article.paragraphs.map((paragraph) => (
+              <p key={paragraph.slice(0, 40)} className="mt-4 leading-8 text-zinc-200">
+                {paragraph}
+              </p>
+            ))}
+            <div className="mt-6 grid gap-3">
+              {article.faqs.map((item) => (
+                <details key={item.question} className="rounded-[20px] border border-white/10 bg-white/[0.03] px-5 py-4">
+                  <summary className="cursor-pointer font-black text-white">{item.question}</summary>
+                  <p className="mt-3 leading-7 text-zinc-200">{item.answer}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        ) : null}
       </SimpleDetail>
     </PageShell>
   );

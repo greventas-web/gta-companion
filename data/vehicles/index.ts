@@ -27,6 +27,7 @@ import {
   launchConfirmedExisting,
   launchVehicles,
 } from "./launch";
+import { vehicleDepth } from "./depth";
 import { featuredVehicles } from "./featured";
 import { fillConfirmed, vehicleFill } from "./fill";
 import { standoutVehicles } from "./standouts";
@@ -245,7 +246,17 @@ const filledVehicles: Vehicle[] = baseVehicles.map((vehicle) => {
   };
 });
 
-export const vehicles: Vehicle[] = [...filledVehicles, ...featuredVehicles];
+export const vehicles: Vehicle[] = [...filledVehicles, ...featuredVehicles].map((vehicle) => {
+  const depth = vehicleDepth[vehicle.slug];
+  if (!depth) return vehicle;
+  return {
+    ...vehicle,
+    ...depth,
+    stats: { ...vehicle.stats, ...depth.stats },
+    paragraphs: depth.paragraphs ?? vehicle.paragraphs,
+    faqs: depth.faqs ?? vehicle.faqs,
+  };
+});
 
 export const confirmedVehicles = vehicles.filter(
   (vehicle) => vehicle.status === "Confirmed"

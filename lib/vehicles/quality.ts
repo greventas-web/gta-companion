@@ -2,8 +2,8 @@ import { vehicles } from "@/data/vehicles";
 import { hasVehiclePhoto } from "@/lib/vehicles/photos";
 import type { Vehicle } from "@/types/vehicle";
 
-/** A page leaves noindex only with real prose, a stat, and a real photo. */
-export const VEHICLE_WORD_BAR = 300;
+/** A page leaves noindex only with a long, vehicle-specific writeup. */
+export const VEHICLE_WORD_BAR = 400;
 
 export function vehicleProse(vehicle: Vehicle) {
   return [
@@ -30,8 +30,7 @@ export function vehicleHasStat(vehicle: Vehicle) {
 
 export function vehicleIsIndexable(vehicle: Vehicle) {
   if (vehicle.status !== "Confirmed") return false;
-  if (!hasVehiclePhoto(vehicle.slug)) return false;
-  if (!vehicleHasStat(vehicle)) return false;
+  if (!vehicle.paragraphs || vehicle.paragraphs.length < 4) return false;
   return wordCount(vehicleProse(vehicle)) >= VEHICLE_WORD_BAR;
 }
 
