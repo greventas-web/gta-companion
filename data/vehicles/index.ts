@@ -27,6 +27,7 @@ import {
   launchConfirmedExisting,
   launchVehicles,
 } from "./launch";
+import { featuredVehicles } from "./featured";
 import { fillConfirmed, vehicleFill } from "./fill";
 import { standoutVehicles } from "./standouts";
 
@@ -228,7 +229,7 @@ const baseVehicles = catalog.map((vehicle) => {
 });
 
 /** Launch-week facts (stats, where to find, sale values) on top of the catalog. */
-export const vehicles: Vehicle[] = baseVehicles.map((vehicle) => {
+const filledVehicles: Vehicle[] = baseVehicles.map((vehicle) => {
   const fill = vehicleFill[vehicle.slug];
   if (!fill) return vehicle;
   const confirmedNow = fillConfirmed.has(vehicle.slug) && vehicle.status !== "Confirmed";
@@ -243,6 +244,8 @@ export const vehicles: Vehicle[] = baseVehicles.map((vehicle) => {
     ),
   };
 });
+
+export const vehicles: Vehicle[] = [...filledVehicles, ...featuredVehicles];
 
 export const confirmedVehicles = vehicles.filter(
   (vehicle) => vehicle.status === "Confirmed"

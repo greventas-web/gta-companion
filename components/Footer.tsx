@@ -53,8 +53,8 @@ export default function Footer() {
                 Timeline
               </Link>
 
-              <Link href="/launch" className="block rounded-md text-sm text-zinc-300 transition hover:text-pink-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-400">
-                GTA 6 Editions
+              <Link href="/guides/editions-price-and-pc" className="block rounded-md text-sm text-zinc-300 transition hover:text-pink-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-400">
+                Editions and price
               </Link>
 
               <Link href="/about" className="block rounded-md text-sm text-zinc-300 transition hover:text-pink-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-400">
@@ -107,10 +107,6 @@ export default function Footer() {
 
               <Link href="/fastest-cars" className="block rounded-md text-sm text-zinc-300 transition hover:text-pink-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-400">
                 Fastest Cars
-              </Link>
-
-              <Link href="/map-locations" className="block rounded-md text-sm text-zinc-300 transition hover:text-pink-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-400">
-                Map Locations
               </Link>
 
               <Link href="/missions" className="block rounded-md text-sm text-zinc-300 transition hover:text-pink-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-400">

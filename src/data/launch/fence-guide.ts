@@ -123,7 +123,7 @@ export const fenceSections: FenceSection[] = [
       { href: "/guides/make-money-fast#chapter-2", label: "Sell cars to Moses" },
       { href: "/missions/moses", label: "Mission: Moses" },
       { href: "/guides/hidden-cars#clues", label: "Declasse Vamos" },
-      { href: "/gta-6-apps", label: "WAiNK" },
+      { href: "/guides/phone-and-apps", label: "WAiNK" },
       { href: "/guides/make-money-fast#chapter-3-cars-banks", label: "Sell cars at Pay 'n' Spray" },
     ],
   },

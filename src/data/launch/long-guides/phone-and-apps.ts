@@ -47,7 +47,7 @@ export const phoneAndAppsGuide: LongGuide = {
       id: "apps",
       heading: "All the apps",
       paragraphs: [
-        "These are the apps published lists agree on and what each is for. The unlock points come from Polygon's list, and each story unlock is backed by a second guide.",
+        "These are the apps published lists agree on and what each is for. The unlock points come from a published app list, and each story unlock is backed by a second guide.",
       ],
       table: {
         caption: "GTA 6 phone apps",

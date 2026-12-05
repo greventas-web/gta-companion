@@ -111,7 +111,7 @@ export const activities: Activity[] = [
     image: "",
     description:
       "Rob Nelson lists playing pool alongside mini golf and kayaking as things Jason and Lucia can do together to build their relationship.",
-    firstAppearance: "IGN interview",
+    firstAppearance: "Pre-launch interview",
     gallery: [],
     sources: [ignBigInterview],
   },
@@ -342,7 +342,7 @@ export const activities: Activity[] = [
     location: "Leonida",
     image: "",
     description:
-      "Stunts are tracked in four categories. PowerPyx and DayOne both count 130 stunt jumps, 202 under-the-bridge stunts, 40 knife flights, and 25 base jumps, for 397 in total. The published trophy Cunning Stunts asks for 250 stunts.",
+      "Stunts are tracked in four categories. Two published counts agree on 130 stunt jumps, 202 under-the-bridge stunts, 40 knife flights, and 25 base jumps, for 397 in total. The published trophy Cunning Stunts asks for 250 stunts.",
     firstAppearance: "Launch (November 18, 2026)",
     gallery: [],
     sources: [launchSources.cultrTrophies, launchSources.gamespewTrophies, launchSources.pcGamerTrophies, launchSources.powerpyxProgress],

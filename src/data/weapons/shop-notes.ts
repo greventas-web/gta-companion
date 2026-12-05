@@ -9,7 +9,7 @@ export const gtaPlaybookWeapons = {
 } as const;
 
 export const shopNotes: Record<string, string> = {
-  "scorpio-nipper-38": "GTA Playbook only saw it at Chuck's Tackle & Shot.",
+  "scorpio-nipper-38": "It has only been seen at Chuck's Tackle & Shot.",
   "wortham-wcr1": "Early at Big Shots the menu said to buy 5 more guns to unlock it.",
   "hawk-little-38": "Early at Big Shots the menu said to buy 5 more guns to unlock it.",
   "duke-mustang-357": "Early at Big Shots the menu said to buy 3 more guns to unlock it.",

@@ -292,6 +292,13 @@ const nextConfig: NextConfig = {
       { source: "/cheats/:group(player-cheats|combat-cheats|vehicle-cheats|environment-cheats|screen-filter-cheats)", destination: "/cheats", permanent: true },
       { source: "/shooting-ranges/:range(griffin-shooting-range|rodgers-ranch)", destination: "/shooting-ranges", permanent: true },
       { source: "/money-methods", destination: "/guides/make-money-fast", permanent: true },
+      // Thin hubs folded into the page that already answers the query.
+      { source: "/girlypop", destination: "/vehicles", permanent: true },
+      { source: "/map-locations", destination: "/map", permanent: true },
+      { source: "/map-locations/:slug", destination: "/map", permanent: true },
+      { source: "/gta-6-apps", destination: "/guides/phone-and-apps", permanent: true },
+      { source: "/launch", destination: "/guides/editions-price-and-pc", permanent: true },
+      { source: "/how-long-is-gta-6", destination: "/missions", permanent: true },
       { source: "/money-methods/:method(gang-operations|jewelry-store-robberies|kenton-treasure-diving|randy-wish-list|sell-cars-at-pay-n-spray|sell-cars-to-moses|store-robberies|street-races)", destination: "/guides/make-money-fast", permanent: true },
     ];
   },

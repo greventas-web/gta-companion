@@ -7,15 +7,15 @@ export const portGellhornCarsGuide: LongGuide = {
   title: "Port Gellhorn Standout Cars in GTA 6",
   heading: "31 standout cars around Port Gellhorn",
   description:
-    "Where Polygon found 31 standout vehicles in Port Gellhorn, Draper Island, Wild Hog Point and Gellhorn Raceway. Unofficial.",
+    "31 standout vehicles in Port Gellhorn, Draper Island, Wild Hog Point and Gellhorn Raceway. Unofficial.",
   keywords: ["GTA 6 Port Gellhorn cars", "GTA 6 Applesauce Bobcat code", "GTA 6 standout vehicles Port Gellhorn"],
   updated: "2026-12-03",
   image: "/images/house/news-car.webp",
   imageAlt: "A sports car on a wet ocean drive at sunset",
   kind: "vehicle",
   intro: [
-    "Polygon's November 30, 2026 survey lists 31 standout vehicles in Port Gellhorn and the ground just around it: Draper Island, Wild Hog Point, Gellhorn Raceway, and a sliver of Frogswater.",
-    "Scan each one with WAiNK. A few need the cut-off tool from Meet the Heders in Chapter 3, and Polygon says some spots are not always spawned.",
+    "A November 30, 2026 survey lists 31 standout vehicles in Port Gellhorn and the ground just around it: Draper Island, Wild Hog Point, Gellhorn Raceway, and a sliver of Frogswater.",
+    "Scan each one with WAiNK. A few need the cut-off tool from Meet the Heders in Chapter 3, and some spots are not always spawned.",
   ],
   facts: [
     { label: "In the survey", value: "31" },
@@ -26,7 +26,7 @@ export const portGellhornCarsGuide: LongGuide = {
     {
       id: "list",
       heading: "All 31",
-      paragraphs: ["Places below are Polygon's, shortened. Nothing here describes how a story mission ends."],
+      paragraphs: ["Places below are shortened from that November 30 survey. Nothing here describes how a story mission ends."],
       table: {
         head: ["Car", "Set", "Where"],
         rows: portGellhornStandouts.map((car) => [car.name, car.set, car.where]),
@@ -36,11 +36,11 @@ export const portGellhornCarsGuide: LongGuide = {
   faqs: [
     {
       question: "What is the Applesauce Bobcat garage code?",
-      answer: "360782. Polygon finds it on a magazine in the barn at Red Apple Orchard: issue 36, July 1982.",
+      answer: "360782. It is on a magazine in the barn at Red Apple Orchard: issue 36, July 1982.",
     },
     {
       question: "Where is Moses' Sultan?",
-      answer: "Polygon says Moses offers it after you finish his optional vehicle deliveries, and that the offer can take a while.",
+      answer: "Moses offers it after you finish his optional vehicle deliveries, and the offer can take a while.",
     },
   ],
   related: [

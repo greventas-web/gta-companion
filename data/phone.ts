@@ -43,7 +43,7 @@ export const phoneItems: PhoneItem[] = [
     description:
       "Snapmatic is the social app on your phone. Jason and Lucia can follow people and browse, and they do not post.",
     details: [
-      "In IGN's interview, Rob Nelson said: \"We have Snapmatic. You have people that you follow and you can also just browse it.\" Asked whether you can post as Jason or Lucia, he said no, because they are a couple on the run, and that you just lurk.",
+      "In an interview, Rob Nelson said: \"We have Snapmatic. You have people that you follow and you can also just browse it.\" Asked whether you can post as Jason or Lucia, he said no, because they are a couple on the run, and that you just lurk.",
       "Famitsu's interview covers the same limit without using the name Snapmatic. Nelson said you can send photographs to your partner, and you can check other people's social media, but you cannot upload photos because Jason and Lucia are being pursued.",
     ],
     sources: [ignBigInterview, ...famitsuAndTranslation],
@@ -62,7 +62,7 @@ export const phoneItems: PhoneItem[] = [
     description:
       "Ryde Me is the ride-share app on your phone. You can ride the whole way with the passenger and use the trip to cross the map.",
     details: [
-      "During IGN's interview, Rob Nelson and Lucia take Ryde Me to a pawn shop. Nelson said you can ride the whole way with the passenger and chat with them, and that it is a good way to do fast travel.",
+      "During an interview, Rob Nelson and Lucia take Ryde Me to a pawn shop. Nelson said you can ride the whole way with the passenger and chat with them, and that it is a good way to do fast travel.",
       "Rockstar has not published a list of pickup points.",
     ],
     sources: [ignBigInterview],
@@ -81,7 +81,7 @@ export const phoneItems: PhoneItem[] = [
       "WAINK is the phone app for cars that fences want. Pay depends on the car's condition. The phone's vehicle scanner is separate, and it is not named WAINK.",
     details: [
       "Vice's write-up of the Edge interview says players use WAINK to locate specific vehicles that criminal fences want, and that a car's condition changes how much money you receive.",
-      "In the IGN interview, Rob Nelson showed a scanner on the phone. He said it reports whether a car is locked, whether it has an alarm or a tracker, what it is worth at Pay 'n' Spray or a specialty fence, what it costs to register, and which tool it needs, such as a key cloner or a slim-jim. That passage does not call the scanner WAINK.",
+      "In an interview, Rob Nelson showed a scanner on the phone. He said it reports whether a car is locked, whether it has an alarm or a tracker, what it is worth at Pay 'n' Spray or a specialty fence, what it costs to register, and which tool it needs, such as a key cloner or a slim-jim. That passage does not call the scanner WAINK.",
       "Confirmed at launch: you scan vehicles with WAiNK to log them in the Progress menu, and 200 base-model scans count toward 100% completion.",
       "Confirmed at launch: WAiNK It scans also cover landmarks, curiosities, and sculptures. The trophy You WAiNKer! asks for WAiNK It at 100 locations.",
     ],
@@ -111,7 +111,7 @@ export const phoneItems: PhoneItem[] = [
     details: [
       "Rob Nelson told Famitsu the phone includes an app called Scooter Bros that delivers your car.",
       "Vice's report on the Edge interview says Scooter Bros brings your vehicles to you, including the weapons stored in the trunk.",
-      "In the IGN interview, Nelson said you can call your personal vehicle at any time, and that purchased weapons are available in the back of that vehicle. He did not say the service name in that passage.",
+      "In an interview, Nelson said you can call your personal vehicle at any time, and that purchased weapons are available in the back of that vehicle. He did not say the service name in that passage.",
       "Confirmed at launch: you register vehicles to the Scooter Bros app. The trophy On the Spot asks you to register 10 vehicles.",
     ],
     sources: [

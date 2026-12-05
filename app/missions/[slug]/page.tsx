@@ -87,7 +87,7 @@ export default async function MissionPage({ params }: Props) {
           ...(guide ? [guide] : []),
           ...(mission.characterSlug ? [{ href: `/characters/${mission.characterSlug}`, label: mission.character ?? "Character" }] : []),
           ...(mission.regionSlug ? [{ href: `/locations/${mission.regionSlug}`, label: mission.region }] : []),
-          ...(mission.edition ? [{ href: "/launch", label: "Editions" }] : []),
+          ...(mission.edition ? [{ href: "/guides/editions-price-and-pc", label: "Editions" }] : []),
           ...(mission.type === "side" ? [{ href: "/trophies/strangers-freaks", label: "Strangers & Freaks" }, { href: "/missions#strangers", label: "All side missions" }] : []),
         ]}
       >

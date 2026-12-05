@@ -51,7 +51,7 @@ export const clothing: ClothingItem[] = [
       {
         label: "When it unlocks",
         value:
-          "Not at the start. Push Square saw the items arrive partway through Chapter 4, and PowerPyx lists the wardrobe pieces from Chapter 5. Either way they land on their own, with nothing to pick up.",
+          "Not at the start. One report saw the items arrive partway through Chapter 4, and another lists the wardrobe pieces from Chapter 5. Either way they land on their own, with nothing to pick up.",
         sources: [fill.powerpyxUltimate, fill.pushSquareUltimate],
       },
       {
@@ -107,7 +107,7 @@ export const clothing: ClothingItem[] = [
       {
         label: "Outfits in your wardrobe",
         value:
-          "Jason gets a Hawaiian shirt, tank and pants, and Lucia gets a denim co-ord, bikini and boots. PowerPyx says these show up in the wardrobe from Chapter 4.",
+          "Jason gets a Hawaiian shirt, tank and pants, and Lucia gets a denim co-ord, bikini and boots. These show up in the wardrobe from Chapter 4.",
         sources: [fill.powerpyxUltimate],
       },
     ],
@@ -506,7 +506,7 @@ export const clothing: ClothingItem[] = [
       {
         label: "What the chair offers",
         value:
-          "Three tabs: Hairstyle, Hair Color and Makeup. IGN counted nine standard styles and six colors that every salon stocks; some salons add their own colors and nails.",
+          "Three tabs: Hairstyle, Hair Color and Makeup. Nine standard styles and six colors are stocked at every salon; some salons add their own colors and nails.",
         sources: [fill.viceGuidesHowDoILook, fill.gta6LifeCustomization],
       },
       {

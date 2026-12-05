@@ -148,7 +148,7 @@ export const searchIndex: SearchItem[] = [
   {
     id: 80200,
     title: "How long is GTA 6?",
-    href: "/how-long-is-gta-6",
+    href: "/missions",
     category: "Mission" as const,
     description:
       "Story length and mission count from launch-day coverage, with sources.",
@@ -166,7 +166,7 @@ export const searchIndex: SearchItem[] = [
   {
     id: 80202,
     title: "GTA 6 Scooter Bros, BuckMe, and WAiNK",
-    href: "/gta-6-apps",
+    href: "/guides/phone-and-apps",
     category: "Phone" as const,
     description:
       "Scooter Bros, BuckMe, and WAiNK phone apps explained, with sources.",
@@ -175,7 +175,7 @@ export const searchIndex: SearchItem[] = [
   {
     id: 80203,
     title: "GTA 6 Girlypop vehicles cheat filter",
-    href: "/girlypop",
+    href: "/vehicles",
     category: "Vehicle" as const,
     description:
       "The 16-vehicle Girlypop Standout group and the cheat filter it unlocks.",

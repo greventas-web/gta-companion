@@ -137,8 +137,6 @@ export default function Navbar() {
               <NavLink href="/updates">Updates</NavLink>
             </div>
 
-            <NavLink href="/community">Community</NavLink>
-
             <MegaMenu />
 
 {SHOW_PRO_LINKS ? (
@@ -326,7 +324,6 @@ export default function Navbar() {
                 { title: "Map", href: "/map" },
                 { title: "Cheats", href: "/cheats" },
                 { title: "Updates", href: "/updates" },
-                { title: "Community", href: "/community" },
                 { title: "About", href: "/about" },
                 ...exploreLinks,
               ]

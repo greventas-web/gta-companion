@@ -11,7 +11,7 @@ export const northViceCityCarsGuide: LongGuide = {
   title: "North Vice City Standout Cars in GTA 6",
   heading: "21 standout cars in north Vice City",
   description:
-    "Where Polygon found 21 standout cars north of Vice City's east-west highway, plus the Randy payouts two or more guides agree on. Unofficial.",
+    "21 standout cars north of Vice City's east-west highway, plus the Randy payouts two or more guides agree on. Unofficial.",
   keywords: [
     "GTA 6 standout vehicles",
     "GTA 6 north Vice City cars",
@@ -24,25 +24,25 @@ export const northViceCityCarsGuide: LongGuide = {
   imageAlt: "Vehicles on a neon ocean drive at sunset",
   kind: "vehicle",
   intro: [
-    "North Vice City, the neighborhoods above the highway that runs east to west, is one of the densest pockets of standout cars in Leonida. Polygon published a survey of 21 of them on December 2, 2026, covering Rockridge, Crosstown, Balsero, La Perle, Bayside, Stockyard and the Decor District.",
-    "You log a standout by scanning it with the WAiNK app. Polygon says some of these spots are not permanent, so an empty curb is a reason to come back, not proof the car is gone.",
+    "North Vice City, the neighborhoods above the highway that runs east to west, is one of the densest pockets of standout cars in Leonida. A December 2, 2026 survey lists 21 of them, covering Rockridge, Crosstown, Balsero, La Perle, Bayside, Stockyard and the Decor District.",
+    "You log a standout by scanning it with the WAiNK app. Some of these spots are not permanent, so an empty curb is a reason to come back, not proof the car is gone.",
   ],
   facts: [
     { label: "Cars in the survey", value: "21" },
     { label: "How you log one", value: "Scan it with WAiNK" },
     { label: "Spawns", value: "Some are not always there" },
-    { label: "Night only, per Polygon", value: "Kinetic Dominator, Pop Art Cypher" },
+    { label: "Seen at night only", value: "Kinetic Dominator, Pop Art Cypher" },
   ],
   sections: [
     {
       id: "list",
       heading: "The 21 spots",
       paragraphs: [
-        "Names and places below are Polygon's, paraphrased. Two lines in the article's body misspell a name that the table spells correctly: the retro car is the Oubliette Coquette, and the off-road donk is the Donk Verus.",
+        "Names and places below are paraphrased from the December 2 survey. Two lines in that write-up misspell a name that the table spells correctly: the retro car is the Oubliette Coquette, and the off-road donk is the Donk Verus.",
       ],
       table: {
-        caption: "Polygon, Dec 2, 2026. North of the east-west highway.",
-        head: ["Car", "Set", "Where Polygon found it"],
+        caption: "December 2, 2026 survey. North of the east-west highway.",
+        head: ["Car", "Set", "Where it was found"],
         rows: [
           ["Bourbon Windsor", "Donks", "San4San recording-studio robbery, off Coral Ave, around the corner from Dr Froogal"],
           ["Sunrise Emperor", "Lowriders", "Alley in Stockyard, next to Chido! and Clip & Fade"],
@@ -55,11 +55,11 @@ export const northViceCityCarsGuide: LongGuide = {
           ["Oubliette Coquette", "Retro", "Locked Scoop container in La Perle, by Aunt Zola's Soul Food on NW 11th St. Needs the cut-off tool from Meet the Heders"],
           ["Peppermint Stanier", "Donks", "Outside Meli Melo in south La Perle, one door from Palmis Liquor on the west side of Del Rio Blvd"],
           ["Pink Gin Tulip", "Donks", "Janjak's Garage, a San4San robbery at Del Rio Blvd and NW 11th St, next to Chez Lovelie"],
-          ["Kinetic Dominator", "Street Racer", "Synergy Plaza garage on Rialto Cswy, Rockridge. Polygon only saw it at night"],
+          ["Kinetic Dominator", "Street Racer", "Synergy Plaza garage on Rialto Cswy, Rockridge. Seen at night only"],
           ["Bareback Cypher", "Street Racer", "End of Thicket Ln, Crosstown, just north of XYZ Market"],
           ["Lipgloss Vitello", "Girlypop", "Dolos Exotic Car Rental, Crosstown, NW 9th St and North Vice Ave, next to Down Town Pawn"],
           ["Honeycomb Emerus", "Ultra-Luxe", "Same Dolos lot as the Lipgloss Vitello"],
-          ["Pop Art Cypher", "Fine Art", "Panos Plaza lot off Catalan Blvd, by the Future Leonida Art Museum. Polygon only saw it at night"],
+          ["Pop Art Cypher", "Fine Art", "Panos Plaza lot off Catalan Blvd, by the Future Leonida Art Museum. Seen at night only"],
           ["Emilio's Lectro", "Race Bikes", "Garage at Emilio's Auto Center, NW 8th St, Rockridge, east of Dorado Pawn Shop"],
           ["Blue Silk Walton", "Donks", "North Rockridge lot, west of Janjak's Garage and north of Del Rio Blvd, by the metro"],
           ["Donk Verus", "Leonida Man", "Scoop container in a scrapyard off NW 4th Ave. Needs the cut-off tool from Meet the Heders"],
@@ -68,16 +68,16 @@ export const northViceCityCarsGuide: LongGuide = {
         ],
       },
       unconfirmed:
-        "Polygon tested these spots themselves and still says some cars are not always spawned. The Venturas BLVD Elegy is described as a GTA+ car, not a curb find. We have not driven every one of these 21 in our own footage.",
+        "The survey checked these spots and still says some cars are not always spawned. The Venturas BLVD Elegy is described as a GTA+ car, not a curb find. We have not driven every one of these 21 in our own footage.",
     },
     {
       id: "randy",
       heading: "What Randy pays, when two guides agree",
       paragraphs: [
-        "WastedKit's Dec 1 car finder only prints a location when at least two independent guides match, and it names them. The dollar figures are what Randy pays in good condition. Damage cuts the price. These are not showroom stickers.",
+        "These payouts are printed only where at least two guides match on the spot. The dollar figures are what Randy pays in good condition. Damage cuts the price. These are not showroom stickers.",
       ],
       table: {
-        caption: "WastedKit, Dec 1, 2026. Payouts are approximate and for a car in good condition.",
+        caption: "December 1, 2026. Payouts are approximate and for a car in good condition.",
         head: ["Car", "About", "Spot the guides agree on"],
         rows: [
           ["Pegassi Vitello", "$17,150", "Right-hand garage of a mansion on the south side of Waning Sands"],
@@ -99,7 +99,7 @@ export const northViceCityCarsGuide: LongGuide = {
       id: "thrax",
       heading: "The Thrax",
       paragraphs: [
-        "WastedKit says Radio Times and GameSpot both call the Truffade Thrax the fastest car in the game, and GameSpot calls it the fastest stock car. Two places have two-guide agreement: Randy's Thrax in the Dalton Island Club car park, which is only there after Randy calls, and Andrew Node's Thrax in a mansion garage on Starfish Island. A trailer on the south side of Boone Speedway in Hamlet sometimes has a Thrax and sometimes does not.",
+        "Published speed rankings call the Truffade Thrax the fastest car in the game, and one of them calls it the fastest stock car. Two places have two-guide agreement: Randy's Thrax in the Dalton Island Club car park, which is only there after Randy calls, and Andrew Node's Thrax in a mansion garage on Starfish Island. A trailer on the south side of Boone Speedway in Hamlet sometimes has a Thrax and sometimes does not.",
         "Selling is the same three buyers our money guide already uses. Moses at Watkins Auto Parts in Port Gellhorn takes cars with no tracker from Chapter 2. A Pay 'n' Spray takes no-tracker and standard-tracker cars from early Chapter 3. Randy, after Steal the Zorrusso for Randy, takes the wish-list cars, most of which carry an advanced tracker. Scan with WAiNK before you commit, and fix dents before a Randy delivery. Sale money goes to the BuckMe account.",
       ],
     },
@@ -107,15 +107,15 @@ export const northViceCityCarsGuide: LongGuide = {
   faqs: [
     {
       question: "How do you log a standout car in GTA 6?",
-      answer: "Open WAiNK and scan it. Polygon's north Vice City list is a scan list, not a set of cars you have to buy.",
+      answer: "Open WAiNK and scan it. The north Vice City list is a scan list, not a set of cars you have to buy.",
     },
     {
       question: "Where is the Charred Toros?",
-      answer: "Polygon parks one outside a San4San house in La Perle, next door to the fire station. The spot is not guaranteed every visit.",
+      answer: "One is parked outside a San4San house in La Perle, next door to the fire station. The spot is not guaranteed every visit.",
     },
     {
       question: "Which Randy car pays the most?",
-      answer: "WastedKit puts the Piccia Furia and the Gallivanter Baller ST-D at about $20,200 each in good condition, from GTABase and PowerPyx.",
+      answer: "The Piccia Furia and the Gallivanter Baller ST-D are listed at about $20,200 each in good condition, where two guides agree.",
     },
   ],
   related: [

@@ -375,7 +375,7 @@ export const stores: Store[] = [
       {
         label: "When it unlocks",
         value:
-          "Guides differ. PowerPyx marks it after the Chapter 3 mission Boobie Time; Push Square had it once they had visited South Vice-Dale County.",
+          "Guides differ. One guide marks it after the Chapter 3 mission Boobie Time; another had it once South Vice-Dale County had been visited.",
         sources: UE,
       },
     ],

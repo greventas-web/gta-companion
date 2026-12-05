@@ -4,7 +4,7 @@ const quickLinks = [
   { title: "Home", href: "/" },
   { title: "News", href: "/news" },
   { title: "Timeline", href: "/timeline" },
-  { title: "GTA 6 Editions", href: "/launch" },
+  { title: "Editions and price", href: "/guides/editions-price-and-pc" },
   { title: "About", href: "/about" },
 ];
 

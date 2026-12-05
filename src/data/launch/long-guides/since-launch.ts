@@ -72,17 +72,17 @@ export const sinceLaunchGuide: LongGuide = {
       id: "patch-one",
       heading: "The first patch, November 23",
       paragraphs: [
-        "Polygon reported an update the same day as Sony's post. The version on PlayStation 5 is 01.002.002. VICE gives the Xbox Series X|S version as 1.0.2.2. Polygon said the download was 603.8 MB on PS5 and 1.6 GB on Xbox, and that it rolled out in stages through November 23 rather than to every console at once.",
-        "Polygon printed seven fixes from Rockstar's notes. The game was crashing. Weather could sit unchanged for a long time. Autosave was not saving properly. Phone calls were failing to trigger, including calls that move the story on or unlock a mission. Players could get stuck with a wanted level they could not lose. The deadlift bar in the gym could not be used. Partners were not handing over bags that players needed in order to sell them to a fence.",
-        "VICE adds two limits that the notes do not clear up. Rockstar did not name the characters or missions whose calls had failed, and the notes do not say whether a missed call arrives on its own after you install the update and load the save. If a story call is what you are waiting on, install the update before you assume the mission is gone.",
+        "An update landed the same day as Sony's post. The version on PlayStation 5 is 01.002.002. The Xbox Series X|S version is reported as 1.0.2.2. The download is reported at 603.8 MB on PS5 and 1.6 GB on Xbox, and that it rolled out in stages through November 23 rather than to every console at once.",
+        "Rockstar's notes list seven fixes. The game was crashing. Weather could sit unchanged for a long time. Autosave was not saving properly. Phone calls were failing to trigger, including calls that move the story on or unlock a mission. Players could get stuck with a wanted level they could not lose. The deadlift bar in the gym could not be used. Partners were not handing over bags that players needed in order to sell them to a fence.",
+        "Two limits in the notes are still unclear. Rockstar did not name the characters or missions whose calls had failed, and the notes do not say whether a missed call arrives on its own after you install the update and load the save. If a story call is what you are waiting on, install the update before you assume the mission is gone.",
       ],
     },
     {
       id: "patch-two",
       heading: "Title Update 930.087.001, November 30",
       paragraphs: [
-        "Rockstar Support published GTAVI Title Update 930.087.001 Notes for PlayStation 5 and Xbox Series X|S, last updated November 30, 2026. VICE reports that PlayStation shows the same update as version 1.003.000. The support article itself uses the 930.087.001 title and does not print a download size.",
-        "VICE says the download is 1.178 GB on PS5 and 2.34 GB on Xbox Series X|S, and that the PS5 copy rolled out in three waves, reaching everyone by 8 a.m. PT / 11 a.m. ET on November 30. VICE attributes the size and the wave times to dataminer Tex2, not to a line in Rockstar's notes. Treat those figures as reported, not as an official file size.",
+        "Rockstar Support published GTAVI Title Update 930.087.001 Notes for PlayStation 5 and Xbox Series X|S, last updated November 30, 2026. PlayStation is reported to show the same update as version 1.003.000. The support article itself uses the 930.087.001 title and does not print a download size.",
+        "The download is reported at 1.178 GB on PS5 and 2.34 GB on Xbox Series X|S, and that the PS5 copy rolled out in three waves, reaching everyone by 8 a.m. PT / 11 a.m. ET on November 30. Those size and wave times are attributed to a dataminer, not to a line in Rockstar's notes. Treat those figures as reported, not as an official file size.",
         "The notes are fixes. They do not add a mission, a vehicle, a radio station, or a mode. The headline group says Rockstar fixed a significant number of issues across all chapters that were blocking progress, optional missions that could get stuck, and story missions that were not available. One mission can show up twice and then refuse to finish. Rockstar's notes call that mission Fully Catered, and they say rebooting the game after the update clears it. VICE's report of the same note used the name Catering Truck. Use Fully Catered when you are matching the support article.",
         "Other progress fixes named in the notes: after the Chapter 3 mission Missing Tourists, some players could not switch characters, and that is fixed. The map blip for It's a Date could disappear. Jason could lose the bag that holds Lucia's clothes. The notes name the missions only as the place the bug showed up. They do not describe what those missions ask you to do, and neither do we.",
         "The same headline list covers weather that stayed stuck or changed very quickly, a Chapter 2 clock that stopped, black screens, a significant number of crashes, audio that was missing or out of sync, and an 'unable to autosave' warning that appeared when it should not. On Xbox Series X and Series S, the frame rate could be wrong after you resumed the game. Players could get stuck in a first-person view after using the phone. That is a bug fix, not a new camera mode. GPS could call a turn too early, send you to the wrong place, or hide the direction line on the minimap. Some Ultimate Edition stock was missing from in-game stores and businesses. Some tiles on the in-game store menu did not draw. The reduced-vehicle-damage setting could still wreck cars in a way that did not match the setting. Interest on BuckMe balances could be blocked. Collision and map-boundary problems are in the list as well.",
@@ -105,14 +105,14 @@ export const sinceLaunchGuide: LongGuide = {
         "If you are stuck on a story call, install the November 23 update and load again, knowing Rockstar has not said the missing call will place itself. If Fully Catered is on the map twice, install the November 30 update and reboot the game, which is the step Rockstar printed. If Ultimate Edition items are missing from a store, the same update is the one that lists that fix.",
       ],
       unconfirmed:
-        "No PC release date and no GTA 6 online date have been announced by Rockstar or Take-Two. Download sizes for the November 30 update are from a dataminer, via VICE, not from Rockstar's notes. Sony has not published the concurrent-player peak, and we did not find an Xbox player-count post to set beside Sony's.",
+        "No PC release date and no GTA 6 online date have been announced by Rockstar or Take-Two. Download sizes for the November 30 update are from a dataminer, not from Rockstar's notes. Sony has not published the concurrent-player peak, and we did not find an Xbox player-count post to set beside Sony's.",
     },
   ],
   faqs: [
     {
       question: "What is the latest GTA 6 update?",
       answer:
-        "Rockstar Support's Title Update 930.087.001, dated November 30, 2026, for PlayStation 5 and Xbox Series X|S. VICE reports that PlayStation shows it as version 1.003.000. The notes are bug fixes.",
+        "Rockstar Support's Title Update 930.087.001, dated November 30, 2026, for PlayStation 5 and Xbox Series X|S. PlayStation is reported to show it as version 1.003.000. The notes are bug fixes.",
     },
     {
       question: "Did the November 30 update add missions or online play?",
@@ -130,7 +130,7 @@ export const sinceLaunchGuide: LongGuide = {
     {
       question: "Why do some sites say Catering Truck?",
       answer:
-        "Rockstar's support notes name the mission that can appear twice as Fully Catered. VICE's November 30 article called it Catering Truck. The reboot step is the same either way: install the update, then close the game and open it again.",
+        "Rockstar's support notes name the mission that can appear twice as Fully Catered. A November 30 report called it Catering Truck. The reboot step is the same either way: install the update, then close the game and open it again.",
     },
   ],
   related: [
