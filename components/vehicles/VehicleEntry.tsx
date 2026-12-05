@@ -67,13 +67,16 @@ function similar(vehicle: Vehicle) {
 export default function VehicleEntry({ vehicle }: { vehicle: Vehicle }) {
   const shots = shotsFor(vehicle.slug);
   const hero = shots[0];
+  const portrait = Boolean(hero?.src.includes("-4x5-"));
   const confirmed = vehicle.status === "Confirmed";
   const maker = makerLabel(vehicle.manufacturer);
   const mark = vehicleMark(vehicle.category, vehicle.slug);
   const paragraphs = vehicle.paragraphs ?? [];
   const lead = confirmed
     ? paragraphs[0] || vehicle.description
-    : "Not seen in GTA 6 yet. This name is from an earlier Grand Theft Auto game, and no performance figures are published for it here.";
+    : shots.length
+      ? `${vehicle.name} is in the official trailers. It is not a confirmed car on this list, and no performance figures are published for it.`
+      : "Not seen in GTA 6 yet. This name is from an earlier Grand Theft Auto game, and no performance figures are published for it here.";
   const more = confirmed ? paragraphs.slice(1) : [];
   const places = vehicle.locations ?? [];
   const steps = vehicle.howToGetSteps ?? [];
@@ -93,8 +96,18 @@ export default function VehicleEntry({ vehicle }: { vehicle: Vehicle }) {
       <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Vehicles", href: "/vehicles" }, { label: vehicle.name }]} />
 
       <header className="relative mt-5 overflow-hidden rounded-[28px] border border-white/10 bg-[#08080A]">
-        <div className="relative aspect-video min-h-[240px] w-full sm:min-h-[380px]">
-          {hero ? (
+        <div className={portrait ? "relative w-full" : "relative aspect-video min-h-[240px] w-full sm:min-h-[380px]"}>
+          {hero && portrait ? (
+            <Image
+              src={hero.src}
+              alt={hero.alt}
+              width={1280}
+              height={1600}
+              priority
+              sizes="(max-width: 1400px) 100vw, 1400px"
+              className="h-auto w-full"
+            />
+          ) : hero ? (
             <Image
               src={hero.src}
               alt={hero.alt}

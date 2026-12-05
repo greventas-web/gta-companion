@@ -3,7 +3,9 @@ import PageShell from "@/components/PageShell";
 import SimpleCard, { CardGrid, SimpleHero } from "@/components/simple/SimpleCard";
 import { ExtraGrids, extraHref } from "@/components/simple/Extras";
 import { extras } from "@/src/data/launch/expansion";
+import TrailerStrip from "@/components/media/TrailerStrip";
 import { stores } from "@/data/stores";
+import { trailerFrames } from "@/lib/media/trailerCatalog";
 import { pageMetadata } from "@/lib/launch";
 import { staticMapHref } from "@/lib/map/catalog";
 import { itemListJsonLd } from "@/lib/seo";
@@ -28,6 +30,7 @@ export default function StoresPage() {
         )}
       />
       <SimpleHero title="Stores" kind="store" />
+      <TrailerStrip frames={trailerFrames("/stores")} />
       {groups.map((group) => (
         <CardGrid key={group.name} heading={groups.length > 1 ? group.name : "Featured"} count={group.list.length} dense>
           {group.list.map((item) => (

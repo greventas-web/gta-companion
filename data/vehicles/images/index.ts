@@ -3,6 +3,7 @@ import airboat_09 from "./airboat-09";
 import applesauce_bobcat from "./applesauce-bobcat";
 import beer_buggy_bandito from "./beer-buggy-bandito";
 import beer_nuts_yosemite from "./beer-nuts-yosemite";
+import benefactor_schafter from "./benefactor-schafter";
 import benefactor_schafter_v12 from "./benefactor-schafter-v12";
 import bravado_banshee from "./bravado-banshee";
 import bravado_buffalo from "./bravado-buffalo";
@@ -89,6 +90,7 @@ export const vehicleImageMaps: Record<string, VehicleImageMap> = {
   [applesauce_bobcat.slug]: applesauce_bobcat,
   [beer_buggy_bandito.slug]: beer_buggy_bandito,
   [beer_nuts_yosemite.slug]: beer_nuts_yosemite,
+  [benefactor_schafter.slug]: benefactor_schafter,
   [benefactor_schafter_v12.slug]: benefactor_schafter_v12,
   [bravado_banshee.slug]: bravado_banshee,
   [bravado_buffalo.slug]: bravado_buffalo,

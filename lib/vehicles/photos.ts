@@ -26,7 +26,7 @@ export function shotsFor(slug: string): VehicleShot[] {
   return framesFor(slug).map((frame) => ({
     src: frame.src,
     alt: frame.alt,
-    credit: frame.credit ?? (frame.kind === "rockstar" ? ROCKSTAR_CREDIT : undefined),
+    credit: frame.credit ?? (frame.kind === "rockstar" || frame.kind === "blob" ? ROCKSTAR_CREDIT : undefined),
   }));
 }
 

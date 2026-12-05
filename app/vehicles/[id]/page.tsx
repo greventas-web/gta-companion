@@ -30,9 +30,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const indexable = vehicleIsIndexable(vehicle);
   const blurb = indexable
     ? oneLine(vehicle.paragraphs?.[0] || vehicle.description)
-    : vehicle.status === "Confirmed"
-      ? `${vehicle.name} in GTA 6. Stats and locations are listed when they are confirmed.`
-      : "Not seen in GTA 6 yet. This name is from an earlier GTA game.";
+    : shotsFor(vehicle.slug).length
+      ? `${vehicle.name} is in the official trailers. It is not a confirmed car on this list.`
+      : vehicle.status === "Confirmed"
+        ? `${vehicle.name} in GTA 6. Stats and locations are listed when they are confirmed.`
+        : "Not seen in GTA 6 yet. This name is from an earlier GTA game.";
   const meta = pageMetadata(vehicle.name, blurb);
   if (indexable) return meta;
   return { ...meta, robots: THIN_ROBOTS };

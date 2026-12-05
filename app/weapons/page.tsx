@@ -1,7 +1,9 @@
 import JsonLd from "@/components/JsonLd";
 import PageShell from "@/components/PageShell";
 import SimpleCard, { CardGrid, SimpleHero } from "@/components/simple/SimpleCard";
+import TrailerStrip from "@/components/media/TrailerStrip";
 import WeaponStatsTable, { type WeaponStatRow } from "@/components/weapons/WeaponStatsTable";
+import { trailerFrames } from "@/lib/media/trailerCatalog";
 import { weapons } from "@/data/weapons";
 import { makerLabel, weaponMark } from "@/lib/simple/marks";
 import { pageMetadata } from "@/lib/launch";
@@ -71,6 +73,7 @@ export default function WeaponsPage() {
         )}
       />
       <SimpleHero title="Weapons" kind="weapon" />
+      <TrailerStrip frames={trailerFrames("/weapons")} />
 
       <WeaponStatsTable rows={statRows} />
 

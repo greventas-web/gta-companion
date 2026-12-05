@@ -416,6 +416,7 @@ export function SimpleHero({
   title,
   image,
   imageAlt = "",
+  credit,
   children,
   aspect,
   kind,
@@ -423,6 +424,8 @@ export function SimpleHero({
   title: string;
   image?: string;
   imageAlt?: string;
+  /** Shown on the hero when the picture is an official Rockstar still. */
+  credit?: string;
   /** Small extras next to the title, e.g. a progress counter. */
   children?: React.ReactNode;
   /** Ignored. Pages carry no intro text. */
@@ -454,7 +457,12 @@ export function SimpleHero({
           framed ? "absolute inset-0" : `relative ${photo ? "min-h-[220px] sm:min-h-[300px]" : ""}`
         }`}
       >
-        <h1 className="break-words text-3xl font-black leading-none tracking-[-0.03em] text-white sm:text-5xl">{title}</h1>
+        <div>
+          {credit ? (
+            <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-200">{credit}</p>
+          ) : null}
+          <h1 className="break-words text-3xl font-black leading-none tracking-[-0.03em] text-white sm:text-5xl">{title}</h1>
+        </div>
         {children}
       </div>
     </header>
