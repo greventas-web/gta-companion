@@ -5,7 +5,9 @@ import ViewOnMap from "@/components/map/ViewOnMap";
 import PageShell from "@/components/PageShell";
 import { ExtraDetail } from "@/components/simple/Extras";
 import { extraPages, findExtra } from "@/src/data/launch/expansion";
+import TrailerStrip from "@/components/media/TrailerStrip";
 import SimpleDetail from "@/components/simple/SimpleDetail";
+import { trailerFrames } from "@/lib/media/trailerCatalog";
 import { activities } from "@/data/activities";
 import { staticMapHref } from "@/lib/map/catalog";
 import { detailMetadata } from "@/lib/pages";
@@ -73,7 +75,7 @@ export default async function ActivitiesDetailPage({ params }: Props) {
         }))}
       >
         {map ? null : <ViewOnMap entityType="activity" entitySlug={item.slug} />}
-        
+        <TrailerStrip frames={trailerFrames(`/activities/${item.slug}`)} />
       </SimpleDetail>
     </PageShell>
   );

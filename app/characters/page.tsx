@@ -4,7 +4,9 @@ import PageShell from "@/components/PageShell";
 import SimpleCard, { CardGrid, SimpleHero } from "@/components/simple/SimpleCard";
 import { ExtraGrids, extraHref } from "@/components/simple/Extras";
 import { extras } from "@/src/data/launch/expansion";
+import TrailerStrip from "@/components/media/TrailerStrip";
 import { characters } from "@/data/characters";
+import { trailerFrames } from "@/lib/media/trailerCatalog";
 import { pageMetadata } from "@/lib/launch";
 import { withThinRobots } from "@/lib/thin-content";
 import { staticMapHref } from "@/lib/map/catalog";
@@ -17,6 +19,8 @@ export const metadata = withThinRobots(pageMetadata(
 ));
 
 const items = characters;
+const stills = trailerFrames("/characters");
+const heroStill = stills[0];
 const groupNames = ["all"];
 const groups = groupNames
   .map((name) => ({ name, list: items.filter((item) => "all" === name) }))
@@ -32,7 +36,14 @@ export default function CharactersPage() {
           [...items.map((item) => ({ name: item.name, url: `/characters/${item.slug}` })), ...extras.characters.map((entry) => ({ name: entry.name, url: extraHref("characters", entry) }))]
         )}
       />
-      <SimpleHero title="Characters" kind="character" />
+      <SimpleHero
+        title="Characters"
+        kind="character"
+        image={heroStill?.src}
+        imageAlt={heroStill?.alt}
+        credit={heroStill ? "Image: Rockstar Games" : undefined}
+      />
+      <TrailerStrip frames={stills.slice(1)} heading="From the trailers" />
       {groups.map((group) => (
         <CardGrid key={group.name} heading={groups.length > 1 ? group.name : "Main cast"} count={group.list.length} dense>
           {group.list.map((item) => (
