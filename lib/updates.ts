@@ -30,6 +30,24 @@ export type UpdateGroup = {
  */
 export const updateGroups: readonly UpdateGroup[] = [
   {
+    id: "december-6",
+    title: "December 6",
+    entries: [
+      {
+        date: "2026-12-06",
+        title: "1010 Murals, Peewees billboards and Kitty Litter labs",
+        href: "/collectibles",
+        body: "Three new collectible guides: the five 1010 Murals and the Cheetah garage, the four Peewees billboards with the puzzle answer, and Tyrone's Kitty Litter labs.",
+      },
+      {
+        date: "2026-12-06",
+        title: "Early-December news",
+        href: "/news",
+        body: "The GTA VI archive at France's national library, the Game Awards music slot, and an early-December section in the Since launch guide.",
+      },
+    ],
+  },
+  {
     id: "december-3",
     title: "December 3",
     entries: [

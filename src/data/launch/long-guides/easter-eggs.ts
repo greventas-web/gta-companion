@@ -17,7 +17,7 @@ export const easterEggsGuide: LongGuide = {
     "GTA 6 Tommy Vercetti shirt",
     "GTA 6 secrets",
   ],
-  updated: "2026-12-02",
+  updated: "2026-12-06",
   image: "/images/footage/properties/starlet-motel-sign.webp",
   imageAlt: "The neon Starlet Motel sign by the road in Kelly County",
   kind: "guide",
@@ -103,7 +103,7 @@ export const easterEggsGuide: LongGuide = {
       bullets: [
         "The Final Flush: scan a No Flusher poster in a public bathroom with WAiNK and reply TRUTH. Meet Dr. Merle at Frank's Waffles in Tequesta, help him at the sewage plant, and you wake up with more maximum stamina. From Chapter 1. The permanent stamina boost is on the permanent stat upgrades guide.",
         "Missing tourists: in Chapter 2, look at the poster in the Starlet Motel reception, then the photos in the warehouse across from Moses' garage. Find the trailer park under the rusted water tower, the sunken car in the marsh lake and the pink PRTYGRL car in the junkyard.",
-        "The 1010 Murals: photograph five artworks in Rockridge, Downtown, Ocean Beach and Crosstown. They unlock Southside Storage in Salton, code 1010, with the 1010 Cheetah inside. They don't count toward 100%.",
+        "The 1010 Murals: photograph five artworks in Rockridge, Downtown, Ocean Beach and Crosstown. They unlock Southside Storage in Salton, code 1010, with the 1010 Cheetah inside. They don't count toward 100%. Every spot, the mark to stand on and the garage are on our 1010 Murals page.",
         "The UFO house from a photo in the San Andreas Definitive Edition is a real cream bungalow in Belville. By day, its garage wall reads \"IT'S A SIMULATION\".",
       ],
     },
@@ -137,6 +137,8 @@ export const easterEggsGuide: LongGuide = {
   related: [
     { href: "/guides/combat-and-weapons#unique", title: "Unique weapons", kind: "weapon" },
     { href: "/guides/hidden-cars", title: "Hidden and rare cars", kind: "vehicle" },
+    { href: "/collectibles/1010-murals", title: "1010 Murals", kind: "collectible" },
+    { href: "/collectibles/peewees-billboards", title: "Peewees billboard puzzle", kind: "collectible" },
     { href: "/guides/safe-codes", title: "Safe and door codes", kind: "guide" },
     { href: "/guides/100-percent-completion", title: "100% completion", kind: "guide" },
     { href: "/guides/permanent-stat-upgrades", title: "Permanent stat upgrades", kind: "guide" },

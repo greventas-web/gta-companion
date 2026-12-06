@@ -17,7 +17,7 @@ export const safeCodesGuide: LongGuide = {
     "GTA 6 La Perle garage code",
     "GTA 6 jewelry store safe code",
   ],
-  updated: "2026-12-02",
+  updated: "2026-12-06",
   image: "/images/footage/businesses/janjaks-garage.webp",
   imageAlt: "The front office of Janjak's Garage, with Automobile Parts and Service and Break Repair & Service signs and a Haitian flag over the door",
   kind: "money",
@@ -177,6 +177,8 @@ export const safeCodesGuide: LongGuide = {
     },
   ],
   related: [
+    { href: "/collectibles/1010-murals", title: "1010 Murals garage", kind: "collectible" },
+    { href: "/collectibles/kitty-litter-labs", title: "Kitty Litter labs", kind: "collectible" },
     { href: "/guides/heists-and-robberies", title: "Heists and robberies", image: "/images/footage/brands/fleeca.webp", imageAlt: "A Fleeca bank branch in Vice City", kind: "money" },
     { href: "/guides/hidden-cars#la-perle", title: "La Perle garage", image: "/images/footage/locations/la-perle.webp", imageAlt: "A street in La Perle", kind: "garage" },
     { href: "/guides/hidden-cars#codes", title: "Party house garage", image: "/images/footage/locations/key-lento.webp", imageAlt: "Key Lento waterfront", kind: "garage" },
