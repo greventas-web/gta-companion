@@ -203,7 +203,7 @@ const nextConfig: NextConfig = {
       { source: "/guides/arthur-morgan-hat", destination: "/guides/easter-eggs", permanent: true },
       { source: "/guides/freddie-gibbs", destination: "/guides/easter-eggs", permanent: true },
       { source: "/guides/tommy-vercetti-shirt", destination: "/guides/easter-eggs", permanent: true },
-      { source: "/guides/1010-murals", destination: "/guides/easter-eggs", permanent: true },
+      { source: "/guides/1010-murals", destination: "/collectibles/1010-murals", permanent: true },
       { source: "/guides/missing-tourists", destination: "/guides/easter-eggs", permanent: true },
       { source: "/guides/final-flush", destination: "/guides/easter-eggs", permanent: true },
       { source: "/guides/collectible-cards", destination: "/guides/100-percent-completion", permanent: true },

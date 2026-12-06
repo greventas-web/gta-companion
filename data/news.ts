@@ -23,6 +23,59 @@ const keyArtAlt =
 
 export const news: NewsArticle[] = [
   {
+    id: 28,
+    slug: "gta-vi-game-awards-music-and-new-album",
+    title: "GTA VI music is coming to The Game Awards",
+    image: "/images/official/news/the-album.webp",
+    imageAlt:
+      "Official album art: Jason and Lucia leaning on a vehicle, with palm trees and the Vice City skyline at sunset.",
+    summary:
+      "The Game Awards will host a one-night live performance of the music of Grand Theft Auto VI on December 10, 2026. Rockstar also shared a CircoLoco Records album due in March and new GTA VI gear at the Rockstar Store.",
+    date: "2026-12-04",
+    category: "Official News",
+    paragraphs: [
+      "The Game Awards announced \"The Music of Grand Theft Auto VI\", a special live performance for one night only at this year's show, and Rockstar Games reposted it on December 4, 2026. The show streams on Thursday, December 10 at 7:30 p.m. ET, 4:30 p.m. PT. In Europe that is 00:30 GMT, or 02:30 in Vilnius, in the early hours of Friday, December 11. The post does not say which tracks or artists will be on stage.",
+      "The same week, Rockstar said GTA VI had moved on to Round 2 of the Players' Voice award, the fan-voted category at The Game Awards. Round 2 voting ran until Saturday, December 6 at 9 p.m. ET.",
+      "CircoLoco Records announced Vice City Dreamin', an album of tracks from the CircoLoco Records Radio station in the game, due in March 2027. Rockstar reposted that announcement too. CircoLoco says the album includes the official debut of \"Addicted\" by Larry Latenight.",
+      "On December 3, Rockstar added new items to the Grand Theft Auto VI Collection at the Rockstar Store, naming Vice City Manatees gear, the I Heart VC Collection and the Baddie Tee among them. There is still no new title update: the latest notes from Rockstar Support are Title Update 930.087.001 from November 30.",
+      "Unofficial fan note. Grand Theft Auto VI is by Rockstar Games. GTA Companion is not affiliated with Rockstar Games, Take-Two Interactive or The Game Awards.",
+    ],
+    sources: [
+      { label: "The Game Awards on X (Dec 4, 2026)", href: "https://x.com/thegameawards/status/2128855367950147999" },
+      { label: "Rockstar Games on X, repost (Dec 4, 2026)", href: "https://x.com/RockstarGames/status/2128900008770511026" },
+      { label: "Rockstar Games on X, Players' Voice Round 2 (Dec 3, 2026)", href: "https://x.com/RockstarGames/status/2128591922537132456" },
+      { label: "CircoLoco Records on X (Dec 4, 2026)", href: "https://x.com/CircolocoRecs/status/2128866921428726064" },
+      { label: "Polygon, Vice City Dreamin' (Dec 4, 2026)", href: "https://www.polygon.com/gta-6-new-album-vice-city-dreaming/" },
+      { label: "Rockstar Games on X, Rockstar Store (Dec 3, 2026)", href: "https://x.com/RockstarGames/status/2128539837795828059" },
+    ],
+  },
+  {
+    id: 27,
+    slug: "gta-vi-national-library-of-france-archive",
+    title: "Rockstar gives a GTA VI archive to France's national library",
+    image: "/images/official/news/announcement.webp",
+    imageAlt: keyArtAlt,
+    summary:
+      "On December 3, 2026 Rockstar handed the Bibliothèque nationale de France a copy of GTA VI along with sketches, working versions and other development material never shown in public. Researchers can use the digital archive from early 2027.",
+    date: "2026-12-03",
+    category: "Official News",
+    paragraphs: [
+      "Rockstar Games has given the Bibliothèque nationale de France, the country's national library in Paris, a copy of Grand Theft Auto VI and a set of internal development material. The handover took place at an event in Paris on Thursday, December 3, 2026, as first reported by the French paper Le Parisien.",
+      "The material includes sketches, intermediate stages and working versions of the game that had not been shown outside the studio. The library plans a digital archive that researchers can consult from early 2027. It is not a public download, and the reports do not say how much of it will be in English.",
+      "The library's director general, Philippe Lonné, described it as the first time a studio of Rockstar's size had handed over not just the game but traces of how it was designed, and said video games have become one of the major cultural forms of our time. Rockstar's vice president of technology, Alex Hadjadj, said the team was proud to see its work kept alongside manuscripts by Victor Hugo, Marcel Proust and Colette.",
+      "Games are not new to the library. Under French law, game publishers and distributors based in France have had to deposit their games there since 1992. What is different here is the development material, which goes well beyond a copy of the finished game.",
+      "Unofficial fan note. Grand Theft Auto VI is by Rockstar Games. GTA Companion is not affiliated with Rockstar Games, Take-Two Interactive or the Bibliothèque nationale de France.",
+    ],
+    sources: [
+      {
+        label: "GamesRadar+, National Library of France archive (Dec 4, 2026)",
+        href: "https://www.gamesradar.com/games/grand-theft-auto/gta-6-development-archives-will-be-preserved-at-the-national-library-of-france-alongside-historic-artifacts-from-the-most-famous-artists-of-all-time/",
+      },
+      { label: "Polygon, GTA 6 preserved at the BnF (Dec 5, 2026)", href: "https://www.polygon.com/gta-6-national-library-of-france-archive/" },
+      { label: "Game Rant, GTA 6 at the BnF (Dec 4, 2026)", href: "https://gamerant.com/gta-6-national-library-france-bnf-rockstar-games/" },
+    ],
+  },
+  {
     id: 26,
     slug: "key-lento-and-port-gellhorn-standout-cars",
     title: "43 more standout cars mapped",

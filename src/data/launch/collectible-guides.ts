@@ -19,6 +19,7 @@ import { bookSwapSources, playlistSources, poolSources, videoGameSources } from 
 import { magazineSources, raceSources, wainkSources } from "./batch5-sources";
 import { batch18CollectibleGuides } from "./batch18-collectibles";
 import { batch19CollectibleGuides } from "./batch19-collectibles";
+import { batch20CollectibleGuides } from "./batch20-collectibles";
 import { stuntJumpFixSource } from "./batch18-sources";
 
 export type CollectibleSet = {
@@ -1108,7 +1109,8 @@ export const collectibleGuides: CollectibleGuide[] = [
       { href: "/phone/waink", label: "WAiNK app" },
       { href: "/trophies/you-wainker", label: "You WAiNKer! trophy" },
       { href: "/guides/100-percent-completion", label: "100% checklist" },
-      { href: "/guides/easter-eggs#small", label: "1010 Murals and the 1010 Cheetah" },
+      { href: "/collectibles/1010-murals", label: "1010 Murals and the 1010 Cheetah" },
+      { href: "/collectibles/peewees-billboards", label: "Peewees billboards" },
       { href: "/guides/easter-eggs#aliens", label: "UFO easter egg" },
       { href: "/collectibles/magazines-books-comics", label: "Magazines, books and comics" },
       { href: "/collectibles/magazine-styles", label: "Magazine styles" },
@@ -1333,6 +1335,7 @@ export const collectibleGuides: CollectibleGuide[] = [
   },
   ...batch18CollectibleGuides,
   ...batch19CollectibleGuides,
+  ...batch20CollectibleGuides,
 ];
 
 export function findCollectibleGuide(slug: string) {

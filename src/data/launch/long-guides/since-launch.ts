@@ -1,7 +1,9 @@
 import type { LongGuide } from "./types";
 
 /**
- * Post-launch status as of December 3, 2026.
+ * Post-launch status as of December 3, 2026, with an early-December
+ * section added December 6 (Rockstar and The Game Awards posts on X,
+ * GamesRadar+, Polygon and Game Rant on the BnF archive).
  * Facts are from pages read that day: Take-Two's November 20 release,
  * the PlayStation Blog post of November 23, Polygon and VICE on the
  * November 23 patch, Rockstar Support's Title Update 930.087.001 notes,
@@ -24,13 +26,13 @@ export const sinceLaunchGuide: LongGuide = {
     "GTA 6 PC release",
     "GTA 6 Metacritic",
   ],
-  updated: "2026-12-03",
+  updated: "2026-12-06",
   image: "/images/footage/locations/hamlet.webp",
   imageAlt: "The Hamlet Police Department building behind a chain-link fence, with a red car in front",
   kind: "guide",
   intro: [
     "Grand Theft Auto VI came out on November 19, 2026 for PlayStation 5 and Xbox Series X|S. Two weeks later, Rockstar has shipped two bug-fix updates and has not announced a new mission, a new mode, a PC version, or an online mode.",
-    "This page is the status as of December 3, 2026. Figures are attributed to the company that published them. Where a number comes from a dataminer rather than Rockstar, it is marked. Nothing here describes how the story ends.",
+    "This page is the status as of December 3, 2026, with the first week of December added on December 6. Figures are attributed to the company that published them. Where a number comes from a dataminer rather than Rockstar, it is marked. Nothing here describes how the story ends.",
   ],
   facts: [
     { label: "Out since", value: "November 19, 2026" },
@@ -98,10 +100,19 @@ export const sinceLaunchGuide: LongGuide = {
       ],
     },
     {
+      id: "december",
+      heading: "Early December: an archive, an album and a Game Awards slot",
+      paragraphs: [
+        "There was no third patch in the first week of December. As of December 6, 2026, Rockstar Support had posted nothing newer than the November 30 notes, so Title Update 930.087.001 is still the latest.",
+        "On December 3, Rockstar handed France's national library, the Bibliothèque nationale de France, a copy of the game plus sketches, working versions and other development material that had never been shown in public. Researchers can use the digital archive from early 2027. The same day, Rockstar added Vice City Manatees gear, the I Heart VC Collection and the Baddie Tee to its online store.",
+        "On December 4, Rockstar reposted two music announcements. The Game Awards will stage a one-night live performance of the music of Grand Theft Auto VI on Thursday, December 10 at 7:30 p.m. ET, which is 02:30 on Friday in Vilnius. CircoLoco Records will release Vice City Dreamin', an album of tracks from its in-game radio station, in March 2027. GTA VI also moved on to Round 2 of the fan-voted Players' Voice award.",
+      ],
+    },
+    {
       id: "not-announced",
       heading: "What Rockstar has not announced",
       paragraphs: [
-        "As of December 3, 2026, the official posts we read still describe a single-player game on PlayStation 5 and Xbox Series X|S. Neither patch note adds co-op or an online mode, and neither names a PC date. Reports and analyst comments that point at 2027 are not a Rockstar date. A date that circulated on social video for an online launch on December 3 did not come with a Rockstar announcement, and nothing launched that day.",
+        "As of December 6, 2026, the official posts we read still describe a single-player game on PlayStation 5 and Xbox Series X|S. Neither patch note adds co-op or an online mode, and neither names a PC date. Reports and analyst comments that point at 2027 are not a Rockstar date. A date that circulated on social video for an online launch on December 3 did not come with a Rockstar announcement, and nothing launched that day.",
         "If you are stuck on a story call, install the November 23 update and load again, knowing Rockstar has not said the missing call will place itself. If Fully Catered is on the map twice, install the November 30 update and reboot the game, which is the step Rockstar printed. If Ultimate Edition items are missing from a store, the same update is the one that lists that fix.",
       ],
       unconfirmed:
@@ -125,7 +136,7 @@ export const sinceLaunchGuide: LongGuide = {
     },
     {
       question: "Is GTA 6 on PC?",
-      answer: "Not as of December 3, 2026. Rockstar has not announced a PC version or a date.",
+      answer: "Not as of December 6, 2026. Rockstar has not announced a PC version or a date.",
     },
     {
       question: "Why do some sites say Catering Truck?",
@@ -135,6 +146,8 @@ export const sinceLaunchGuide: LongGuide = {
   ],
   related: [
     { href: "/news/gta-vi-title-update-930", title: "November 30 patch notes", kind: "news" },
+    { href: "/news/gta-vi-national-library-of-france-archive", title: "GTA VI archive in France", kind: "news" },
+    { href: "/news/gta-vi-game-awards-music-and-new-album", title: "Game Awards music slot", kind: "news" },
     { href: "/news/gta-vi-day-one-sales", title: "Day-one sales", kind: "news" },
     { href: "/news/gta-vi-playstation-launch-figures", title: "PlayStation launch figures", kind: "news" },
     { href: "/guides/editions-price-and-pc", title: "Editions, price, and PC", kind: "guide" },
@@ -143,6 +156,14 @@ export const sinceLaunchGuide: LongGuide = {
   ],
   replaces: [],
   sources: [
+    { label: "Rockstar Games on X, Rockstar Store additions (Dec 3, 2026)", href: "https://x.com/RockstarGames/status/2128539837795828059" },
+    { label: "The Game Awards on X, The Music of GTA VI (Dec 4, 2026)", href: "https://x.com/thegameawards/status/2128855367950147999" },
+    { label: "CircoLoco Records on X, Vice City Dreamin' (Dec 4, 2026)", href: "https://x.com/CircolocoRecs/status/2128866921428726064" },
+    { label: "Polygon, GTA 6 preserved at the BnF (Dec 5, 2026)", href: "https://www.polygon.com/gta-6-national-library-of-france-archive/" },
+    {
+      label: "GamesRadar+, National Library of France archive (Dec 4, 2026)",
+      href: "https://www.gamesradar.com/games/grand-theft-auto/gta-6-development-archives-will-be-preserved-at-the-national-library-of-france-alongside-historic-artifacts-from-the-most-famous-artists-of-all-time/",
+    },
     {
       label: "Take-Two, day-one retail sales (Nov 20, 2026)",
       href: "https://taketwointeractivesoftwareinc.gcs-web.com/news-releases/news-release-details/grand-theft-auto-vi-shatters-entertainment-box-office-records/",
