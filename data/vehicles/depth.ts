@@ -21,11 +21,12 @@ export const vehicleDepth: Record<string, Partial<Vehicle>> = {
     updated: "December 5, 2026",
   },
   "nagasaki-carbon-rs": {
+    relatedVehicles: ["nagasaki-hung-carbon-rs"],
     paragraphs: [
       "The Nagasaki Carbon RS is a Nagasaki bike in Grand Theft Auto VI. A full set of driving bars is not printed on this page. Either the cards never published them, or the published cards describe more than one version and the numbers do not line up. Unknown is left as Unknown.",
       "Best use is Unknown until a stat card is confirmed. Do not assign this vehicle to racing, off-road work or a money run on the strength of the name alone. If you are sitting in one, open the in-game panel and read the five bars there. That card is the source this page is refusing to invent.",
       "Register cost and sell value are Unknown on this page. A single unpublished or conflicting dollar figure is not repeated here. Point WAiNK at the vehicle when you find one. The scan card is the price, and a damaged body will not match a clean-card rumor.",
-      "There is no fixed world spawn confirmed on this page. Complete all exploration challenges. The cheat then spawns a Nagasaki Carbon RS after the story. A cheat spawn is not the same as a personal vehicle until the game lets you register it. Some cheat vehicles cannot be saved.",
+      "There is no fixed world spawn confirmed for the standard bike on this page. Our own footage did find one variant, the Hung Carbon RS, hanging in a tree east of Ambrosia, and it has its own page. Complete all exploration challenges. The cheat then spawns a Nagasaki Carbon RS after the story. A cheat spawn is not the same as a personal vehicle until the game lets you register it. Some cheat vehicles cannot be saved.",
       "A speed rank inside the bike class is not shown, because this vehicle does not have an agreed speed bar to place on that list.",
       "A cheat spawns one after the story. Unlock: complete all exploration challenges. That line is the catalog note already checked for this vehicle. It is not a new performance claim.",
       "What this page will not do is invent a lap time, a top speed in miles per hour, a dealer, or a second spawn for the Nagasaki Carbon RS. If a field above says Unknown, it stays Unknown until a second public card matches the first. Bring the scan card from your own game if the numbers on the phone disagree with a clean-condition figure, because damage and tracker type both move the quote. The class on this page is Bike, from Nagasaki.",

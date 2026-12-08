@@ -3,8 +3,11 @@ import Link from "next/link";
 
 import AdSlot from "@/components/ads/AdSlot";
 import Breadcrumb from "@/components/Breadcrumb";
+import { faqPageJsonLd } from "@/components/intent/FaqSection";
+import JsonLd from "@/components/JsonLd";
 import ShotGallery from "@/components/media/ShotGallery";
 import ViewOnMap from "@/components/map/ViewOnMap";
+import { mapPinHref } from "@/components/map/MapPinLink";
 import Silhouette from "@/components/simple/Silhouette";
 import { vehicles } from "@/data/vehicles";
 import { makerLabel, vehicleMark } from "@/lib/simple/marks";
@@ -143,6 +146,33 @@ export default function VehicleEntry({ vehicle }: { vehicle: Vehicle }) {
         </p>
       ))}
 
+      {vehicle.short ? (
+        <section className="mt-10" aria-label={`Our short of the ${vehicle.name}`}>
+          <h2 className="text-xs font-black uppercase tracking-[0.18em] text-pink-200">Watch our short</h2>
+          <figure className="mt-4 max-w-sm overflow-hidden rounded-[28px] border border-white/10 bg-black">
+            <iframe
+              className="aspect-[9/16] w-full"
+              src={`https://www.youtube-nocookie.com/embed/${vehicle.short.id}`}
+              title={vehicle.short.title}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+              loading="lazy"
+            />
+            <figcaption className="px-4 py-3 text-sm font-semibold text-zinc-400">
+              Our own gameplay.{" "}
+              <a
+                href={`https://www.youtube.com/shorts/${vehicle.short.id}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-violet-200 underline underline-offset-4"
+              >
+                Watch on YouTube
+              </a>
+            </figcaption>
+          </figure>
+        </section>
+      ) : null}
+
       <section className="mt-10">
         <h2 className="text-xs font-black uppercase tracking-[0.18em] text-pink-200">Stats</h2>
         <div className="mt-4 overflow-hidden rounded-[24px] border border-white/10">
@@ -193,6 +223,23 @@ export default function VehicleEntry({ vehicle }: { vehicle: Vehicle }) {
             {vehicle.whereToFind || "No confirmed spawn is listed yet."}
           </p>
         )}
+        {(vehicle.mapPins ?? []).length > 0 ? (
+          <div className="mt-6 flex flex-wrap gap-2">
+            {(vehicle.mapPins ?? []).map((link) => {
+              const href = mapPinHref(link.pin);
+              if (!href) return null;
+              return (
+                <Link
+                  key={link.pin}
+                  href={href}
+                  className="inline-flex items-center rounded-full border border-violet-400/40 bg-violet-500/15 px-5 py-2.5 text-sm font-semibold text-violet-100 transition hover:bg-violet-500/25"
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
+          </div>
+        ) : null}
         <ViewOnMap entityType="vehicle" entitySlug={vehicle.slug} />
       </section>
 
@@ -218,6 +265,7 @@ export default function VehicleEntry({ vehicle }: { vehicle: Vehicle }) {
 
       {faqs.length > 0 ? (
         <section className="mt-10">
+          {vehicle.faqs && vehicle.faqs.length >= 2 ? <JsonLd data={faqPageJsonLd(vehicle.faqs)} /> : null}
           <h2 className="text-xs font-black uppercase tracking-[0.18em] text-pink-200">Questions</h2>
           <div className="mt-4 grid gap-3">
             {faqs.map((item) => (

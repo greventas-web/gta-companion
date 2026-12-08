@@ -142,6 +142,10 @@ export const hundredPercentGuide: LongGuide = {
     },
   ],
   related: [
+    { href: "/collectibles/knife-flights", title: "Knife flights (40)", kind: "collectible" },
+    { href: "/collectibles/base-jumps", title: "Base jumps (25)", kind: "collectible" },
+    { href: "/collectibles/under-the-bridges", title: "Under the bridges (202)", kind: "collectible" },
+    { href: "/collectibles/gang-operations", title: "Gang operations", kind: "collectible" },
     { href: "/collectibles", title: "All collectibles", kind: "guide" },
     { href: "/trophies", title: "Trophy list", kind: "guide" },
     { href: "/cheats", title: "Cheats", kind: "guide" },

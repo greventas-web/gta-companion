@@ -119,6 +119,7 @@ export const northViceCityCarsGuide: LongGuide = {
     },
   ],
   related: [
+    { href: "/vehicles/canis-gunrunner-kamacho", title: "Gunrunner Kamacho, our own find", kind: "vehicle" },
     { href: "/guides/hidden-cars#randy", title: "Randy's full list", kind: "vehicle" },
     { href: "/guides/best-cars-to-steal", title: "Best cars to steal", kind: "vehicle" },
     { href: "/guides/make-money-fast", title: "Make money", kind: "money" },

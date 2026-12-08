@@ -39,6 +39,7 @@ const SECTION_FILES: Record<string, string[]> = {
     "src/data/launch/collectible-guides.ts",
     "src/data/launch/batch19-collectibles.ts",
     "src/data/launch/batch20-collectibles.ts",
+    "src/data/launch/batch21-collectibles.ts",
     "app/collectibles/page.tsx",
     "app/collectibles/[slug]/page.tsx",
   ],

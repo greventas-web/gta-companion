@@ -153,6 +153,8 @@ export const heistsAndRobberiesGuide: LongGuide = {
     },
   ],
   related: [
+    { href: "/collectibles/gang-operations", title: "All 40 gang operations", kind: "money" },
+    { href: "/vehicles/canis-gunrunner-kamacho", title: "Carrier warehouse Kamacho", kind: "vehicle" },
     { href: "/collectibles/kitty-litter-labs", title: "Kitty Litter labs", kind: "money" },
     { href: "/guides/safe-codes", title: "Safe codes", image: "/images/footage/businesses/janjaks-garage.webp", imageAlt: "Janjak's Garage front office", kind: "money" },
     { href: "/guides/make-money-fast", title: "Make money fast", image: "/images/footage/money-methods/kenton-treasure-diving.webp", imageAlt: "Treasure diving off the Keys", kind: "money" },

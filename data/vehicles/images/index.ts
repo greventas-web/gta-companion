@@ -10,6 +10,7 @@ import bravado_buffalo from "./bravado-buffalo";
 import bravado_devils_rope_gauntlet from "./bravado-devils-rope-gauntlet";
 import bravado_gauntlet_hellfire from "./bravado-gauntlet-hellfire";
 import brimstone_golfer from "./brimstone-golfer";
+import canis_gunrunner_kamacho from "./canis-gunrunner-kamacho";
 import buckingham_maverick from "./buckingham-maverick";
 import busted_cheater_rebel from "./busted-cheater-rebel";
 import candyman_scorcher from "./candyman-scorcher";
@@ -44,6 +45,7 @@ import moses_sultan from "./moses-sultan";
 import mtl_pumper from "./mtl-pumper";
 import mud_crusher_rancher from "./mud-crusher-rancher";
 import nagasaki_carbon_rs from "./nagasaki-carbon-rs";
+import nagasaki_hung_carbon_rs from "./nagasaki-hung-carbon-rs";
 import nagasaki_sea_sparrow from "./nagasaki-sea-sparrow";
 import obsidian_sovereign from "./obsidian-sovereign";
 import partytime_caddy from "./partytime-caddy";
@@ -99,6 +101,7 @@ export const vehicleImageMaps: Record<string, VehicleImageMap> = {
   [brimstone_golfer.slug]: brimstone_golfer,
   [buckingham_maverick.slug]: buckingham_maverick,
   [busted_cheater_rebel.slug]: busted_cheater_rebel,
+  [canis_gunrunner_kamacho.slug]: canis_gunrunner_kamacho,
   [candyman_scorcher.slug]: candyman_scorcher,
   [cheshire_rebel.slug]: cheshire_rebel,
   [chrome_street_blazer.slug]: chrome_street_blazer,
@@ -131,6 +134,7 @@ export const vehicleImageMaps: Record<string, VehicleImageMap> = {
   [mtl_pumper.slug]: mtl_pumper,
   [mud_crusher_rancher.slug]: mud_crusher_rancher,
   [nagasaki_carbon_rs.slug]: nagasaki_carbon_rs,
+  [nagasaki_hung_carbon_rs.slug]: nagasaki_hung_carbon_rs,
   [nagasaki_sea_sparrow.slug]: nagasaki_sea_sparrow,
   [obsidian_sovereign.slug]: obsidian_sovereign,
   [partytime_caddy.slug]: partytime_caddy,

@@ -79,7 +79,7 @@ export const safeCodesGuide: LongGuide = {
       id: "other-hideouts",
       heading: "Other gang hideouts and story codes",
       paragraphs: [
-        "The Kingfishers camp at Sunrise RV Park in the Grassrivers uses 6769 on the dockhouse safe. That one gave us $3,704, and the shack and trailer next to it added $2,935 and $935. Janjak's Garage, a San4San spot in La Perle, has 4444 on a note stuck to the fridge. In our run the back-office safe gave two cash pickups, $3,882 and $1,517.",
+        "The Kingfishers camp at Sunrise RV Park in the Grassrivers uses 6769 on the dockhouse safe. That one gave us $3,704, and the shack and trailer next to it added $2,935 and $935. Janjak's Garage, a San4San spot in La Perle, has 4444 on a note stuck to the fridge. In our run the back-office safe gave two cash pickups, $3,882 and $1,517. The Leonida Carrier Warehouse in Balsero is another we have opened: a laptop in the warehouse gives the safe code 9256, and the safe pays out cash. A GRX 556 rifle and a camo Gunrunner Kamacho are inside that warehouse too, and we filmed both.",
         "The rest we have not opened ourselves yet. Guides agree on them, so they are safe to try:",
       ],
       bullets: [
@@ -89,13 +89,12 @@ export const safeCodesGuide: LongGuide = {
         "Lab Fees, Chapter 1: lab door 0420, Brian's lockup 7700",
         "Abandoned trailer by Cottonmouth Lake: 44017, holds a trading card",
         "Abandoned laundry in Belville: 62412",
-        "Leonida Carrier Warehouse, Balsero: 9256",
         "Marbelle Hotel, south Crosstown: 955214, note on the roof",
         "Hidden bunker hatch (brainwashing quest): 085355",
         "Black Eagle warehouse, Balsero: door 789987, safe 031462",
       ],
       unconfirmed:
-        "We haven't reached the Marbelle Hotel, the Black Eagle warehouse, the Belville laundry or the Carrier Warehouse in our own game yet. Those codes come from published guides only.",
+        "We haven't reached the Marbelle Hotel, the Black Eagle warehouse or the Belville laundry in our own game yet. Those codes come from published guides only.",
     },
     {
       id: "underwater-lab",
@@ -177,6 +176,8 @@ export const safeCodesGuide: LongGuide = {
     },
   ],
   related: [
+    { href: "/collectibles/gang-operations", title: "All 40 gang operations", kind: "collectible" },
+    { href: "/vehicles/canis-gunrunner-kamacho", title: "Gunrunner Kamacho (code 9256)", kind: "vehicle" },
     { href: "/collectibles/1010-murals", title: "1010 Murals garage", kind: "collectible" },
     { href: "/collectibles/kitty-litter-labs", title: "Kitty Litter labs", kind: "collectible" },
     { href: "/guides/heists-and-robberies", title: "Heists and robberies", image: "/images/footage/brands/fleeca.webp", imageAlt: "A Fleeca bank branch in Vice City", kind: "money" },
