@@ -12,7 +12,8 @@ import SimpleCard, { CardGrid, QuickFacts, SimpleHero } from "@/components/simpl
 import { hubArticleJsonLd, hubBreadcrumbJsonLd } from "@/lib/article-jsonld";
 import { pageMetadata } from "@/lib/launch";
 import { withRobotsForPath } from "@/lib/thin-content";
-import { getStaticPins } from "@/lib/map/catalog";
+import { getLayerPins, getStaticPins } from "@/lib/map/catalog";
+import { layerForGuide } from "@/lib/map/layers";
 import { collectibleGuides, findCollectibleGuide } from "@/src/data/launch/collectible-guides";
 
 function checkPins(pins: string[]) {
@@ -44,6 +45,9 @@ export default async function CollectibleGuidePage({ params }: Props) {
   const { slug } = await params;
   const guide = findCollectibleGuide(slug);
   if (!guide) notFound();
+
+  const layer = layerForGuide(slug);
+  const layerCount = layer ? getLayerPins().filter((pin) => pin.category === layer.id).length : 0;
 
   checkPins([
     ...guide.mapLinks.map((link) => link.pin),
@@ -109,10 +113,18 @@ export default async function CollectibleGuidePage({ params }: Props) {
         )
       )}
 
-      {guide.mapLinks.length > 0 ? (
+      {guide.mapLinks.length > 0 || layer ? (
         <section className="mt-10">
           <h2 className="text-2xl font-black tracking-[-0.02em] sm:text-3xl">See on map</h2>
           <div className="mt-4 flex flex-wrap gap-2">
+            {layer ? (
+              <Link
+                href={`/map?layer=${layer.id}`}
+                className="rounded-full bg-gradient-to-r from-fuchsia-500 to-violet-500 px-4 py-2 text-sm font-semibold text-white shadow-[0_10px_30px_rgba(236,72,153,.25)] transition hover:-translate-y-0.5"
+              >
+                Show all {layerCount} on the map
+              </Link>
+            ) : null}
             {guide.mapLinks.map((link) => {
               const href = mapPinHref(link.pin);
               if (!href) return null;

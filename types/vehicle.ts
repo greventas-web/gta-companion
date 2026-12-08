@@ -105,6 +105,12 @@ export interface Vehicle {
   /** Shown on the page. Not a guess at a model year we did not verify. */
   updated?: string;
 
+  /** Our own YouTube Short of this find. Embedded on the vehicle page. */
+  short?: { id: string; title: string };
+
+  /** Existing map pin ids (confirmed:<id>) for the area, shown as "See on map" links. */
+  mapPins?: { pin: string; label: string }[];
+
   /** Every source behind the filled facts. */
   sources?: { label: string; href: string }[];
 }

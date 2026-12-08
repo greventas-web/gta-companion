@@ -160,4 +160,152 @@ const gauntlet = withShots({
   ],
 });
 
-export const featuredVehicles: Vehicle[] = [marshall, gauntlet];
+const kamacho = withShots({
+  id: 8103,
+  slug: "canis-gunrunner-kamacho",
+  name: "Canis Gunrunner Kamacho",
+  manufacturer: "Canis",
+  category: "Off-Road",
+  image: "",
+  description: "A camo Canis Kamacho pickup in the All-Terrain standout set, parked in the Leonida Carrier arms warehouse in Balsero.",
+  firstAppearance: "Grand Theft Auto VI",
+  status: "Confirmed",
+  gallery: [],
+  updated: "December 8, 2026",
+  standoutSet: "All-Terrain",
+  security: "Deactivated",
+  tracker: "None",
+  registerCost: "$6,700",
+  sellValue: "$17,105",
+  relatedVehicles: ["vapid-venomous-marshall", "vapid-dominator-buggy"],
+  short: { id: "USYJ_hAntyI", title: "GTA 6: Where to Find the Gunrunner Kamacho (Balsero, Safe Code 9256)" },
+  mapPins: [
+    { pin: "vehicle:canis-gunrunner-kamacho:spawn", label: "Exact spot: Carrier warehouse garage" },
+    { pin: "confirmed:balsero", label: "Balsero on the map" },
+  ],
+  paragraphs: [
+    "The Canis Gunrunner Kamacho is a camouflage pickup that sits in the back garage of the Leonida Carrier arms warehouse in Balsero, and you drive it out after you rob the place. Until you visit, the warehouse is marked on the map as a Robbery Opportunity. After your first visit it shows its real name. A Polygon survey of standout cars files the truck in the All-Terrain set and puts the robbery on NW 27th Street.",
+    "We played this one ourselves, so the steps below are what happened on our run. Inside the warehouse there are armed guards spread across the floor. Clear them before you start looting, because they will shoot while you grab things. One of the things worth grabbing is a GRX 556 assault rifle in a hard case. You can take it with you. Game Rant's illegal-operations list names the same rifle and the same truck as key valuables at this warehouse, and it lists a Crowex Octane 'Midas' watch there too.",
+    "A laptop in the warehouse gives the safe code, and it reads 9256. Type it on the keypad and the safe opens with cash inside. The payout is cash, and it is worth stopping for before you take the truck. The code is also on our safe codes page next to the other hideouts we have checked.",
+    "The Kamacho is parked in the back garage. The scan card for it reads access unlocked, security deactivated and tracker none. That means no cloned key and no tracker to shake off. The card lists $6,700 to register and a sell value of $17,105. Register it if you want a rugged truck in your garage. Sell it if you only came for cash, because the sell value is much higher than the fee.",
+    "To leave, just drive it out of the garage. We left with a wanted level after the shooting, so expect police on the road. Our run followed the road away from the warehouse and over a bridge. The card shows no speed or handling bars in our footage, so this page does not print any. If you want a number, check the in-game panel on your own copy.",
+  ],
+  locations: [
+    {
+      name: "Leonida Carrier warehouse, Balsero",
+      detail:
+        "The Robbery Opportunity on NW 27th Street. The Kamacho is in the back garage. Guards inside, a laptop with the code, and a safe with code 9256.",
+      href: "/locations/balsero",
+    },
+  ],
+  howToGetSteps: [
+    "Drive to the Leonida Carrier warehouse in Balsero. On the map it is a Robbery Opportunity until you have been there.",
+    "Clear the guards inside. Take the GRX 556 assault rifle from its hard case.",
+    "Read the safe code off the laptop. It is 9256. Open the safe for the cash.",
+    "Go to the back garage and walk up to the camo Kamacho. The card shows no tracker and an unlocked door.",
+    "Drive it out of the garage. Register it for $6,700 or sell it for $17,105.",
+  ],
+  faqs: [
+    {
+      question: "Where is the Gunrunner Kamacho in GTA 6?",
+      answer:
+        "In the back garage of the Leonida Carrier arms warehouse in Balsero. It is the Robbery Opportunity on NW 27th Street.",
+    },
+    {
+      question: "What is the Leonida Carrier warehouse safe code?",
+      answer: "9256. It is shown on a laptop in the warehouse, and the safe pays out cash.",
+    },
+    {
+      question: "Does the Gunrunner Kamacho have a tracker?",
+      answer: "No. The scan card lists the tracker as none, security as deactivated and access as unlocked.",
+    },
+    {
+      question: "How much does the Gunrunner Kamacho cost to register and sell for?",
+      answer: "It costs $6,700 to register and the sell value is $17,105.",
+    },
+    {
+      question: "What else is in the Leonida Carrier warehouse?",
+      answer:
+        "A GRX 556 assault rifle in a hard case, a laptop with the safe code and a safe with cash. Game Rant's list also names a Crowex Octane 'Midas' watch there. We did not film it on this run.",
+    },
+  ],
+  sources: [
+    { label: "Our own GTA 6 gameplay (Short)", href: "https://youtube.com/shorts/USYJ_hAntyI" },
+    { label: "Polygon, north Vice City standout vehicles", href: "https://www.polygon.com/gta-6-standout-vehicles-vice-city-north-locations-list-grand-theft-auto/" },
+    { label: "Game Rant, illegal operations and key valuables", href: "https://gamerant.com/gta-6-all-illegal-gang-operations-locations-key-valuables/" },
+  ],
+});
+
+const hungCarbon = withShots({
+  id: 8104,
+  slug: "nagasaki-hung-carbon-rs",
+  name: "Nagasaki Hung Carbon RS",
+  manufacturer: "Nagasaki",
+  category: "Bike",
+  image: "",
+  description: "A Nagasaki Carbon RS hanging from two chains in a tree just east of Ambrosia. Shoot the chains and it drops.",
+  firstAppearance: "Grand Theft Auto VI",
+  status: "Confirmed",
+  gallery: [],
+  updated: "December 8, 2026",
+  security: "Deactivated",
+  tracker: "None",
+  registerCost: "$2,600",
+  sellValue: "$2,640",
+  relatedVehicles: ["nagasaki-carbon-rs", "dinka-enduro"],
+  short: { id: "VGG4Bpvjaf4", title: "GTA 6: Where to Find the Hung Carbon RS (East of Ambrosia)" },
+  mapPins: [
+    { pin: "vehicle:nagasaki-hung-carbon-rs:spawn", label: "Exact spot: the tree" },
+    { pin: "confirmed:ambrosia", label: "Ambrosia on the map" },
+    { pin: "confirmed:belville", label: "Belville, just south" },
+    { pin: "confirmed:vice-vinyl", label: "Vice Vinyl (livery shop)" },
+  ],
+  paragraphs: [
+    "The Nagasaki Hung Carbon RS is a sportbike you find hanging from a tree in the open country just east of Ambrosia, north of Belville. It is held up by two chains, and the tree stands near a tank yard and an elevated railway. Shoot both chains and the bike drops to the ground. Getting it also unlocks a livery that you can buy at Vice Vinyl. The scan card lists $2,600 to register and a sell value of $2,640.",
+    "We found it on our own run, so this is what we saw. The tree is a big one with a wide, dark canopy, and it stands in open grass. From the approach you can see the bike hanging against the trunk, with one wheel and the fairing showing under the branches. A WAiNK prompt appears when you point your phone at it, and the scan tags the bike.",
+    "Two chains hold the bike up, so you need two clean shots. We aimed up at the chain links and fired. A notice popped up saying a livery was now available for purchase at Vice Vinyl, which is the livery shop in Stockyard on the map. After the second chain went, the bike fell and landed on its side beside the trunk, next to some scrap metal and a shopping cart. Walk up to it and get on.",
+    "The scan card is short and friendly. Access is unlocked, security is deactivated and the tracker is none, so there is no key to find and nothing chasing you. The cost to register is $2,600 and the sell value is $2,640, only $40 more than the registration fee. In practice that means registering is the better idea if you want the bike, because selling it earns almost nothing. The livery you unlock is the real prize here.",
+    "This page does not print speed or handling numbers, because our footage never showed a stat panel for the bike and we do not guess. The standard Nagasaki Carbon RS has its own page. We have not compared the two cards, so do not assume they share stats.",
+  ],
+  locations: [
+    {
+      name: "The tree east of Ambrosia, north of Belville",
+      detail:
+        "A large tree in open country by a tank yard and an elevated railway. The bike hangs from two chains against the trunk.",
+      href: "/locations/ambrosia",
+    },
+  ],
+  howToGetSteps: [
+    "Head to the open country just east of Ambrosia and north of Belville. Look for the tank yard and the elevated railway.",
+    "Walk up to the big tree. The bike is hanging against the trunk.",
+    "Shoot both chains. A notice tells you a livery is available at Vice Vinyl.",
+    "Walk up to the bike where it lands and get on.",
+    "Register it for $2,600. Selling it pays $2,640.",
+  ],
+  faqs: [
+    {
+      question: "Where is the Hung Carbon RS in GTA 6?",
+      answer:
+        "Hanging in a tree just east of Ambrosia and north of Belville, by a tank yard and an elevated railway.",
+    },
+    {
+      question: "How do you get the Hung Carbon RS down from the tree?",
+      answer: "Shoot both chains. The bike drops and you can ride it away.",
+    },
+    {
+      question: "What does the Hung Carbon RS unlock?",
+      answer: "A livery that you can buy at Vice Vinyl.",
+    },
+    {
+      question: "How much does the Hung Carbon RS cost to register?",
+      answer: "$2,600 to register, and the sell value on the card is $2,640.",
+    },
+    {
+      question: "Does the Hung Carbon RS have a tracker?",
+      answer: "No. The card lists the tracker as none, security as deactivated and access as unlocked.",
+    },
+  ],
+  sources: [{ label: "Our own GTA 6 gameplay (Short)", href: "https://youtube.com/shorts/VGG4Bpvjaf4" }],
+});
+
+export const featuredVehicles: Vehicle[] = [marshall, gauntlet, kamacho, hungCarbon];

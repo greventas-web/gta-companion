@@ -30,6 +30,30 @@ export type UpdateGroup = {
  */
 export const updateGroups: readonly UpdateGroup[] = [
   {
+    id: "december-8",
+    title: "December 8",
+    entries: [
+      {
+        date: "2026-12-08",
+        title: "Five new collectible guides",
+        href: "/collectibles",
+        body: "All 40 knife flights, the 25 base jumps, the 202 under-the-bridge stunts, the 40 gang operations and the nine Snapmatic animals.",
+      },
+      {
+        date: "2026-12-08",
+        title: "Two vehicle finds from our own gameplay",
+        href: "/vehicles/canis-gunrunner-kamacho",
+        body: "The Canis Gunrunner Kamacho at the Leonida Carrier warehouse in Balsero and the Nagasaki Hung Carbon RS hanging in a tree east of Ambrosia, each with our Short and footage stills.",
+      },
+      {
+        date: "2026-12-08",
+        title: "Update 1.003.001 and Players' Voice",
+        href: "/news",
+        body: "News on Rockstar's December 8 update and the final Players' Voice round, plus a December 8 section in the Since launch guide.",
+      },
+    ],
+  },
+  {
     id: "december-6",
     title: "December 6",
     entries: [

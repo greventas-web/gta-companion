@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import MapLoader, { MapLoading } from "@/components/map/community/MapLoader";
-import { getStaticPins } from "@/lib/map/catalog";
+import { getCorePins } from "@/lib/map/catalog";
 import SupportCta from "@/components/support/SupportCta";
 import WhereToFindLinks from "@/components/where-to-find/WhereToFindLinks";
 import TrailerStrip from "@/components/media/TrailerStrip";
@@ -12,7 +12,7 @@ import { SITE } from "@/lib/site";
 
 const title = "GTA 6 Map: Confirmed Leonida Locations";
 const description =
-  "Unofficial interactive Leonida map with confirmed locations. Unconfirmed spots stay off the map. Not affiliated with Rockstar Games.";
+  "Unofficial interactive Leonida map: confirmed locations, plus stunt, collectible, vehicle, activity and shop layers from community maps. Not affiliated with Rockstar Games.";
 
 export const metadata: Metadata = {
   title,
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
 };
 
 export default function MapPage() {
-  const curated = getStaticPins();
+  const curated = getCorePins();
 
   return (
     <main className="overflow-x-clip bg-[#07060c] text-white">
@@ -70,7 +70,7 @@ export default function MapPage() {
               <p className="text-[11px] font-black uppercase tracking-[0.22em] text-pink-200">Unofficial</p>
               <h1 className="text-3xl font-black tracking-[-0.03em] sm:text-4xl">Leonida map</h1>
               <p className="mt-1 max-w-xl text-sm leading-6 text-zinc-200">
-                Confirmed locations. Unconfirmed spots stay off the map until they are checked.
+                Confirmed locations, plus layers for stunts, collectibles, vehicles, activities and shops.
               </p>
             </div>
             <p className="max-w-sm min-w-0 text-xs leading-5 text-zinc-300">
@@ -78,7 +78,10 @@ export default function MapPage() {
               <a className="text-pink-200 underline underline-offset-2" href="https://gtadb.org">
                 gtadb.org and all contributors
               </a>{" "}
-              (CC BY 4.0).
+              (CC BY 4.0). Layer positions from{" "}
+              <a className="text-pink-200 underline underline-offset-2" href="https://gta6help.com/map/data/">GTA6Help</a>,{" "}
+              <a className="text-pink-200 underline underline-offset-2" href="https://jeanropke.github.io/GTAVIMap/">GTAVIMap</a> and
+              Open GTA 6 Map. Full credits below the map.
             </p>
           </div>
         </header>
@@ -97,9 +100,10 @@ export default function MapPage() {
             <article className="rounded-[20px] border border-white/10 bg-white/[0.03] p-5">
               <h3 className="text-[11px] font-black uppercase tracking-[0.16em] text-pink-200">Pins</h3>
               <p className="mt-2 text-sm leading-6 text-zinc-200">
-                The map uses the community-made Leonida tiles from gtadb.org, with our own pins on top. We only add a pin once its location is
-                confirmed, and each one keeps a note of the source we used. Anything we can&apos;t place yet stays off the map rather than going
-                in as a guess.
+                The map uses the community-made Leonida tiles from gtadb.org, with our own pins on top. Pins from our own gameplay are confirmed
+                in game. The stunt, collectible, vehicle, activity and shop layers use positions published by community maps, converted to this
+                map, and can be a few metres off. Each pin names its source, and anything we can&apos;t place yet stays off the map rather than
+                going in as a guess. Most layers start switched off, so turn on the ones you want.
               </p>
             </article>
             <article className="rounded-[20px] border border-white/10 bg-white/[0.03] p-5">
@@ -120,6 +124,11 @@ export default function MapPage() {
               </p>
             </article>
           </div>
+          <p className="mt-4 max-w-3xl text-xs leading-5 text-zinc-400">
+            Map data credits: tiles and landmarks by gtadb.org and all contributors (CC BY 4.0). Layer positions from GTA6Help (CC BY 4.0),
+            GTAVIMap by jeanropke and Open GTA 6 Map (CC BY 4.0), converted to this map&apos;s metres. Pin titles and notes are our own. This
+            map is unofficial and not affiliated with Rockstar Games or Take-Two Interactive. Grand Theft Auto VI is by Rockstar Games.
+          </p>
           <h2 className="mt-10 text-2xl font-black tracking-[-0.02em] text-white sm:text-3xl">Leonida at a glance</h2>
           <div className="mt-4 max-w-3xl space-y-4 text-base leading-8 text-zinc-200">
           <p>

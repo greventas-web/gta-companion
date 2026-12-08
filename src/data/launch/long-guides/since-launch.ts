@@ -2,7 +2,8 @@ import type { LongGuide } from "./types";
 
 /**
  * Post-launch status as of December 3, 2026, with an early-December
- * section added December 6 (Rockstar and The Game Awards posts on X,
+ * section added December 6 and the December 8 update section added December 8
+ * (Rockstar Support, VICE and GTA Playbook on the update; Rockstar and The Game Awards posts on X,
  * GamesRadar+, Polygon and Game Rant on the BnF archive).
  * Facts are from pages read that day: Take-Two's November 20 release,
  * the PlayStation Blog post of November 23, Polygon and VICE on the
@@ -13,9 +14,9 @@ export const sinceLaunchGuide: LongGuide = {
   slug: "since-launch",
   path: "/guides/since-launch",
   title: "GTA 6 Since Launch: Sales, Patches, and What Is Still Unannounced",
-  heading: "Two weeks after launch",
+  heading: "Three weeks after launch",
   description:
-    "What is confirmed about GTA 6 since November 19, 2026: Take-Two's day-one sales, Sony's PlayStation figures, both patches, and the PC and online dates Rockstar has not given. Unofficial.",
+    "What is confirmed about GTA 6 since November 19, 2026: Take-Two's day-one sales, Sony's PlayStation figures, the three patches, and the PC and online dates Rockstar has not given. Unofficial.",
   keywords: [
     "GTA 6 patch notes",
     "GTA 6 update",
@@ -26,19 +27,19 @@ export const sinceLaunchGuide: LongGuide = {
     "GTA 6 PC release",
     "GTA 6 Metacritic",
   ],
-  updated: "2026-12-06",
+  updated: "2026-12-08",
   image: "/images/footage/locations/hamlet.webp",
   imageAlt: "The Hamlet Police Department building behind a chain-link fence, with a red car in front",
   kind: "guide",
   intro: [
-    "Grand Theft Auto VI came out on November 19, 2026 for PlayStation 5 and Xbox Series X|S. Two weeks later, Rockstar has shipped two bug-fix updates and has not announced a new mission, a new mode, a PC version, or an online mode.",
-    "This page is the status as of December 3, 2026, with the first week of December added on December 6. Figures are attributed to the company that published them. Where a number comes from a dataminer rather than Rockstar, it is marked. Nothing here describes how the story ends.",
+    "Grand Theft Auto VI came out on November 19, 2026 for PlayStation 5 and Xbox Series X|S. Three weeks in, Rockstar has shipped three bug-fix updates and has not announced a new mission, a new mode, a PC version, or an online mode.",
+    "This page is the status as of December 3, 2026, with the first week of December added on December 6 and the December 8 update added on December 8. Figures are attributed to the company that published them. Where a number comes from a dataminer rather than Rockstar, it is marked. Nothing here describes how the story ends.",
   ],
   facts: [
     { label: "Out since", value: "November 19, 2026" },
     { label: "Day-one sales", value: "$3.79 billion, Take-Two estimate" },
-    { label: "Latest notes", value: "Title Update 930.087.001" },
-    { label: "PS5 version reported", value: "1.003.000" },
+    { label: "Latest update", value: "December 8, 2026" },
+    { label: "PS5 version reported", value: "1.003.001" },
     { label: "New modes in the notes", value: "None" },
     { label: "PC and online", value: "No date from Rockstar" },
   ],
@@ -103,17 +104,26 @@ export const sinceLaunchGuide: LongGuide = {
       id: "december",
       heading: "Early December: an archive, an album and a Game Awards slot",
       paragraphs: [
-        "There was no third patch in the first week of December. As of December 6, 2026, Rockstar Support had posted nothing newer than the November 30 notes, so Title Update 930.087.001 is still the latest.",
+        "There was no third patch in the first week of December. As of December 6, 2026, Rockstar Support had posted nothing newer than the November 30 notes. That changed on December 8, covered below.",
         "On December 3, Rockstar handed France's national library, the Bibliothèque nationale de France, a copy of the game plus sketches, working versions and other development material that had never been shown in public. Researchers can use the digital archive from early 2027. The same day, Rockstar added Vice City Manatees gear, the I Heart VC Collection and the Baddie Tee to its online store.",
         "On December 4, Rockstar reposted two music announcements. The Game Awards will stage a one-night live performance of the music of Grand Theft Auto VI on Thursday, December 10 at 7:30 p.m. ET, which is 02:30 on Friday in Vilnius. CircoLoco Records will release Vice City Dreamin', an album of tracks from its in-game radio station, in March 2027. GTA VI also moved on to Round 2 of the fan-voted Players' Voice award.",
+      ],
+    },
+    {
+      id: "december-8-update",
+      heading: "December 8: a third update for story blockers and autosaves",
+      paragraphs: [
+        "On December 8, 2026 Rockstar Support posted that a new Title Update was available for PlayStation 5 and Xbox Series X|S. PS5 shows it as 1.003.001 and Xbox as 1.0.3.1. VICE and GTA Playbook put the download at about 600 MB on PS5 and about 1.8 GB on Xbox. Rockstar keeps one running notes article headed Title Update 930.087.001, with a section per date, so GamesRadar+ uses that title for this build too.",
+        "The update unblocks three story missions that could stop your progress, including Fully Catered, which could appear twice in the list and crash the game on completion. It also improves autosave reliability, fixes a heat haze effect, stops character models merging or disappearing, and fixes getting stuck in Joey's Mod Shop. Wanted Levels being applied incorrectly and visual pop-in are fixed as well. Nothing in the notes adds a mission, a mode or a PC date.",
+        "On December 7, Rockstar said GTA VI reached the final round of the fan-voted Players' Voice award at The Game Awards, with voting open until Wednesday, December 9 at 9 p.m. ET. The show is on Thursday, December 10 at 7:30 p.m. ET.",
       ],
     },
     {
       id: "not-announced",
       heading: "What Rockstar has not announced",
       paragraphs: [
-        "As of December 6, 2026, the official posts we read still describe a single-player game on PlayStation 5 and Xbox Series X|S. Neither patch note adds co-op or an online mode, and neither names a PC date. Reports and analyst comments that point at 2027 are not a Rockstar date. A date that circulated on social video for an online launch on December 3 did not come with a Rockstar announcement, and nothing launched that day.",
-        "If you are stuck on a story call, install the November 23 update and load again, knowing Rockstar has not said the missing call will place itself. If Fully Catered is on the map twice, install the November 30 update and reboot the game, which is the step Rockstar printed. If Ultimate Edition items are missing from a store, the same update is the one that lists that fix.",
+        "As of December 8, 2026, the official posts we read still describe a single-player game on PlayStation 5 and Xbox Series X|S. None of the three patch notes adds co-op or an online mode, and none names a PC date. Reports and analyst comments that point at 2027 are not a Rockstar date. A date that circulated on social video for an online launch on December 3 did not come with a Rockstar announcement, and nothing launched that day.",
+        "If you are stuck on a story call, install the November 23 update and load again, knowing Rockstar has not said the missing call will place itself. If Fully Catered is on the map twice, install the December 8 update. The November 30 notes only printed a restart workaround. If Ultimate Edition items are missing from a store, the same update is the one that lists that fix.",
       ],
       unconfirmed:
         "No PC release date and no GTA 6 online date have been announced by Rockstar or Take-Two. Download sizes for the November 30 update are from a dataminer, not from Rockstar's notes. Sony has not published the concurrent-player peak, and we did not find an Xbox player-count post to set beside Sony's.",
@@ -123,11 +133,11 @@ export const sinceLaunchGuide: LongGuide = {
     {
       question: "What is the latest GTA 6 update?",
       answer:
-        "Rockstar Support's Title Update 930.087.001, dated November 30, 2026, for PlayStation 5 and Xbox Series X|S. PlayStation is reported to show it as version 1.003.000. The notes are bug fixes.",
+        "The December 8, 2026 update for PlayStation 5 and Xbox Series X|S, shown as 1.003.001 on PS5 and 1.0.3.1 on Xbox, in the same Rockstar Support notes article as the November 30 update (headed Title Update 930.087.001). The notes are bug fixes.",
     },
     {
-      question: "Did the November 30 update add missions or online play?",
-      answer: "No. The published notes are fixes. They do not add a mission, a vehicle, or an online mode.",
+      question: "Did the November 30 or December 8 update add missions or online play?",
+      answer: "No. The published notes for both are fixes. They do not add a mission, a vehicle, or an online mode.",
     },
     {
       question: "How many copies did GTA 6 sell?",
@@ -145,6 +155,8 @@ export const sinceLaunchGuide: LongGuide = {
     },
   ],
   related: [
+    { href: "/news/gta-vi-update-1-003-001", title: "December 8 update", kind: "news" },
+    { href: "/news/gta-vi-players-voice-final-round-and-blimp", title: "Players' Voice final round", kind: "news" },
     { href: "/news/gta-vi-title-update-930", title: "November 30 patch notes", kind: "news" },
     { href: "/news/gta-vi-national-library-of-france-archive", title: "GTA VI archive in France", kind: "news" },
     { href: "/news/gta-vi-game-awards-music-and-new-album", title: "Game Awards music slot", kind: "news" },
@@ -156,6 +168,10 @@ export const sinceLaunchGuide: LongGuide = {
   ],
   replaces: [],
   sources: [
+    { label: "Rockstar Support on X, new Title Update (Dec 8, 2026)", href: "https://x.com/RockstarSupport/status/2130346176981402105" },
+    { label: "VICE, update 1.003.001 (Dec 8, 2026)", href: "https://www.vice.com/en/article/gta-6-update-1-003-001-patch-notes/" },
+    { label: "GTA Playbook, update 1.003.001 (Dec 8, 2026)", href: "https://gtaplaybook.com/news/gta-6-update-1-003-001-patch-notes/" },
+    { label: "Rockstar Games on X, Players' Voice final round (Dec 7, 2026)", href: "https://x.com/RockstarGames/status/2130034971037364673" },
     { label: "Rockstar Games on X, Rockstar Store additions (Dec 3, 2026)", href: "https://x.com/RockstarGames/status/2128539837795828059" },
     { label: "The Game Awards on X, The Music of GTA VI (Dec 4, 2026)", href: "https://x.com/thegameawards/status/2128855367950147999" },
     { label: "CircoLoco Records on X, Vice City Dreamin' (Dec 4, 2026)", href: "https://x.com/CircolocoRecs/status/2128866921428726064" },

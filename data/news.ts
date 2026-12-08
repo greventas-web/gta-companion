@@ -23,6 +23,57 @@ const keyArtAlt =
 
 export const news: NewsArticle[] = [
   {
+    id: 30,
+    slug: "gta-vi-update-1-003-001",
+    title: "Update 1.003.001 fixes story blockers and autosaves",
+    image: "/images/official/news/launch-gallery.webp",
+    imageAlt:
+      "Jason and Lucia in a convertible at night, neon on the windshield. Official Launch Gallery artwork.",
+    summary:
+      "On December 8, 2026 Rockstar released a third update for Grand Theft Auto VI on PS5 and Xbox Series X|S: 1.003.001 on PS5 and 1.0.3.1 on Xbox. It fixes three story missions that could block progress, autosaves, heat haze and getting stuck in Joey's Mod Shop. It adds no new content.",
+    date: "2026-12-08",
+    category: "Updates",
+    paragraphs: [
+      "Rockstar Support posted on December 8, 2026 that a new Title Update was available for Grand Theft Auto VI on PlayStation 5 and Xbox Series X|S. The PS5 build is reported as 1.003.001 and the Xbox build as 1.0.3.1. It is a small download: about 600 MB on PS5 and about 1.8 GB on Xbox, according to VICE and GTA Playbook. Digital Trends reports 612 MB on PS5.",
+      "The headline fix is for story progress. The notes list three missions that could stop you from continuing, and one of them is Fully Catered, which could show up twice in your mission list and crash the game when you finished it. The November 30 update added a restart workaround for that mission. This one targets the duplicate entry and the crash itself. Two other story missions get their own fixes, and we are not describing what they ask you to do.",
+      "There is also a list of general fixes. Rockstar says autosave reliability is improved, a heat haze visual problem is corrected, and the bugs that made character models merge or disappear are fixed. You should no longer get stuck inside Joey's Mod Shop, and you should no longer clip through the map while using the in-game phone.",
+      "The notes also cover Wanted Levels being applied incorrectly, wrong links on Store page tiles, visual pop-in when objects switched between levels of detail, and text problems across supported languages.",
+      "Nothing in the notes adds a mission, a vehicle, a mode or a PC date. VICE says it was unclear whether the update would arrive in staggered waves, so if you do not see it yet, check for an update again later. On PS5, highlight the game, press Options and choose Information to see your version number.",
+      "On naming: Rockstar's support site keeps one running notes article, headed Title Update 930.087.001, with a section for each date. GamesRadar+ uses that title for the December 8 build, while VICE, Digital Trends and GTA Playbook use the 1.003.001 build number. They are the same update.",
+      "Unofficial fan note. Grand Theft Auto VI is by Rockstar Games. GTA Companion is not affiliated with Rockstar Games or Take-Two Interactive.",
+    ],
+    sources: [
+      { label: "Rockstar Support on X (Dec 8, 2026)", href: "https://x.com/RockstarSupport/status/2130346176981402105" },
+      { label: "VICE, update 1.003.001 (Dec 8)", href: "https://www.vice.com/en/article/gta-6-update-1-003-001-patch-notes/" },
+      { label: "GTA Playbook, update 1.003.001 (Dec 8)", href: "https://gtaplaybook.com/news/gta-6-update-1-003-001-patch-notes/" },
+      { label: "Digital Trends, third GTA 6 update (Dec 8)", href: "https://www.digitaltrends.com/gaming/rockstar-rolls-out-third-gta-6-update-to-smooth-out-story-progress-and-various-bugs/" },
+      { label: "GamesRadar+, all GTA 6 patch notes", href: "https://www.gamesradar.com/games/grand-theft-auto/gta-6-update-patch-notes/" },
+    ],
+  },
+  {
+    id: 29,
+    slug: "gta-vi-players-voice-final-round-and-blimp",
+    title: "GTA VI is in the final round of Players' Voice",
+    image: "/images/official/news/announcement.webp",
+    imageAlt: keyArtAlt,
+    summary:
+      "On December 7, 2026 Rockstar said Grand Theft Auto VI reached the final round of The Game Awards' Players' Voice award, with voting open until Wednesday, December 9 at 9 p.m. ET. Rockstar also posted a photo of the Vice City Blimp.",
+    date: "2026-12-07",
+    category: "Official News",
+    paragraphs: [
+      "On December 7, 2026 Rockstar Games said Grand Theft Auto VI had advanced to the final round of The Game Awards' Players' Voice award, and thanked fans for the support. Rockstar calls it a 100% community voted award. Voting in the final round closes on Wednesday, December 9 at 9 p.m. ET.",
+      "Geoff Keighley announced the final five the same day. They are Grand Theft Auto VI, Pragmata, Resident Evil Requiem, The Legend of Zelda: Ocarina of Time and Wuthering Waves, according to Insider Gaming. The first two rounds let you pick several games. The last one only lets you vote for your single favorite.",
+      "The Game Awards is live on Thursday, December 10 at 7:30 p.m. ET, and Insider Gaming says it can be watched on YouTube, Twitch, Kick and, for the first time, Disney+. The show also has the one-night live performance of the music of Grand Theft Auto VI that we covered on December 4.",
+      "Earlier on December 7, Rockstar posted a photo of the Vice City Blimp with the line \"high above Leonida\" and thanked Goodyear's blimp account for the ride. It is a real-world promotion post. It does not announce anything new for the game.",
+      "Unofficial fan note. Grand Theft Auto VI is by Rockstar Games. GTA Companion is not affiliated with Rockstar Games, Take-Two Interactive or The Game Awards.",
+    ],
+    sources: [
+      { label: "Rockstar Games on X, Players' Voice final round (Dec 7, 2026)", href: "https://x.com/RockstarGames/status/2130034971037364673" },
+      { label: "Rockstar Games on X, the Vice City Blimp (Dec 7, 2026)", href: "https://x.com/RockstarGames/status/2129953340712731110" },
+      { label: "Insider Gaming, final five Players' Voice nominees (Dec 7)", href: "https://insider-gaming.com/final-5-players-voice-nominees-for-the-game-awards-announced/" },
+    ],
+  },
+  {
     id: 28,
     slug: "gta-vi-game-awards-music-and-new-album",
     title: "GTA VI music is coming to The Game Awards",

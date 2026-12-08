@@ -156,6 +156,7 @@ export const sideActivitiesGuide: LongGuide = {
     },
   ],
   related: [
+    { href: "/collectibles/snapmatic-animals", title: "Snapmatic animals", kind: "collectible" },
     { href: "/guides/make-money-fast", title: "Make money fast", kind: "money" },
     { href: "/guides/jason-and-lucia#stats", title: "Health, stamina and Focus", kind: "character" },
     { href: "/guides/combat-and-weapons#focus", title: "Focus", kind: "activity" },

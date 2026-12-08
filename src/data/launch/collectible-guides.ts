@@ -20,6 +20,7 @@ import { magazineSources, raceSources, wainkSources } from "./batch5-sources";
 import { batch18CollectibleGuides } from "./batch18-collectibles";
 import { batch19CollectibleGuides } from "./batch19-collectibles";
 import { batch20CollectibleGuides } from "./batch20-collectibles";
+import { batch21CollectibleGuides } from "./batch21-collectibles";
 import { stuntJumpFixSource } from "./batch18-sources";
 
 export type CollectibleSet = {
@@ -36,7 +37,7 @@ export type CollectibleItem = {
   line: string;
   /** Extra labeled facts for the item's own page. */
   facts?: { label: string; value: string }[];
-  /** Existing map pin for the item's area (no new pins). */
+  /** Map pin id: the exact spot when the map has one, else the item's area. */
   pin?: string;
 };
 
@@ -304,6 +305,9 @@ export const collectibleGuides: CollectibleGuide[] = [
     related: [
       { href: "/collectibles", label: "All collectibles" },
       { href: "/activities/stunts", label: "Stunts activity" },
+      { href: "/collectibles/knife-flights", label: "All 40 knife flights" },
+      { href: "/collectibles/base-jumps", label: "All 25 base jumps" },
+      { href: "/collectibles/under-the-bridges", label: "Under the bridges" },
       { href: "/collectibles/card-sets", label: "Collectible card sets" },
       { href: "/trophies", label: "Trophies" },
       { href: "/map", label: "Leonida map" },
@@ -1336,6 +1340,7 @@ export const collectibleGuides: CollectibleGuide[] = [
   ...batch18CollectibleGuides,
   ...batch19CollectibleGuides,
   ...batch20CollectibleGuides,
+  ...batch21CollectibleGuides,
 ];
 
 export function findCollectibleGuide(slug: string) {
