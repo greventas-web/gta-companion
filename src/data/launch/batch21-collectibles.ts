@@ -13,6 +13,7 @@ import {
   opsSources,
   snapmaticSources,
 } from "./batch21-sources";
+import { baseJumpPins, knifeFlightPins } from "./batch21-pins";
 
 function slugify(value: string) {
   return value
@@ -44,7 +45,7 @@ const flightGroup = (heading: string, flights: Flight[], district: string, pin: 
         { label: "District", value: district },
         { label: "Area", value: area },
       ],
-      pin: itemPin ?? pin,
+      pin: knifeFlightPins[name] ?? itemPin ?? pin,
     })
   ),
 });
@@ -143,7 +144,7 @@ const jump = (
   value: county,
   line: note,
   facts: [{ label: "County", value: county }, ...(area ? [{ label: "Area", value: area }] : [])],
-  pin,
+  pin: baseJumpPins[name] ?? pin,
 });
 
 const baseJumpGroups = [

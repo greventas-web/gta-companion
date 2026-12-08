@@ -11,6 +11,10 @@
  * in src/data/map/placements.ts, or an approved community submission.
  */
 
+import { LAYER_DEFS, MAP_GROUPS, type LayerId, type MapGroupId } from "@/lib/map/layers-core";
+
+export { MAP_GROUPS, type MapGroupId };
+
 export const MAP_WORLD_HALF = 16384;
 export const MAP_TILE_SIZE = 256;
 
@@ -32,83 +36,122 @@ export const MAP_ISLAND_BOUNDS = {
   east: 3450,
 } as const;
 
-export const MAP_CATEGORIES = [
+const BASE_CATEGORIES = [
   {
     id: "locations",
+    group: "places",
     label: "Locations",
     entityType: "location",
     blurb: "Cities, towns, and regions",
   },
   {
     id: "businesses",
+    group: "places",
     label: "Businesses",
     entityType: "business",
     blurb: "Named businesses in the database",
   },
   {
     id: "stores",
+    group: "shops",
     label: "Stores",
     entityType: "store",
     blurb: "Shops and services",
   },
   {
     id: "weapons",
+    group: "gear",
     label: "Weapons",
     entityType: "weapon",
     blurb: "Where to buy or find a weapon",
   },
   {
     id: "activities",
+    group: "activities",
     label: "Activities",
     entityType: "activity",
     blurb: "Things to do",
   },
   {
     id: "vehicles",
+    group: "vehicles",
     label: "Vehicles",
     entityType: "vehicle",
     blurb: "Spawns and dealers",
   },
   {
     id: "collectibles",
+    group: "collectibles",
     label: "Collectibles",
     entityType: "collectible",
     blurb: "Collectible spots",
   },
   {
     id: "missions",
+    group: "story",
     label: "Missions",
     entityType: "mission",
     blurb: "Mission starts and objectives",
   },
   {
     id: "safehouses",
+    group: "places",
     label: "Safehouses",
     entityType: "safehouse",
     blurb: "Hideouts and garages",
   },
   {
     id: "properties",
+    group: "places",
     label: "Properties",
     entityType: "property",
     blurb: "Ownable places",
   },
   {
     id: "animals",
+    group: "animals",
     label: "Animals",
     entityType: "animal",
     blurb: "Where an animal shows up",
   },
   {
     id: "characters",
+    group: "story",
     label: "Characters",
     entityType: "character",
     blurb: "Where a character is seen",
   },
 ] as const;
 
-export type MapCategoryId = (typeof MAP_CATEGORIES)[number]["id"];
-export type MapEntityType = (typeof MAP_CATEGORIES)[number]["entityType"];
+type BaseCategoryId = (typeof BASE_CATEGORIES)[number]["id"];
+
+export type MapCategoryDef = {
+  id: BaseCategoryId | LayerId;
+  label: string;
+  entityType: (typeof BASE_CATEGORIES)[number]["entityType"] | (typeof LAYER_DEFS)[number]["entityType"];
+  blurb: string;
+  group: MapGroupId;
+  /** Drawn on the canvas from public/maps/layer-pins.json. */
+  layer: boolean;
+  /** Shown when the map opens. Heavy layers start off. */
+  defaultOn: boolean;
+};
+
+export const MAP_CATEGORIES: readonly MapCategoryDef[] = [
+  ...BASE_CATEGORIES.map((item) => ({ ...item, layer: false, defaultOn: true })),
+  ...LAYER_DEFS.map((item) => ({
+    id: item.id,
+    label: item.label,
+    entityType: item.entityType,
+    blurb: item.blurb,
+    group: item.group,
+    layer: true,
+    defaultOn: item.defaultOn,
+  })),
+];
+
+export type MapCategoryId = BaseCategoryId | LayerId;
+export type MapEntityType = MapCategoryDef["entityType"];
 
 export const LANDMARK_FILTERS = [
   { id: "hotel", label: "Hotels" },
@@ -129,6 +172,7 @@ export const LANDMARK_FILTERS = [
 export type LandmarkFilterId = (typeof LANDMARK_FILTERS)[number]["id"];
 
 export const CATEGORY_COLOR: Record<MapCategoryId, string> = {
+  ...(Object.fromEntries(LAYER_DEFS.map((item) => [item.id, item.color])) as Record<LayerId, string>),
   locations: "#c084fc",
   businesses: "#e879f9",
   stores: "#f0abfc",
@@ -172,7 +216,7 @@ const INDEX_PATH: Partial<Record<MapEntityType, string>> = {
   mission: "/missions",
 };
 
-export function categoryById(id: string): (typeof MAP_CATEGORIES)[number] | undefined {
+export function categoryById(id: string): MapCategoryDef | undefined {
   return MAP_CATEGORIES.find((category) => category.id === id);
 }
 

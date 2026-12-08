@@ -180,6 +180,7 @@ const kamacho = withShots({
   relatedVehicles: ["vapid-venomous-marshall", "vapid-dominator-buggy"],
   short: { id: "USYJ_hAntyI", title: "GTA 6: Where to Find the Gunrunner Kamacho (Balsero, Safe Code 9256)" },
   mapPins: [
+    { pin: "vehicle:canis-gunrunner-kamacho:spawn", label: "Exact spot: Carrier warehouse garage" },
     { pin: "confirmed:balsero", label: "Balsero on the map" },
   ],
   paragraphs: [
@@ -254,6 +255,7 @@ const hungCarbon = withShots({
   relatedVehicles: ["nagasaki-carbon-rs", "dinka-enduro"],
   short: { id: "VGG4Bpvjaf4", title: "GTA 6: Where to Find the Hung Carbon RS (East of Ambrosia)" },
   mapPins: [
+    { pin: "vehicle:nagasaki-hung-carbon-rs:spawn", label: "Exact spot: the tree" },
     { pin: "confirmed:ambrosia", label: "Ambrosia on the map" },
     { pin: "confirmed:belville", label: "Belville, just south" },
     { pin: "confirmed:vice-vinyl", label: "Vice Vinyl (livery shop)" },

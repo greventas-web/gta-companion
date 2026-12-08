@@ -6,6 +6,7 @@ import PageShell from "@/components/PageShell";
 import VehicleEntry from "@/components/vehicles/VehicleEntry";
 import { vehicles } from "@/data/vehicles";
 import { pageMetadata } from "@/lib/launch";
+import { getStaticPins } from "@/lib/map/catalog";
 import { oneLine } from "@/lib/pages";
 import { makerLabel } from "@/lib/simple/marks";
 import { vehicleJsonLd } from "@/lib/seo";
@@ -44,6 +45,14 @@ export default async function VehicleDetailsPage({ params }: Props) {
   const { id } = await params;
   const vehicle = vehicles.find((item) => item.slug === id);
   if (!vehicle) notFound();
+  const mapPins = (vehicle.mapPins ?? []).map((link) => link.pin);
+  if (mapPins.length > 0) {
+    const known = new Set(getStaticPins().map((pin) => pin.id));
+    const missing = mapPins.filter((pin) => !known.has(pin));
+    if (missing.length > 0) {
+      throw new Error(`${vehicle.slug} points at unknown map pins: ${missing.join(", ")}`);
+    }
+  }
   const hero = shotsFor(vehicle.slug)[0];
   const description = oneLine(vehicle.paragraphs?.[0] || vehicleProse(vehicle) || vehicle.name);
 

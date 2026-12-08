@@ -37,7 +37,7 @@ export type CollectibleItem = {
   line: string;
   /** Extra labeled facts for the item's own page. */
   facts?: { label: string; value: string }[];
-  /** Existing map pin for the item's area (no new pins). */
+  /** Map pin id: the exact spot when the map has one, else the item's area. */
   pin?: string;
 };
 

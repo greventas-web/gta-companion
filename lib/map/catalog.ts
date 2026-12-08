@@ -8,7 +8,9 @@ import { vehicles } from "@/data/vehicles";
 import { properties } from "@/data/properties";
 import { weapons } from "@/data/weapons";
 import { missions } from "@/src/data/missions";
+import layerPinData from "@/public/maps/layer-pins.json";
 import { mapPlacements } from "@/src/data/map/placements";
+import { expandLayerPins, type RawLayerData } from "@/lib/map/layers";
 import {
   hrefForEntity,
   mapFocusHref,
@@ -45,11 +47,28 @@ function indexBySlug(items: Named[]): Map<string, Named> {
 }
 
 let cached: CompanionPin[] | null = null;
+let cachedLayers: CompanionPin[] | null = null;
 
-export function getStaticPins(): CompanionPin[] {
+/**
+ * Hand-placed pins. These go to the map page as props and draw as soon as the
+ * map opens. The layer pins below load separately, as one cached JSON file.
+ */
+export function getCorePins(): CompanionPin[] {
   if (cached) return cached;
   cached = mapPlacements.map(resolvePlacement);
   return cached;
+}
+
+/** Bulk layer pins (public/maps/layer-pins.json). */
+export function getLayerPins(): CompanionPin[] {
+  if (cachedLayers) return cachedLayers;
+  cachedLayers = expandLayerPins(layerPinData as unknown as RawLayerData);
+  return cachedLayers;
+}
+
+/** Every pin the site knows about. Guides use it to check their pin links. */
+export function getStaticPins(): CompanionPin[] {
+  return [...getCorePins(), ...getLayerPins()];
 }
 
 export function staticMapHref(entityType: string, entitySlug: string): string | null {

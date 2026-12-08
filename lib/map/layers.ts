@@ -1,0 +1,109 @@
+import { LAYER_DEFS, type LayerId } from "@/lib/map/layers-core";
+import type { CompanionPin } from "@/lib/map/model";
+
+/**
+ * One row per pin: [layer, key, x, y, title, note].
+ * x and y are gtadb.org game meters (east, north). The note is the county or
+ * district, or "set|county" for cards and "gang|county" for gang operations.
+ */
+export type RawLayerPin = [string, string, number, number, string, string];
+
+export type RawLayerData = {
+  version: number;
+  pins: RawLayerPin[];
+};
+
+const BY_ID = new Map<string, (typeof LAYER_DEFS)[number]>(LAYER_DEFS.map((def) => [def.id, def]));
+
+export const LAYER_SOURCE_URL = "https://gta6help.com/map/data/";
+
+/** Credit shown on every layer pin. Names for some layers come from Open GTA 6 Map. */
+const SOURCE_LABEL: Partial<Record<LayerId, string>> = {
+  "knife-flights": "Positions: GTA6Help, GTAVIMap. Names: Open GTA 6 Map (CC BY 4.0)",
+  "base-jumps": "Positions: GTA6Help, GTAVIMap. Names: Open GTA 6 Map (CC BY 4.0)",
+  "under-bridges": "Positions: GTA6Help, GTAVIMap. Names: Open GTA 6 Map (CC BY 4.0)",
+  "stunt-jumps": "Positions: GTA6Help, GTAVIMap. Names: Open GTA 6 Map (CC BY 4.0)",
+  "rare-animals": "Approximate position: Open GTA 6 Map (CC BY 4.0) and GTA6Help",
+};
+const DEFAULT_SOURCE = "Positions: GTA6Help, GTAVIMap and gtadb.org (CC BY 4.0)";
+
+const ABOUT: Record<LayerId, string> = {
+  "stunt-jumps": "Hit the ramp at speed and land the jump to tick it off.",
+  "under-bridges": "Pass underneath the span to tick this one off.",
+  "knife-flights": "Fly a plane through the gap here to tick it off.",
+  "base-jumps": "Jump from the top and open your parachute to land.",
+  cards: "A collectible card to pick up.",
+  flamingos: "A cocaine flamingo statue to find.",
+  "street-art": "A street art piece to find.",
+  murals: "One of the five 1010 murals.",
+  waink: "A WAiNK scan target.",
+  meteorites: "A meteorite fragment to pick up.",
+  doubloons: "A doubloon stash to find.",
+  magazines: "A magazine, book or comic to find.",
+  watches: "A luxury watch to find.",
+  treasures: "A wreck site tied to Captain Kenton's treasure hunt.",
+  underwater: "An underwater discovery to dive for.",
+  safes: "A safe to open.",
+  "gang-ops": "An illegal operation site.",
+  standouts: "A standout vehicle placed in the world.",
+  "car-meets": "A car meet location.",
+  "rare-animals": "A rare or albino animal that players have reported here. The position is approximate.",
+  hoops: "A basketball hoop to shoot at.",
+  "drone-races": "A Top Fun drone course.",
+  fishing: "A place to fish.",
+  ranges: "A shooting range.",
+  meditation: "A meditation spot.",
+  races: "A race or trial start.",
+  leisure: "A place to play, work out or relax.",
+  "gun-stores": "A gun store.",
+  "pawn-shops": "A pawn shop.",
+  jewelry: "A jewelry store.",
+  convenience: "A convenience store or fuel stop.",
+  clothing: "A clothing store.",
+  barbers: "A barber or tattoo shop.",
+  "car-services": "A garage, paint shop, mod shop or car wash.",
+  "food-drink": "A cafe, bar or food spot.",
+};
+
+function describe(layer: LayerId, note: string): string {
+  const [first, second] = note.includes("|") ? note.split("|") : [note, ""];
+  let lead = "";
+  if (layer === "cards") {
+    lead = first ? `${first} set.` : "";
+    return [lead, second ? `Near ${second}.` : "", ABOUT[layer]].filter(Boolean).join(" ");
+  }
+  if (layer === "gang-ops") {
+    lead = first ? `Linked to ${first}.` : "";
+    return [ABOUT[layer], lead, second ? `${second}.` : ""].filter(Boolean).join(" ");
+  }
+  if (layer === "rare-animals") return ABOUT[layer];
+  const place = first && first !== "approx" ? `${first}. ` : "";
+  return `${place}${ABOUT[layer]}`.trim();
+}
+
+/** Expand compact rows into map pins. Throws on an unknown layer so a bad row fails the build. */
+export function expandLayerPins(data: RawLayerData): CompanionPin[] {
+  return data.pins.map(([layerId, key, x, y, title, note]) => {
+    const def = BY_ID.get(layerId);
+    if (!def) throw new Error(`Map layer pin ${key} uses unknown layer "${layerId}".`);
+    const id = `layer:${layerId}:${key}`;
+    return {
+      id,
+      origin: "curated" as const,
+      category: def.id,
+      entityType: def.entityType,
+      title,
+      description: describe(def.id, note),
+      x,
+      y,
+      href: def.href,
+      sourceUrl: LAYER_SOURCE_URL,
+      sourceLabel: SOURCE_LABEL[def.id] ?? DEFAULT_SOURCE,
+    };
+  });
+}
+
+/** The map layer that belongs to a collectible guide, matched by the layer's guide link. */
+export function layerForGuide(slug: string) {
+  return LAYER_DEFS.find((def) => def.href === `/collectibles/${slug}`) ?? null;
+}
