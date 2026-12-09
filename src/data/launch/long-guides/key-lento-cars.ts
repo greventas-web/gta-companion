@@ -10,8 +10,8 @@ export const keyLentoCarsGuide: LongGuide = {
     "All 12 Key Lento standout cars, including the Spiderweb Coquette garage code. Scan them with WAiNK. Unofficial.",
   keywords: ["GTA 6 Key Lento cars", "GTA 6 Spiderweb Coquette", "GTA 6 standout vehicles Key Lento"],
   updated: "2026-12-03",
-  image: "/images/house/news-drive.webp",
-  imageAlt: "A palm-lined ocean drive at sunset",
+  image: "/images/footage/locations/key-lento.webp",
+  imageAlt: "Key Lento Marina Club from the water, with a seaplane wing in the foreground",
   kind: "vehicle",
   intro: [
     "A November 25, 2026 survey lists 12 standout vehicles in Key Lento, and says finding them counts toward 100 percent. The site-wide total in that survey is 280 standout vehicles.",
@@ -27,6 +27,13 @@ export const keyLentoCarsGuide: LongGuide = {
       id: "list",
       heading: "All 12",
       paragraphs: ["Places below are shortened from that November 25 survey."],
+      image: {
+        src: "/images/footage/places/pay-n-spray-key-lento.webp",
+        alt: "A rusty blue pickup outside a Key Lento garage with Vapid and Mammoth banners",
+        caption: "A garage in Key Lento from our playthrough. The standout cars in the table are scanned with WAiNK, not bought off this lot.",
+        width: 1280,
+        height: 720,
+      },
       table: {
         head: ["Car", "Set", "Where"],
         rows: keyLentoStandouts.map((car) => [car.name, car.set, car.where]),

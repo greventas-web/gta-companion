@@ -44,6 +44,19 @@ const LAYER_GLYPH: Record<LayerId, string> = {
   barbers: `<circle cx="7" cy="17" r="2.6" ${stroke}/><circle cx="17" cy="17" r="2.6" ${stroke}/><path ${stroke} d="M8.8 15 17 4.4M15.2 15 7 4.4"/>`,
   "car-services": `<path ${stroke} d="M14.6 4.4a4.6 4.6 0 0 0-4.3 6.2L4 16.9 7.1 20l6.3-6.3a4.6 4.6 0 0 0 6.2-4.3l-3 3-2.5-.6-.6-2.5z"/>`,
   "food-drink": `<circle cx="14.4" cy="13.6" r="4.6" ${stroke}/><path ${stroke} d="M6 3.8v16.4M4.4 3.8v4.6a1.6 1.6 0 0 0 3.2 0V3.8"/>`,
+  scoop: `<path ${stroke} d="M4 8h16v9.5H4z"/><path ${stroke} d="M4 12h16M8 8V6.2h8V8"/><path ${stroke} d="M9 14.2h2.2"/>`,
+  packages: `<path ${stroke} d="M4 8.2 12 4.4l8 3.8v8.2L12 20.2 4 16.4z"/><path ${stroke} d="M12 11.8v8.2M4 8.2l8 3.6 8-3.6"/>`,
+  loot: `<rect x="5" y="7" width="14" height="11" rx="1.4" ${stroke}/><path ${stroke} d="M8 7V5.6a4 4 0 0 1 8 0V7M12 11.2v3"/>`,
+  kitty: `<path ${stroke} d="M7 14.5c0-3 2.2-5.2 5-5.2s5 2.2 5 5.2V19H7z"/><path ${stroke} d="M8.2 9.2 6.4 5.6M15.8 9.2 17.6 5.6"/><circle cx="10" cy="13.2" r=".8" fill="currentColor"/><circle cx="14" cy="13.2" r=".8" fill="currentColor"/>`,
+  bottles: `<path ${stroke} d="M10 3.5h4v3l1.6 2.2v10.2a2 2 0 0 1-2 2h-3.2a2 2 0 0 1-2-2V8.7L10 6.5z"/><path ${stroke} d="M9.2 13.5h5.6"/>`,
+  "weapon-finds": `<path ${stroke} d="M3 9h13.2v3.2H8.6L7.6 17H5.2l1.2-4.8H3zM16.2 9H21"/>`,
+  "car-parts": `<circle cx="8" cy="16" r="3" ${stroke}/><circle cx="17" cy="16" r="3" ${stroke}/><path ${stroke} d="M11 16h3M4.5 16H5M19 16h.5M8 13l2-4h5l2 4"/>`,
+  banks: `<path ${stroke} d="M4 10h16M6 10v8M10 10v8M14 10v8M18 10v8M3 18h18M12 4 20 10H4z"/>`,
+  payday: `<rect x="4" y="6" width="16" height="12" rx="1.6" ${stroke}/><path ${stroke} d="M4 10h16M8 14h3"/>`,
+  eggs: `<path ${stroke} d="M12 4c3.2 2.4 5 5.4 5 8.6a5 5 0 0 1-10 0C7 9.4 8.8 6.4 12 4z"/>`,
+  "book-swaps": `<path ${stroke} d="M5 5h6.2A2.8 2.8 0 0 1 14 7.8V19H7.2A2.2 2.2 0 0 0 5 21zM19 5h-6.2A2.8 2.8 0 0 0 10 7.8V19h6.8A2.2 2.2 0 0 1 19 21z"/>`,
+  playlists: `<circle cx="8" cy="16" r="2.4" ${stroke}/><circle cx="16" cy="14" r="2.4" ${stroke}/><path ${stroke} d="M10.4 16V6.5l8-2V14"/>`,
+  "tow-atms": `<rect x="7" y="3.5" width="10" height="14" rx="1.4" ${stroke}/><path ${stroke} d="M9 7h6M10 17.5v3M14 17.5v3M8 20.5h8"/>`,
 };
 
 export const CATEGORY_GLYPH: Record<MapCategoryId, string> = {

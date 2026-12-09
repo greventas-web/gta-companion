@@ -55,6 +55,19 @@ export const LAYER_DEFS = [
   { id: "barbers", label: "Barbers and tattoos", entityType: "store", group: "shops", item: "Barber or tattoo shop", blurb: "Hair and ink", href: "/stores", defaultOn: false, color: "#fda4af" },
   { id: "car-services", label: "Car services", entityType: "store", group: "shops", item: "Car service", blurb: "Paint, mods, garages and washes", href: "/stores", defaultOn: false, color: "#fde047" },
   { id: "food-drink", label: "Food and drink", entityType: "store", group: "shops", item: "Food and drink spot", blurb: "Cafes, bars and street food", href: "/stores", defaultOn: false, color: "#fdba74" },
+  { id: "scoop", label: "SCOOP containers", entityType: "collectible", group: "collectibles", item: "SCOOP container", blurb: "Locked shipping containers", href: "/collectibles", defaultOn: false, color: "#d97706" },
+  { id: "packages", label: "Hidden packages", entityType: "collectible", group: "collectibles", item: "Hidden package", blurb: "One-off pickups", href: "/collectibles", defaultOn: false, color: "#f43f5e" },
+  { id: "loot", label: "Yellow lockboxes", entityType: "collectible", group: "collectibles", item: "Yellow lockbox", blurb: "Small lockboxes with a random stash", href: "/collectibles", defaultOn: false, color: "#fcd34d" },
+  { id: "kitty", label: "Kitty Litter labs", entityType: "location", group: "crime", item: "Kitty Litter lab", blurb: "Tyrone's drug labs", href: "/collectibles/kitty-litter-labs", defaultOn: true, color: "#d946ef" },
+  { id: "bottles", label: "Messages in a bottle", entityType: "collectible", group: "collectibles", item: "Message in a bottle", blurb: "Bottles along the shore", href: "/collectibles", defaultOn: true, color: "#06b6d4" },
+  { id: "weapon-finds", label: "Weapon finds", entityType: "weapon", group: "gear", item: "Weapon find", blurb: "Weapons lying in the world", href: "/weapons", defaultOn: false, color: "#ef4444" },
+  { id: "car-parts", label: "Classic car parts", entityType: "vehicle", group: "vehicles", item: "Classic car part", blurb: "Pieces of Wyman's classic cars", href: "/vehicles", defaultOn: true, color: "#fb923c" },
+  { id: "banks", label: "Banks", entityType: "location", group: "crime", item: "Bank", blurb: "Bank branches", href: "/guides/heists-and-robberies", defaultOn: true, color: "#64748b" },
+  { id: "payday", label: "Payday loans", entityType: "store", group: "crime", item: "Payday loan shop", blurb: "Loan shops with marked bills", href: "/where-to-find/payday-loans", defaultOn: true, color: "#eab308" },
+  { id: "eggs", label: "Easter eggs", entityType: "collectible", group: "collectibles", item: "Easter egg", blurb: "Oddities and secrets", href: "/guides/easter-eggs", defaultOn: true, color: "#a855f7" },
+  { id: "book-swaps", label: "Book swaps", entityType: "collectible", group: "collectibles", item: "Book swap", blurb: "Little libraries", href: "/collectibles/book-swaps", defaultOn: true, color: "#8b5cf6" },
+  { id: "playlists", label: "Playlist posters", entityType: "collectible", group: "collectibles", item: "Playlist poster", blurb: "Posters that unlock a playlist", href: "/collectibles/unique-playlists", defaultOn: true, color: "#ec4899" },
+  { id: "tow-atms", label: "Towable ATMs", entityType: "activity", group: "activities", item: "Towable ATM", blurb: "ATMs you can drag off", href: "/guides/heists-and-robberies", defaultOn: false, color: "#14b8a6" },
 ] as const;
 
 export type LayerId = (typeof LAYER_DEFS)[number]["id"];
