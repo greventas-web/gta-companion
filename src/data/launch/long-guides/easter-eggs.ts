@@ -58,6 +58,13 @@ export const easterEggsGuide: LongGuide = {
         "At St. Lucia Lighthouse on Little Hardin Island, off Millport, two ghostly keepers fight on the balcony at night. Read the Old Logbook in the keeper's house, then dive off the island's east side with scuba gear, a flashlight and the metal detector to find a small sunken boat with the Cursed Knife, a unique blade. Back on top of the lighthouse at 1:30 AM, a green ghost ship sits on the horizon; zoom in with binoculars.",
         "Swim far out into open water, Gambit Bay works, and wait. Cool Dog turns up on a jet ski and takes you to Dog Island. Play fetch, pet the dogs, and he digs up a wallet with $1,218.",
       ],
+      image: {
+        src: "/images/footage/animals/shark.webp",
+        alt: "Scuba diving beside a tiger shark",
+        caption: "Open water off Leonida, from our own dive. The Kraken and the cursed knife are both scuba finds, not this shark.",
+        width: 1280,
+        height: 720,
+      },
     },
     {
       id: "hidden-events",

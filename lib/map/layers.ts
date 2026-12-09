@@ -24,6 +24,12 @@ const SOURCE_LABEL: Partial<Record<LayerId, string>> = {
   "under-bridges": "Positions: GTA6Help, GTAVIMap. Names: Open GTA 6 Map (CC BY 4.0)",
   "stunt-jumps": "Positions: GTA6Help, GTAVIMap. Names: Open GTA 6 Map (CC BY 4.0)",
   "rare-animals": "Approximate position: Open GTA 6 Map (CC BY 4.0) and GTA6Help",
+  packages: "Positions: Open GTA 6 Map (CC BY 4.0), reprojected to this map",
+  loot: "Positions: Open GTA 6 Map (CC BY 4.0), reprojected to this map",
+  kitty: "Positions: Open GTA 6 Map (CC BY 4.0), reprojected to this map",
+  bottles: "Positions: Open GTA 6 Map (CC BY 4.0), reprojected to this map",
+  "car-parts": "Positions: Open GTA 6 Map (CC BY 4.0), reprojected to this map",
+  "weapon-finds": "Positions: GTA6Help and Open GTA 6 Map (CC BY 4.0)",
 };
 const DEFAULT_SOURCE = "Positions: GTA6Help, GTAVIMap and gtadb.org (CC BY 4.0)";
 
@@ -63,6 +69,19 @@ const ABOUT: Record<LayerId, string> = {
   barbers: "A barber or tattoo shop.",
   "car-services": "A garage, paint shop, mod shop or car wash.",
   "food-drink": "A cafe, bar or food spot.",
+  scoop: "A locked SCOOP shipping container. The cut-off tool from Meet the Heders opens the padlock.",
+  packages: "A one-off pickup that is not part of a bigger collectible set.",
+  loot: "A yellow lockbox. What is inside changes from one playthrough to the next.",
+  kitty: "A Kitty Litter lab. Purple smoke, chemical drums or a pipe out of a window are the usual signs.",
+  bottles: "A message in a bottle along the shore.",
+  "weapon-finds": "A weapon sitting out in the world, not on a shop counter.",
+  "car-parts": "One piece of a classic car. Collect every piece of that car to finish it.",
+  banks: "A bank branch. The jobs open after Credit Check, and the cash is marked.",
+  payday: "A payday loan shop. The bills are marked, so they have to be cleaned before they spend.",
+  eggs: "An easter egg or oddity. Nothing here describes how the story ends.",
+  "book-swaps": "A little library. Read the book here. It counts with magazines toward 100%.",
+  playlists: "A poster to scan with WAiNK. Scanning a set unlocks a playlist.",
+  "tow-atms": "An ATM you can hitch to a vehicle and drag.",
 };
 
 function describe(layer: LayerId, note: string): string {

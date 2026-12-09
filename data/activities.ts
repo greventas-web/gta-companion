@@ -19,8 +19,8 @@ export const activities: Activity[] = [
     name: "Nightlife",
     category: "Entertainment",
     location: "Vice City",
-    image:
-      "/images/official/media/screenshots-places-vice-city-vice-city-13.webp",
+    image: "/images/footage/businesses/delights.webp",
+    imageAlt: "Delights cabaret at night, from our GTA 6 footage",
     description:
       "Trailer 1 shows a plane towing a Nine1Nine banner over the Vice City beach. Trailer 2 shows Jason and Lucia dancing in a club. Boobie Ike's Rockstar profile names the Jack of Hearts, his strip club in Vice City.",
     firstAppearance: "Trailer 1",
@@ -56,7 +56,8 @@ export const activities: Activity[] = [
     name: "Off-Roading",
     category: "Driving",
     location: "Mount Kalaga",
-    image: "/images/placeholder.webp",
+    image: "/images/footage/vehicles/vapid-reclaimer.webp",
+    imageAlt: "A Vapid Reclaimer pickup from our GTA 6 footage",
     description:
       "Mount Kalaga, up against the state's northern border, has prime hunting, fishing, and off-road trails.",
     firstAppearance: "Rockstar Games Website",
@@ -151,8 +152,8 @@ export const activities: Activity[] = [
     name: "Store robberies",
     category: "Activity",
     location: "Leonida",
-    image: "/images/official/frames/store-robbery.webp",
-    imageAlt: "Lucia and Jason in bandanas walking a convenience-store aisle during a robbery, Trailer 1",
+    image: "/images/footage/places/uncle-jacks-liquor-bayside.webp",
+    imageAlt: "Uncle Jack's Liquor in Bayside, from our GTA 6 footage",
     description:
       "Trailer 1 at 1:10 shows Lucia and Jason in bandanas walking the aisle of a convenience store during a robbery. The same frame has a Pißwasser price sign and a red eCola sign.",
     firstAppearance: "Trailer 1",
@@ -164,8 +165,8 @@ export const activities: Activity[] = [
     name: "Jewelry store and small bank robberies",
     category: "Activity",
     location: "Leonida",
-    image: "/images/official/frames/jewelry-robbery.webp",
-    imageAlt: "Jewelry-store robbery interior with glass cases and armed figures, Extended Look",
+    image: "/images/footage/jewelry-stores-and-pawn-shops/joyeria-empenos.webp",
+    imageAlt: "Joyeria Empenos, a jewelry and pawn shop, from our GTA 6 footage",
     description:
       "The Extended Look at 18:02 shows a jewelry-store robbery: glass cases, a person on the floor, and armed figures. Small bank robberies, solo or as a pair, were described by Rob Nelson. This frame is the jewelry store, not a bank interior.",
     firstAppearance: "Extended Look",
@@ -177,8 +178,8 @@ export const activities: Activity[] = [
     name: "Scuba diving",
     category: "Water Activity",
     location: "Leonida",
-    image: "/images/official/media/screenshots-places-leonida-keys-leonida-keys-04.webp",
-    imageAlt: "Scuba divers and a sea turtle in official Leonida Keys screenshot 04",
+    image: "/images/footage/animals/shark.webp",
+    imageAlt: "Scuba diving next to a tiger shark",
     description: `Official screenshot Leonida Keys 04 shows scuba divers and a sea turtle. ${shown}`,
     firstAppearance: "Extended Look",
     gallery: [],
@@ -245,8 +246,8 @@ export const activities: Activity[] = [
     name: "Hunting",
     category: "Outdoor",
     location: "Mount Kalaga",
-    image: "/images/official/frames/hunting.webp",
-    imageAlt: "Two men with rifles in Mount Kalaga woods, a downed animal in the foreground",
+    image: "/images/footage/animals/american-alligator.webp",
+    imageAlt: "An American alligator in the grass, from our GTA 6 footage",
     description:
       "Mount Kalaga has prime hunting, fishing, and off-road trails. Official screenshot Mount Kalaga National Park 03 shows two men with rifles in the woods and a downed animal in the lower right. Rob Nelson told TGG that hunting is one of the ways to make money, and that it's unlocked through a friend of Jason's.",
     firstAppearance: "Rockstar screenshot",
@@ -259,9 +260,8 @@ export const activities: Activity[] = [
     name: "Shooting range",
     category: "Activity",
     location: "Leonida",
-    image: "/images/official/frames/shooting-range.webp",
-    imageAlt:
-      "Lucia at an outdoor shooting range with Targets remaining 7/12, Extended Look at 18:32",
+    image: "/images/footage/brands/ammu-nation.webp",
+    imageAlt: "The Ammu-Nation counter at Chuck's Tackle and Shot",
     description:
       "There are two shooting ranges in the release: Griffin Shooting Range in north-west Vice City and Rodgers Ranch & Shooting Range in north-east Port Gellhorn, with 12 named courses between them. The official Extended Look at 18:32 shows Lucia at an outdoor range, firing at targets against a timer, with a counter reading Targets remaining 7/12.",
     firstAppearance: "Launch (November 18, 2026)",
@@ -292,7 +292,8 @@ export const activities: Activity[] = [
     name: "Studying animals",
     category: "Activity",
     location: "Leonida",
-    image: "",
+    image: "/images/footage/animals/shark.webp",
+    imageAlt: "Watching a tiger shark while scuba diving",
     description:
       "You can study animals, including dogs you meet, as a collection and to learn more about them. Rob Nelson says it carries over from Red Dead Redemption 2 and lets you engage with wildlife without shooting it.",
     firstAppearance: "IGN interview",
@@ -305,9 +306,8 @@ export const activities: Activity[] = [
     name: "Clothing stores and hair salons",
     category: "Activity",
     location: "Leonida",
-    image: "/images/official/editions/ultimate_edition_stock_305_01.webp",
-    imageAlt:
-      "Stock 305 clothing store in official Ultimate Edition artwork",
+    image: "/images/footage/hair-salons/pearl-house-hair-salon.webp",
+    imageAlt: "Pearl House hair salon, from our GTA 6 footage",
     description:
       "Rob Nelson says there are thousands of outfits, earned from missions or bought in stores, with countless clothing stores and hair salons around the map. You can cut your hair at a hideout, but with fewer options than a salon. Rockstar's Ultimate Edition artwork shows the Stock 305 clothing store.",
     firstAppearance: "Famitsu",
@@ -388,7 +388,8 @@ export const activities: Activity[] = [
     name: "Strangers",
     category: "Side missions",
     location: "Leonida",
-    image: "",
+    image: "/images/footage/characters/moses-watkins.webp",
+    imageAlt: "Moses Watkins, from our GTA 6 footage",
     description:
       "Stranger mission strands are spread across Leonida. The trophy Strangers & Freaks asks you to complete 8 of them.",
     firstAppearance: "Launch (November 18, 2026)",
@@ -422,7 +423,8 @@ export const activities: Activity[] = [
     name: "Bank vaults and armored trucks",
     category: "Activity",
     location: "Leonida",
-    image: "",
+    image: "/images/footage/brands/fleeca.webp",
+    imageAlt: "A Fleeca bank branch, from our GTA 6 footage",
     description:
       "You can rob bank vaults and armored trucks. The trophies Maximum Withdrawal (5 bank vaults) and A Classic Blitz Play (one armored truck) ask you to escape afterwards.",
     firstAppearance: "Launch (November 18, 2026)",

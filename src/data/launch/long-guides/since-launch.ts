@@ -112,6 +112,13 @@ export const sinceLaunchGuide: LongGuide = {
     {
       id: "december-8-update",
       heading: "December 8: a third update for story blockers and autosaves",
+      image: {
+        src: "/images/house/news-drive.webp",
+        alt: "A palm-lined ocean drive at night, in the site's house art style",
+        caption: "House art, not a new screenshot. The December 8 download is a bug fix. It does not add a place, a car or a mode.",
+        width: 1600,
+        height: 900,
+      },
       paragraphs: [
         "On December 8, 2026 Rockstar Support posted that a new Title Update was available for PlayStation 5 and Xbox Series X|S. PS5 shows it as 1.003.001 and Xbox as 1.0.3.1. VICE and GTA Playbook put the download at about 600 MB on PS5 and about 1.8 GB on Xbox. Rockstar keeps one running notes article headed Title Update 930.087.001, with a section per date, so GamesRadar+ uses that title for this build too.",
         "The update unblocks three story missions that could stop your progress, including Fully Catered, which could appear twice in the list and crash the game on completion. It also improves autosave reliability, fixes a heat haze effect, stops character models merging or disappearing, and fixes getting stuck in Joey's Mod Shop. Wanted Levels being applied incorrectly and visual pop-in are fixed as well. Nothing in the notes adds a mission, a mode or a PC date.",

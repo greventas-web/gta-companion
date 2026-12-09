@@ -36,6 +36,13 @@ export const permanentStatUpgradesGuide: LongGuide = {
     {
       id: "boosts",
       heading: "The seven permanent boosts",
+      image: {
+        src: "/images/footage/phone/fitness-app.webp",
+        alt: "The Fitness app showing Strength, Cardio and Focus",
+        caption: "Strength, Cardio and Focus on the phone. The boosts below raise the maximum, which is separate from the bars you train.",
+        width: 1024,
+        height: 640,
+      },
       paragraphs: [
         "Each row is a one-off. Doing it raises the maximum of the stat in the second column, and the everyday workouts are a separate thing. A dash means the guides we used did not pin that activity to a chapter.",
       ],

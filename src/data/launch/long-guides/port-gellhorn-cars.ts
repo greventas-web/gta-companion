@@ -10,8 +10,8 @@ export const portGellhornCarsGuide: LongGuide = {
     "31 standout vehicles in Port Gellhorn, Draper Island, Wild Hog Point and Gellhorn Raceway. Unofficial.",
   keywords: ["GTA 6 Port Gellhorn cars", "GTA 6 Applesauce Bobcat code", "GTA 6 standout vehicles Port Gellhorn"],
   updated: "2026-12-03",
-  image: "/images/house/news-car.webp",
-  imageAlt: "A sports car on a wet ocean drive at sunset",
+  image: "/images/footage/mod-shops/whisler-motorsport.webp",
+  imageAlt: "A blue Pegassi SUV in the bay at Whisler Motorsport in Port Gellhorn",
   kind: "vehicle",
   intro: [
     "A November 30, 2026 survey lists 31 standout vehicles in Port Gellhorn and the ground just around it: Draper Island, Wild Hog Point, Gellhorn Raceway, and a sliver of Frogswater.",

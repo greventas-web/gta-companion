@@ -20,8 +20,8 @@ export const northViceCityCarsGuide: LongGuide = {
     "GTA 6 La Perle cars",
   ],
   updated: "2026-12-03",
-  image: "/images/browse/vehicles.webp",
-  imageAlt: "Vehicles on a neon ocean drive at sunset",
+  image: "/images/footage/locations/la-perle.webp",
+  imageAlt: "Driving toward the La Perle sign under the I-97 and I-404 overpass",
   kind: "vehicle",
   intro: [
     "North Vice City, the neighborhoods above the highway that runs east to west, is one of the densest pockets of standout cars in Leonida. A December 2, 2026 survey lists 21 of them, covering Rockridge, Crosstown, Balsero, La Perle, Bayside, Stockyard and the Decor District.",
@@ -40,6 +40,13 @@ export const northViceCityCarsGuide: LongGuide = {
       paragraphs: [
         "Names and places below are paraphrased from the December 2 survey. Two lines in that write-up misspell a name that the table spells correctly: the retro car is the Oubliette Coquette, and the off-road donk is the Donk Verus.",
       ],
+      image: {
+        src: "/images/footage/vehicles/pegassi-charred-toros.webp",
+        alt: "Yellow and black Charred Toros parked at a gas station",
+        caption: "The Charred Toros from La Perle, at a gas station during our own run. The police already had the car, the outfit and us.",
+        width: 1600,
+        height: 900,
+      },
       table: {
         caption: "December 2, 2026 survey. North of the east-west highway.",
         head: ["Car", "Set", "Where it was found"],
