@@ -17,11 +17,50 @@ import {
   relationshipSystem,
   switchingSources,
 } from "@/src/data/gameplay/confirmed";
+import { iraqBanSources, onlineReportSources } from "@/src/data/launch/batch23-sources";
 
 const keyArtAlt =
   "Official Grand Theft Auto VI key art: a collage around the VI logo, with Lucia, Jason, a flamingo, an alligator, and Vice City scenes.";
 
 export const news: NewsArticle[] = [
+  {
+    id: 32,
+    slug: "gta-vi-banned-in-iraq",
+    title: "Iraq bans GTA VI and fines sellers",
+    image: "/images/official/news/announcement.webp",
+    imageAlt: keyArtAlt,
+    summary:
+      "On December 9, 2026 Iraq's media regulator banned Grand Theft Auto VI. Businesses that keep selling or distributing it face fines of 30 million Iraqi dinars, about $20,000, for each violation.",
+    date: "2026-12-09",
+    category: "Industry News",
+    paragraphs: [
+      "Iraq's Communications and Media Commission announced a ban on Grand Theft Auto VI on Wednesday, December 9, 2026, three weeks after the game came out. Al Jazeera and Reuters, The National, Anadolu Agency and Rudaw all reported the decision.",
+      "The commission said the ban is meant to protect society, and children in particular, from harmful digital content. It pointed to scenes of crime, assault and violence, and to content it considers against public morals.",
+      "Shops and other businesses that keep selling or distributing the game face a fine of 30 million Iraqi dinars, about $20,000, for each violation. The commission also said it would contact the game's developer and publisher, along with digital stores and platforms, to stop the game being sold in Iraq. It asked parents to keep an eye on what their children play and on age ratings.",
+      "We have not seen a comment from Rockstar Games or Take-Two. The ban covers Iraq only. Nothing has changed for players elsewhere, and the game is still on PlayStation 5 and Xbox Series X|S.",
+      "Unofficial fan note. Grand Theft Auto VI is by Rockstar Games. GTA Companion is not affiliated with Rockstar Games or Take-Two Interactive.",
+    ],
+    sources: iraqBanSources,
+  },
+  {
+    id: 31,
+    slug: "gta-vi-online-mode-report-summer-2027",
+    title: "Report: GTA 6 online mode may not arrive before summer 2027",
+    image: "/images/official/news/launch-trailer.webp",
+    imageAlt: "Official Grand Theft Auto VI launch trailer art (Rockstar Games)",
+    summary:
+      "Kotaku reported on December 9, 2026, citing unnamed sources, that a GTA 6 online mode is still in development and likely won't arrive until summer 2027 or later. Rockstar has not announced an online mode or a date.",
+    date: "2026-12-09",
+    category: "Report",
+    paragraphs: [
+      "This is a report, not an announcement. On December 9, 2026 Kotaku said several unnamed sources told it that an online mode for Grand Theft Auto VI is still being built and is not close to launch. IGN, The Verge and Insider Gaming have since covered the story, all citing Kotaku.",
+      "According to Kotaku, the plan was to release the online mode roughly six months after the game, which would point to summer 2027, possibly as a beta like Red Dead Online. Some of its sources said it could come later than that, and some gave no timeframe. Kotaku also says rumours of an online launch in late December are not accurate.",
+      "Kotaku contacted Rockstar and had no reply before it published. Rockstar has still not announced an online mode for GTA VI, so there is no official date to be delayed. Today GTA VI is a single-player game on PlayStation 5 and Xbox Series X|S, and none of the three updates so far adds online play.",
+      "For comparison, Kotaku notes that GTA Online arrived about two weeks after GTA V, and the Red Dead Online beta about 30 days after Red Dead Redemption 2.",
+      "Unofficial fan note. Grand Theft Auto VI is by Rockstar Games. GTA Companion is not affiliated with Rockstar Games or Take-Two Interactive.",
+    ],
+    sources: onlineReportSources,
+  },
   {
     id: 30,
     slug: "gta-vi-update-1-003-001",

@@ -142,6 +142,9 @@ export const hundredPercentGuide: LongGuide = {
     },
   ],
   related: [
+    { href: "/collectibles/underwater-discoveries", title: "Underwater discoveries (33)", kind: "collectible" },
+    { href: "/collectibles/basketball-hoops", title: "Basketball hoops (90 of 100)", kind: "collectible" },
+    { href: "/collectibles/bank-jobs", title: "Small bank jobs (14)", kind: "collectible" },
     { href: "/collectibles/knife-flights", title: "Knife flights (40)", kind: "collectible" },
     { href: "/collectibles/base-jumps", title: "Base jumps (25)", kind: "collectible" },
     { href: "/collectibles/under-the-bridges", title: "Under the bridges (202)", kind: "collectible" },

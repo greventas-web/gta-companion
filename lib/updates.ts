@@ -30,6 +30,24 @@ export type UpdateGroup = {
  */
 export const updateGroups: readonly UpdateGroup[] = [
   {
+    id: "december-10",
+    title: "December 10",
+    entries: [
+      {
+        date: "2026-12-10",
+        title: "Three new collectible guides",
+        href: "/collectibles",
+        body: "All 33 underwater discoveries with map pins, the 100 basketball hoops and the best areas to start, and the 14 small bank jobs with what each one pays.",
+      },
+      {
+        date: "2026-12-10",
+        title: "Iraq ban and an online mode report",
+        href: "/news",
+        body: "News on Iraq banning GTA VI and Kotaku's report on the timing of an online mode, plus a December 9 section in the Since launch guide.",
+      },
+    ],
+  },
+  {
     id: "december-8",
     title: "December 8",
     entries: [

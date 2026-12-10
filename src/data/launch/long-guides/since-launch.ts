@@ -2,7 +2,9 @@ import type { LongGuide } from "./types";
 
 /**
  * Post-launch status as of December 3, 2026, with an early-December
- * section added December 6 and the December 8 update section added December 8
+ * section added December 6, the December 8 update section added December 8,
+ * and a December 9 section added December 10 (Al Jazeera/Reuters, The National,
+ * Anadolu and Rudaw on the Iraq ban; Kotaku, IGN and The Verge on the online report)
  * (Rockstar Support, VICE and GTA Playbook on the update; Rockstar and The Game Awards posts on X,
  * GamesRadar+, Polygon and Game Rant on the BnF archive).
  * Facts are from pages read that day: Take-Two's November 20 release,
@@ -27,7 +29,7 @@ export const sinceLaunchGuide: LongGuide = {
     "GTA 6 PC release",
     "GTA 6 Metacritic",
   ],
-  updated: "2026-12-08",
+  updated: "2026-12-10",
   image: "/images/footage/locations/hamlet.webp",
   imageAlt: "The Hamlet Police Department building behind a chain-link fence, with a red car in front",
   kind: "guide",
@@ -126,10 +128,19 @@ export const sinceLaunchGuide: LongGuide = {
       ],
     },
     {
+      id: "december-9",
+      heading: "December 9: a ban in Iraq and an online mode report",
+      paragraphs: [
+        "On December 9, 2026 Iraq's Communications and Media Commission banned Grand Theft Auto VI, citing violence and content it says goes against public morals. Businesses that keep selling or distributing the game face fines of 30 million Iraqi dinars, about $20,000, per violation, according to Al Jazeera and Reuters, The National, Anadolu Agency and Rudaw.",
+        "The same day Kotaku reported, citing unnamed sources, that a GTA 6 online mode is still in development and likely won't arrive until summer 2027 or later, possibly as a beta. Rockstar did not reply to Kotaku and has not announced an online mode, so treat it as a report, not a date.",
+        "There was no new update after December 8. As of the morning of December 10 in Europe, Rockstar Support's newest post was still the December 8 Title Update.",
+      ],
+    },
+    {
       id: "not-announced",
       heading: "What Rockstar has not announced",
       paragraphs: [
-        "As of December 8, 2026, the official posts we read still describe a single-player game on PlayStation 5 and Xbox Series X|S. None of the three patch notes adds co-op or an online mode, and none names a PC date. Reports and analyst comments that point at 2027 are not a Rockstar date. A date that circulated on social video for an online launch on December 3 did not come with a Rockstar announcement, and nothing launched that day.",
+        "As of December 10, 2026, the official posts we read still describe a single-player game on PlayStation 5 and Xbox Series X|S. None of the three patch notes adds co-op or an online mode, and none names a PC date. Reports and analyst comments that point at 2027, including Kotaku's December 9 report of summer 2027 or later for an online mode, are not a Rockstar date. A date that circulated on social video for an online launch on December 3 did not come with a Rockstar announcement, and nothing launched that day.",
         "If you are stuck on a story call, install the November 23 update and load again, knowing Rockstar has not said the missing call will place itself. If Fully Catered is on the map twice, install the December 8 update. The November 30 notes only printed a restart workaround. If Ultimate Edition items are missing from a store, the same update is the one that lists that fix.",
       ],
       unconfirmed:
@@ -153,7 +164,7 @@ export const sinceLaunchGuide: LongGuide = {
     },
     {
       question: "Is GTA 6 on PC?",
-      answer: "Not as of December 6, 2026. Rockstar has not announced a PC version or a date.",
+      answer: "Not as of December 10, 2026. Rockstar has not announced a PC version or a date.",
     },
     {
       question: "Why do some sites say Catering Truck?",
@@ -162,6 +173,8 @@ export const sinceLaunchGuide: LongGuide = {
     },
   ],
   related: [
+    { href: "/news/gta-vi-online-mode-report-summer-2027", title: "Online mode report", kind: "news" },
+    { href: "/news/gta-vi-banned-in-iraq", title: "Iraq bans GTA VI", kind: "news" },
     { href: "/news/gta-vi-update-1-003-001", title: "December 8 update", kind: "news" },
     { href: "/news/gta-vi-players-voice-final-round-and-blimp", title: "Players' Voice final round", kind: "news" },
     { href: "/news/gta-vi-title-update-930", title: "November 30 patch notes", kind: "news" },
@@ -175,6 +188,9 @@ export const sinceLaunchGuide: LongGuide = {
   ],
   replaces: [],
   sources: [
+    { label: "Al Jazeera with Reuters, Iraq bans GTA VI (Dec 10, 2026)", href: "https://www.aljazeera.com/news/2026/12/10/iraq-bans-grand-theft-auto-vi" },
+    { label: "The National, Iraq bans GTA 6 (Dec 9, 2026)", href: "https://www.thenationalnews.com/news/mena/2026/12/09/iraq-bans-gta-6-and-threatens-30-million-dinar-fines-for-sellers/" },
+    { label: "Kotaku, GTA 6 online mode report (Dec 9, 2026)", href: "https://kotaku.com/sources-grand-theft-auto-6s-multiplayer-mode-might-not-arrive-until-summer-2027-or-later-2001006683" },
     { label: "Rockstar Support on X, new Title Update (Dec 8, 2026)", href: "https://x.com/RockstarSupport/status/2130346176981402105" },
     { label: "VICE, update 1.003.001 (Dec 8, 2026)", href: "https://www.vice.com/en/article/gta-6-update-1-003-001-patch-notes/" },
     { label: "GTA Playbook, update 1.003.001 (Dec 8, 2026)", href: "https://gtaplaybook.com/news/gta-6-update-1-003-001-patch-notes/" },
