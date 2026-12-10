@@ -9,6 +9,8 @@ export type TimelineEvent = {
   description: string;
   sourceLabel: string;
   sourceHref: string;
+  /** On-site article for this event, when we have one. */
+  href?: string;
   moreSources?: TimelineSource[];
   image?: {
     src: string;
@@ -356,6 +358,7 @@ export const timeline: TimelineEvent[] = [
     sourceLabel: "Rockstar Newswire",
     sourceHref:
       "https://www.rockstargames.com/newswire/article/ak3ak31a49a221/grand-theft-auto-vi-is-now-set-to-launch-november-19-2026",
+    href: "/news/gta-vi-out-now",
     image: {
       src: "/images/official/media/artwork-official-cover-art-official-cover-art-landscape.webp",
       alt: "The official Grand Theft Auto VI cover art.",
@@ -371,6 +374,7 @@ export const timeline: TimelineEvent[] = [
     sourceLabel: "Take-Two (Nov 20)",
     sourceHref:
       "https://taketwointeractivesoftwareinc.gcs-web.com/news-releases/news-release-details/grand-theft-auto-vi-shatters-entertainment-box-office-records/",
+    href: "/news/gta-vi-day-one-sales",
     moreSources: [
       {
         label: "Metacritic",
@@ -407,6 +411,7 @@ export const timeline: TimelineEvent[] = [
     sourceLabel: "PlayStation Blog (Nov 23)",
     sourceHref:
       "https://blog.playstation.com/2026/11/23/thank-you-for-making-grand-theft-auto-vi-the-biggest-launch-in-playstation-history/",
+    href: "/news/gta-vi-playstation-launch-figures",
   },
   {
     date: "November 23, 2026",
@@ -416,6 +421,7 @@ export const timeline: TimelineEvent[] = [
     sourceLabel: "Polygon (Nov 23)",
     sourceHref:
       "https://www.polygon.com/gta-6-update-today-ver-01002002-where-is-ps5-xbox-download-size-patch-notes/",
+    href: "/news/gta-vi-update-01-002-002",
     moreSources: [
       {
         label: "VICE",
@@ -427,15 +433,83 @@ export const timeline: TimelineEvent[] = [
     date: "November 30, 2026",
     title: "Title Update 930.087.001",
     description:
-      "Bug-fix notes for PS5 and Xbox Series X|S: progress blockers, Fully Catered if it appears twice, stuck weather, crashes, and impound alarms that were silent. PS5 is reported to show version 1.003.000. No new missions or online mode are in the notes.",
+      "Bug-fix notes for PS5 and Xbox Series X|S: progress blockers, Fully Catered if it appears twice, stuck weather, crashes, and impound alarms that were silent. PS5 is reported to show version 1.003.000. No new missions or online mode are in the notes. The December 8 update is a separate card.",
     sourceLabel: "Rockstar Support",
     sourceHref:
       "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s",
+    href: "/news/gta-vi-title-update-930",
     moreSources: [
       {
         label: "VICE",
         href: "https://www.vice.com/en/article/gta-6-update-1-003-000-patch-notes/",
       },
     ],
+  },
+  {
+    date: "December 3, 2026",
+    title: "A GTA VI archive for France's library",
+    description:
+      "Rockstar gives the Bibliothèque nationale de France a copy of the game plus sketches and working versions that had not been shown in public. Researchers can use the digital archive from early 2027.",
+    sourceLabel: "GamesRadar+ (Dec 4)",
+    sourceHref:
+      "https://www.gamesradar.com/games/grand-theft-auto/gta-6-development-archives-will-be-preserved-at-the-national-library-of-france-alongside-historic-artifacts-from-the-most-famous-artists-of-all-time/",
+    href: "/news/gta-vi-national-library-of-france-archive",
+    image: {
+      src: "/images/house/news-festival.webp",
+      alt: "A waterfront night scene in the site's house art",
+      width: 1600,
+      height: 900,
+    },
+  },
+  {
+    date: "December 4, 2026",
+    title: "Game Awards music and a radio album",
+    description:
+      "The Game Awards will stage a one-night live performance of the music of Grand Theft Auto VI on December 10, and Rockstar reposted the announcement. CircoLoco Records will release Vice City Dreamin', from its in-game station, in March 2027.",
+    sourceLabel: "Rockstar Games on X (Dec 4)",
+    sourceHref: "https://x.com/RockstarGames/status/2128900008770511026",
+    href: "/news/gta-vi-game-awards-music-and-new-album",
+    image: {
+      src: "/images/house/news-radio.webp",
+      alt: "A radio and headphones above a neon bay, in the site's house art",
+      width: 1600,
+      height: 900,
+    },
+  },
+  {
+    date: "December 7, 2026",
+    title: "Players' Voice final round",
+    description:
+      "Rockstar says Grand Theft Auto VI reached the final round of The Game Awards' Players' Voice award. Voting closed on December 9 at 9 p.m. ET. The show is December 10 at 7:30 p.m. ET.",
+    sourceLabel: "Rockstar Games on X (Dec 7)",
+    sourceHref: "https://x.com/RockstarGames/status/2130034971037364673",
+    href: "/news/gta-vi-players-voice-final-round-and-blimp",
+    image: {
+      src: "/images/house/news-drive.webp",
+      alt: "A palm-lined ocean drive at sunset, in the site's house art",
+      width: 1600,
+      height: 900,
+    },
+  },
+  {
+    date: "December 8, 2026",
+    title: "Update 1.003.001",
+    description:
+      "A third update for PS5 and Xbox Series X|S. PS5 shows 1.003.001 and Xbox shows 1.0.3.1. It fixes story blockers, including Fully Catered appearing twice, plus autosaves and getting stuck in Joey's Mod Shop. It adds no new content.",
+    sourceLabel: "Rockstar Support on X (Dec 8)",
+    sourceHref: "https://x.com/RockstarSupport/status/2130346176981402105",
+    href: "/news/gta-vi-update-1-003-001",
+    moreSources: [
+      {
+        label: "VICE, update 1.003.001",
+        href: "https://www.vice.com/en/article/gta-6-update-1-003-001-patch-notes/",
+      },
+    ],
+    image: {
+      src: "/images/house/news-car.webp",
+      alt: "A sports car on a wet ocean drive at sunset, in the site's house art",
+      width: 1600,
+      height: 900,
+    },
   },
 ];
