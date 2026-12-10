@@ -153,7 +153,7 @@ export const sinceLaunchGuide: LongGuide = {
     },
     {
       question: "Is GTA 6 on PC?",
-      answer: "Not as of December 6, 2026. Rockstar has not announced a PC version or a date.",
+      answer: "Not as of December 8, 2026. Rockstar has not announced a PC version or a date.",
     },
     {
       question: "Why do some sites say Catering Truck?",
