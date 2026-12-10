@@ -862,6 +862,7 @@ export const batch18CollectibleGuides: CollectibleGuide[] = [
     ],
     mapLinks: [{ pin: "confirmed:leonida-keys", label: "Leonida Keys" }],
     related: [
+      { href: "/collectibles/underwater-discoveries", label: "All 33 underwater discoveries" },
       { href: "/guides/safe-codes#underwater-lab", label: "Safe codes" },
       { href: "/guides/100-percent-completion", label: "100% checklist" },
       { href: "/collectibles/magazine-tattoos", label: "Magazine tattoos" },

@@ -153,6 +153,7 @@ export const heistsAndRobberiesGuide: LongGuide = {
     },
   ],
   related: [
+    { href: "/collectibles/bank-jobs", title: "All 14 small banks", kind: "money" },
     { href: "/collectibles/gang-operations", title: "All 40 gang operations", kind: "money" },
     { href: "/vehicles/canis-gunrunner-kamacho", title: "Carrier warehouse Kamacho", kind: "vehicle" },
     { href: "/collectibles/kitty-litter-labs", title: "Kitty Litter labs", kind: "money" },
