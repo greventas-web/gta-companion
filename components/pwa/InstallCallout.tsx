@@ -22,15 +22,15 @@ export default function InstallCallout() {
       <div className="min-w-0 flex-1">
         <p className="text-sm font-semibold text-white">
           {installed
-            ? "GTA Companion is installed on this device."
+            ? "The site is on your home screen."
             : ios
-              ? "On iPhone and iPad, add it from Safari."
-              : "Install GTA Companion on this device."}
+              ? "On iPhone and iPad, add the site from Safari."
+              : "Or add the site to your home screen."}
         </p>
         <p className="mt-1 text-sm leading-6 text-zinc-400">
           {installed
             ? "Open it from your home screen. Pages you have already opened stay available without a connection."
-            : "The steps for iPhone, Android, and PC are below. Unofficial fan app, not affiliated with Rockstar Games."}
+            : "The Android app has its own download button on this page. The steps below only add the website. Unofficial fan app, not affiliated with Rockstar Games."}
         </p>
       </div>
       {ready && canPrompt && !installed ? (

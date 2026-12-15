@@ -7,14 +7,6 @@ export type TrailerFrame = {
   height: number;
 };
 
-export const HOME_KEY_ART: TrailerFrame = {
-  id: "ot-0374",
-  src: "https://jvl6y4c9e8sa2y9z.public.blob.vercel-storage.com/site-stills/official-trailers/keyart-official-gta-vi-cover-art-jason-and-lucia-key-ar-cover-00205-2560.webp",
-  alt: "Official Grand Theft Auto VI key art of Jason and Lucia",
-  width: 2560,
-  height: 1440,
-};
-
 export const TRAILER_FRAMES: Record<string, readonly TrailerFrame[]> = {
   "/vehicles": [
     {

@@ -13,7 +13,7 @@ const description =
 
 export const metadata: Metadata = withThinRobots(launchMetadata(title, description));
 
-const hubs: { href: string; title: string; image?: string; line?: string; kind?: string }[] = [
+const hubs: { href: string; title: string; image?: string; imageAlt?: string; line?: string; kind?: string }[] = [
   ...pickHubs(["map", "ammuNation", "whereToFind", "locations", "stores", "properties"]),
 ];
 
@@ -30,7 +30,7 @@ export default function MapLocationsPage() {
       ) : null}
       <CardGrid heading={mapLocations.length > 0 ? "More" : undefined}>
         {hubs.map((hub) => (
-          <SimpleCard key={hub.href} href={hub.href} title={hub.title} image={hub.image} line={hub.line} kind={hub.kind} />
+          <SimpleCard key={hub.href} href={hub.href} title={hub.title} image={hub.image} imageAlt={hub.imageAlt} line={hub.line} kind={hub.kind} />
         ))}
       </CardGrid>
     </PageShell>

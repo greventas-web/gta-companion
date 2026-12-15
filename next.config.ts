@@ -34,6 +34,17 @@ const nextConfig: NextConfig = {
         source: "/manifest.webmanifest",
         headers: [{ key: "Cache-Control", value: "public, max-age=0, must-revalidate" }],
       },
+      {
+        source: "/downloads/GTA-Companion-Unofficial-1.1.0-vc2-release.apk",
+        headers: [
+          { key: "Content-Type", value: "application/vnd.android.package-archive" },
+          {
+            key: "Content-Disposition",
+            value: 'attachment; filename="GTA-Companion-Unofficial-1.1.0-vc2-release.apk"',
+          },
+          { key: "Cache-Control", value: "public, max-age=0, must-revalidate" },
+        ],
+      },
       { source: "/maps/:path*", headers: [{ key: "Cache-Control", value: longCache }] },
       { source: "/images/:path*", headers: [{ key: "Cache-Control", value: longCache }] },
       { source: "/logo/:path*", headers: [{ key: "Cache-Control", value: longCache }] },

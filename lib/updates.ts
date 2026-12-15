@@ -30,6 +30,18 @@ export type UpdateGroup = {
  */
 export const updateGroups: readonly UpdateGroup[] = [
   {
+    id: "december-9",
+    title: "December 9",
+    entries: [
+      {
+        date: "2026-12-09",
+        title: "Collectible and activity pins",
+        href: "/map",
+        body: "The Leonida map now has the collectible and activity pins it was missing. New layers cover SCOOP containers, hidden packages, yellow lockboxes, messages in a bottle, weapon finds, classic car parts, Kitty Litter labs, banks, payday loans, book swaps, playlist posters, towable ATMs and easter eggs.",
+      },
+    ],
+  },
+  {
     id: "december-8",
     title: "December 8",
     entries: [

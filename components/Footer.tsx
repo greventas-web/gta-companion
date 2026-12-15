@@ -61,8 +61,8 @@ export default function Footer() {
                 About
               </Link>
 
-              <Link href="/app" className="block rounded-md text-sm text-zinc-300 transition hover:text-pink-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-400">
-                Install the app
+              <Link href="/app#android-app" className="block rounded-md text-sm text-zinc-300 transition hover:text-pink-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-400">
+                Download the Android app
               </Link>
             </div>
           </div>
