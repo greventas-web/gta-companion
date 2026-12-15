@@ -68,6 +68,15 @@ export const LAYER_DEFS = [
   { id: "book-swaps", label: "Book swaps", entityType: "collectible", group: "collectibles", item: "Book swap", blurb: "Little libraries", href: "/collectibles/book-swaps", defaultOn: true, color: "#8b5cf6" },
   { id: "playlists", label: "Playlist posters", entityType: "collectible", group: "collectibles", item: "Playlist poster", blurb: "Posters that unlock a playlist", href: "/collectibles/unique-playlists", defaultOn: true, color: "#ec4899" },
   { id: "tow-atms", label: "Towable ATMs", entityType: "activity", group: "activities", item: "Towable ATM", blurb: "ATMs you can drag off", href: "/guides/heists-and-robberies", defaultOn: false, color: "#14b8a6" },
+  { id: "hunting", label: "Hunting spots", entityType: "activity", group: "activities", item: "Hunting spot", blurb: "Named places to hunt", href: "/activities/hunting", defaultOn: true, color: "#65a30d" },
+  { id: "smash-grabs", label: "Smash 'n' Grabs", entityType: "store", group: "crime", item: "Smash 'n' Grab", blurb: "Jewelers and pawn shops to smash into", href: "/guides/heists-and-robberies", defaultOn: false, color: "#e11d48" },
+  { id: "fences", label: "Fences", entityType: "store", group: "crime", item: "Fence", blurb: "Where to sell stolen goods", href: "/where-to-find/fences", defaultOn: false, color: "#a8a29e" },
+  { id: "hideouts", label: "Safehouses and garages", entityType: "location", group: "places", item: "Safehouse or garage", blurb: "Places to stash cars and lie low", href: "/guides/properties-and-garages", defaultOn: true, color: "#0ea5e9" },
+  { id: "random-events", label: "Random events", entityType: "activity", group: "activities", item: "Random event", blurb: "Street events that can start here", href: "/guides/side-activities", defaultOn: false, color: "#e2e8f0" },
+  { id: "atms", label: "ATMs", entityType: "store", group: "shops", item: "ATM", blurb: "Cash machines", href: "/guides/make-money-fast", defaultOn: false, color: "#10b981" },
+  { id: "transport", label: "Stations, airports and marinas", entityType: "location", group: "places", item: "Transport hub", blurb: "Trains, metro, ferries, planes and boats", href: "/guides/map-regions", defaultOn: false, color: "#0284c7" },
+  { id: "emergency", label: "Police, hospitals and fire", entityType: "location", group: "places", item: "Emergency service", blurb: "Police stations, hospitals and fire houses", href: "/guides/map-regions", defaultOn: false, color: "#dc2626" },
+  { id: "electronics", label: "Electronics stores", entityType: "store", group: "shops", item: "Electronics store", blurb: "Games, phones and gadgets", href: "/where-to-find/electronics-stores", defaultOn: false, color: "#7c3aed" },
 ] as const;
 
 export type LayerId = (typeof LAYER_DEFS)[number]["id"];

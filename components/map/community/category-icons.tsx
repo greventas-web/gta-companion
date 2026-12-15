@@ -57,6 +57,15 @@ const LAYER_GLYPH: Record<LayerId, string> = {
   "book-swaps": `<path ${stroke} d="M5 5h6.2A2.8 2.8 0 0 1 14 7.8V19H7.2A2.2 2.2 0 0 0 5 21zM19 5h-6.2A2.8 2.8 0 0 0 10 7.8V19h6.8A2.2 2.2 0 0 1 19 21z"/>`,
   playlists: `<circle cx="8" cy="16" r="2.4" ${stroke}/><circle cx="16" cy="14" r="2.4" ${stroke}/><path ${stroke} d="M10.4 16V6.5l8-2V14"/>`,
   "tow-atms": `<rect x="7" y="3.5" width="10" height="14" rx="1.4" ${stroke}/><path ${stroke} d="M9 7h6M10 17.5v3M14 17.5v3M8 20.5h8"/>`,
+  "hunting": `<path ${stroke} d="M12 20v-7M12 13 7 8V4M12 13l5-5V4M9.5 10.5 5 10M14.5 10.5 19 10"/>`,
+  "smash-grabs": `<path ${stroke} d="M12 3v6l-3 3 3 2-1 6M12 9l4 2-2 3M5 19h14"/>`,
+  "fences": `<path ${stroke} d="M5 20V8l2-3 2 3v12M11 20V8l2-3 2 3v12M3 12h18M3 16h18"/>`,
+  "hideouts": `<path ${stroke} d="M3.2 11.4 12 4.2l8.8 7.2V20H3.2zM10 14h4"/>`,
+  "random-events": `<circle cx="12" cy="12" r="8.2" ${stroke}/><path ${stroke} d="M12 7.6v5.4M12 16.4v.1"/>`,
+  "atms": `<rect x="5" y="4" width="14" height="16" rx="1.6" ${stroke}/><path ${stroke} d="M8 8h8M12 11v6M10 12.6c0-1.4 4-1.4 4 0s-4 1.4-4 2.8"/>`,
+  "transport": `<rect x="5" y="4" width="14" height="13" rx="2" ${stroke}/><path ${stroke} d="M5 11h14M8 20l1.6-3M16 20l-1.6-3"/>`,
+  "emergency": `<path ${stroke} d="M9.4 4h5.2v5.4H20v5.2h-5.4V20H9.4v-5.4H4V9.4h5.4z"/>`,
+  "electronics": `<rect x="4" y="5" width="16" height="11" rx="1.6" ${stroke}/><path ${stroke} d="M9 20h6M12 16v4"/>`,
 };
 
 export const CATEGORY_GLYPH: Record<MapCategoryId, string> = {
