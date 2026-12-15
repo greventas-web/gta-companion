@@ -1,3 +1,4 @@
+import AndroidDownload from "@/components/app/AndroidDownload";
 import PageHero from "@/components/PageHero";
 import PageShell from "@/components/PageShell";
 import InstallCallout from "@/components/pwa/InstallCallout";
@@ -7,7 +8,7 @@ import { IMAGE_CREDIT, SITE, UNOFFICIAL_DISCLAIMER } from "@/lib/site";
 
 const title = "GTA 6 Companion App";
 const description =
-  "Install the unofficial GTA 6 Companion app on iPhone, Android, and PC. Fan database and community map for Grand Theft Auto VI. Not affiliated with Rockstar Games or Take-Two.";
+  "Download the unofficial GTA Companion Android app, or add the site to your home screen on iPhone, Android, and PC. Not affiliated with Rockstar Games or Take-Two.";
 
 export const metadata = withThinRobots(pageMetadata(title, description));
 
@@ -20,7 +21,7 @@ const jsonLd = {
   applicationCategory: "ReferenceApplication",
   operatingSystem: "Android, iOS, Windows, macOS, ChromeOS",
   description,
-  browserRequirements: "A browser that can install a web app, such as Chrome, Edge, or Safari.",
+  browserRequirements: "Any browser already open on the phone. The Android app is a file download on this page.",
 };
 
 const platforms = [
@@ -36,11 +37,12 @@ const platforms = [
   },
   {
     id: "android",
-    title: "Android",
+    title: "Android home screen",
     steps: [
-      "Open the site in Chrome.",
-      "Tap Install the app when it appears, or open the Chrome menu and tap Install app.",
-      "Confirm. GTA Companion opens in its own window and stays on your home screen.",
+      "This adds the website to your home screen. It is not the Android app.",
+      "Stay in the browser you already have open.",
+      "Open that browser's menu and choose Add to Home screen, or Install, if it offers one.",
+      "Confirm. The icon opens the site.",
     ],
   },
   {
@@ -67,12 +69,19 @@ export default function AppInstallPage() {
       <PageHero
         badge="Unofficial fan app"
         title={title}
-        description="Add GTA Companion to your home screen or desktop. The database, launch notes, and live community map open like an app. Grand Theft Auto VI is out on PlayStation 5 and Xbox Series X|S."
+        description="Download the unofficial Android app on this page, or add the site to your home screen. Grand Theft Auto VI is out on PlayStation 5 and Xbox Series X|S."
       >
         <InstallCallout />
       </PageHero>
 
-      <div className="grid gap-6 lg:grid-cols-3">
+      <AndroidDownload placement="page" />
+
+      <h2 className="mt-10 text-2xl font-black tracking-[-0.03em] text-white sm:text-3xl">Add the site to your home screen</h2>
+      <p className="mt-3 max-w-3xl text-sm leading-6 text-zinc-400">
+        These steps save the website on a phone or computer. They are separate from the Android app download.
+      </p>
+
+      <div className="mt-6 grid gap-6 lg:grid-cols-3">
         {platforms.map((platform) => (
           <section
             key={platform.id}

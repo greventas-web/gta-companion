@@ -39,7 +39,7 @@ export default function GuidesPage() {
       <QuickGuideGrid guides={quickGuides} />
       <CardGrid>
         {hubs.map((hub) => (
-          <SimpleCard key={hub.href} href={hub.href} title={hub.title} image={hub.image} line={hub.line} kind={hub.kind} ownImagesOnly />
+          <SimpleCard key={hub.href} href={hub.href} title={hub.title} image={hub.image} imageAlt={hub.imageAlt} line={hub.line} kind={hub.kind} ownImagesOnly />
         ))}
       </CardGrid>
     </PageShell>

@@ -2,12 +2,11 @@ import { MapPin, Sparkles } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
-import { HOME_KEY_ART } from "@/lib/media/trailerCatalog";
+const HERO_IMAGE = "/images/hero/ocean-drive.webp";
+const HERO_ALT =
+  "Original key art of a sports car on a palm-lined ocean drive at sunset, made for GTA Companion";
 
-const HERO_IMAGE = HOME_KEY_ART.src;
-const HERO_ALT = HOME_KEY_ART.alt;
-
-/** Homepage hero: official GTA VI key art, title, map and updates buttons. */
+/** Homepage hero: original neon ocean-drive key art, title, map and updates buttons. */
 export default function HomeHero() {
   return (
     <section className="mx-auto max-w-[1600px] px-6 pt-24 sm:px-10 sm:pt-28 lg:px-14">
@@ -17,11 +16,10 @@ export default function HomeHero() {
             <Image
               src={HERO_IMAGE}
               alt={HERO_ALT}
-              width={HOME_KEY_ART.width}
-              height={HOME_KEY_ART.height}
+              fill
               priority
               sizes="(max-width: 1600px) 100vw, 1600px"
-              className="absolute inset-0 h-full w-full origin-center scale-[1.9] object-cover object-center"
+              className="object-cover object-center"
             />
           </div>
 
@@ -75,7 +73,6 @@ export default function HomeHero() {
           </div>
         </div>
       </div>
-      <p className="mt-3 text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-400">Image: Rockstar Games</p>
     </section>
   );
 }
