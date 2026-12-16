@@ -28,7 +28,7 @@ const HOW_WE_WORK = [
   {
     title: "Images and credits",
     paragraphs: [
-      "Screenshots, artwork and trailer stills are official Rockstar Games material. We use them to illustrate our own notes and commentary, and credit them as Images: Rockstar Games. Pages marked as artwork are our own illustrations, not game screenshots.",
+      "Official screenshots are Rockstar Games material, credited as Images: Rockstar Games. Gameplay stills are from our own play. How a note is tested is on the editorial page.",
       "If you are a rights holder and want an image changed or removed, write to us and we will respond.",
     ],
   },
@@ -87,6 +87,14 @@ export default function AboutPage() {
             </div>
           ))}
         </section>
+
+        <p className="mt-10 max-w-3xl text-lg leading-8 text-zinc-300">
+          Who checks a guide, and what we leave out, is on the{" "}
+          <Link href="/editorial" className="text-pink-300 underline underline-offset-4">
+            editorial page
+          </Link>
+          . Last updated December 16, 2026.
+        </p>
 
         <section className="relative mt-24 overflow-hidden rounded-[42px] border border-white/10 bg-gradient-to-br from-[#121216] via-[#0B0B0D] to-black p-14 lg:p-20">
           <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-pink-500/10 blur-[160px]" />

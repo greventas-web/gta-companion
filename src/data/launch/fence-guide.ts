@@ -148,7 +148,12 @@ export const fenceSections: FenceSection[] = [
   },
 ];
 
-export const fenceGuidePaths = fenceSections.map((section) => `/where-to-find/fences/${section.slug}`);
+/** Person pages under ~400 words stay noindex. The fences hub keeps the full method. */
+const SHORT_FENCE_PAGES = new Set(["brian", "donnie", "dunk", "tyrone"]);
+
+export const fenceGuidePaths = fenceSections
+  .filter((section) => !SHORT_FENCE_PAGES.has(section.slug))
+  .map((section) => `/where-to-find/fences/${section.slug}`);
 
 export function fenceSection(slug: string) {
   return fenceSections.find((section) => section.slug === slug);

@@ -252,7 +252,7 @@ export default function SimpleCard({
         : `absolute inset-0 z-20 flex flex-col justify-end ${frame || small ? "p-4" : "p-5"} ${trackId ? "pt-14" : price || tag ? "pt-12" : ""}`}>
         {frame || logo ? null : <KindIcon kind={kind} small={small} />}
         <h3
-          className={`w-full min-w-0 shrink-0 break-words font-black tracking-[-0.03em] text-white ${
+          className={`w-full min-w-0 shrink-0 break-words font-black tracking-[-0.03em] text-white drop-shadow-[0_2px_8px_rgba(0,0,0,.85)] ${
             frame ? "line-clamp-2 min-h-[2.5em] text-[13px] leading-[1.25] sm:text-sm" : small ? "text-lg leading-tight sm:text-xl" : "text-2xl leading-none"
           }`}
         >

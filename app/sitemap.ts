@@ -74,6 +74,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/app",
     "/updates",
     "/about",
+    "/editorial",
     "/news",
     "/vehicles",
     "/characters",

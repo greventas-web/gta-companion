@@ -50,6 +50,27 @@ export default function ChecklistPage() {
           decks. Stunts need any 300 of 397. Cards need 15 of 18 sets. Flamingos need any 100 of 125, and only the black-and-white beak counts.
           Cheats stay locked until the story is finished, and using one turns off trophies and saving for that session.
         </p>
+        <h2 className="pt-2 text-2xl font-black tracking-[-0.03em] text-white">How to use the list</h2>
+        <p>
+          Work one row at a time. The Needed line is the count that matters, not a demand to clear every spawn. When that count is done in
+          your save, tick the row. The tick is stored in this browser only. Clearing the marks does not change the game.
+        </p>
+        <p>
+          Do the story first. The in-game checklist stays hidden until the story is finished, but the tasks themselves count from the first
+          hour, so the rows here are safe to use before that menu appears. After the credits, compare this list with Progress, Stats, and
+          tick anything the game already counted.
+        </p>
+        <p>
+          Last updated December 16, 2026. The numbers are the ones in the{" "}
+          <Link href="/guides/100-percent-completion" className="text-pink-200 underline underline-offset-4">
+            100% completion guide
+          </Link>
+          . How those notes are checked is on the{" "}
+          <Link href="/editorial" className="text-pink-200 underline underline-offset-4">
+            editorial page
+          </Link>
+          .
+        </p>
       </div>
       <CompletionChecklist rows={rows.filter((row): row is [string, string] => row.length >= 2).map((row) => [row[0], row[1]] as const)} />
     </PageShell>

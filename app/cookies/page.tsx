@@ -114,6 +114,24 @@ export default function CookiesPage() {
 
               <div>
                 <h2 className="text-3xl font-black">
+                  If you reject cookies
+                </h2>
+                <p className="mt-4 text-lg leading-8 text-zinc-400">
+                  The guides, the map and the checklist still open. Found marks
+                  and checklist ticks stay in this browser&apos;s storage, which
+                  is not an advertising cookie. Sign-in, if you use it, needs
+                  its own cookie. Rejecting advertising cookies means we ask
+                  Google not to personalize ads. Last updated December 16, 2026.
+                  Questions go to the{" "}
+                  <a href="/contact" className="text-pink-400 hover:text-pink-300">
+                    contact page
+                  </a>
+                  .
+                </p>
+              </div>
+
+              <div>
+                <h2 className="text-3xl font-black">
                   Android app
                 </h2>
 
