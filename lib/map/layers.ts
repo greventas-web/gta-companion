@@ -30,6 +30,10 @@ const SOURCE_LABEL: Partial<Record<LayerId, string>> = {
   bottles: "Positions: Open GTA 6 Map (CC BY 4.0), reprojected to this map",
   "car-parts": "Positions: Open GTA 6 Map (CC BY 4.0), reprojected to this map",
   "weapon-finds": "Positions: GTA6Help and Open GTA 6 Map (CC BY 4.0)",
+  "hunting": "Positions: Open GTA 6 Map (CC BY 4.0), reprojected to this map",
+  "smash-grabs": "Positions: Open GTA 6 Map (CC BY 4.0), reprojected to this map",
+  "fences": "Positions: Open GTA 6 Map (CC BY 4.0), reprojected to this map",
+  "hideouts": "Positions: Open GTA 6 Map (CC BY 4.0), reprojected to this map",
 };
 const DEFAULT_SOURCE = "Positions: GTA6Help, GTAVIMap and gtadb.org (CC BY 4.0)";
 
@@ -82,6 +86,15 @@ const ABOUT: Record<LayerId, string> = {
   "book-swaps": "A little library. Read the book here. It counts with magazines toward 100%.",
   playlists: "A poster to scan with WAiNK. Scanning a set unlocks a playlist.",
   "tow-atms": "An ATM you can hitch to a vehicle and drag.",
+  "hunting": "A named hunting spot. Animals for the hunting activity gather in this area.",
+  "smash-grabs": "A jeweler or pawn shop that community maps mark as a smash and grab target.",
+  "fences": "A fence, where stolen goods are sold.",
+  "hideouts": "A safehouse, garage or storage spot you can use as a base.",
+  "random-events": "A random street event can start around here. What you get changes between playthroughs.",
+  "atms": "An ATM.",
+  "transport": "A station, airfield, ferry terminal or marina.",
+  "emergency": "A police station, hospital or fire station.",
+  "electronics": "An electronics store.",
 };
 
 function describe(layer: LayerId, note: string): string {
