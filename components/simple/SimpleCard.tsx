@@ -235,7 +235,7 @@ export default function SimpleCard({
         clearStill ? (
           <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#07070b] via-[#07070b]/80 to-transparent" />
         ) : (
-        <div className="absolute inset-0 bg-gradient-to-t from-[#07020f] via-[#07020f]/80 via-30% to-40% to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-[#07020f] via-[#07020f]/75 to-transparent" />
         )
       )}
       {price ? (
