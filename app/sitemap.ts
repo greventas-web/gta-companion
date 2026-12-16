@@ -79,6 +79,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/characters",
     "/locations",
     "/map",
+    "/checklist",
     "/timeline",
     "/guides",
     "/fastest-cars",
@@ -130,6 +131,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const highPriority = new Set([
     "/updates",
     "/map",
+    "/checklist",
     "/missions",
     "/trophies",
     "/vehicles",

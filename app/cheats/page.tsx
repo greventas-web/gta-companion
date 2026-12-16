@@ -54,7 +54,7 @@ export default function CheatsPage() {
       <JsonLd data={hubBreadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Cheats", path: "/cheats" }])} />
       <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Cheats" }]} />
       <div className="mt-6">
-        <SimpleHero title="Cheats" kind="cheat" image="/images/browse/cheats.webp" imageAlt="A game controller over a neon ocean drive at sunset" />
+        <SimpleHero title="Cheats" kind="cheat" image="/images/official/media/artwork-jason-and-lucia-02-jason-and-lucia-02-phone-a.webp" imageAlt="Jason and Lucia with a phone. Image: Rockstar Games" credit="Image: Rockstar Games" />
       </div>
       <UpdatedLine />
 

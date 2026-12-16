@@ -130,8 +130,8 @@ export const news: NewsArticle[] = [
     id: 26,
     slug: "key-lento-and-port-gellhorn-standout-cars",
     title: "43 more standout cars mapped",
-    image: "/images/house/news-drive.webp",
-    imageAlt: "A palm-lined ocean drive at sunset",
+    image: "/images/official/media/screenshots-places-vice-city-vice-city-07.webp",
+    imageAlt: "Vice City in daylight. Image: Rockstar Games",
     summary:
       "A November survey lists 12 standout vehicles in Key Lento (Nov 25) and 31 around Port Gellhorn (Nov 30). Scan them with WAiNK. Some spots are not always spawned.",
     date: "2026-11-30",
@@ -157,8 +157,8 @@ export const news: NewsArticle[] = [
     id: 25,
     slug: "north-vice-city-standout-cars",
     title: "21 standout cars mapped in north Vice City",
-    image: "/images/house/news-car.webp",
-    imageAlt: "A sports car on a wet ocean drive at sunset, GTA Companion artwork",
+    image: "/images/official/vehicles/vapid-dominator-buggy-02-2560.webp",
+    imageAlt: "A Vapid Dominator buggy. Image: Rockstar Games",
     summary:
       "A December 2, 2026 survey lists 21 standout cars north of Vice City's east-west highway. Some spots are not permanent. Scan them with WAiNK.",
     date: "2026-12-02",

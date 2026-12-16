@@ -19,6 +19,7 @@ const groups = [
     title: "World",
     links: [
       { title: "Map", href: "/map" },
+      { title: "Checklist", href: "/checklist" },
       { title: "Weapons", href: "/weapons" },
       { title: "Clothing", href: "/clothing" },
       { title: "Collectibles", href: "/collectibles" },

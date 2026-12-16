@@ -121,7 +121,7 @@ export default function RadioPage() {
       <JsonLd data={hubBreadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Radio stations", path: "/radio" }])} />
       <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Radio stations" }]} />
       <div className="mt-6">
-        <SimpleHero title="GTA 6 radio stations" kind="radio" image="/images/house/news-radio.webp" imageAlt="A radio and headphones on a balcony above a neon bay at sunset" />
+        <SimpleHero title="GTA 6 radio stations" kind="radio" image="/images/official/news/radio-stations.webp" imageAlt="GTA 6 radio stations. Image: Rockstar Games" credit="Image: Rockstar Games" />
         <TrailerStrip frames={trailerFrames("/radio")} />
       </div>
       <UpdatedLine />

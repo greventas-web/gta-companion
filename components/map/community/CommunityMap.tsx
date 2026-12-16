@@ -1,12 +1,12 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import type { CircleMarker, Map as LeafletMap } from "leaflet";
 import * as L from "leaflet";
-import { CategoryMark, pinMarkerSvg } from "@/components/map/community/category-icons";
+import { pinMarkerSvg } from "@/components/map/community/category-icons";
 import {
-  LandmarkMark,
   landmarkIconFor,
   landmarkIconSvg,
   landmarkLabel,
@@ -14,7 +14,9 @@ import {
   LANDMARK_MARKER_PX,
   type LandmarkIconId,
 } from "@/components/map/community/landmark-icons";
+import LayerPanel from "@/components/map/community/LayerPanel";
 import PinPhotoCard from "@/components/map/community/PinPhotoCard";
+import { pinFact } from "@/lib/map/pin-facts";
 import { mapPinHref } from "@/components/map/MapPinLink";
 import { expandLayerPins, type RawLayerData } from "@/lib/map/layers";
 import { mountPinCanvas, type CanvasPin } from "@/lib/map/pin-canvas";
@@ -80,14 +82,14 @@ function spriteSource(key: string, done: boolean) {
   return null;
 }
 
-/** Move the point clear of the desktop sidebar, and above the mobile drawer. */
-function focusMap(map: LeafletMap, x: number, y: number, zoomIn: boolean) {
+/** Move the point clear of the open desktop sidebar, and above the mobile pin card. */
+function focusMap(map: LeafletMap, x: number, y: number, zoomIn: boolean, sidebarOpen: boolean) {
   const size = map.getSize();
   const mobile = size.x < 768;
   const zoom = zoomIn ? Math.max(map.getZoom(), 4) : map.getZoom();
   const projected = map.project([y, x], zoom);
-  const shiftX = mobile ? 0 : Math.min(160, size.x * 0.14);
-  const shiftY = mobile ? size.y * 0.18 : 0;
+  const shiftX = !mobile && sidebarOpen ? Math.min(190, size.x * 0.16) : 0;
+  const shiftY = mobile ? size.y * 0.16 : 28;
   map.setView(map.unproject(projected.add(L.point(-shiftX, shiftY)), zoom), zoom, { animate: true });
 }
 
@@ -101,6 +103,7 @@ export default function CommunityMap({
   const frameRef = useRef<HTMLDivElement>(null);
   const curatedRef = useRef(curated);
   const asideRef = useRef<HTMLElement>(null);
+  const sheetOpenRef = useRef(true);
   const focusRef = useRef({ pin: focusPin, entity: focusEntity, slug: focusSlug });
   const mapRef = useRef<LeafletMap | null>(null);
   const pinCanvas = useRef<ReturnType<typeof mountPinCanvas> | null>(null);
@@ -135,9 +138,9 @@ export default function CommunityMap({
   const [dismissedFocus, setDismissedFocus] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(() => {
     if (typeof window === "undefined") return true;
-    const desktop = window.matchMedia("(min-width: 768px)").matches;
-    return desktop || Boolean(focusPin || (focusEntity && focusSlug));
+    return window.matchMedia("(min-width: 768px)").matches;
   });
+  sheetOpenRef.current = sheetOpen;
   const [suggesting, setSuggesting] = useState(false);
   const [draft, setDraft] = useState<{ x: number; y: number } | null>(null);
   const [category, setCategory] = useState<MapCategoryId>("locations");
@@ -292,19 +295,21 @@ export default function CommunityMap({
       allowPick: () => !suggestingRef.current,
       onPin: (id, group) => {
         setDismissedFocus(false);
-        setSheetOpen(true);
+        const mobile = map.getSize().x < 768;
+        if (mobile) setSheetOpen(false);
+        const sidebarOpen = mobile ? false : sheetOpenRef.current;
         if (group === "landmark") {
           const landmark = landmarksRef.current.find((item) => item.id === id);
           if (!landmark) return;
           const icon = landmarkIconFor(landmark.tags, landmarkTypesRef.current) ?? "place";
           setPicked({ kind: "landmark", landmark, icon });
-          if (map.getSize().x < 768) focusMap(map, landmark.x, landmark.y, false);
+          focusMap(map, landmark.x, landmark.y, false, sidebarOpen);
           return;
         }
         const pin = catalogRef.current.get(id);
         if (!pin) return;
         setPicked({ kind: "companion", pin });
-        if (map.getSize().x < 768) focusMap(map, pin.x, pin.y, false);
+        focusMap(map, pin.x, pin.y, false, sidebarOpen);
       },
       onCluster: (x, y) => {
         map.setView([y, x], Math.min(map.getZoom() + 1.25, map.getMaxZoom()), { animate: true });
@@ -532,7 +537,13 @@ export default function CommunityMap({
         : [];
     if (matches.length === 0) return;
     if (matches.length === 1) {
-      map.setView([matches[0].y, matches[0].x], 4);
+      focusMap(
+        map,
+        matches[0].x,
+        matches[0].y,
+        true,
+        map.getSize().x >= 768 && sheetOpenRef.current
+      );
     } else {
       map.fitBounds(
         L.latLngBounds(matches.map((pin) => [pin.y, pin.x] as [number, number])),
@@ -546,7 +557,7 @@ export default function CommunityMap({
     if (!map || !ready || !focusPin.startsWith("landmark:")) return;
     const landmark = landmarks.find((item) => item.id === focusPin.slice("landmark:".length));
     if (!landmark) return;
-    map.setView([landmark.y, landmark.x], 4);
+    focusMap(map, landmark.x, landmark.y, true, map.getSize().x >= 768 && sheetOpenRef.current);
   }, [focusPin, landmarks, ready]);
 
   const results = useMemo(
@@ -573,13 +584,6 @@ export default function CommunityMap({
     return null;
   }
 
-  function flyTo(x: number, y: number) {
-    const map = mapRef.current;
-    if (!map) return;
-    focusMap(map, x, y, true);
-    asideRef.current?.scrollTo({ top: 0 });
-  }
-
   function openSelection(x: number, y: number, selection: Selection) {
     if (selection.kind === "companion" && !enabled.includes(selection.pin.category)) {
       const categoryId = selection.pin.category;
@@ -589,10 +593,13 @@ export default function CommunityMap({
       const typeId = selection.icon;
       setLandmarkTypes((current) => (current.includes(typeId) ? current : [...current, typeId]));
     }
-    flyTo(x, y);
+    const map = mapRef.current;
+    const mobile = map ? map.getSize().x < 768 : false;
+    if (mobile) setSheetOpen(false);
+    if (map) focusMap(map, x, y, true, mobile ? false : sheetOpen);
     setPicked(selection);
     setDismissedFocus(false);
-    setSheetOpen(true);
+    setSearch("");
   }
 
   function toggleCategory(id: MapCategoryId) {
@@ -736,140 +743,58 @@ export default function CommunityMap({
   }, [landmarkTypes, landmarks, tracked]);
 
   return (
-    <div className="companion-map relative isolate z-0 h-full w-full overflow-hidden bg-[#2c66a5]">
+    <div className={`companion-map relative isolate z-0 h-full w-full overflow-hidden bg-[#2c66a5] ${selected && !suggesting ? "has-pin-card" : ""}`}>
       <div ref={frameRef} className="absolute inset-0" aria-label="Leonida map" role="application" />
 
-      <div className="pointer-events-none absolute left-2 right-16 top-2 z-[400] md:left-[364px]">
+      <div className={`pointer-events-none absolute top-3 z-[400] right-16 ${sheetOpen ? "left-3 hidden md:left-[392px] md:block" : "left-[8.5rem]"}`}>
         <p className="pointer-events-auto inline-block max-w-full rounded-2xl bg-black/75 px-3 py-2 text-[11px] leading-4 text-zinc-200 shadow-lg">
           Unofficial. Tiles and landmarks by{" "}
-          <a className="text-violet-200 underline decoration-violet-300/50" href="https://gtadb.org" rel="noopener noreferrer">
+          <a className="text-pink-200 underline decoration-pink-300/50" href="https://gtadb.org" rel="noopener noreferrer">
             gtadb.org and all contributors
           </a>{" "}
           (CC BY 4.0). Rockstar Games made Grand Theft Auto VI.
         </p>
       </div>
-
       {sheetOpen ? null : (
         <button
           type="button"
           onClick={() => setSheetOpen(true)}
-          className="fixed bottom-3 left-3 z-[1100] rounded-full border border-violet-300/30 bg-[#140a22]/95 px-4 py-2 text-sm font-semibold text-white shadow-lg md:hidden"
+          className="absolute left-3 top-3 z-[500] rounded-full border border-pink-400/35 bg-[#120816]/95 px-4 py-2.5 text-sm font-semibold text-white shadow-lg"
         >
-          Checklist
+          Layers
         </button>
       )}
-
-      <aside
-        ref={asideRef}
-        className={`${sheetOpen ? "flex" : "hidden"} fixed inset-x-0 bottom-0 z-[1050] max-h-[min(62vh,560px)] flex-col overflow-y-auto rounded-t-3xl border border-violet-300/20 bg-[#100816]/95 text-white shadow-2xl backdrop-blur md:absolute md:inset-y-3 md:left-3 md:right-auto md:z-[450] md:max-h-none md:w-[340px] md:rounded-3xl`}
+      <LayerPanel
+        open={sheetOpen}
+        onClose={() => setSheetOpen(false)}
+        asideRef={asideRef}
+        found={checklist.shownFound}
+        total={checklist.shown}
+        pct={checklist.pct}
+        hideFound={hideFound}
+        onToggleHideFound={() => setHideFound((value) => !value)}
+        search={search}
+        onSearch={setSearch}
+        hits={results.map((result) => ({
+          key: result.key,
+          title: result.title,
+          subtitle: result.subtitle,
+          onPick: () => openSelection(result.x, result.y, result.selection),
+        }))}
+        totals={checklist.totals}
+        layersLoading={layerPins.length === 0}
+        enabled={(id) => enabledSet.has(id)}
+        onToggle={toggleCategory}
+        onOnly={onlyCategory}
+        onSetGroup={setGroup}
+        onShowAll={showAllCategories}
+        onHideAll={hideAllCategories}
+        landmarkTotals={landmarkChecklist.totals}
+        landmarkOn={(id) => landmarkTypes.includes(id)}
+        onToggleLandmark={toggleLandmarkType}
+        onOnlyLandmark={onlyLandmarkType}
+        landmarksReady={landmarksReady}
       >
-        <div className="sticky top-0 z-10 space-y-2 border-b border-white/10 bg-[#100816]/95 p-3 backdrop-blur md:p-4">
-          <div className="flex items-start justify-between gap-3">
-            <div className="min-w-0">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-violet-200">Checklist</p>
-              <p className="mt-0.5 text-2xl font-black tabular-nums leading-none">{checklist.pct}%</p>
-              <p className="mt-1 text-[11px] text-zinc-400">
-                {checklist.shownFound} / {checklist.shown} marked
-              </p>
-            </div>
-            <div className="flex shrink-0 items-center gap-1.5">
-              <button
-                type="button"
-                aria-pressed={hideFound}
-                onClick={() => setHideFound((value) => !value)}
-                className={`rounded-full px-3 py-1.5 text-xs font-semibold ${
-                  hideFound ? "bg-zinc-200 text-black" : "border border-white/20 text-zinc-100"
-                }`}
-              >
-                Hide found
-              </button>
-              <button
-                type="button"
-                onClick={() => setSheetOpen(false)}
-                className="rounded-full border border-white/20 px-3 py-1.5 text-xs font-semibold text-zinc-100 md:hidden"
-              >
-                Hide
-              </button>
-            </div>
-          </div>
-          <div
-            className="h-1.5 overflow-hidden rounded-full bg-white/10"
-            role="progressbar"
-            aria-valuenow={checklist.pct}
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-label={`${checklist.shownFound} of ${checklist.shown} pins in the layers that are on, marked done`}
-          >
-            <div className="h-full rounded-full bg-emerald-400" style={{ width: `${checklist.pct}%` }} />
-          </div>
-          <div>
-            <div className="flex items-baseline justify-between gap-2">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-violet-200">Landmarks</p>
-              <p className="text-[11px] tabular-nums text-zinc-400">
-                {landmarkChecklist.shownFound} / {landmarkChecklist.shown}
-              </p>
-            </div>
-            <div
-              className="mt-1 h-1 overflow-hidden rounded-full bg-white/10"
-              role="progressbar"
-              aria-valuenow={landmarkChecklist.pct}
-              aria-valuemin={0}
-              aria-valuemax={100}
-              aria-label={`${landmarkChecklist.shownFound} of ${landmarkChecklist.shown} landmarks in the layers that are on, marked done`}
-            >
-              <div className="h-full rounded-full bg-fuchsia-400" style={{ width: `${landmarkChecklist.pct}%` }} />
-            </div>
-          </div>
-          <label className="block">
-            <span className="sr-only">Search the map</span>
-            <input
-              value={search}
-              onChange={(event) => setSearch(event.target.value)}
-              placeholder="Search places"
-              className="w-full rounded-2xl border border-white/10 bg-black/40 px-3 py-2.5 text-sm outline-none ring-violet-400/40 placeholder:text-zinc-500 focus:ring-2"
-            />
-          </label>
-        </div>
-        <div className="flex flex-col gap-3 p-3 md:p-4">
-
-        {selected ? (
-          <SelectionCard
-            selection={selected}
-            done={
-              selected.kind === "companion"
-                ? tracked.has(pinTrackId(selected.pin))
-                : tracked.has(landmarkTrackId(selected.landmark.id))
-            }
-            onToggleDone={() =>
-              toggleTracked(
-                selected.kind === "companion"
-                  ? pinTrackId(selected.pin)
-                  : landmarkTrackId(selected.landmark.id)
-              )
-            }
-            hasNext={
-              selected.kind === "companion"
-                ? nextUnfound(selected.pin) !== null
-                : nextLandmark(selected.landmark, selected.icon) !== null
-            }
-            onNext={() => {
-              if (selected.kind === "companion") {
-                const next = nextUnfound(selected.pin);
-                if (!next) return;
-                openSelection(next.x, next.y, { kind: "companion", pin: next });
-                return;
-              }
-              const next = nextLandmark(selected.landmark, selected.icon);
-              if (!next) return;
-              openSelection(next.x, next.y, { kind: "landmark", landmark: next, icon: selected.icon });
-            }}
-            onClose={() => {
-              setPicked(null);
-              setDismissedFocus(true);
-            }}
-          />
-        ) : null}
-
         <div className="flex items-center justify-between gap-2">
           <button
             type="button"
@@ -1020,144 +945,49 @@ export default function CommunityMap({
             </>
           ) : null}
         </section>
-
-        <fieldset>
-          <legend className="text-[11px] font-semibold uppercase tracking-[0.18em] text-violet-200">
-            Layers
-          </legend>
-          <div className="mt-2 flex gap-2">
-            <button
-              type="button"
-              onClick={showAllCategories}
-              className="rounded-full border border-white/15 px-3 py-1 text-[11px] font-semibold text-zinc-100"
-            >
-              Show all
-            </button>
-            <button
-              type="button"
-              onClick={hideAllCategories}
-              className="rounded-full border border-white/15 px-3 py-1 text-[11px] font-semibold text-zinc-100"
-            >
-              Hide all
-            </button>
+      </LayerPanel>
+      {selected && !suggesting ? (
+        <div className="pointer-events-none absolute inset-x-3 bottom-3 z-[480] md:inset-x-auto md:bottom-auto md:right-3 md:top-16 md:w-[22rem]">
+          <div className="pointer-events-auto max-h-[46vh] overflow-y-auto md:max-h-[calc(100%-8rem)]">
+            <SelectionCard
+              selection={selected}
+              done={
+                selected.kind === "companion"
+                  ? tracked.has(pinTrackId(selected.pin))
+                  : tracked.has(landmarkTrackId(selected.landmark.id))
+              }
+              onToggleDone={() =>
+                toggleTracked(
+                  selected.kind === "companion"
+                    ? pinTrackId(selected.pin)
+                    : landmarkTrackId(selected.landmark.id)
+                )
+              }
+              hasNext={
+                selected.kind === "companion"
+                  ? nextUnfound(selected.pin) !== null
+                  : nextLandmark(selected.landmark, selected.icon) !== null
+              }
+              onNext={() => {
+                if (selected.kind === "companion") {
+                  const next = nextUnfound(selected.pin);
+                  if (!next) return;
+                  openSelection(next.x, next.y, { kind: "companion", pin: next });
+                  return;
+                }
+                const next = nextLandmark(selected.landmark, selected.icon);
+                if (!next) return;
+                openSelection(next.x, next.y, { kind: "landmark", landmark: next, icon: selected.icon });
+              }}
+              onClose={() => {
+                setPicked(null);
+                setDismissedFocus(true);
+              }}
+            />
           </div>
-          <div className="mt-2 space-y-1">
-            {MAP_GROUPS.map((group) => {
-              const items = MAP_CATEGORIES.filter((item) => item.group === group.id);
-              if (items.length === 0) return null;
-              const on = items.filter((item) => enabledSet.has(item.id)).length;
-              const open = items.some((item) => !item.layer) || items.some((item) => item.defaultOn);
-              return (
-                <details key={group.id} open={open} className="group rounded-xl">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-2 rounded-lg px-1 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-300 hover:bg-white/5">
-                    <span>{group.label}</span>
-                    <span className="flex items-center gap-2 normal-case tracking-normal">
-                      <span className="tabular-nums text-zinc-500">{on}/{items.length}</span>
-                      <button
-                        type="button"
-                        onClick={(event) => {
-                          event.preventDefault();
-                          setGroup(items.map((item) => item.id), on < items.length);
-                        }}
-                        className="rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-violet-200 hover:bg-white/10"
-                      >
-                        {on < items.length ? "All on" : "All off"}
-                      </button>
-                    </span>
-                  </summary>
-                  <div className="space-y-0.5 pl-1">
-                    {items.map((item) => {
-                      const row = checklist.totals[item.id];
-                      const complete = row.total > 0 && row.found === row.total;
-                      return (
-                        <div key={item.id} className="flex items-center gap-1 rounded-xl py-0.5 text-xs text-zinc-200">
-                          <label className="flex min-w-0 flex-1 items-center gap-2">
-                            <input
-                              type="checkbox"
-                              checked={enabledSet.has(item.id)}
-                              onChange={() => toggleCategory(item.id)}
-                              className="accent-violet-400"
-                            />
-                            <CategoryMark id={item.id} />
-                            <span className="min-w-0 truncate">{item.label}</span>
-                          </label>
-                          <span className={`shrink-0 tabular-nums ${complete ? "text-emerald-300" : "text-zinc-500"}`}>
-                            {item.layer && layerPins.length === 0 ? "…" : `${row.found}/${row.total}`}
-                          </span>
-                          <button
-                            type="button"
-                            onClick={() => onlyCategory(item.id)}
-                            className="shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-violet-200 hover:bg-white/10"
-                            aria-label={`Only ${item.label}`}
-                          >
-                            Only
-                          </button>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </details>
-              );
-            })}
-          </div>
-          <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-violet-200">Landmark types</p>
-          <div className="mt-1 space-y-0.5">
-            {LANDMARK_FILTERS.map((item) => {
-              const row = landmarkChecklist.totals[item.id];
-              const complete = row.total > 0 && row.found === row.total;
-              return (
-                <div key={item.id} className="flex items-center gap-1 rounded-xl py-0.5 text-xs text-zinc-200">
-                  <label className="flex min-w-0 flex-1 items-center gap-2">
-                    <input
-                      type="checkbox"
-                      checked={landmarkTypes.includes(item.id)}
-                      onChange={() => toggleLandmarkType(item.id)}
-                      className="accent-violet-400"
-                    />
-                    <LandmarkMark id={item.id} />
-                    <span className="min-w-0 truncate">{item.label}</span>
-                  </label>
-                  <span className={`shrink-0 tabular-nums ${complete ? "text-emerald-300" : "text-zinc-500"}`}>
-                    {landmarksReady ? `${row.found}/${row.total}` : "…"}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => onlyLandmarkType(item.id)}
-                    className="shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-violet-200 hover:bg-white/10"
-                    aria-label={`Only ${item.label}`}
-                  >
-                    Only
-                  </button>
-                </div>
-              );
-            })}
-          </div>
-          <p className="mt-1 text-[11px] text-zinc-500">
-            {landmarksReady
-              ? "Icons for each gtadb.org landmark. They group only when zoomed all the way out. CC BY 4.0."
-              : "Loading landmarks…"}
-          </p>
-        </fieldset>
-
-        <ul className="space-y-1 pb-10 md:pb-0">
-          {results.map((result) => (
-            <li key={result.key}>
-              <button
-                type="button"
-                onClick={() => openSelection(result.x, result.y, result.selection)}
-                className="w-full rounded-xl px-2 py-2 text-left hover:bg-white/5"
-              >
-                <span className="block truncate text-sm font-medium">{result.title}</span>
-                <span className="block truncate text-[11px] text-zinc-400">{result.subtitle}</span>
-              </button>
-            </li>
-          ))}
-          {results.length === 0 ? (
-            <li className="px-2 py-2 text-xs text-zinc-500">Nothing matches that search.</li>
-          ) : null}
-        </ul>
         </div>
-      </aside>
+      ) : null}
+
 
       <style>{`
         .companion-map .leaflet-container {
@@ -1225,11 +1055,25 @@ export default function CommunityMap({
           }
         }
         .companion-map .leaflet-control-attribution a { color: #d8b4fe; }
+        .companion-map .leaflet-control-zoom {
+          border: 1px solid rgba(244, 114, 182, 0.4) !important;
+          border-radius: 14px;
+          overflow: hidden;
+          box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+        }
         .companion-map .leaflet-bar a,
         .companion-map .leaflet-bar a:hover {
+          width: 36px;
+          height: 36px;
+          line-height: 36px;
           background: #140a22;
           color: #fff;
           border-bottom-color: rgba(255,255,255,.12);
+        }
+        @media (max-width: 767px) {
+          .companion-map.has-pin-card .leaflet-bottom.leaflet-right {
+            margin-bottom: min(46vh, 22rem);
+          }
         }
       `}</style>
     </div>
@@ -1260,6 +1104,97 @@ function Field({
         className="mt-1 w-full rounded-xl border border-white/10 bg-black/40 px-2 py-2 text-sm text-white outline-none"
       />
     </label>
+  );
+}
+
+function PlaceCard({
+  eyebrow,
+  title,
+  role,
+  description,
+  photo,
+  alt,
+  rockstar,
+  how,
+  reward,
+  href,
+  linkLabel,
+  done,
+  onToggleDone,
+  onNext,
+  hasNext,
+  onClose,
+}: {
+  eyebrow: string;
+  title: string;
+  role?: string;
+  description?: string;
+  photo: string;
+  alt: string;
+  rockstar: boolean;
+  how?: string;
+  reward?: string;
+  href?: string | null;
+  linkLabel?: string;
+  done: boolean;
+  onToggleDone?: () => void;
+  onNext?: () => void;
+  hasNext: boolean;
+  onClose: () => void;
+}) {
+  return (
+    <article className="overflow-hidden rounded-2xl border border-pink-400/30 bg-[#120816] text-white shadow-2xl">
+      <div className="relative h-36 w-full">
+        <Image src={photo} alt={alt} fill sizes="340px" className="object-cover" />
+      </div>
+      <div className="p-3">
+        <div className="flex items-start justify-between gap-2">
+          <div className="min-w-0">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-pink-200">
+              {eyebrow}
+              {role ? ` · ${role}` : ""}
+            </p>
+            <h2 className="mt-1 text-base font-semibold leading-5">{title}</h2>
+          </div>
+          <button type="button" onClick={onClose} className="shrink-0 text-xs text-zinc-400">
+            Close
+          </button>
+        </div>
+        {description ? <p className="mt-2 text-xs leading-5 text-zinc-300">{description}</p> : null}
+        {how ? <p className="mt-2 text-xs leading-5 text-zinc-200"><span className="font-semibold text-pink-200">How. </span>{how}</p> : null}
+        {reward ? <p className="mt-1 text-xs leading-5 text-zinc-200"><span className="font-semibold text-pink-200">Reward. </span>{reward}</p> : null}
+        <p className="mt-2 text-[10px] uppercase tracking-[0.14em] text-zinc-500">
+          {rockstar ? "Image: Rockstar Games" : "From our gameplay"}
+        </p>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {onToggleDone ? (
+            <button
+              type="button"
+              aria-pressed={done}
+              onClick={onToggleDone}
+              className={`rounded-full px-3 py-1.5 text-xs font-semibold ${done ? "bg-emerald-400 text-black" : "border border-white/20 text-zinc-100"}`}
+            >
+              {done ? "Found" : "Mark found"}
+            </button>
+          ) : null}
+          {onNext ? (
+            <button
+              type="button"
+              onClick={onNext}
+              disabled={!hasNext}
+              className="rounded-full border border-white/20 px-3 py-1.5 text-xs font-semibold text-zinc-100 disabled:opacity-40"
+            >
+              Next
+            </button>
+          ) : null}
+          {href && linkLabel ? (
+            <Link href={href} className="rounded-full bg-gradient-to-r from-pink-500 to-violet-600 px-3 py-1.5 text-xs font-semibold text-white">
+              {linkLabel}
+            </Link>
+          ) : null}
+        </div>
+      </div>
+    </article>
   );
 }
 
@@ -1301,45 +1236,26 @@ function LandmarkCard({
   }
 
   return (
-    <article className="rounded-2xl border border-violet-300/20 bg-violet-500/10 p-3">
-      <div className="flex items-start justify-between gap-2">
-        <div className="min-w-0">
-          <p className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-violet-100">
-            <LandmarkMark id={icon} />
-            {landmarkLabel(icon)}
-          </p>
-          <h2 className="mt-1.5 text-base font-semibold leading-5">{title}</h2>
-          {area ? <p className="mt-0.5 text-xs text-zinc-400">{area}</p> : null}
-        </div>
-        <button type="button" onClick={onClose} className="shrink-0 px-1 py-1 text-xs text-zinc-400">
-          Close
-        </button>
-      </div>
-      <div className="mt-3 flex flex-wrap gap-2">
-        {onToggleDone ? (
-          <label className="inline-flex min-h-10 items-center gap-2 rounded-full border border-white/20 px-3 text-xs font-semibold text-zinc-100">
-            <input type="checkbox" checked={done} onChange={onToggleDone} className="h-4 w-4 accent-emerald-400" />
-            Found
-          </label>
-        ) : null}
-        <button
-          type="button"
-          onClick={onNext}
-          disabled={!hasNext}
-          className="min-h-10 rounded-full border border-violet-300/40 px-3 text-xs font-semibold text-violet-50 disabled:opacity-40"
-        >
-          Next in category
-        </button>
-        <button
-          type="button"
-          onClick={copyLink}
-          className="min-h-10 rounded-full border border-white/20 px-3 text-xs font-semibold text-zinc-100"
-        >
+    <div className="overflow-hidden rounded-2xl border border-pink-400/30 bg-[#120816] shadow-2xl">
+      <PlaceCard
+        eyebrow={landmarkLabel(icon)}
+        title={title}
+        description={area ? `${area}. A gtadb.org landmark, CC BY 4.0.` : "A gtadb.org landmark, CC BY 4.0."}
+        photo="/images/official/media/screenshots-places-vice-city-vice-city-03.webp"
+        alt="Vice City in daylight"
+        rockstar
+        done={done}
+        onToggleDone={onToggleDone}
+        onNext={onNext}
+        hasNext={hasNext}
+        onClose={onClose}
+      />
+      <div className="-mt-3 bg-[#120816] px-3 pb-3">
+        <button type="button" onClick={copyLink} className="rounded-full border border-white/20 px-3 py-1.5 text-xs font-semibold text-zinc-100">
           {copied ? "Copied" : "Copy link"}
         </button>
       </div>
-      <p className="mt-2 text-[11px] leading-4 text-zinc-500">gtadb.org landmark, CC BY 4.0.</p>
-    </article>
+    </div>
   );
 }
 
@@ -1373,6 +1289,7 @@ function SelectionCard({
   }
 
   const pin = selection.pin;
+  const fact = pinFact(pin.category);
   if (pin.photo) {
     return (
       <PinPhotoCard
@@ -1382,45 +1299,30 @@ function SelectionCard({
         onClose={onClose}
         onNext={onNext}
         hasNext={hasNext}
+        how={fact.how}
+        reward={fact.reward}
       />
     );
   }
-  const category = MAP_CATEGORIES.find((item) => item.id === pin.category);
   return (
-    <article className="rounded-2xl border border-violet-300/20 bg-violet-500/10 p-3">
-      <div className="flex items-start justify-between gap-2">
-        <div className="min-w-0">
-          <p className="text-[11px] uppercase tracking-[0.16em] text-violet-200">
-            {category?.label}
-            {pin.role ? ` · ${pin.role}` : ""}
-          </p>
-          <h2 className="text-base font-semibold">{pin.title}</h2>
-        </div>
-        <button type="button" onClick={onClose} className="text-xs text-zinc-400">
-          Close
-        </button>
-      </div>
-      {pin.description ? <p className="mt-2 text-xs leading-5 text-zinc-300">{pin.description}</p> : null}
-      {onToggleDone ? (
-        <button
-          type="button"
-          aria-pressed={done}
-          onClick={onToggleDone}
-          className={`mr-3 mt-2 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${
-            done ? "bg-emerald-400 text-black" : "border border-white/20 text-zinc-200"
-          }`}
-        >
-          {done ? "✓ Done" : "Mark done"}
-        </button>
-      ) : null}
-      {pin.href ? (
-        <Link href={pin.href} className="mt-2 inline-flex text-sm font-semibold text-violet-200 underline">
-          Open in the database
-        </Link>
-      ) : (
-        <p className="mt-2 text-[11px] text-zinc-500">No database page for this pin yet.</p>
-      )}
-    </article>
+    <PlaceCard
+      eyebrow={MAP_CATEGORIES.find((item) => item.id === pin.category)?.label ?? "Place"}
+      title={pin.title}
+      role={pin.role}
+      description={pin.description}
+      photo={fact.photo}
+      alt={fact.alt}
+      rockstar={fact.rockstar}
+      how={fact.how}
+      reward={fact.reward}
+      href={pin.href}
+      linkLabel="Open the guide"
+      done={done}
+      onToggleDone={onToggleDone}
+      onNext={onNext}
+      hasNext={hasNext}
+      onClose={onClose}
+    />
   );
 }
 

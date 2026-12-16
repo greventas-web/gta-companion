@@ -32,7 +32,6 @@ import Link from "next/link";
 
 import { mapPinHref } from "@/components/map/MapPinLink";
 import { cardArt, kindFromHref, resolveRealImage } from "@/lib/simple/cardImage";
-import { houseSrc, isHouseSrc } from "@/lib/simple/house";
 import type { CatalogMark } from "@/lib/simple/marks";
 import { imageForPath } from "@/lib/simple/placeImages";
 import { isRadioLogoSrc } from "@/lib/simple/radio";
@@ -106,8 +105,6 @@ export type SimpleCardProps = {
   /** Link cards: never fall back to official Rockstar art. Shows our own still or our designed card instead. */
   ownImagesOnly?: boolean;
 };
-
-const isOfficialSrc = (src?: string) => Boolean(src && src.startsWith("/images/official/"));
 
 const ICONS: Record<string, LucideIcon> = {
   guide: BookOpen,
@@ -190,14 +187,12 @@ export default function SimpleCard({
   const shortLine = oneLine(line);
   const place = href ? imageForPath(href.split("#")[0]) : undefined;
   const given = image ?? place?.src;
-  const found = resolveRealImage({ image: ownImagesOnly && isOfficialSrc(given) ? undefined : given, title });
-  const real = ownImagesOnly && isOfficialSrc(found.src) ? { source: "none" as const } : found;
+  const found = resolveRealImage({ image: given, title });
+  const real = found;
   // A real photo, a painted scene, or the ocean-drive set. Class silhouettes stay off the cards.
   const resolved = real.src ? real : cardArt(title, kind);
   const isArt = resolved.source === "art";
   const studioPlate = typeof resolved.src === "string" && resolved.src.endsWith("-designed.webp");
-  // Browse-card art is already graded with its own dark bottom-left, so it gets the light overlay, not the footage one.
-  const browseArt = isHouseSrc(resolved.src);
   const meta = [eyebrow, shortLine].filter(Boolean).join(" · ");
   const code = (chips ?? []).find((chip) => /^code$/i.test(chip.label ?? ""))?.value;
   const extra = chipLine(chips);
@@ -214,7 +209,7 @@ export default function SimpleCard({
       data-art-key={isArt ? resolved.artKey : undefined}
       data-artwork={resolved.isArtwork ? "painted" : undefined}
       className={`relative h-full w-full min-w-0 overflow-hidden rounded-[24px] border border-white/5 bg-[#08080A] transition duration-300 group-hover:-translate-y-1 group-hover:border-pink-500/40 ${
-        logo ? "flex flex-col bg-[#07070c]" : frame ? "aspect-[16/10] min-h-[8.75rem]" : small ? "min-h-[148px]" : "min-h-[184px] sm:min-h-[200px]"
+        logo ? "flex flex-col bg-[#07070c]" : frame ? "aspect-[16/10] min-h-[8.75rem]" : "aspect-[16/10]"
       }`}
     >
       {logo && resolved.src ? (
@@ -240,20 +235,7 @@ export default function SimpleCard({
         clearStill ? (
           <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#07070b] via-[#07070b]/80 to-transparent" />
         ) : (
-        <>
-          <div
-            className={`absolute inset-0 transition-all duration-500 ${
-              isArt || browseArt ? "bg-black/10 group-hover:bg-transparent" : "bg-black/55 group-hover:bg-black/35"
-            }`}
-          />
-          <div
-            className={`absolute inset-0 bg-gradient-to-t ${
-              browseArt ? "from-[#040404]/80 via-transparent via-45% to-transparent" : "from-[#040404] via-black/30 to-transparent"
-            }`}
-          />
-          <div className="absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-transparent opacity-40 transition-opacity duration-500 group-hover:opacity-70" />
-          <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-pink-500/20 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-        </>
+        <div className="absolute inset-0 bg-gradient-to-t from-[#07020f] via-[#07020f]/80 via-30% to-40% to-transparent" />
         )
       )}
       {price ? (
@@ -436,9 +418,8 @@ export function SimpleHero({
   /** Match a 16:10 still so the banner shows the whole frame. */
   aspect?: "16/10";
 }) {
-  const given = image && !isOfficialSrc(image) ? image : houseSrc(kind, title);
-  const resolvedHero = resolveRealImage({ image: given, title });
-  const photo = resolvedHero.src ? { src: resolvedHero.src } : { src: given };
+  const resolvedHero = image ? resolveRealImage({ image, title }) : cardArt(title, kind);
+  const photo = resolvedHero.src ? { src: resolvedHero.src } : null;
   const framed = Boolean(photo && aspect === "16/10");
   return (
     <header
@@ -447,9 +428,7 @@ export function SimpleHero({
       {photo ? (
         <>
           <Image src={photo.src} alt={imageAlt || title} fill priority sizes="100vw" className="object-cover" />
-          <div className="absolute inset-0 bg-black/45" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#040404] via-black/30 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-transparent opacity-40" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#07020f] via-[#07020f]/55 to-transparent" />
         </>
       ) : null}
       <div

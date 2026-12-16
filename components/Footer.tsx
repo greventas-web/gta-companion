@@ -93,6 +93,9 @@ export default function Footer() {
                 Clothing
               </Link>
 
+              <Link href="/checklist" className="block rounded-md text-sm text-zinc-300 transition hover:text-pink-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-400">
+                Checklist
+              </Link>
               <Link href="/map" className="block rounded-md text-sm text-zinc-300 transition hover:text-pink-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-400">
                 Map
               </Link>

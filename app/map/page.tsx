@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import MapLoader, { MapLoading } from "@/components/map/community/MapLoader";
@@ -54,43 +53,15 @@ export default function MapPage() {
 
   return (
     <main className="overflow-x-clip bg-[#07060c] text-white">
-      <div className="mx-auto w-full max-w-[1700px] px-3 pb-10 pt-28 sm:px-6 sm:pt-32">
-        <header className="relative overflow-hidden rounded-[28px] border border-white/10">
-          <Image
-            src="/images/browse/map.webp"
-            alt=""
-            fill
-            priority
-            sizes="(max-width: 1700px) 100vw, 1700px"
-            className="object-cover object-[center_40%]"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#07020f]/92 via-[#07020f]/72 to-[#07020f]/35" />
-          <div className="relative z-10 flex min-h-[7.5rem] flex-col justify-end gap-3 p-4 sm:flex-row sm:items-end sm:justify-between sm:p-5">
-            <div className="min-w-0">
-              <p className="text-[11px] font-black uppercase tracking-[0.22em] text-pink-200">Unofficial</p>
-              <h1 className="text-3xl font-black tracking-[-0.03em] sm:text-4xl">Leonida map</h1>
-              <p className="mt-1 max-w-xl text-sm leading-6 text-zinc-200">
-                Confirmed locations, plus layers for stunts, collectibles, vehicles, activities and shops.
-              </p>
-            </div>
-            <p className="max-w-sm min-w-0 text-xs leading-5 text-zinc-300">
-              Map tiles and landmarks by{" "}
-              <a className="text-pink-200 underline underline-offset-2" href="https://gtadb.org">
-                gtadb.org and all contributors
-              </a>{" "}
-              (CC BY 4.0). Layer positions from{" "}
-              <a className="text-pink-200 underline underline-offset-2" href="https://gta6help.com/map/data/">GTA6Help</a>,{" "}
-              <a className="text-pink-200 underline underline-offset-2" href="https://jeanropke.github.io/GTAVIMap/">GTAVIMap</a> and
-              Open GTA 6 Map. Full credits below the map.
-            </p>
-          </div>
-        </header>
-
-        <div className="relative mt-3 h-[calc(100dvh-13.5rem)] min-h-[520px] w-full overflow-hidden rounded-[28px] border border-pink-400/20">
+      <section className="relative h-[100dvh] min-h-[560px] pt-[6.75rem] sm:pt-28" aria-label="Interactive Leonida map">
+        <h1 className="sr-only">Leonida map</h1>
+        <div className="relative h-full w-full overflow-hidden">
           <Suspense fallback={<MapLoading />}>
             <MapLoader curated={curated} />
           </Suspense>
         </div>
+      </section>
+      <div className="mx-auto w-full max-w-[1700px] px-3 pb-10 pt-10 sm:px-6">
 
         <TrailerStrip frames={trailerFrames("/map")} heading="Leonida" />
 
@@ -109,10 +80,11 @@ export default function MapPage() {
             <article className="rounded-[20px] border border-white/10 bg-white/[0.03] p-5">
               <h3 className="text-[11px] font-black uppercase tracking-[0.16em] text-pink-200">Checklist</h3>
               <p className="mt-2 text-sm leading-6 text-zinc-200">
-                Open <strong>Checklist</strong> to search by name, turn layers on or off, or keep just one category. Choosing a result zooms to
-                that pin and opens it. Tap a pin for its name and a link to its page. Mark done saves on this device, with no account and no
-                limit. The panel counts how many pins in the layers you have on are done. Hide found takes those off the map, and until then
-                they stay on the map in grey.
+                Open <strong>Layers</strong> to search by name, turn a category on or off, or keep just one. Show all and Hide all cover the
+                whole list. Choosing a result zooms to that pin and opens its card. Mark found saves on this device, with no account and no
+                limit. Each category counts its pins and how many you have marked. Hide found takes those off the map, and until then they
+                stay on the map in grey. The{" "}
+                <Link href="/checklist" className="text-pink-200 underline underline-offset-2">100% checklist</Link> is a separate list of the completion tasks.
               </p>
             </article>
             <article className="rounded-[20px] border border-white/10 bg-white/[0.03] p-5">
