@@ -14,9 +14,11 @@ type Props = {
   onClose: () => void;
   onNext?: () => void;
   hasNext: boolean;
+  how?: string;
+  reward?: string;
 };
 
-export default function PinPhotoCard({ pin, done, onToggleDone, onClose, onNext, hasNext }: Props) {
+export default function PinPhotoCard({ pin, done, onToggleDone, onClose, onNext, hasNext, how, reward }: Props) {
   const photo = pin.photo;
   if (!photo) return null;
   return (
@@ -28,6 +30,8 @@ export default function PinPhotoCard({ pin, done, onToggleDone, onClose, onNext,
       onClose={onClose}
       onNext={onNext}
       hasNext={hasNext}
+      how={how}
+      reward={reward}
     />
   );
 }
@@ -40,6 +44,8 @@ function Card({
   onClose,
   onNext,
   hasNext,
+  how,
+  reward,
 }: Props & { photo: PinPhoto }) {
   const [expanded, setExpanded] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -66,7 +72,7 @@ function Card({
   }
 
   return (
-    <article className="overflow-hidden rounded-2xl border border-violet-300/20 bg-violet-500/10" aria-labelledby={titleId}>
+    <article className="overflow-hidden rounded-2xl border border-pink-400/30 bg-[#120816] shadow-2xl" aria-labelledby={titleId}>
       <button
         type="button"
         onClick={() => setExpanded(true)}
@@ -102,7 +108,10 @@ function Card({
             Close
           </button>
         </div>
+        {pin.description ? <p className="mt-2 text-xs leading-5 text-zinc-300">{pin.description}</p> : null}
         {pin.howTo ? <p className="mt-2 text-xs leading-5 text-zinc-200">{pin.howTo}</p> : null}
+        {how ? <p className="mt-2 text-xs leading-5 text-zinc-200"><span className="font-semibold text-pink-200">How. </span>{how}</p> : null}
+        {reward ? <p className="mt-1 text-xs leading-5 text-zinc-200"><span className="font-semibold text-pink-200">Reward. </span>{reward}</p> : null}
         <div className="mt-3 flex flex-wrap gap-2">
           {onToggleDone ? (
             <label className="inline-flex min-h-10 items-center gap-2 rounded-full border border-white/20 px-3 text-xs font-semibold text-zinc-100">
@@ -142,8 +151,8 @@ function Card({
           ) : null}
         </div>
         {pin.href ? (
-          <Link href={pin.href} className="mt-2 inline-flex text-sm font-semibold text-violet-200 underline">
-            Open in the database
+          <Link href={pin.href} className="mt-3 inline-flex rounded-full bg-gradient-to-r from-pink-500 to-violet-600 px-3 py-1.5 text-xs font-semibold text-white">
+            Open the guide
           </Link>
         ) : null}
       </div>

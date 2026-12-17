@@ -167,7 +167,7 @@ export const sideActivitiesGuide: LongGuide = {
     { href: "/guides/permanent-stat-upgrades", title: "Permanent stat upgrades", kind: "guide" },
     { href: "/collectibles/luxury-watches", title: "Luxury watches", kind: "collectible" },
   ],
-  replaces: ["fishing", "hunting", "workout", "meditation", "basketball", "mini-golf", "street-races", "pet-animals", "activities-map-tab"],
+  replaces: ["hunting", "workout", "meditation", "basketball", "mini-golf", "pet-animals", "activities-map-tab"],
   sources: [
     { label: "The Games Wiki, interaction system", href: "https://thegameswiki.com/gta6/wiki/interaction-system" },
     { label: "Game Rant, petting animals", href: "https://gamerant.com/gta-6-pet-animals-cats-dogs/" },

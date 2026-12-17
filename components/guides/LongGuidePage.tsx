@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { ReactNode } from "react";
 
 import AdSlot from "@/components/ads/AdSlot";
@@ -22,6 +23,28 @@ function formatDate(iso: string) {
   });
 }
 
+/** Turns [label](/path) into a link. Plain sentences pass through unchanged. */
+function RichText({ text }: { text: string }) {
+  const parts = text.split(/(\[[^\]]+\]\(\/[^)]+\))/g);
+  return (
+    <>
+      {parts.map((part, index) => {
+        const match = part.match(/^\[([^\]]+)\]\((\/[^)]+)\)$/);
+        if (!match) return <span key={index}>{part}</span>;
+        return (
+          <Link key={index} href={match[2]} className="font-semibold text-pink-300 underline decoration-pink-300/40 underline-offset-4 hover:text-white">
+            {match[1]}
+          </Link>
+        );
+      })}
+    </>
+  );
+}
+
+function plainText(text: string) {
+  return text.replace(/\[([^\]]+)\]\(\/[^)]+\)/g, "$1");
+}
+
 function articleJsonLd(guide: LongGuide) {
   return {
     "@context": "https://schema.org",
@@ -31,7 +54,7 @@ function articleJsonLd(guide: LongGuide) {
     image: `${SITE.url}${guide.image}`,
     dateModified: guide.updated,
     mainEntityOfPage: `${SITE.url}${guide.path}`,
-    author: { "@type": "Organization", name: SITE.name, url: SITE.url },
+    author: { "@type": "Organization", name: SITE.name, url: `${SITE.url}/editorial` },
     publisher: { "@type": "Organization", name: SITE.name, url: SITE.url },
   };
 }
@@ -54,19 +77,23 @@ function Section({ section }: { section: LongGuideSection }) {
     <section id={section.id} className="mt-12 max-w-3xl scroll-mt-28">
       <h2 className="border-l-2 border-pink-400 pl-4 text-2xl font-black tracking-[-0.02em] text-white sm:text-3xl">{section.heading}</h2>
       <div className="mt-4 space-y-4">
-        {lead ? <p className="text-lg font-medium leading-8 text-zinc-100">{lead}</p> : null}
+        {lead ? (
+          <p className="text-lg font-medium leading-8 text-zinc-100">
+            <RichText text={lead} />
+          </p>
+        ) : null}
         {fold ? (
           <Fold label="Keep reading">
             {rest.map((paragraph) => (
               <p key={paragraph} className="text-base leading-8 text-zinc-200 sm:text-lg">
-                {paragraph}
+                <RichText text={paragraph} />
               </p>
             ))}
           </Fold>
         ) : (
           rest.map((paragraph) => (
             <p key={paragraph} className="text-base leading-8 text-zinc-200 sm:text-lg">
-              {paragraph}
+              <RichText text={paragraph} />
             </p>
           ))
         )}
@@ -74,14 +101,18 @@ function Section({ section }: { section: LongGuideSection }) {
       {section.steps ? (
         <ol className="mt-5 list-decimal space-y-2 pl-6 text-base leading-7 text-zinc-200 marker:font-bold marker:text-pink-300 sm:text-lg">
           {section.steps.map((step) => (
-            <li key={step}>{step}</li>
+            <li key={step}>
+              <RichText text={step} />
+            </li>
           ))}
         </ol>
       ) : null}
       {section.bullets ? (
         <ul className="mt-5 list-disc space-y-2 pl-6 text-base leading-7 text-zinc-200 marker:text-pink-300 sm:text-lg">
           {section.bullets.map((item) => (
-            <li key={item}>{item}</li>
+            <li key={item}>
+              <RichText text={item} />
+            </li>
           ))}
         </ul>
       ) : null}
@@ -145,10 +176,11 @@ function Section({ section }: { section: LongGuideSection }) {
  */
 export default function LongGuidePage({ guide, children }: { guide: LongGuide; children?: ReactNode }) {
   const half = Math.ceil(guide.sections.length / 2);
+  const faqs = guide.faqs.map((faq) => ({ question: plainText(faq.question), answer: plainText(faq.answer) }));
   return (
     <PageShell>
       <JsonLd data={articleJsonLd(guide)} />
-      <JsonLd data={faqPageJsonLd(guide.faqs)} />
+      <JsonLd data={faqPageJsonLd(faqs)} />
       <JsonLd data={breadcrumbJsonLd(guide)} />
       <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Guides", href: "/guides" }, { label: guide.heading }]} />
       <header className="relative mt-5 min-h-[280px] overflow-hidden rounded-[28px] border border-white/10 bg-[#08080A] sm:min-h-[400px]">
@@ -161,18 +193,31 @@ export default function LongGuidePage({ guide, children }: { guide: LongGuide; c
       </header>
 
       <p className="mt-5 max-w-3xl text-sm font-semibold text-zinc-400">
-        Unofficial fan guide · <time dateTime={guide.updated}>Last updated {formatDate(guide.updated)}</time> · No spoilers past Chapter 3
+        Unofficial fan guide · <time dateTime={guide.updated}>Last updated {formatDate(guide.updated)}</time>
+        {" · "}
+        <Link href="/editorial" className="text-pink-300 underline decoration-pink-300/40 underline-offset-4 hover:text-white">
+          GTA Companion editorial
+        </Link>
+        {" · No spoilers past Chapter 3"}
       </p>
 
       <section className="mt-5 max-w-3xl space-y-4">
-        {guide.intro[0] ? <p className="text-lg font-medium leading-8 text-zinc-100 sm:text-xl">{guide.intro[0]}</p> : null}
+        {guide.intro[0] ? (
+          <p className="text-lg font-medium leading-8 text-zinc-100 sm:text-xl">
+            <RichText text={guide.intro[0]} />
+          </p>
+        ) : null}
         {guide.intro.length > 3 ? (
           <>
-            {guide.intro[1] ? <p className="text-base leading-8 text-zinc-200 sm:text-lg">{guide.intro[1]}</p> : null}
+            {guide.intro[1] ? (
+              <p className="text-base leading-8 text-zinc-200 sm:text-lg">
+                <RichText text={guide.intro[1]} />
+              </p>
+            ) : null}
             <Fold label="Keep reading">
               {guide.intro.slice(2).map((paragraph) => (
                 <p key={paragraph} className="text-base leading-8 text-zinc-200 sm:text-lg">
-                  {paragraph}
+                  <RichText text={paragraph} />
                 </p>
               ))}
             </Fold>
@@ -180,7 +225,7 @@ export default function LongGuidePage({ guide, children }: { guide: LongGuide; c
         ) : (
           guide.intro.slice(1).map((paragraph) => (
             <p key={paragraph} className="text-base leading-8 text-zinc-200 sm:text-lg">
-              {paragraph}
+              <RichText text={paragraph} />
             </p>
           ))
         )}
@@ -201,6 +246,16 @@ export default function LongGuidePage({ guide, children }: { guide: LongGuide; c
               </a>
             </li>
           ))}
+          {guide.faqs.length > 0 ? (
+            <li>
+              <a
+                href="#faq"
+                className="inline-flex min-h-11 items-center rounded-full border border-white/10 bg-white/[0.04] px-3 py-2 text-sm font-semibold text-zinc-100 hover:border-pink-400/40 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-400"
+              >
+                FAQ
+              </a>
+            </li>
+          ) : null}
         </ol>
       </nav>
 
@@ -213,6 +268,22 @@ export default function LongGuidePage({ guide, children }: { guide: LongGuide; c
       {guide.sections.slice(half).map((section) => (
         <Section key={section.id} section={section} />
       ))}
+
+      {guide.faqs.length > 0 ? (
+        <section id="faq" className="mt-12 max-w-3xl scroll-mt-28">
+          <h2 className="border-l-2 border-pink-400 pl-4 text-2xl font-black tracking-[-0.02em] text-white sm:text-3xl">FAQ</h2>
+          <dl className="mt-5 space-y-4">
+            {guide.faqs.map((faq) => (
+              <div key={faq.question} className="rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-4">
+                <dt className="text-base font-black text-white">{faq.question}</dt>
+                <dd className="mt-2 text-base leading-7 text-zinc-300">
+                  <RichText text={faq.answer} />
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ) : null}
 
       <SourceList sources={guide.sources} className="mt-8 max-w-3xl" />
 

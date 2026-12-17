@@ -1,19 +1,109 @@
+import Link from "next/link";
 import SimpleCard from "@/components/simple/SimpleCard";
 import SupportCta from "@/components/support/SupportCta";
 import { homeHubs } from "@/lib/simple/hubs";
-
-import AndroidDownload from "@/components/app/AndroidDownload";
+import { longGuides } from "@/src/data/launch/long-guides";
 
 import FeaturedNewsV2 from "./FeaturedNewsV2";
 import HomeHero from "./HomeHero";
 import StartHere from "./StartHere";
+
+const HUBS = [
+  { href: "/guides", label: "All guides" },
+  { href: "/missions", label: "Missions" },
+  { href: "/guides/make-money-fast", label: "Money" },
+  { href: "/weapons", label: "Weapons" },
+  { href: "/vehicles", label: "Vehicles" },
+  { href: "/collectibles", label: "Collectibles" },
+  { href: "/properties", label: "Properties" },
+  { href: "/map", label: "Map" },
+  { href: "/checklist", label: "Checklist" },
+] as const;
+
+const NEW_GUIDE_SLUGS = [
+  "fishing",
+  "hunting-with-bret",
+  "street-races",
+  "character-skills",
+  "diving-and-shipwrecks",
+  "studying-animals",
+  "pool-golf-and-meditation",
+  "health-and-wasted",
+  "collectible-cards",
+];
+
+const newGuides = NEW_GUIDE_SLUGS.map((slug) => longGuides.find((guide) => guide.slug === slug)).filter((guide) => guide != null);
 
 export default function HomePageV2() {
   return (
     <main className="overflow-x-hidden bg-[#040404] text-white">
       <HomeHero />
 
-      <AndroidDownload placement="home" />
+      <section className="mx-auto max-w-[1600px] px-6 pt-10 sm:px-10 lg:px-14">
+        <h2 className="text-3xl font-black tracking-[-0.03em] text-white sm:text-4xl">How to use this site</h2>
+        <div className="mt-4 max-w-3xl space-y-4 text-base leading-8 text-zinc-300">
+          <p>
+            Start with the map if you are already in Leonida and need a place. Open Layers, turn on one category, and search the name.
+            Mark a pin found and it stays on this device. The card on a pin links to the guide for that subject.
+          </p>
+          <p>
+            Start with the guides if you are planning a session.             The long guides cover money, guns, cars, the story through Chapter 3, and 100% completion.
+            Newer ones go deep on fishing, hunting, races, skills, diving, animals, sports, health, and collectible cards.
+            A code or a price goes on a page only after we have checked it in the game. If we have not checked it, it is left off.
+          </p>
+          <p>
+            The{" "}
+            <Link href="/checklist" className="text-pink-300 underline underline-offset-4">
+              100% checklist
+            </Link>{" "}
+            is the task list from the completion guide, saved in this browser. It is separate from the pins on the map. Who writes the
+            notes, and how a guide is tested, is on the{" "}
+            <Link href="/editorial" className="text-pink-300 underline underline-offset-4">
+              editorial page
+            </Link>
+            .
+          </p>
+        </div>
+      </section>
+
+      <nav aria-label="Guide hubs" className="mx-auto max-w-[1600px] px-6 pt-8 sm:px-10 lg:px-14">
+        <h2 className="text-3xl font-black tracking-[-0.03em] text-white sm:text-4xl">Guide hubs</h2>
+        <p className="mt-3 max-w-3xl text-base leading-7 text-zinc-400">
+          The main catalogs. Open one of these before you scroll the longer lists.
+        </p>
+        <ul className="mt-5 flex flex-wrap gap-2">
+          {HUBS.map((hub) => (
+            <li key={hub.href}>
+              <Link
+                href={hub.href}
+                className="inline-flex min-h-11 items-center rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-sm font-bold text-white hover:border-pink-400/50 hover:text-pink-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-400"
+              >
+                {hub.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <section className="mx-auto max-w-[1600px] px-6 pt-12 sm:px-10 lg:px-14">
+        <h2 className="text-3xl font-black tracking-[-0.03em] text-white sm:text-4xl">New guides</h2>
+        <p className="mt-3 max-w-3xl text-base leading-7 text-zinc-400">
+          Nine longer pages for searches the older guides only mentioned in passing. Each one says when a detail is still unconfirmed.
+        </p>
+        <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {newGuides.map((guide) => (
+            <SimpleCard
+              key={guide.path}
+              href={guide.path}
+              title={guide.heading}
+              image={guide.image}
+              imageAlt={guide.imageAlt}
+              line={guide.intro[0].split(". ")[0] + "."}
+              kind={guide.kind}
+            />
+          ))}
+        </div>
+      </section>
 
       <StartHere />
 

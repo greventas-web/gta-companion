@@ -9,8 +9,7 @@ import { SourceList } from "@/components/SourceLink";
 import Fold from "@/components/simple/Fold";
 import SimpleCard, { CardGrid, PriceChip, QuickFacts } from "@/components/simple/SimpleCard";
 import SupportCta from "@/components/support/SupportCta";
-import { isOfficialImage } from "@/lib/simple/cardImage";
-import { houseSrc } from "@/lib/simple/house";
+import { photoForCard } from "@/lib/simple/realPhotos";
 import { SITE } from "@/lib/site";
 import { type QuickGuide, quickGuides } from "@/src/data/launch/quick-guides";
 
@@ -38,7 +37,7 @@ function moreGuides(guide: QuickGuide, count = 4) {
  * sentences, key facts and card links. Built for players searching one question.
  */
 export default function QuickGuidePage({ guide }: { guide: QuickGuide }) {
-  const photo = guide.image && !isOfficialImage(guide.image) ? guide.image : houseSrc(guide.kind, guide.heading);
+  const photo = guide.image || photoForCard(guide.heading, guide.kind);
   const [lead, ...rest] = guide.answer;
   const fold = rest.length >= 3;
   return (

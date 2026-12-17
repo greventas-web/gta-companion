@@ -126,6 +126,7 @@ export default function Navbar() {
             <NavLink href="/guides">Guides</NavLink>
 
             <NavLink href="/map">Map</NavLink>
+            <NavLink href="/checklist">Checklist</NavLink>
 
             <NavLink href="/cheats">Cheats</NavLink>
 
@@ -322,6 +323,7 @@ export default function Navbar() {
                 { title: "Home", href: "/" },
                 { title: "Guides", href: "/guides" },
                 { title: "Map", href: "/map" },
+                { title: "Checklist", href: "/checklist" },
                 { title: "Cheats", href: "/cheats" },
                 { title: "Updates", href: "/updates" },
                 { title: "About", href: "/about" },

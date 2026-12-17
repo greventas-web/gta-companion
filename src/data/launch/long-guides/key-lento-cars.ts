@@ -24,9 +24,23 @@ export const keyLentoCarsGuide: LongGuide = {
   ],
   sections: [
     {
+      id: "how",
+      heading: "How to work the list",
+      paragraphs: [
+        "Treat the table as a session plan, not a shop menu. Drive to the place named in the Where column, get out, and scan the car with WAiNK. A scan is what counts. Buying a lookalike from a dealer does not replace the standout.",
+        "If the driveway is empty, leave and come back later. The November 25 survey says some of these spots are not permanent. Do the Spiderweb Coquette garage while you are in north Key Lento: the code is 092319, and the same digits are on a photo inside the party house.",
+      ],
+      steps: [
+        "Open the table and pick one car in the area you are already in.",
+        "Go to the place in the Where column.",
+        "Scan it with WAiNK. If it is not there, come back later.",
+        "For the Spiderweb Coquette, use garage code 092319.",
+      ],
+    },
+    {
       id: "list",
       heading: "All 12",
-      paragraphs: ["Places below are shortened from that November 25 survey."],
+      paragraphs: ["Places below are shortened from that November 25 survey. The steps above are how each row is used."],
       image: {
         src: "/images/footage/places/pay-n-spray-key-lento.webp",
         alt: "A rusty blue pickup outside a Key Lento garage with Vapid and Mammoth banners",

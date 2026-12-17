@@ -1,21 +1,14 @@
 import { isPlaceholderSrc } from "@/lib/media/catalog";
 
 import artManifest from "./artManifest.json";
-import { houseSrc } from "./house";
-import paintedArtManifest from "./paintedArtManifest.json";
+import { photoForCard } from "./realPhotos";
 
 /**
- * Card and detail images: only confirmed, item-specific official images.
- * 1. the item's own photo (from its data entry),
- * 2. an official Rockstar file that shows this exact item, matched by exact name.
- * 3. otherwise a painted GTA Companion artwork scene made for this exact item
- *    (public/images/art/painted-v2/<kind>/<slug>.webp, listed in paintedArtManifest.json;
- *    the folder name is versioned so browsers drop older cached versions),
- * 4. otherwise a designed GTA Companion artwork (scripts/images/card-art.mjs):
- *    a made-up Vice City style poster with the item's icon or monogram.
- * Art is never presented as a screenshot: painted scenes carry `isArtwork`,
- * which shows a small "Artwork" tag, and any real photo replaces them.
- * Adding a photo later is a single `image` change in the item's data.
+ * Card and detail images.
+ * 1. the item's own photo, including an official Rockstar still,
+ * 2. an official Rockstar file matched to this exact item by name,
+ * 3. otherwise another real in-game still for that kind of card.
+ * Painted sunset scenes are not used. Official stills are credited Images: Rockstar Games.
  */
 export type CardImageSource = "own" | "art" | "none";
 export type CardImage = {
@@ -74,7 +67,6 @@ function pick(list: string[], seed: string) {
 }
 
 const ART_KINDS = new Set<string>(artManifest.kinds);
-const PAINTED_ITEMS = new Set<string>(paintedArtManifest.items);
 /** Card kinds whose art falls back to another kind's look. */
 const ART_ALIAS: Record<string, string> = { manufacturer: "vehicle", area: "location", landmark: "location", outfit: "clothing", hairstyle: "salon" };
 
@@ -100,37 +92,31 @@ export function artKind(kind?: string) {
 }
 
 /**
- * Artwork for an item with no real image.
- * Painted scenes stay (they are drawn for that item). Everything else uses the
- * ocean-drive house set, not the older neon icon posters.
+ * A real in-game still when the item has no photo of its own.
+ * Painted sunset scenes are not used. Official Rockstar stills are credited on the page.
  */
 export function cardArt(title: string, kind?: string): CardImage {
   const theme = artKind(kind);
   const key = `${theme}/${artSlug(title)}`;
-  if (PAINTED_ITEMS.has(key)) return { src: `/images/art/painted-v2/${key}.webp`, source: "art", imageKind: "art", artKey: key, isArtwork: true };
-  return { src: houseSrc(theme, title), source: "art", imageKind: "art", artKey: key };
+  return { src: photoForCard(title, kind), source: "own", imageKind: "photo", artKey: key };
 }
 
-/** Real image when there is one; never designed art. */
+/** Real image when there is one, including official Rockstar stills. */
 export function resolveRealImage({ image, title }: { image?: string; title: string }): CardImage {
-  // Our own footage only: official Rockstar files are never used (AdSense review, Nov 28 2026).
-  if (image && !isPlaceholderSrc(image) && !isOfficialImage(image)) return { src: image, source: "own", imageKind: "photo" };
+  if (image && !isPlaceholderSrc(image)) return { src: image, source: "own", imageKind: "photo" };
   const specific = SPECIFIC.find(([re]) => re.test(title.trim()));
-  if (specific) {
-    const own = specific[1].filter((src) => !isOfficialImage(src));
-    if (own.length) return { src: pick(own, title), source: "own", imageKind: "photo" };
-  }
+  if (specific) return { src: pick(specific[1], title), source: "own", imageKind: "photo" };
   return { source: "none" };
 }
 
-/** True for official Rockstar files (public/images/official), which pages no longer show. */
+/** True for official Rockstar files in public/images/official. */
 export function isOfficialImage(src?: string): boolean {
   return !!src && /(^|\/)images\/official\//.test(decodeURIComponent(src));
 }
 
-/** Our own image, or undefined when the given one is an official Rockstar file. */
+/** Keep a real photo, including an official Rockstar still. */
 export function ownImageOnly(src?: string): string | undefined {
-  return src && !isOfficialImage(src) ? src : undefined;
+  return src && !isPlaceholderSrc(src) ? src : undefined;
 }
 
 /** Real image first, then designed artwork, so no card is ever blank. */

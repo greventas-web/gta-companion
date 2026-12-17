@@ -2,11 +2,10 @@ import { MapPin, Sparkles } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
-const HERO_IMAGE = "/images/hero/ocean-drive.webp";
-const HERO_ALT =
-  "Original key art of a sports car on a palm-lined ocean drive at sunset, made for GTA Companion";
+const HERO_IMAGE = "/images/official/media/screenshots-places-vice-city-vice-city-03.webp";
+const HERO_ALT = "Vice City in daylight, Hotel Valetta and the skyline. Image: Rockstar Games";
 
-/** Homepage hero: original neon ocean-drive key art, title, map and updates buttons. */
+/** Homepage hero: an official Vice City screenshot, title, map and updates buttons. */
 export default function HomeHero() {
   return (
     <section className="mx-auto max-w-[1600px] px-6 pt-24 sm:px-10 sm:pt-28 lg:px-14">
@@ -73,6 +72,7 @@ export default function HomeHero() {
           </div>
         </div>
       </div>
+      <p className="mt-3 text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-400">Image: Rockstar Games</p>
     </section>
   );
 }

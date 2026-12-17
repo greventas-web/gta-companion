@@ -142,6 +142,7 @@ export const hundredPercentGuide: LongGuide = {
     },
   ],
   related: [
+    { href: "/checklist", title: "100% checklist", kind: "guide" },
     { href: "/collectibles/knife-flights", title: "Knife flights (40)", kind: "collectible" },
     { href: "/collectibles/base-jumps", title: "Base jumps (25)", kind: "collectible" },
     { href: "/collectibles/under-the-bridges", title: "Under the bridges (202)", kind: "collectible" },
@@ -159,7 +160,6 @@ export const hundredPercentGuide: LongGuide = {
     { href: "/guides/permanent-stat-upgrades", title: "Permanent stat upgrades", kind: "guide" },
   ],
   replaces: [
-    "collectible-cards",
     "flamingos",
     "stunt-jumps",
     "shipwrecks",

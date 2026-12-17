@@ -30,6 +30,54 @@ export type UpdateGroup = {
  */
 export const updateGroups: readonly UpdateGroup[] = [
   {
+    id: "december-17",
+    title: "December 17",
+    entries: [
+      {
+        date: "2026-12-17",
+        title: "Nine new activity guides",
+        href: "/guides",
+        body: "New guides cover fishing, hunting, races, skills, diving, animals, sports, health, and collectible cards. Each one links to the map, the checklist, and the older pages it builds on.",
+      },
+    ],
+  },
+  {
+    id: "december-16",
+    title: "December 16",
+    entries: [
+      {
+        date: "2026-12-16",
+        title: "Full-screen Leonida map",
+        href: "/map",
+        body: "The Leonida map fills the screen, with a layer list you can hide, search, and a found count saved on this device. A pin opens a card with its name, a photo, and a link to its guide.",
+      },
+      {
+        date: "2026-12-16",
+        title: "Real photos on the cards",
+        href: "/",
+        body: "Homepage, hub and guide cards use real in-game photos instead of the painted sunset set. Official stills are credited to Rockstar Games.",
+      },
+      {
+        date: "2026-12-16",
+        title: "100% completion checklist",
+        href: "/checklist",
+        body: "A checklist of the 100% tasks saves what you have finished on this device, separate from the marks on the map.",
+      },
+    ],
+  },
+  {
+    id: "december-15",
+    title: "December 15",
+    entries: [
+      {
+        date: "2026-12-15",
+        title: "Ocean-drive homepage hero",
+        href: "/",
+        body: "On December 15 the homepage hero went back to the ocean-drive picture, and Start here and Browse picked up gameplay stills where we had a clean photo.",
+      },
+    ],
+  },
+  {
     id: "december-9",
     title: "December 9",
     entries: [

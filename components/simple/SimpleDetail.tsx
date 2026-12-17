@@ -5,7 +5,6 @@ import AdSlot from "@/components/ads/AdSlot";
 import Breadcrumb from "@/components/Breadcrumb";
 import { mapPinHref } from "@/components/map/MapPinLink";
 import { cardArt, kindFromHref, resolveRealImage } from "@/lib/simple/cardImage";
-import { houseSrc } from "@/lib/simple/house";
 import type { CatalogMark } from "@/lib/simple/marks";
 import { isRadioLogoSrc } from "@/lib/simple/radio";
 import { shortText } from "@/lib/simple/text";
@@ -102,22 +101,16 @@ export default function SimpleDetail({
   badge,
   compactVisual = false,
   ownImagesOnly = false,
-  allowOfficial = false,
 }: SimpleDetailProps) {
   const mapHref = mapLink ?? (mapPin ? mapPinHref(mapPin) : null);
   const text = shortText(summary, 2);
   const crumbHref = [...crumbs].reverse().find((crumb) => crumb.href && crumb.href !== "/")?.href;
   const kind = kindProp ?? kindFromHref(crumbHref);
-  const given = !allowOfficial && ownImagesOnly && isOfficialSrc(image) ? undefined : image;
-  const found = allowOfficial && given
-    ? { source: "own" as const, src: given }
-    : resolveRealImage({ image: given && (allowOfficial || !isOfficialSrc(given)) ? given : undefined, title });
-  const real = !allowOfficial && ownImagesOnly && isOfficialSrc(found.src) ? { source: "none" as const, src: undefined } : found;
+  const found = resolveRealImage({ image, title });
+  const real = found;
   const logo = isRadioLogoSrc(real.src);
-  // Class silhouettes read as toy icons. The hero uses a real photo, painted
-  // art, or the shared ocean-drive set instead.
   const resolved = real.src ? real : cardArt(title, kind);
-  const backdrop = logo ? houseSrc(kind, title) : resolved.src || houseSrc(kind, title);
+  const backdrop = resolved.src;
   const isArt = resolved.source === "art";
   const factList = (facts ?? []).filter((fact) => fact.value && !UNKNOWN_VALUE.test(fact.value.trim()));
   const barList = (bars ?? []).filter((bar) => typeof bar.value === "number" && Number.isFinite(bar.value));
@@ -144,6 +137,7 @@ export default function SimpleDetail({
         className="relative mt-5 overflow-hidden rounded-[28px] border border-white/10 bg-[#08080A]"
       >
         <div className="absolute inset-0">
+          {backdrop ? (
           <Image
             src={backdrop}
             alt={heroAlt}
@@ -152,6 +146,7 @@ export default function SimpleDetail({
             sizes="(max-width: 1400px) 100vw, 1400px"
             className={`object-cover object-[center_30%] ${visual || logo ? "opacity-45" : ""}`}
           />
+          ) : null}
           <div className="absolute inset-0 bg-gradient-to-t from-[#07020f] via-[#07020f]/75 to-[#07020f]/20" />
           <div className="absolute inset-0 bg-gradient-to-r from-[#07020f]/80 via-transparent to-transparent" />
         </div>

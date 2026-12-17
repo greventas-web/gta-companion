@@ -50,7 +50,7 @@ export default function UpdatesPage() {
     <PageShell>
       <SimpleHero
         title="Updates"
-        image="/images/house/news-drive.webp"
+        image="/images/official/media/screenshots-places-vice-city-vice-city-14.webp"
         imageAlt="A palm-lined ocean drive at sunset"
       />
       <p className="mt-6 max-w-3xl text-lg font-semibold leading-8 text-zinc-100">

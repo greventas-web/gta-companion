@@ -48,7 +48,9 @@ const SECTION_FILES: Record<string, string[]> = {
   "ammu-nation-locations": ["lib/simple/ammu.ts", "app/ammu-nation-locations/page.tsx", "app/ammu-nation-locations/[slug]/page.tsx"],
   radio: ["lib/simple/radio.ts", "data/radio.ts", "app/radio/page.tsx"],
   map: ["app/map/page.tsx", "src/data/map/locations.json", "src/data/map/from-seed.ts", "src/data/map/placements.ts"],
+  checklist: ["app/checklist/page.tsx", "components/checklist/CompletionChecklist.tsx", "src/data/launch/long-guides/100-percent-completion.ts"],
   updates: ["app/updates/page.tsx", "lib/updates.ts"],
+  editorial: ["app/editorial/page.tsx"],
   launch: ["app/launch/page.tsx"],
   timeline: ["app/timeline/page.tsx", "src/data/timeline/timeline.ts"],
 };

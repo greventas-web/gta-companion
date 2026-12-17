@@ -86,6 +86,19 @@ export default function RefundsPage() {
               </div>
 
               <div>
+                <h2 className="text-2xl font-black sm:text-3xl">What you do not pay for</h2>
+                <p className="mt-4 text-lg leading-8 text-zinc-400">
+                  The guides, the map and the checklist are part of the fan site. They are not a purchase, and this
+                  refund page does not apply to them. A refund question only exists after a Pro payment has been taken.
+                  Until checkout is open, there is no order to reverse. Email{" "}
+                  <a href="mailto:contact@gta-companion.com" className="text-pink-400 hover:text-pink-300">
+                    contact@gta-companion.com
+                  </a>{" "}
+                  if a charge appears that you do not recognise. Last updated December 16, 2026.
+                </p>
+              </div>
+
+              <div>
                 <h2 className="text-2xl font-black sm:text-3xl">Checkout status</h2>
                 <p className="mt-4 text-lg leading-8 text-zinc-400">
                   Sign in on the Pro page to pay. These terms apply once a payment is taken. See also the{" "}

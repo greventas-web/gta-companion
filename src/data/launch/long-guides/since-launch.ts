@@ -113,9 +113,9 @@ export const sinceLaunchGuide: LongGuide = {
       id: "december-8-update",
       heading: "December 8: a third update for story blockers and autosaves",
       image: {
-        src: "/images/house/news-drive.webp",
-        alt: "A palm-lined ocean drive at night, in the site's house art style",
-        caption: "House art, not a new screenshot. The December 8 download is a bug fix. It does not add a place, a car or a mode.",
+        src: "/images/official/media/screenshots-places-vice-city-vice-city-10.webp",
+        alt: "Vice City in daylight. Image: Rockstar Games",
+        caption: "Image: Rockstar Games. The December 8 download is a bug fix. It does not add a place, a car or a mode.",
         width: 1600,
         height: 900,
       },

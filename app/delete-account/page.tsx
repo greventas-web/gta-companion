@@ -146,6 +146,23 @@ export default function DeleteAccountPage() {
 
               <div>
                 <h2 className="text-3xl font-black">
+                  What deletion does not do
+                </h2>
+                <p className="mt-4 text-lg leading-8 text-zinc-400">
+                  Deleting the account does not delete marks stored only in
+                  this browser, and it does not change your game. It also
+                  does not cancel a Rockstar or console account. Those are
+                  not ours. Last updated December 16, 2026. Write to{" "}
+                  <a href={`mailto:${SITE.email}`} className="text-pink-400 hover:text-pink-300">
+                    {SITE.email}
+                  </a>{" "}
+                  from the address on the account if you want the request
+                  started by email instead of the button.
+                </p>
+              </div>
+
+              <div>
+                <h2 className="text-3xl font-black">
                   How long it takes
                 </h2>
                 <p className="mt-4 text-lg leading-8 text-zinc-400">

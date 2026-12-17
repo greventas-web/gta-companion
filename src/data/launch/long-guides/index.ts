@@ -1,4 +1,13 @@
 import { beginnersGuide } from "./beginners-guide";
+import { fishingGuide } from "./fishing";
+import { huntingWithBretGuide } from "./hunting-with-bret";
+import { streetRacesGuide } from "./street-races";
+import { characterSkillsGuide } from "./character-skills";
+import { divingGuide } from "./diving-and-shipwrecks";
+import { studyingAnimalsGuide } from "./studying-animals";
+import { poolGolfMeditationGuide } from "./pool-golf-and-meditation";
+import { healthAndWastedGuide } from "./health-and-wasted";
+import { collectibleCardsGuide } from "./collectible-cards";
 import { sinceLaunchGuide } from "./since-launch";
 import { clothingHairTattoosGuide } from "./clothing-hair-tattoos";
 import { jasonAndLuciaGuide } from "./jason-and-lucia";
@@ -35,6 +44,15 @@ export type { LongGuide, LongGuideImage, LongGuideSection } from "./types";
 export const longGuides: LongGuide[] = [
   sinceLaunchGuide,
   beginnersGuide,
+  fishingGuide,
+  huntingWithBretGuide,
+  streetRacesGuide,
+  characterSkillsGuide,
+  divingGuide,
+  studyingAnimalsGuide,
+  poolGolfMeditationGuide,
+  healthAndWastedGuide,
+  collectibleCardsGuide,
   wantedSystemGuide,
   makeMoneyFastGuide,
   fastestCarsGuide,

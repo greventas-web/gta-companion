@@ -38,7 +38,7 @@ export default function PageHero({
         </>
       ) : (
         <>
-          <Image src="/images/hero/ocean-drive.webp" alt="" fill priority sizes="(max-width: 1600px) 100vw, 1600px" className="object-cover object-[center_30%]" />
+          <Image src="/images/official/media/screenshots-places-vice-city-vice-city-03.webp" alt="" fill priority sizes="(max-width: 1600px) 100vw, 1600px" className="object-cover object-[center_30%]" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#07020f] via-[#07020f]/75 to-[#07020f]/35" />
         </>
       )}
