@@ -1,6 +1,7 @@
 "use client";
 
 import type { ReactNode, RefObject } from "react";
+import Link from "next/link";
 import { CategoryMark } from "@/components/map/community/category-icons";
 import { LandmarkMark } from "@/components/map/community/landmark-icons";
 import {
@@ -10,6 +11,7 @@ import {
   type LandmarkFilterId,
   type MapCategoryId,
 } from "@/lib/map/model";
+import { LAYER_DEFS } from "@/lib/map/layers-core";
 
 type Totals = { found: number; total: number };
 
@@ -156,7 +158,7 @@ export default function LayerPanel(props: Props) {
             <input
               value={search}
               onChange={(event) => onSearch(event.target.value)}
-              placeholder="Search places"
+              placeholder="Search pins"
               className="w-full rounded-2xl border border-white/10 bg-black/50 px-3 py-2.5 text-sm outline-none ring-pink-400/40 placeholder:text-zinc-500 focus:ring-2"
             />
           </label>
@@ -195,6 +197,7 @@ export default function LayerPanel(props: Props) {
                 <ul className="space-y-0.5">
                   {items.map((item) => {
                     const row = totals[item.id];
+                    const guideHref = LAYER_DEFS.find((layer) => layer.id === item.id)?.href;
                     return (
                       <li key={item.id} className="flex items-center gap-1 rounded-xl py-0.5">
                         <label className="flex min-w-0 flex-1 items-center gap-2 px-1">
@@ -205,8 +208,19 @@ export default function LayerPanel(props: Props) {
                             className="h-4 w-4 accent-pink-400"
                           />
                           <CategoryMark id={item.id} />
-                          <span className="min-w-0 truncate text-sm text-zinc-100">{item.label}</span>
+                          <span className="min-w-0">
+                            <span className="block truncate text-sm text-zinc-100">{item.label}</span>
+                            <span className="block truncate text-[10px] text-zinc-500">{item.blurb}</span>
+                          </span>
                         </label>
+                        {guideHref ? (
+                          <Link
+                            href={guideHref}
+                            className="shrink-0 rounded-full px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-pink-200 hover:bg-white/10"
+                          >
+                            Guide
+                          </Link>
+                        ) : null}
                         <Count found={row.found} total={row.total} loading={Boolean(item.layer) && layersLoading} />
                         <button
                           type="button"

@@ -123,7 +123,7 @@ export default function Navbar() {
 
             <NavLink href="/">Home</NavLink>
 
-            <NavLink href="/guides">Guides</NavLink>
+            <NavLink href="/guides">Guide index</NavLink>
 
             <NavLink href="/map">Map</NavLink>
             <NavLink href="/checklist">Checklist</NavLink>
@@ -321,7 +321,7 @@ export default function Navbar() {
             <div className="grid gap-1 sm:grid-cols-2">
               {[
                 { title: "Home", href: "/" },
-                { title: "Guides", href: "/guides" },
+                { title: "Guide index", href: "/guides" },
                 { title: "Map", href: "/map" },
                 { title: "Checklist", href: "/checklist" },
                 { title: "Cheats", href: "/cheats" },

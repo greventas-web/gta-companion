@@ -8,6 +8,16 @@ import { studyingAnimalsGuide } from "./studying-animals";
 import { poolGolfMeditationGuide } from "./pool-golf-and-meditation";
 import { healthAndWastedGuide } from "./health-and-wasted";
 import { collectibleCardsGuide } from "./collectible-cards";
+import { shootingRangeMedalsGuide } from "./shooting-range-medals";
+import { stuntSpotsGuide } from "./stunt-spots";
+import { scanningLeonidaGuide } from "./scanning-leonida";
+import { clearingHideoutsGuide } from "./clearing-hideouts";
+import { chapterUnlocksGuide } from "./chapter-unlocks";
+import { topFunDronesGuide } from "./top-fun-drones";
+import { stickupsGuide } from "./stickups-and-smash-grabs";
+import { sellingToFencesGuide } from "./selling-to-fences";
+import { strangersAndFreaksGuide } from "./strangers-and-freaks";
+import { trophyRoadmapGuide } from "./trophy-roadmap";
 import { sinceLaunchGuide } from "./since-launch";
 import { clothingHairTattoosGuide } from "./clothing-hair-tattoos";
 import { jasonAndLuciaGuide } from "./jason-and-lucia";
@@ -53,6 +63,16 @@ export const longGuides: LongGuide[] = [
   poolGolfMeditationGuide,
   healthAndWastedGuide,
   collectibleCardsGuide,
+  shootingRangeMedalsGuide,
+  stuntSpotsGuide,
+  scanningLeonidaGuide,
+  clearingHideoutsGuide,
+  chapterUnlocksGuide,
+  topFunDronesGuide,
+  stickupsGuide,
+  sellingToFencesGuide,
+  strangersAndFreaksGuide,
+  trophyRoadmapGuide,
   wantedSystemGuide,
   makeMoneyFastGuide,
   fastestCarsGuide,
