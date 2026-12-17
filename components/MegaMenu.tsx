@@ -38,7 +38,7 @@ const groups = [
   {
     title: "Play",
     links: [
-      { title: "All guides", href: "/guides" },
+      { title: "Guide index", href: "/guides" },
       { title: "Missions", href: "/missions" },
       { title: "Money", href: "/guides/make-money-fast" },
       { title: "Weapons", href: "/weapons" },

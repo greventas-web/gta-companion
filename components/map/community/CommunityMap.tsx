@@ -18,6 +18,7 @@ import LayerPanel from "@/components/map/community/LayerPanel";
 import PinPhotoCard from "@/components/map/community/PinPhotoCard";
 import { pinFact } from "@/lib/map/pin-facts";
 import { mapPinHref } from "@/components/map/MapPinLink";
+import { LAYER_DEFS } from "@/lib/map/layers-core";
 import { expandLayerPins, type RawLayerData } from "@/lib/map/layers";
 import { mountPinCanvas, type CanvasPin } from "@/lib/map/pin-canvas";
 import { createSpriteStore } from "@/lib/map/pin-sprites";
@@ -27,7 +28,6 @@ import {
   LANDMARK_FILTERS,
   landmarkTitle,
   MAP_CATEGORIES,
-  MAP_GROUPS,
   MAP_ISLAND_BOUNDS,
   MAP_OCEAN,
   MAP_POSTER_EAST,
@@ -140,7 +140,9 @@ export default function CommunityMap({
     if (typeof window === "undefined") return true;
     return window.matchMedia("(min-width: 768px)").matches;
   });
-  sheetOpenRef.current = sheetOpen;
+  useEffect(() => {
+    sheetOpenRef.current = sheetOpen;
+  }, [sheetOpen]);
   const [suggesting, setSuggesting] = useState(false);
   const [draft, setDraft] = useState<{ x: number; y: number } | null>(null);
   const [category, setCategory] = useState<MapCategoryId>("locations");
@@ -1290,10 +1292,11 @@ function SelectionCard({
 
   const pin = selection.pin;
   const fact = pinFact(pin.category);
+  const guideHref = pin.href ?? LAYER_DEFS.find((layer) => layer.id === pin.category)?.href ?? null;
   if (pin.photo) {
     return (
       <PinPhotoCard
-        pin={pin}
+        pin={{ ...pin, href: guideHref }}
         done={done}
         onToggleDone={onToggleDone}
         onClose={onClose}
@@ -1315,8 +1318,8 @@ function SelectionCard({
       rockstar={fact.rockstar}
       how={fact.how}
       reward={fact.reward}
-      href={pin.href}
-      linkLabel="Open the guide"
+      href={guideHref}
+      linkLabel={guideHref ? "Open the guide" : undefined}
       done={done}
       onToggleDone={onToggleDone}
       onNext={onNext}

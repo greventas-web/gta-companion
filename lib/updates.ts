@@ -30,6 +30,18 @@ export type UpdateGroup = {
  */
 export const updateGroups: readonly UpdateGroup[] = [
   {
+    id: "december-17-more-guides",
+    title: "December 17",
+    entries: [
+      {
+        date: "2026-12-17",
+        title: "Ten more long guides",
+        href: "/guides",
+        body: "The guide index now sorts every long guide by category and has a search box. New pages cover ranges, stunts, WAiNK, hideouts, chapter unlocks, drones, stick-ups, fences, strangers, and trophies.",
+      },
+    ],
+  },
+  {
     id: "december-17",
     title: "December 17",
     entries: [

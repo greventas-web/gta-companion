@@ -1,9 +1,11 @@
 import Link from "next/link";
 import PageShell from "@/components/PageShell";
-import SimpleCard, { CardGrid, SimpleHero } from "@/components/simple/SimpleCard";
+import { SimpleHero } from "@/components/simple/SimpleCard";
 import { pageMetadata } from "@/lib/launch";
 import { pickHubs } from "@/lib/simple/hubs";
+import GuideBrowser from "@/components/guides/GuideBrowser";
 import { QuickGuideGrid } from "@/components/guides/QuickGuidePage";
+import { guideCategory } from "@/lib/guides/categories";
 import { longGuides } from "@/src/data/launch/long-guides";
 import { quickGuides } from "@/src/data/launch/quick-guides";
 
@@ -81,6 +83,16 @@ const BRIGHT = [
   "/images/official/media/screenshots-places-vice-city-vice-city-21.webp",
   "/images/official/media/screenshots-places-vice-city-vice-city-25.webp",
   "/images/official/media/screenshots-places-vice-city-vice-city-26.webp",
+  "/images/official/media/screenshots-people-jason-duval-jason-duval-04.webp",
+  "/images/official/media/screenshots-people-jason-duval-jason-duval-05.webp",
+  "/images/official/media/screenshots-people-jason-duval-jason-duval-06.webp",
+  "/images/official/media/screenshots-people-jason-duval-jason-duval-07.webp",
+  "/images/official/media/screenshots-people-jason-duval-jason-duval-08.webp",
+  "/images/official/media/screenshots-people-lucia-caminos-lucia-caminos-05.webp",
+  "/images/official/media/screenshots-people-lucia-caminos-lucia-caminos-07.webp",
+  "/images/official/media/screenshots-people-lucia-caminos-lucia-caminos-08.webp",
+  "/images/official/media/screenshots-people-lucia-caminos-lucia-caminos-09.webp",
+  "/images/official/media/screenshots-people-cal-hampton-cal-hampton-02.webp",
 ] as const;
 
 const BRIGHT_ALT = "Daylight in Leonida. Image: Rockstar Games";
@@ -89,7 +101,7 @@ export default function GuidesPage() {
   return (
     <PageShell>
       <SimpleHero
-        title="Guides"
+        title="Guide index"
         image="/images/official/frames/parachuting.webp"
         imageAlt="A parachute over Leonida in daylight. Image: Rockstar Games"
         credit="Image: Rockstar Games"
@@ -102,33 +114,29 @@ export default function GuidesPage() {
         </Link>
         . Last updated December 17, 2026.
       </p>
-      <CardGrid heading="Full guides" count={longGuides.length}>
-        {longGuides.map((guide, index) => (
-          <SimpleCard
-            key={guide.path}
-            href={guide.path}
-            title={guide.heading}
-            image={BRIGHT[index]}
-            imageAlt={BRIGHT_ALT}
-            line={guide.intro[0].split(". ")[0] + "."}
-            kind={guide.kind}
-          />
-        ))}
-      </CardGrid>
+      <GuideBrowser
+        items={[
+          ...longGuides.map((guide, index) => ({
+            href: guide.path,
+            title: guide.heading,
+            line: `${guide.intro[0].split(". ")[0]}.`,
+            category: guideCategory(guide.slug),
+            image: BRIGHT[index] ?? guide.image,
+            imageAlt: BRIGHT_ALT,
+            kind: guide.kind,
+          })),
+          ...hubs.map((hub, index) => ({
+            href: hub.href,
+            title: hub.title,
+            line: hub.line,
+            category: "Hubs",
+            image: BRIGHT[longGuides.length + index] ?? hub.image,
+            imageAlt: BRIGHT_ALT,
+            kind: hub.kind,
+          })),
+        ]}
+      />
       <QuickGuideGrid guides={quickGuides} />
-      <CardGrid>
-        {hubs.map((hub, index) => (
-          <SimpleCard
-            key={hub.href}
-            href={hub.href}
-            title={hub.title}
-            image={BRIGHT[longGuides.length + index]}
-            imageAlt={BRIGHT_ALT}
-            line={hub.line}
-            kind={hub.kind}
-          />
-        ))}
-      </CardGrid>
     </PageShell>
   );
 }
