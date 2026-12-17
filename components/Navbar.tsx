@@ -94,7 +94,7 @@ export default function Navbar() {
       <header className="fixed inset-x-0 top-0 z-[160] overflow-visible px-4 pt-4 sm:px-6 sm:pt-5">
 
         <div
-          className={`mx-auto flex h-20 w-full min-w-0 max-w-[1700px] items-center justify-between gap-2 rounded-[32px] border transition-all duration-500 ${
+          className={`mx-auto flex h-14 w-full min-w-0 max-w-[1700px] items-center justify-between gap-2 rounded-2xl border transition-all duration-300 sm:h-16 sm:rounded-[28px] ${
             scrolled
               ? "border-pink-500/20 bg-black/95 shadow-[0_25px_80px_rgba(0,0,0,.60)] sm:bg-black/80 sm:backdrop-blur-xl"
               : "border-white/10 bg-black/95 shadow-[0_10px_40px_rgba(0,0,0,.35)] sm:bg-black/70 sm:backdrop-blur-xl"

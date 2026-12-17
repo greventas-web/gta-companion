@@ -179,7 +179,20 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 text-sm leading-6 text-zinc-400 lg:flex-row lg:items-center">
+        <nav aria-label="Popular" className="mt-10 flex flex-wrap gap-2 border-t border-white/10 pt-6">
+          {[
+            ["/map", "Map"],
+            ["/guides", "Guides"],
+            ["/checklist", "Checklist"],
+            ["/missions", "Missions"],
+            ["/collectibles", "Collectibles"],
+          ].map(([href, label]) => (
+            <Link key={href} href={href} className="inline-flex min-h-11 items-center rounded-full border border-white/15 px-4 text-sm font-bold text-white transition hover:border-pink-400/50 active:scale-[0.98]">
+              {label}
+            </Link>
+          ))}
+        </nav>
+        <div className="mt-8 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 text-sm leading-6 text-zinc-400 lg:flex-row lg:items-center">
           <div>
             © 2026 GTA Companion. Unofficial fan project. Not affiliated with, endorsed, or connected to Rockstar Games or Take-Two Interactive. {IMAGE_CREDIT}.
           </div>
