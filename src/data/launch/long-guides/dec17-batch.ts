@@ -1,0 +1,696 @@
+import type { LongGuide } from "./types";
+
+const mapLink = { href: "/map", title: "Leonida map", line: "Turn on the layer that matches this page", kind: "location" as const };
+const checkLink = { href: "/checklist", title: "100% checklist", line: "The rows that actually count", kind: "guide" as const };
+
+export const photoStudioGuide: LongGuide = {
+  slug: "photo-studio",
+  path: "/guides/photo-studio",
+  title: "GTA 6 Photo Studio: Camera, Phone Shots, and What They Are Not",
+  heading: "Photo Studio and the phone camera",
+  description:
+    "How GTA 6 Photo Studio works, what the Camera and Overlays pages change, and how that differs from the phone camera, WAiNK scans, and Snapmatic. Unofficial.",
+  keywords: ["GTA 6 photo mode", "GTA 6 Photo Studio", "GTA 6 camera app"],
+  updated: "2026-12-17",
+  image: "/images/official/media/artwork-jason-and-lucia-02-jason-and-lucia-02-phone-a.webp",
+  imageAlt: "Jason and Lucia with a phone. Image: Rockstar Games",
+  kind: "guide",
+  intro: [
+    "Photo Studio is the pause-menu camera. It is not the WAiNK scanner, and it is not Snapmatic. A pretty shot does not tick a landmark, a magazine, or a car on the [checklist](/checklist).",
+    "The short version already sits inside the [controls guide](/guides/controls-and-settings). This page is only the camera: where it lives, what we have seen on its pages, and what we have not confirmed.",
+  ],
+  facts: [
+    { label: "Open it", value: "Pause, between Help and Settings" },
+    { label: "Quick shot", value: "Camera app on the phone" },
+    { label: "Saves", value: "Phone Gallery" },
+    { label: "Does not count", value: "WAiNK locations or 100%" },
+  ],
+  sections: [
+    {
+      id: "open",
+      heading: "Open Photo Studio",
+      paragraphs: [
+        "Pause the game. Photo Studio sits between Help and Settings. You can move the camera around your character. For a quick shot without the pause menu, open the Camera app on the phone. Those pictures land in the Gallery.",
+      ],
+      steps: [
+        "Pause.",
+        "Open Photo Studio.",
+        "Move the camera, then Save Photo.",
+        "Or skip the pause menu and use the phone Camera app.",
+      ],
+    },
+    {
+      id: "pages",
+      heading: "Camera page and Overlays page",
+      paragraphs: ["These are the controls listed on the Photo Studio screens we have checked."],
+      table: {
+        caption: "Photo Studio pages",
+        head: ["Page", "What is on it"],
+        rows: [
+          ["Camera", "Speed, Grid, Roll, Aspect Ratio, Field of View, Depth of Field, Aperture, Focus Distance, Focus Guide"],
+          ["Overlays", "Gameplay Effects, Filter, Vignette, Color Isolation"],
+          ["With the controls", "Hide UI, Reset Camera, Restore Default, Save Photo"],
+        ],
+      },
+      unconfirmed: "A full list of every filter name is not on this page. We have not printed one we have not read off the screen.",
+    },
+    {
+      id: "not-waink",
+      heading: "What a photo does not tick",
+      paragraphs: [
+        "Hold D-pad Up for the WAiNK camera. That scan is the landmark, sculpture, curiosity, and No Flusher list on the [scanning guide](/guides/scanning-leonida). Style magazines use the same prompt and unlock looks, which is a different counter. Snapmatic is the social feed. Jason and Lucia can browse it. They do not post, because they are on the run.",
+        "The [map](/map) can show WAiNK pins. Photo Studio pictures are not those pins.",
+      ],
+    },
+  ],
+  faqs: [
+    { question: "How do you open photo mode in GTA 6?", answer: "Pause and open Photo Studio, between Help and Settings. The phone Camera app is the quick shot." },
+    { question: "Do Photo Studio pictures count for 100%?", answer: "No. WAiNK location scans are the checklist camera. Photo Studio is a picture of your character." },
+    { question: "Where are the photos saved?", answer: "In the phone Gallery." },
+  ],
+  related: [mapLink, checkLink, { href: "/guides/controls-and-settings#photos", title: "Controls", line: "The short camera note", kind: "guide" }, { href: "/guides/scanning-leonida", title: "WAiNK scans", kind: "collectible" }],
+  replaces: [],
+  sources: [{ label: "Our controls guide, Photo Studio pages read in play" }, { label: "Our phone guide, Snapmatic and the Camera app" }],
+};
+
+export const fuelAndGasGuide: LongGuide = {
+  slug: "fuel-and-gas",
+  path: "/guides/fuel-and-gas",
+  title: "GTA 6 Gas and Fuel: The Gauge, the Pump, and Running Dry",
+  heading: "Gas stations and the fuel gauge",
+  description:
+    "How fuel works in GTA 6: the gauge on D-pad Down, what a pump offers, and how many gas stations the location list counts. Unofficial.",
+  keywords: ["GTA 6 gas", "GTA 6 fuel", "GTA 6 run out of gas"],
+  updated: "2026-12-17",
+  image: "/images/official/media/screenshots-places-vice-city-vice-city-09.webp",
+  imageAlt: "A Vice City street. Image: Rockstar Games",
+  kind: "vehicle",
+  intro: [
+    "Cars use gas. The [mod shops guide](/guides/mod-shops-and-customization) has the pump menu we watched. This page is the habit: check the gauge, stop at a pump, and do not treat a gas station as a Pay 'n' Spray.",
+    "The location list counts 57 gas stations, 26 of them in Vice-Dale County. That count is the list, not a claim we have driven to all 57. The [map](/map) convenience layer includes fuel stops we have placed.",
+  ],
+  facts: [
+    { label: "Gauge", value: "D-pad Down" },
+    { label: "At the pump", value: "Refuel and Repair" },
+    { label: "Stations on the list", value: "57" },
+    { label: "Checklist", value: "Fuel is not a 100% row" },
+  ],
+  sections: [
+    {
+      id: "gauge",
+      heading: "Read the gauge",
+      paragraphs: [
+        "Press D-pad Down. A pump icon shows green, yellow, or red. Yellow is low. Red is empty. The gauge has to be turned on in the UI settings or you will not see it.",
+      ],
+      steps: ["Press D-pad Down.", "Read the pump icon.", "If it is yellow or red, open the map and head for a station.", "Stop beside the pump and press X or A."],
+    },
+    {
+      id: "pump",
+      heading: "What the pump menu did in our game",
+      paragraphs: [
+        "The Services menu offers Refuel and Repair. On our tape Refuel was $47, and Jason holds the nozzle while the tank fills. Fuel lasts a long time. The repair option is the useful half when the car is dented. Repairing also cleans the paint, which is why a car wash is optional. That is on the car wash guide.",
+      ],
+      table: {
+        caption: "Pump menu we checked",
+        head: ["Choice", "What it did"],
+        rows: [
+          ["Refuel", "$47 on our tape. Fills the tank."],
+          ["Repair", "Patches light damage and cleans the car."],
+        ],
+      },
+      unconfirmed: "We have not printed a price for every county. $47 is the pump we stood at, not a statewide rate.",
+    },
+    {
+      id: "dry",
+      heading: "Running dry",
+      paragraphs: [
+        "A car that runs out of gas stops. When you are low, nearby stations get marked. Do not expect the [checklist](/checklist) to ask for a fuel stop. It does not.",
+      ],
+    },
+  ],
+  faqs: [
+    { question: "How do you check fuel in GTA 6?", answer: "Press D-pad Down. Green is fine, yellow is low, red is empty." },
+    { question: "How many gas stations are there?", answer: "The location list counts 57, with 26 in Vice-Dale County." },
+    { question: "Does refueling count for 100%?", answer: "No." },
+  ],
+  related: [mapLink, checkLink, { href: "/where-to-find/gas-stations", title: "Gas station list", kind: "store" }, { href: "/guides/mod-shops-and-customization#fuel", title: "Mod shops", line: "The pump we filmed", kind: "vehicle" }],
+  replaces: [],
+  sources: [{ label: "Our mod shops guide, pump menu on our tape" }, { label: "Where to find: gas stations, county counts" }],
+};
+
+export const nightlifeGuide: LongGuide = {
+  slug: "nightlife-and-clubs",
+  path: "/guides/nightlife-and-clubs",
+  title: "GTA 6 Clubs and Bars: The Five Named Clubs",
+  heading: "Clubs, bars, and nightlife",
+  description:
+    "The GTA 6 clubs we can name: three strip clubs, The Vault, and The Rusty Anchor, plus what a poster inside a club can unlock. Unofficial.",
+  keywords: ["GTA 6 strip club", "GTA 6 nightclub", "GTA 6 bars"],
+  updated: "2026-12-17",
+  image: "/images/footage/businesses/the-rusty-anchor.webp",
+  imageAlt: "The Rusty Anchor bar interior, from our gameplay",
+  kind: "activity",
+  intro: [
+    "Nightlife in the trailers is dancing and a beach banner. In play, the useful list is shorter: three strip clubs, one nightclub, and the tavern in Key Lento.",
+    "Bars also hold pool opponents. That list is on the [pool page](/collectibles/pool-opponents). This page is the clubs.",
+  ],
+  facts: [
+    { label: "Strip clubs", value: "Nine1Nine, Jack of Hearts, Delights" },
+    { label: "Nightclub", value: "The Vault" },
+    { label: "Tavern", value: "The Rusty Anchor, Key Lento" },
+    { label: "Map", value: "Food and drink layer" },
+  ],
+  sections: [
+    {
+      id: "list",
+      heading: "The five we can name",
+      paragraphs: ["These are the clubs on the location list, with the area each one sits in."],
+      table: {
+        caption: "Named clubs",
+        head: ["Place", "Where", "Note"],
+        rows: [
+          ["Nine1Nine", "Crosstown, Vice City", "Strip club"],
+          ["Jack of Hearts", "Crosstown, Vice City", "Strip club. Boobie Ike's club in his Rockstar profile."],
+          ["Delights", "Port Gellhorn", "Strip club. We have filmed the sign."],
+          ["The Vault", "Vice City", "Nightclub. A red poster inside unlocks a playlist."],
+          ["The Rusty Anchor", "Key Lento", "Tavern. The bar interior on this page."],
+        ],
+      },
+    },
+    {
+      id: "posters",
+      heading: "Posters inside clubs",
+      paragraphs: [
+        "The Vault's red poster, scanned with WAiNK, unlocks The Vault Radio. Jack of Hearts holds one of The Sniper of La Perle posters. Those are playlist scans, not a 100% club row. The [checklist](/checklist) does not ask you to visit every club.",
+        "Turn on food and drink on the [map](/map) when you want a bar pin. A pin can sit on the block, not the exact stool.",
+      ],
+    },
+  ],
+  faqs: [
+    { question: "How many strip clubs are in GTA 6?", answer: "Three we can name: Nine1Nine and Jack of Hearts in Crosstown, and Delights in Port Gellhorn." },
+    { question: "Is there a nightclub?", answer: "The Vault, in Vice City. Scanning the red poster inside unlocks its playlist." },
+    { question: "Do clubs count for 100%?", answer: "Not as a club list. Playlist scans and pool opponents are separate rows." },
+  ],
+  related: [mapLink, checkLink, { href: "/where-to-find/clubs", title: "Club list", kind: "business" }, { href: "/collectibles/unique-playlists", title: "Playlists", kind: "collectible" }],
+  replaces: [],
+  sources: [{ label: "Where to find: clubs" }, { label: "Rockstar profile for Boobie Ike, Jack of Hearts" }],
+};
+
+export const carWashGuide: LongGuide = {
+  slug: "car-washes",
+  path: "/guides/car-washes",
+  title: "GTA 6 Car Washes: Six in Vice City, and the Other Way to Get Clean",
+  heading: "Car washes",
+  description: "The six GTA 6 car washes, all in Vice City, and why repairing a car also cleans it. Unofficial.",
+  keywords: ["GTA 6 car wash", "GTA 6 clean car"],
+  updated: "2026-12-17",
+  image: "/images/official/vehicles/grotti-cheetah-1995-02-2560.webp",
+  imageAlt: "A Grotti Cheetah. Image: Rockstar Games",
+  kind: "vehicle",
+  intro: [
+    "There are 6 car washes, all in Vice City. Drive through one to clean the car. Repairing the car cleans it too, so the wash is optional.",
+    "Washing a car is not on the [checklist](/checklist).",
+  ],
+  facts: [
+    { label: "Count", value: "6, all in Vice City" },
+    { label: "Also cleans", value: "A repair, including at a pump" },
+    { label: "Checklist", value: "Not a 100% row" },
+  ],
+  sections: [
+    {
+      id: "list",
+      heading: "The six",
+      paragraphs: ["Names from the location list. We have not filmed every canopy."],
+      table: {
+        caption: "Vice City car washes",
+        head: ["Name", "Area"],
+        rows: [
+          ["RON Car Wash", "Salton"],
+          ["Park N Glow", "Vice City"],
+          ["RON Car Wash", "Balsero"],
+          ["Xero Car Wash", "Southside"],
+          ["Xero Car Wash", "La Perle"],
+          ["RON Car Wash", "Bayside"],
+        ],
+      },
+    },
+    {
+      id: "clean",
+      heading: "If you only need the car clean",
+      paragraphs: [
+        "Use a wash, or repair the car. A gas pump's Repair option cleans as well as it patches. Pay 'n' Spray is the respray, which is a different job: new color, not just a rinse. That shop list is on the [mod shops guide](/guides/mod-shops-and-customization).",
+      ],
+      steps: ["Drive through a Vice City car wash.", "Or repair the car at a pump or a shop.", "Do not hunt washes for the 100% list. They are not on it."],
+    },
+  ],
+  faqs: [
+    { question: "How many car washes are in GTA 6?", answer: "Six, all in Vice City." },
+    { question: "How else do you clean a car?", answer: "Repair it. A repair cleans the paint." },
+    { question: "Do car washes count for 100%?", answer: "No." },
+  ],
+  related: [mapLink, checkLink, { href: "/where-to-find/car-washes", title: "Car wash list", kind: "store" }, { href: "/guides/fuel-and-gas", title: "Fuel and pumps", kind: "vehicle" }],
+  replaces: [],
+  sources: [{ label: "Where to find: car washes" }],
+};
+
+export const electronicsGuide: LongGuide = {
+  slug: "electronics-and-headphones",
+  path: "/guides/electronics-and-headphones",
+  title: "GTA 6 Headphones and Electronics Stores",
+  heading: "Headphones and electronics stores",
+  description: "Where to buy headphones in GTA 6 so the radio works on foot, and how many electronics stores the list counts. Unofficial.",
+  keywords: ["GTA 6 headphones", "GTA 6 electronics store", "GTA 6 radio on foot"],
+  updated: "2026-12-17",
+  image: "/images/official/news/radio-stations.webp",
+  imageAlt: "GTA 6 radio stations. Image: Rockstar Games",
+  kind: "radio",
+  intro: [
+    "The radio wheel works in a car without a shop. On foot you need headphones. Zeke's Gadgets in Hamlet sold them for $119 on the notes we checked.",
+    "The location list counts 15 electronics stores: 13 in Vice-Dale County, one in Leonard County, one in Kelly County. They also sell phone cases.",
+  ],
+  facts: [
+    { label: "On foot", value: "Headphones, then hold D-pad Left" },
+    { label: "Example price", value: "$119 at Zeke's Gadgets, Hamlet" },
+    { label: "Stores on the list", value: "15" },
+    { label: "Stations", value: "22, on the radio page" },
+  ],
+  sections: [
+    {
+      id: "foot",
+      heading: "Listen while you walk",
+      paragraphs: ["Buy the headphones, equip them from the items tab, then hold D-pad Left and pick a station. Cross or A turns the radio on and off."],
+      steps: ["Buy headphones at an electronics store.", "Equip them from the items tab.", "Hold D-pad Left.", "Pick a station."],
+    },
+    {
+      id: "stores",
+      heading: "What the stores are for",
+      paragraphs: [
+        "Phone cases change the phone's look. Headphones are the part that matters for the radio. The full station list, hosts included, stays on the [radio page](/radio). This page does not copy it.",
+        "The [checklist](/checklist) does not have an electronics-store row.",
+      ],
+      unconfirmed: "We have not checked a price at every one of the 15 stores. $119 is Zeke's Gadgets in Hamlet.",
+    },
+  ],
+  faqs: [
+    { question: "How do you listen to the radio on foot?", answer: "Buy headphones, equip them, and hold D-pad Left." },
+    { question: "How many electronics stores are there?", answer: "15 on the location list." },
+    { question: "Where is the station list?", answer: "On the radio page. This guide is only the shop and the on-foot controls." },
+  ],
+  related: [mapLink, checkLink, { href: "/radio", title: "Radio stations", kind: "radio" }, { href: "/where-to-find/electronics-stores", title: "Electronics stores", kind: "store" }],
+  replaces: [],
+  sources: [{ label: "Where to find: electronics stores" }, { label: "Our controls guide, headphones at Zeke's Gadgets" }],
+};
+
+export const weatherGuide: LongGuide = {
+  slug: "weather-and-sleep",
+  path: "/guides/weather-and-sleep",
+  title: "GTA 6 Weather and Sleeping: The Forecast and the Safehouse Bed",
+  heading: "Weather, time of day, and sleep",
+  description: "How the GTA 6 weather app and safehouse bed work, including the four wake-up times. Unofficial.",
+  keywords: ["GTA 6 weather", "GTA 6 skip time", "GTA 6 sleep"],
+  updated: "2026-12-17",
+  image: "/images/official/media/screenshots-places-grassrivers-grassrivers-02.webp",
+  imageAlt: "The Grassrivers. Image: Rockstar Games",
+  kind: "guide",
+  intro: [
+    "Weather in Leonida is local. It can rain in one area while the next stays dry, and storms leave puddles. The Weather app on the phone shows the conditions where you are and a short forecast.",
+    "To jump the clock, use the bed in a safehouse. That is Rest, then Sleep, then a wake-up time. It is not Photo Studio and it is not a cheat.",
+  ],
+  facts: [
+    { label: "Forecast", value: "Weather app on the phone" },
+    { label: "Skip time", value: "Safehouse bed" },
+    { label: "Wake at", value: "7:00 AM, 12:30 PM, 6:00 PM, or 12:01 AM" },
+  ],
+  sections: [
+    {
+      id: "weather",
+      heading: "The forecast",
+      paragraphs: [
+        "Open the phone and the Weather app. The [phone guide](/guides/phone-and-apps) lists it with the apps that are there from the start. A stuck sky was a launch bug. Later patch notes say weather that sat unchanged, or changed too fast, was fixed. If the sky will not move, install the current update before you treat it as a feature.",
+      ],
+    },
+    {
+      id: "sleep",
+      heading: "Sleep at a safehouse",
+      paragraphs: ["The bed is the clock. These are the four wake-up choices on the controls page."],
+      steps: ["Go to a safehouse.", "Use Rest at the bed.", "Choose Sleep.", "Pick 7:00 AM, 12:30 PM, 6:00 PM, or 12:01 AM."],
+      table: {
+        caption: "Wake-up times",
+        head: ["Choice", "Use it when"],
+        rows: [
+          ["7:00 AM", "You want daylight"],
+          ["12:30 PM", "You want the middle of the day"],
+          ["6:00 PM", "You want early night"],
+          ["12:01 AM", "A night-only event, such as the UFO road"],
+        ],
+      },
+    },
+  ],
+  faqs: [
+    { question: "How do you change the time in GTA 6?", answer: "Sleep in a safehouse bed and pick one of the four wake-up times." },
+    { question: "Is weather the same everywhere?", answer: "No. It is local. One area can be in rain while the next is dry." },
+    { question: "Is there a weather cheat?", answer: "A cycle-weather cheat exists after the story. The cheat page has the code. Using a cheat turns off trophies and saving for that session." },
+  ],
+  related: [mapLink, checkLink, { href: "/guides/phone-and-apps", title: "Phone apps", kind: "phone" }, { href: "/guides/properties-and-garages", title: "Safehouses", kind: "property" }],
+  replaces: [],
+  sources: [{ label: "Our phone guide, Weather app" }, { label: "Our controls guide, safehouse bed" }],
+};
+
+export const impoundGuide: LongGuide = {
+  slug: "impound-lots",
+  path: "/guides/impound-lots",
+  title: "GTA 6 Impound: Getting the Car Back",
+  heading: "Impound lots and getting the car back",
+  description: "What happens to your car when you are busted in GTA 6, and how Scooter Bros and the impound alarm fit in. Unofficial.",
+  keywords: ["GTA 6 impound", "GTA 6 get car back", "GTA 6 Scooter Bros"],
+  updated: "2026-12-17",
+  image: "/images/footage/places/pay-n-spray-hamlet-garage.webp",
+  imageAlt: "A car inside a Hamlet garage, from our gameplay",
+  kind: "vehicle",
+  intro: [
+    "Busted sends you to your last safehouse. There is no jail minigame. The car you were using may go to the impound, and the cash in your pocket is gone. Money already in BuckMe stays.",
+    "The first impound you are sent to rob is the Hamlet lot in Unwanted Attention, Chapter 1. That is a story theft, not the way you recover your own car later.",
+  ],
+  facts: [
+    { label: "Busted", value: "Last safehouse, cash on you is lost" },
+    { label: "The car", value: "May be impounded" },
+    { label: "Recovery", value: "Scooter Bros after Moses" },
+    { label: "Premium", value: "$12,500, three service credits a day" },
+  ],
+  sections: [
+    {
+      id: "busted",
+      heading: "What busted takes",
+      paragraphs: [
+        "The [health guide](/guides/health-and-wasted) has the full wasted-versus-busted table. The impound part is only the car. Owned guns stay in the locker or the trunk. Guns you only picked up are gone.",
+      ],
+    },
+    {
+      id: "back",
+      heading: "Getting it back",
+      paragraphs: [
+        "After the Chapter 2 mission Moses, Scooter Bros can bring a registered car back, including one that was destroyed. The fee goes up with distance and damage. Premium is $12,500 once and covers three service credits a day, including impound pickups. The [phone guide](/guides/phone-and-apps) has that price.",
+        "A December patch fixed impound lots whose alarms did not sound when you opened them. Stealing a car back was already a wanted-level job. After the update the alarm is supposed to sound as well. Do not treat a silent alarm as the rule.",
+      ],
+      steps: ["Lose the cops before you deal with the car.", "Open Scooter Bros.", "Call the impounded car if it is registered.", "Or go to the lot, knowing the alarm and the stars are both in play."],
+    },
+  ],
+  faqs: [
+    { question: "Where does your car go when you are busted?", answer: "It may be impounded. You wake at your last safehouse." },
+    { question: "How do you get an impounded car back?", answer: "Scooter Bros, after Moses, for a registered car. Premium covers impound pickups inside its three daily credits." },
+    { question: "Does the impound alarm stay silent?", answer: "A patch fixed lots whose alarms did not sound. Expect the alarm." },
+  ],
+  related: [mapLink, checkLink, { href: "/guides/health-and-wasted", title: "Wasted and busted", kind: "guide" }, { href: "/guides/phone-and-apps", title: "Scooter Bros", kind: "phone" }],
+  replaces: [],
+  sources: [{ label: "Our health guide and phone guide" }, { label: "Rockstar patch notes, impound alarms, via our since-launch page" }],
+};
+
+export const whereToEatGuide: LongGuide = {
+  slug: "where-to-eat",
+  path: "/guides/where-to-eat",
+  title: "GTA 6 Food: Heart Icons, Clerks, and What We Will Not Rank",
+  heading: "Where to eat",
+  description: "How food heals in GTA 6, and where the snack actually is: clerks, street vendors, cafes, and fast food. Unofficial.",
+  keywords: ["GTA 6 food", "GTA 6 health", "GTA 6 street food"],
+  updated: "2026-12-17",
+  image: "/images/official/frames/store-robbery.webp",
+  imageAlt: "A store aisle. Image: Rockstar Games",
+  kind: "guide",
+  intro: [
+    "Food with a heart icon restores health. It is a top-up. Zombix, bought from a convenience clerk, is the heal you trust in a fight. The [health guide](/guides/health-and-wasted) has that split. This page is where you buy the snack.",
+    "We do not have a checked menu of every item and its price. There is no best-burger ranking on this site.",
+  ],
+  facts: [
+    { label: "In a fight", value: "Zombix from a clerk" },
+    { label: "Between fights", value: "Heart-icon food" },
+    { label: "Street food on the list", value: "A long vendor list, not a price list" },
+    { label: "Checklist", value: "Eating is not a 100% row" },
+  ],
+  sections: [
+    {
+      id: "heal",
+      heading: "What to buy",
+      paragraphs: [
+        "Hold L1 or LB, move to the items tab, and use Zombix with Square or X. Buy it before the shooting starts. The shop counter is not available while someone is shooting at you.",
+        "Heart-icon food and drink restore health more slowly. The Fitness app can show Hungry. A meal does not finish a strength level. That is the workout window.",
+      ],
+    },
+    {
+      id: "where",
+      heading: "Where the counters are",
+      paragraphs: [
+        "Convenience stores, street vendors, cafes, and fast food are separate lists under Where to find. Fast food is reported to give a temporary stat buff. We have not printed a buff table.",
+        "The [map](/map) food-and-drink layer is the pin set. The [checklist](/checklist) does not ask you to eat.",
+      ],
+      table: {
+        caption: "Which list to open",
+        head: ["You want", "Open"],
+        rows: [
+          ["Zombix", "A convenience clerk"],
+          ["A snack between fights", "Street food, a cafe, or fast food"],
+          ["A bar, not a meal", "The clubs guide and the pool page"],
+        ],
+      },
+    },
+  ],
+  faqs: [
+    { question: "What heals you fastest?", answer: "Zombix, from a convenience clerk, used from the items tab." },
+    { question: "Does food level up strength?", answer: "No. Strength is the workout window. Food is the red health bar, and Hungry on the Fitness app." },
+    { question: "Is there a best meal?", answer: "Not on this site. We have not checked every price." },
+  ],
+  related: [mapLink, checkLink, { href: "/guides/health-and-wasted", title: "Health", kind: "guide" }, { href: "/where-to-find/street-food", title: "Street food", kind: "store" }],
+  replaces: [],
+  sources: [{ label: "Our health guide" }, { label: "Where to find: street food, cafes, fast food, convenience stores" }],
+};
+
+export const beachesGuide: LongGuide = {
+  slug: "beaches",
+  path: "/guides/beaches",
+  title: "GTA 6 Beaches: Ocean Beach, Shore Drive, and the Water",
+  heading: "Beaches and the shore",
+  description: "What Rockstar has shown of GTA 6's Vice City shore, and what we will not pretend to list. Unofficial.",
+  keywords: ["GTA 6 beach", "GTA 6 Ocean Beach", "GTA 6 Shore Drive"],
+  updated: "2026-12-17",
+  image: "/images/official/media/screenshots-places-vice-city-vice-city-03.webp",
+  imageAlt: "Vice City beach and skyline. Image: Rockstar Games",
+  kind: "location",
+  intro: [
+    "Ocean Beach is the named waterfront in official copy. Shore Drive is the road the Vintage Vice City pack tells you to cruise, and Shore Court is the garage 'a stone's throw from the glistening sands of Ocean Beach.'",
+    "A full list of every named beach is not confirmed here. The picture on this page is an official Vice City shore shot, not a directory.",
+  ],
+  facts: [
+    { label: "Named shore", value: "Ocean Beach" },
+    { label: "Road", value: "Shore Drive" },
+    { label: "Garage", value: "Shore Court, Ultimate Edition pack" },
+    { label: "Water toys", value: "Jet skis are on the official Keys shots" },
+  ],
+  sections: [
+    {
+      id: "ocean",
+      heading: "Ocean Beach and Shore Drive",
+      paragraphs: [
+        "Official art for the '55 Vapid Stanier calls it an ode to Shore Drive and invites you to cruise that road. Shore Court stores the car and has a weapon locker plus a place to leave stolen goods for a fence. The pin is on Shore Drive because Rockstar has not published a building coordinate.",
+        "Vice City screenshots show the beach, hotels, and the skyline. Hotel names beyond the Ocean View Hotel's official alt text stay off this page.",
+      ],
+    },
+    {
+      id: "water",
+      heading: "What you do on the water",
+      paragraphs: [
+        "Jet skis and scuba are official Keys activities, not a Vice City beach checklist. The [planes, boats, and bikes guide](/guides/planes-boats-and-bikes) has the jet ski behind Jason's house. The [map](/map) has leisure pins for the Keys water and the Grassrivers airboats. Those pins mark the region, not a single ramp.",
+        "The [checklist](/checklist) does not have a beach row.",
+      ],
+      unconfirmed: "A numbered list of every beach is not confirmed. We are not printing one.",
+    },
+  ],
+  faqs: [
+    { question: "What is the main Vice City beach called?", answer: "Ocean Beach, in official copy." },
+    { question: "Where is Shore Court?", answer: "On Shore Drive, described as a short walk from Ocean Beach. It is a personal garage in the Vintage Vice City pack." },
+    { question: "Do beaches count for 100%?", answer: "No beach row is on the checklist." },
+  ],
+  related: [mapLink, checkLink, { href: "/guides/map-regions", title: "Regions", kind: "location" }, { href: "/guides/planes-boats-and-bikes", title: "Boats and jet skis", kind: "vehicle" }],
+  replaces: [],
+  sources: [{ label: "Rockstar, Vintage Vice City pack copy for Shore Drive and Shore Court" }, { label: "Our map notes for Ocean Beach" }],
+};
+
+export const airportsGuide: LongGuide = {
+  slug: "airports-and-no-fly",
+  path: "/guides/airports-and-no-fly",
+  title: "GTA 6 Airports and the Mile Zero No-Fly Zone",
+  heading: "Airports and the no-fly zone",
+  description: "The early plane and helicopter in GTA 6, and why Mile Zero Air Station sends fighters after you. Unofficial.",
+  keywords: ["GTA 6 airport", "GTA 6 Mile Zero", "GTA 6 plane"],
+  updated: "2026-12-17",
+  image: "/images/official/locations/leonida-keys.webp",
+  imageAlt: "The Leonida Keys. Image: Rockstar Games",
+  kind: "vehicle",
+  intro: [
+    "You can be in the air in Chapter 1 without a ticket. A crop plane sits near Jason's house, and a helicopter sits on a dock in Southwind. The military field is a different place.",
+    "Mile Zero Air Station is on Goose Key. Guides warn that flying near it brings fighter jets. Leave it until you mean to be there.",
+  ],
+  facts: [
+    { label: "Early plane", value: "Bottcher Duster, off Boundary Road" },
+    { label: "Early helicopter", value: "Buckingham Maverick, Southwind dock" },
+    { label: "Military", value: "Mile Zero Air Station, Goose Key" },
+    { label: "Throttle", value: "R2 or RT. L2 or LT slows down" },
+  ],
+  sections: [
+    {
+      id: "early",
+      heading: "The first aircraft",
+      paragraphs: [
+        "The Bottcher Duster is at a small airstrip off Boundary Road in Mariana County, about 1.4 km from Jason's house, from Chapter 1. Hold R2 or RT, pull back to lift, click L3 for the gear.",
+        "The Maverick is in Southwind: past the Sherwin Boatworks and Chicki's Tiki Bar signs, through the open gate, onto the dock. Rooftop pads in Vice City have more. Auto-drive does not fly the aircraft for you.",
+      ],
+    },
+    {
+      id: "mile-zero",
+      heading: "Mile Zero",
+      paragraphs: [
+        "The base holds a jet and a tank. The [planes guide](/guides/planes-boats-and-bikes) is the longer version. This page is the warning: do not wander into the pattern and expect a civilian airport.",
+        "A drone is not a plane. Top Fun vans are a different toy, on the [drone guide](/guides/top-fun-drones). We have not tested whether a Top Fun van sits inside Mile Zero.",
+      ],
+      unconfirmed: "We have not printed a full civilian airport directory. Vice City International appears on the gas-station list as an area name. That is not a terminal guide.",
+    },
+  ],
+  faqs: [
+    { question: "Where is the first plane?", answer: "A Bottcher Duster at a strip off Boundary Road, near Jason's house, from Chapter 1." },
+    { question: "What happens at Mile Zero?", answer: "It is a military field on Goose Key. Flying near it brings fighter jets." },
+    { question: "Can auto-drive fly?", answer: "No." },
+  ],
+  related: [mapLink, checkLink, { href: "/guides/planes-boats-and-bikes", title: "Planes, boats, and bikes", kind: "vehicle" }, { href: "/guides/top-fun-drones", title: "Drones", kind: "activity" }],
+  replaces: [],
+  sources: [{ label: "Our planes, boats, and bikes guide" }],
+};
+
+export const paydayGuide: LongGuide = {
+  slug: "payday-and-marked-bills",
+  path: "/guides/payday-and-marked-bills",
+  title: "GTA 6 Payday Loans and Marked Bills",
+  heading: "Payday loans and marked bills",
+  description: "When GTA 6 payday loan shops open, why the cash is marked, and who buys it after the Dye Pack Jammer. Unofficial.",
+  keywords: ["GTA 6 payday loans", "GTA 6 marked bills", "GTA 6 Dye Pack Jammer"],
+  updated: "2026-12-17",
+  image: "/images/footage/brands/fleeca.webp",
+  imageAlt: "A Fleeca counter, from our gameplay",
+  kind: "money",
+  intro: [
+    "Payday loan shops are a Chapter 3 target. They open after Credit Check, the same mission that gives the Dye Pack Jammer. Without the jammer, dye packs ruin the cash.",
+    "The location list counts 7 shops: 6 in Vice-Dale County and 1 in Kelly County. You need all 7 for the robbery line of 100%.",
+  ],
+  facts: [
+    { label: "Opens", value: "Credit Check, Chapter 3" },
+    { label: "Tool", value: "Dye Pack Jammer" },
+    { label: "Shops", value: "7" },
+    { label: "Buyer", value: "Yasmani, for marked bills" },
+  ],
+  sections: [
+    {
+      id: "open",
+      heading: "When they open",
+      paragraphs: [
+        "Credit Check raises the checking cap to $500,000 and gives the jammer. Marked bills cannot be fenced before that. Banks use the same rule. The [heists guide](/guides/heists-and-robberies) is the longer robbery page.",
+      ],
+      steps: ["Finish Credit Check.", "Confirm the Dye Pack Jammer is yours.", "Hit a payday shop.", "Lose the cops.", "Sell the marked bills to Yasmani."],
+    },
+    {
+      id: "sell",
+      heading: "Who pays",
+      paragraphs: [
+        "Fences buy narcotics, jewelry, and marked bills. They do not buy guns. Yasmani, in Chapter 3, pays best for jewelry and marked bills. Brian and Dunk are earlier and pay less. The [fences guide](/guides/selling-to-fences) has the prices' order.",
+        "The [checklist](/checklist) wants every payday shop, and a dollar total of marked bills fenced, not merely stolen. A bag in the trunk has not counted.",
+      ],
+      table: {
+        caption: "Marked bills",
+        head: ["Step", "Rule"],
+        rows: [
+          ["Before the jammer", "Do not expect the bills to sell"],
+          ["After Credit Check", "Shops and banks are targets"],
+          ["Buyer", "Yasmani pays best"],
+          ["100%", "All 7 shops, and the fenced dollar total"],
+        ],
+      },
+    },
+  ],
+  faqs: [
+    { question: "When do payday loans open?", answer: "Chapter 3, after Credit Check." },
+    { question: "Why won't the cash sell?", answer: "It is marked. You need the Dye Pack Jammer from Credit Check, then a fence. Yasmani pays best." },
+    { question: "How many shops are there?", answer: "Seven on the location list." },
+  ],
+  related: [mapLink, checkLink, { href: "/where-to-find/payday-loans", title: "Payday loan shops", kind: "money" }, { href: "/guides/selling-to-fences", title: "Fences", kind: "money" }],
+  replaces: [],
+  sources: [{ label: "Where to find: payday loans" }, { label: "Our heists guide and fences guide" }],
+};
+
+export const qualityTimeGuide: LongGuide = {
+  slug: "quality-time",
+  path: "/guides/quality-time",
+  title: "GTA 6 Quality Time: Pool, Golf, the Gym, and the Zoo",
+  heading: "Quality time with your partner",
+  description: "What GTA 6 counts as time together: pool, mini-golf, basketball, the gym, and a zoo visit named in an interview. Unofficial.",
+  keywords: ["GTA 6 relationship", "GTA 6 zoo", "GTA 6 partner activities"],
+  updated: "2026-12-17",
+  image: "/images/official/frames/mini-golf.webp",
+  imageAlt: "Mini-golf. Image: Rockstar Games",
+  kind: "activity",
+  intro: [
+    "Rob Nelson has described pool, mini-golf, kayaking, and a zoo visit as time Jason and Lucia can spend together. The relationship meter is the point, not a separate career.",
+    "The [pool, golf, and meditation guide](/guides/pool-golf-and-meditation) has the checklist numbers. This page is the shared afternoon.",
+  ],
+  facts: [
+    { label: "Call them", value: "Hold D-pad Right" },
+    { label: "Pool", value: "5 of 7 opponents for 100%" },
+    { label: "Mini-golf", value: "2 of 3 courses" },
+    { label: "Zoo", value: "Named in an interview. No checked zoo map yet." },
+  ],
+  sections: [
+    {
+      id: "together",
+      heading: "Get them to show up",
+      paragraphs: [
+        "Hold Right on the D-pad and use the partner menu, or set a waypoint and have them meet you. Ignored texts count against the relationship. The [Jason and Lucia guide](/guides/jason-and-lucia) has the four statuses.",
+      ],
+      steps: ["Hold D-pad Right.", "Call your partner or set a meet-up.", "Play pool, shoot hoops, or go to the gym together.", "Answer the texts before you disappear."],
+    },
+    {
+      id: "what",
+      heading: "What we can name",
+      paragraphs: ["These are the shared activities with a checklist number, plus the zoo line we will not invent a map for."],
+      table: {
+        caption: "Time together",
+        head: ["Activity", "What we know"],
+        rows: [
+          ["Pool", "Beat any 5 of 7 opponents. Seven bars are named on the pool page."],
+          ["Mini-golf", "2 of 3 courses. King Gator is the alligator course in Cal's screenshot."],
+          ["Basketball", "90 hoops. One is under the stairs at Jason's house."],
+          ["Gym", "A membership, and the workout window. The skills guide has the daily cap."],
+          ["Zoo", "Nelson listed a zoo visit. We do not have a checked entrance."],
+        ],
+      },
+      unconfirmed: "A zoo location, a ticket price, and a relationship bonus for the visit are not confirmed. They are not on the map.",
+    },
+  ],
+  faqs: [
+    { question: "How do you spend time with your partner?", answer: "Call them from the partner menu, then play pool, basketball, mini-golf, or go to the gym together." },
+    { question: "Is there a zoo?", answer: "An interview names a zoo visit. We have not confirmed an entrance, so there is no pin." },
+    { question: "What counts for 100%?", answer: "5 of 7 pool opponents, 2 of 3 mini-golf courses, and 90 basketball hoops. The zoo is not on that list." },
+  ],
+  related: [mapLink, checkLink, { href: "/guides/pool-golf-and-meditation", title: "Pool, golf, meditation", kind: "activity" }, { href: "/guides/jason-and-lucia", title: "Relationship", kind: "character" }],
+  replaces: [],
+  sources: [{ label: "IGN interview with Rob Nelson, via our activities notes" }, { label: "Our pool, golf, and meditation guide" }],
+};
+
+export const dec17Guides: LongGuide[] = [
+  photoStudioGuide,
+  fuelAndGasGuide,
+  nightlifeGuide,
+  carWashGuide,
+  electronicsGuide,
+  weatherGuide,
+  impoundGuide,
+  whereToEatGuide,
+  beachesGuide,
+  airportsGuide,
+  paydayGuide,
+  qualityTimeGuide,
+];

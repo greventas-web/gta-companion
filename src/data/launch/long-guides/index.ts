@@ -47,11 +47,13 @@ import { easterEggsGuide } from "./easter-eggs";
 import { hundredPercentGuide } from "./100-percent-completion";
 import type { LongGuide } from "./types";
 import { wantedSystemGuide } from "./wanted-system";
+import { dec17Guides } from "./dec17-batch";
 
 export type { LongGuide, LongGuideImage, LongGuideSection } from "./types";
 
 /** The long written guides, in the order they are listed on /guides. */
 export const longGuides: LongGuide[] = [
+  ...dec17Guides,
   sinceLaunchGuide,
   beginnersGuide,
   fishingGuide,

@@ -23,15 +23,18 @@ const HUBS = [
 ] as const;
 
 const NEW_GUIDE_SLUGS = [
-  "fishing",
-  "hunting-with-bret",
-  "street-races",
-  "character-skills",
-  "diving-and-shipwrecks",
-  "studying-animals",
-  "pool-golf-and-meditation",
-  "health-and-wasted",
-  "collectible-cards",
+  "photo-studio",
+  "fuel-and-gas",
+  "nightlife-and-clubs",
+  "car-washes",
+  "electronics-and-headphones",
+  "weather-and-sleep",
+  "impound-lots",
+  "where-to-eat",
+  "beaches",
+  "airports-and-no-fly",
+  "payday-and-marked-bills",
+  "quality-time",
 ];
 
 const newGuides = NEW_GUIDE_SLUGS.map((slug) => longGuides.find((guide) => guide.slug === slug)).filter((guide) => guide != null);
@@ -64,7 +67,7 @@ export default function HomePageV2() {
           </p>
           <p>
             Start with the guides if you are planning a session.             The long guides cover money, guns, cars, the story through Chapter 3, and 100% completion.
-            Newer ones go deep on fishing, hunting, races, skills, diving, animals, sports, health, and collectible cards.
+            The newest twelve cover the camera, fuel, clubs, car washes, headphones, weather, the impound, food, beaches, aircraft, marked bills, and time with your partner.
             A code or a price goes on a page only after we have checked it in the game. If we have not checked it, it is left off.
           </p>
           <p>
@@ -104,7 +107,7 @@ export default function HomePageV2() {
       <section className="mx-auto max-w-[1600px] px-6 pt-12 sm:px-10 lg:px-14">
         <h2 className="text-3xl font-black tracking-[-0.03em] text-white sm:text-4xl">New guides</h2>
         <p className="mt-3 max-w-3xl text-base leading-7 text-zinc-400">
-          Nine longer pages for searches the older guides only mentioned in passing. Each one says when a detail is still unconfirmed.
+          Twelve pages for jobs the older guides only mentioned in passing. Each one says when a detail is still unconfirmed.
         </p>
         <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {newGuides.map((guide) => {
