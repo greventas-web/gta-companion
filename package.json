@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "prebuild": "node scripts/images/variants.mjs",
+    "prebuild": "node scripts/images/variants.mjs && node scripts/qa/card-audit.mjs",
+    "cards:check": "node scripts/qa/card-audit.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",

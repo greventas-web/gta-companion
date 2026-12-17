@@ -1,3 +1,5 @@
+import { assignCards } from "@/lib/media/assignCards.mjs";
+import { LAYER_DEFS } from "@/lib/map/layers-core";
 import type { MapCategoryId } from "@/lib/map/model";
 
 /**
@@ -13,8 +15,6 @@ export type PinFact = {
   how?: string;
   reward?: string;
 };
-
-const VICE = "/images/official/media/screenshots-places-vice-city-vice-city-03.webp";
 
 const FACTS: Partial<Record<MapCategoryId, PinFact>> = {
   locations: {
@@ -89,8 +89,8 @@ const FACTS: Partial<Record<MapCategoryId, PinFact>> = {
     rockstar: true,
   },
   "stunt-jumps": {
-    photo: "/images/official/frames/parachuting.webp",
-    alt: "A parachute over Leonida",
+    photo: "/images/official/vehicles/vapid-dominator-buggy-01-2560.webp",
+    alt: "An off-road buggy. Image: Rockstar Games",
     rockstar: true,
     how: "Hit the ramp or gap once. Stunt spots can be filtered on the in-game map.",
     reward: "Any 300 of 397 stunts count for 100%. Cunning Stunts needs 250.",
@@ -145,9 +145,9 @@ const FACTS: Partial<Record<MapCategoryId, PinFact>> = {
     reward: "30 of 40 unique races count for 100%.",
   },
   "drone-races": {
-    photo: "/images/official/activities/jet-skis.webp",
-    alt: "Open water in Leonida",
-    rockstar: true,
+    photo: "",
+    alt: "",
+    rockstar: false,
     how: "Top Fun courses show on the map. The third race at a spot unlocks after the first two.",
     reward: "All 42 drone time trials count for 100%.",
   },
@@ -161,7 +161,7 @@ const FACTS: Partial<Record<MapCategoryId, PinFact>> = {
     photo: "/images/official/frames/mini-golf.webp",
     alt: "Mini-golf in Leonida",
     rockstar: true,
-    reward: "100% needs 5 of 7 pool tables, 2 of 3 mini-golf courses, and all 4 video games.",
+    reward: "100% needs any 5 of 7 pool opponents, 2 of 3 mini-golf courses, and all 4 video games.",
   },
   waink: {
     photo: "/images/official/media/screenshots-places-grassrivers-grassrivers-04.webp",
@@ -238,11 +238,30 @@ const FACTS: Partial<Record<MapCategoryId, PinFact>> = {
 };
 
 const FALLBACK: PinFact = {
-  photo: VICE,
-  alt: "Vice City in daylight, Hotel Valetta and the skyline",
-  rockstar: true,
+  photo: "",
+  alt: "",
+  rockstar: false,
 };
 
+const layerPhotos = new Map(
+  assignCards(
+    LAYER_DEFS.map((layer) => ({
+      id: layer.id,
+      title: `${layer.label} ${layer.blurb}`,
+      kind: layer.entityType,
+      preferred: FACTS[layer.id as MapCategoryId]?.photo || "",
+    }))
+  ).map((card: { id: string; src?: string; alt?: string }) => [card.id, card])
+);
+
 export function pinFact(id: MapCategoryId): PinFact {
-  return FACTS[id] ?? FALLBACK;
+  const base = FACTS[id] ?? FALLBACK;
+  const photo = layerPhotos.get(id) as { src?: string; alt?: string } | undefined;
+  if (!photo?.src) return { ...base, photo: "" };
+  return {
+    ...base,
+    photo: photo.src,
+    alt: photo.alt || base.alt,
+    rockstar: photo.src.includes("/images/official/"),
+  };
 }

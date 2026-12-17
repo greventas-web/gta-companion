@@ -2,8 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useId, useState } from "react";
-import { createPortal } from "react-dom";
+import { useEffect, useId, useState } from "react";
 import { CATEGORY_COLOR, MAP_CATEGORIES, type CompanionPin, type PinPhoto } from "@/lib/map/model";
 import { mapPinHref } from "@/components/map/MapPinLink";
 
@@ -47,9 +46,7 @@ function Card({
   how,
   reward,
 }: Props & { photo: PinPhoto }) {
-  const [expanded, setExpanded] = useState(false);
   const [copied, setCopied] = useState(false);
-  const closePhoto = useCallback(() => setExpanded(false), []);
   const titleId = useId();
   const category = MAP_CATEGORIES.find((item) => item.id === pin.category);
   const link = mapPinHref(pin.id);
@@ -73,12 +70,7 @@ function Card({
 
   return (
     <article className="overflow-hidden rounded-2xl border border-pink-400/30 bg-[#120816] shadow-2xl" aria-labelledby={titleId}>
-      <button
-        type="button"
-        onClick={() => setExpanded(true)}
-        className="block w-full text-left"
-        aria-label={`Show the full photo of ${pin.title}`}
-      >
+      <figure data-card="1" data-img-status="photo" data-img-src={photo.src}>
         <Image
           src={photo.src}
           alt={photo.alt}
@@ -88,7 +80,8 @@ function Card({
           sizes="(max-width: 767px) 92vw, 308px"
           className="h-36 w-full object-cover"
         />
-      </button>
+        <figcaption className="sr-only">{photo.alt}</figcaption>
+      </figure>
       <div className="p-3">
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
@@ -156,64 +149,6 @@ function Card({
           </Link>
         ) : null}
       </div>
-      {expanded ? <FullPhoto photo={photo} title={pin.title} onClose={closePhoto} /> : null}
     </article>
-  );
-}
-
-function FullPhoto({ photo, title, onClose }: { photo: PinPhoto; title: string; onClose: () => void }) {
-  useEffect(() => {
-    function onKey(event: KeyboardEvent) {
-      if (event.key === "Escape") onClose();
-    }
-    window.addEventListener("keydown", onKey);
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = previous;
-    };
-  }, [onClose]);
-
-  return createPortal(
-    <div
-      className="fixed inset-0 z-[2000] flex items-center justify-center bg-black/80 p-3 sm:p-6"
-      role="presentation"
-      onClick={onClose}
-    >
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-label={`Photo of ${title}`}
-        className="relative z-10 flex max-h-full flex-col items-center"
-        onClick={(event) => event.stopPropagation()}
-      >
-        <div
-          className="relative"
-          style={{
-            width: `min(calc(100vw - 1.5rem), calc(85dvh * ${photo.width} / ${photo.height}))`,
-            aspectRatio: `${photo.width} / ${photo.height}`,
-          }}
-        >
-          <Image
-            src={photo.src}
-            alt={photo.alt}
-            width={photo.width}
-            height={photo.height}
-            priority
-            sizes="100vw"
-            className="h-full w-full rounded-xl object-contain"
-          />
-        </div>
-        <button
-          type="button"
-          onClick={onClose}
-          className="mt-3 min-h-10 rounded-full bg-white px-4 text-sm font-semibold text-black"
-        >
-          Close photo
-        </button>
-      </div>
-    </div>,
-    document.body
   );
 }

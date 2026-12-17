@@ -14,6 +14,8 @@ import { pageMetadata } from "@/lib/launch";
 import { withRobotsForPath } from "@/lib/thin-content";
 import { getLayerPins, getStaticPins } from "@/lib/map/catalog";
 import { layerForGuide } from "@/lib/map/layers";
+import { assignCards } from "@/lib/media/assignCards.mjs";
+import shots from "@/lib/media/topic-shots.json";
 import { collectibleGuides, findCollectibleGuide } from "@/src/data/launch/collectible-guides";
 
 function checkPins(pins: string[]) {
@@ -49,6 +51,22 @@ export default async function CollectibleGuidePage({ params }: Props) {
   const layer = layerForGuide(slug);
   const layerCount = layer ? getLayerPins().filter((pin) => pin.category === layer.id).length : 0;
 
+  const guideShots = shots.guides as Record<string, { src: string; alt: string; credit: string; fit: string }>;
+  const itemShots = shots.items as Record<string, { src: string; alt: string; credit: string; caption?: string; fit: string }>;
+  const hero = guideShots[guide.slug];
+  const heroClaim = assignCards([{ id: "hero", title: guide.heading, preferred: hero?.src || guide.image, fit: hero?.fit }]);
+  const heroSrc = heroClaim[0]?.src || "";
+  const itemCards = assignCards(
+    (guide.groups ?? []).flatMap((group) =>
+      group.items.map((item) => {
+        const shot = itemShots[`${guide.slug}/${item.slug}`];
+        const preferred = shot?.src && shot.src !== heroSrc ? shot.src : "";
+        return { id: `${group.heading}:${item.slug}`, title: item.name, kind: "collectible", preferred, fit: shot?.fit, shot, item, group: group.heading, itemPages: group.itemPages };
+      })
+    ),
+    { reserved: heroSrc ? [heroSrc] : [] }
+  );
+
   checkPins([
     ...guide.mapLinks.map((link) => link.pin),
     ...(guide.groups ?? []).flatMap((group) => group.items.map((item) => item.pin).filter((pin): pin is string => Boolean(pin))),
@@ -73,8 +91,21 @@ export default async function CollectibleGuidePage({ params }: Props) {
         ]}
       />
       <div className="mt-6">
-        <SimpleHero title={guide.heading} image={guide.image} />
+        <SimpleHero
+          title={guide.heading}
+          image={heroSrc || undefined}
+          imageAlt={hero?.alt || guide.heading}
+          credit={heroSrc ? hero?.credit : undefined}
+          kind="collectible"
+        />
       </div>
+      {guide.slug === "pool-opponents" && heroSrc ? (
+        <p className="mt-3 max-w-3xl text-sm leading-6 text-zinc-400">
+          The hero is The Rusty Anchor in Key Lento, a gameplay still of the bar. Rockstar has not published a photo of each pool table. The other bars use a different official Leonida still, credited on the card.
+        </p>
+      ) : heroSrc ? (
+        <p className="mt-3 text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-500">{hero?.credit}</p>
+      ) : null}
 
       <UpdatedLine />
       <p className="mt-4 max-w-3xl text-lg font-semibold leading-8 text-zinc-100">{guide.intro}</p>
@@ -83,35 +114,51 @@ export default async function CollectibleGuidePage({ params }: Props) {
 
       {guide.tips && guide.tips.length > 0 ? <QuickFacts heading="Tips" wide facts={guide.tips} /> : null}
 
-      {guide.groups?.map((group) =>
-        group.itemPages ? (
+      {guide.groups?.map((group) => {
+        const rows = itemCards.filter((card: { group?: string }) => card.group === group.heading);
+        return group.itemPages ? (
           <AnchorList
             key={group.heading}
             heading={group.heading}
-            entries={group.items.map((item) => ({
-              id: item.slug,
-              name: item.name,
-              value: item.value,
-              line: item.line,
-              facts: item.facts?.filter((fact) => fact.label !== "Track it" && fact.value && fact.value !== item.value.replace(/\D+$/, "")),
-              pin: item.pin,
-              trackId: `${guide.slug}:${item.slug}`,
-            }))}
+            entries={rows.map((card: { id: string; src?: string; alt?: string; shot?: { src: string; alt: string; credit: string; caption?: string }; item: (typeof group.items)[number] }) => {
+              const item = card.item;
+              const shot = card.src
+                ? {
+                    src: card.src,
+                    alt: card.shot?.alt || card.alt || item.name,
+                    credit: card.shot?.credit || (card.src.includes("/images/official/") ? "Image: Rockstar Games" : "Gameplay still"),
+                    caption: card.shot?.caption || item.line,
+                  }
+                : undefined;
+              return {
+                id: item.slug,
+                name: item.name,
+                value: item.value,
+                line: item.line,
+                facts: item.facts?.filter((fact) => fact.label !== "Track it" && fact.value && fact.value !== item.value.replace(/\D+$/, "")),
+                pin: item.pin,
+                trackId: `${guide.slug}:${item.slug}`,
+                shot,
+              };
+            })}
           />
         ) : (
           <CardGrid key={group.heading} heading={group.heading} count={group.items.length} dense>
-            {group.items.map((item) => (
+            {rows.map((card: { id: string; src?: string; alt?: string; item: (typeof group.items)[number] }) => (
               <SimpleCard
-                key={item.slug}
-                title={item.name}
-                line={item.line}
-                chips={item.value ? [{ value: item.value }] : undefined}
+                key={card.item.slug}
+                title={card.item.name}
+                line={card.item.line}
+                image={card.src || undefined}
+                imageAlt={card.alt}
+                chips={card.item.value ? [{ value: card.item.value }] : undefined}
+                kind="collectible"
                 small
               />
             ))}
           </CardGrid>
-        )
-      )}
+        );
+      })}
 
       {guide.mapLinks.length > 0 || layer ? (
         <section className="mt-10">

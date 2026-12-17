@@ -7,6 +7,8 @@ import SimpleCard, { CardGrid, SimpleHero } from "@/components/simple/SimpleCard
 import { pageMetadata } from "@/lib/launch";
 import { itemListJsonLd } from "@/lib/seo";
 import { QuickGuideGrid } from "@/components/guides/QuickGuidePage";
+import { assignCards } from "@/lib/media/assignCards.mjs";
+import shots from "@/lib/media/topic-shots.json";
 import { collectibleGuides } from "@/src/data/launch/collectible-guides";
 import { quickGuideCards } from "@/src/data/launch/quick-guides";
 
@@ -36,6 +38,26 @@ const otherTypes = [
 ];
 
 export default function Page() {
+  const guides = shots.guides as Record<string, { src: string; alt: string; credit: string; fit: string }>;
+  const cards = assignCards(
+    collectibleGuides.map((guide) => ({
+      id: guide.slug,
+      title: guide.title,
+      preferred: guides[guide.slug]?.src,
+      fit: guides[guide.slug]?.fit,
+      alt: guides[guide.slug]?.alt,
+      line: guide.line,
+      chips: guide.quick.slice(0, 2),
+    }))
+  );
+  const guideSrcs = cards.map((card: { src?: string }) => card.src || "").filter(Boolean);
+  const moreCards = assignCards(
+    otherTypes.map((type) => ({ id: type.href, title: type.title, kind: "collectible", href: type.href, line: type.line })),
+    { reserved: guideSrcs }
+  );
+  const moreSrcs = moreCards.map((card: { src?: string }) => card.src || "").filter(Boolean);
+  const rangeCards = assignCards([{ id: "/shooting-ranges", title: "Shooting ranges", kind: "range" }], { reserved: [...guideSrcs, ...moreSrcs] });
+  const quickReserved = [...guideSrcs, ...moreSrcs, ...rangeCards.map((card: { src?: string }) => card.src || "").filter(Boolean)];
   return (
     <PageShell>
       <JsonLd
@@ -79,28 +101,35 @@ export default function Page() {
       </section>
 
       <CardGrid heading="Collectible guides">
-        {collectibleGuides.map((guide) => (
+        {cards.map((card: { id: string; title: string; src?: string; alt?: string; line?: string; chips?: { label?: string; value: string }[] }) => (
           <SimpleCard
-            key={guide.slug}
-            href={`/collectibles/${guide.slug}`}
-            title={guide.title}
-            image={guide.image}
-            line={guide.line}
-            chips={guide.quick.slice(0, 2)}
+            key={card.id}
+            href={`/collectibles/${card.id}`}
+            title={card.title}
+            image={card.src || undefined}
+            imageAlt={card.alt}
+            line={card.line}
+            chips={card.chips}
+            kind="collectible"
           />
         ))}
       </CardGrid>
 
       <CardGrid heading="More to find">
-        {otherTypes.map((type) => (
-          <SimpleCard key={type.href} {...type} />
+        {moreCards.map((card: { id: string; title?: string; src?: string; alt?: string; line?: string }) => (
+          <SimpleCard key={card.id} href={card.id} title={card.title || ""} image={card.src} imageAlt={card.alt} line={card.line} kind="collectible" />
         ))}
       </CardGrid>
 
       <CardGrid heading="More">
-        <SimpleCard href="/shooting-ranges" title="Shooting ranges" kind="range" chips={[{ value: "42 golds" }]} />
+        {rangeCards.map((card: { src?: string; alt?: string }) => (
+          <SimpleCard key="ranges" href="/shooting-ranges" title="Shooting ranges" kind="range" chips={[{ value: "42 golds" }]} image={card.src} imageAlt={card.alt} />
+        ))}
       </CardGrid>
-      <QuickGuideGrid guides={quickGuideCards(["100-percent-completion", "flamingos", "collectible-cards", "stunt-jumps", "waink-scans", "1010-murals", "shipwrecks", "shooting-ranges", "meditation"])} />
+      <QuickGuideGrid
+        reserved={quickReserved}
+        guides={quickGuideCards(["100-percent-completion", "flamingos", "collectible-cards", "stunt-jumps", "waink-scans", "1010-murals", "shipwrecks", "shooting-ranges", "meditation"])}
+      />
     </PageShell>
   );
 }

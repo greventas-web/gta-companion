@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import GuideGallery, { creditForSrc } from "@/components/media/GuideGallery";
+import { assignCards } from "@/lib/media/assignCards.mjs";
 import AdSlot from "@/components/ads/AdSlot";
 import Breadcrumb from "@/components/Breadcrumb";
 import { faqPageJsonLd } from "@/components/intent/FaqSection";
@@ -154,17 +156,18 @@ function Section({ section }: { section: LongGuideSection }) {
         </aside>
       ) : null}
       {section.image ? (
-        <figure className="mt-6 overflow-hidden rounded-[22px] border border-white/10 bg-black">
-          <Image
-            src={section.image.src}
-            alt={section.image.alt}
-            width={section.image.width}
-            height={section.image.height}
-            sizes="(min-width: 768px) 768px, 100vw"
-            className="h-auto w-full"
-          />
-          <figcaption className="px-4 py-3 text-sm leading-6 text-zinc-400">{section.image.caption}</figcaption>
-        </figure>
+        <GuideGallery
+          shots={[
+            {
+              src: section.image.src,
+              alt: section.image.alt,
+              caption: section.image.caption,
+              credit: creditForSrc(section.image.src),
+              width: section.image.width,
+              height: section.image.height,
+            },
+          ]}
+        />
       ) : null}
     </section>
   );
@@ -233,7 +236,7 @@ export default function LongGuidePage({ guide, children }: { guide: LongGuide; c
 
       {guide.facts ? <QuickFacts wide facts={guide.facts} /> : null}
 
-      <nav aria-label="On this page" className="mt-8 max-w-3xl">
+      <nav aria-label="On this page" className="sticky top-16 z-30 mt-8 max-w-3xl rounded-2xl border border-white/10 bg-[#07020f]/95 px-3 py-3">
         <p className="text-[11px] font-black uppercase tracking-[0.18em] text-zinc-400">On this page</p>
         <ol className="mt-3 flex flex-wrap gap-2">
           {guide.sections.map((section) => (
@@ -288,8 +291,8 @@ export default function LongGuidePage({ guide, children }: { guide: LongGuide; c
       <SourceList sources={guide.sources} className="mt-8 max-w-3xl" />
 
       <CardGrid heading="Related">
-        {guide.related.map((link) => (
-          <SimpleCard key={link.href} href={link.href} title={link.title} line={link.line} image={link.image} imageAlt={link.imageAlt} kind={link.kind} ownImagesOnly />
+        {assignCards(guide.related.map((link) => ({ ...link, id: link.href, title: link.title, kind: link.kind, preferred: link.image || "", imageAlt: link.imageAlt })), { reserved: guide.image ? [guide.image] : [] }).map((link: { href: string; title: string; line?: string; src?: string; alt?: string; imageAlt?: string; kind?: string }) => (
+          <SimpleCard key={link.href} href={link.href} title={link.title} line={link.line} image={link.src || undefined} imageAlt={link.alt || link.imageAlt} kind={link.kind} />
         ))}
       </CardGrid>
 

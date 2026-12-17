@@ -15,6 +15,7 @@ import {
   type LandmarkIconId,
 } from "@/components/map/community/landmark-icons";
 import LayerPanel from "@/components/map/community/LayerPanel";
+import DesignedPlate from "@/components/media/DesignedPlate";
 import PinPhotoCard from "@/components/map/community/PinPhotoCard";
 import { pinFact } from "@/lib/map/pin-facts";
 import { mapPinHref } from "@/components/map/MapPinLink";
@@ -1131,7 +1132,7 @@ function PlaceCard({
   title: string;
   role?: string;
   description?: string;
-  photo: string;
+  photo?: string;
   alt: string;
   rockstar: boolean;
   how?: string;
@@ -1146,8 +1147,9 @@ function PlaceCard({
 }) {
   return (
     <article className="overflow-hidden rounded-2xl border border-pink-400/30 bg-[#120816] text-white shadow-2xl">
-      <div className="relative h-36 w-full">
-        <Image src={photo} alt={alt} fill sizes="340px" className="object-cover" />
+      <div className="relative h-36 w-full" data-card="1" data-img-status={photo ? "photo" : "designed"} data-img-src={photo || ""}>
+        {photo ? <Image src={photo} alt={alt} fill sizes="340px" className="object-cover" /> : <DesignedPlate title={title} kind="location" />}
+        {rockstar && photo ? <p className="absolute bottom-2 left-2 rounded-full bg-black/60 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-white">Image: Rockstar Games</p> : null}
       </div>
       <div className="p-3">
         <div className="flex items-start justify-between gap-2">

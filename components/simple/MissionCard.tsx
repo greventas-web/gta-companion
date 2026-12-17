@@ -7,8 +7,8 @@ import { chapterEyebrow, giverInitials, giverPortrait, missionArea, missionTags,
 
 import { TrackButton } from "./Track";
 
-/** Text plate for a mission. No screenshot, on purpose. */
-export default function MissionCard({ mission }: { mission: Mission }) {
+/** Mission card with one official still that is unique on the missions index. */
+export default function MissionCard({ mission, image, imageAlt }: { mission: Mission; image?: string; imageAlt?: string }) {
   const portrait = giverPortrait(mission.giver);
   const initials = giverInitials(mission.giver);
   const area = missionArea(mission);
@@ -23,7 +23,18 @@ export default function MissionCard({ mission }: { mission: Mission }) {
         href={`/missions/${mission.slug}`}
         className="group block h-full rounded-[24px] transition focus:outline-none focus-visible:ring-2 focus-visible:ring-pink-400 active:scale-[0.99]"
       >
-        <article className="flex h-full flex-col gap-2 overflow-hidden rounded-[24px] border border-white/10 bg-gradient-to-br from-[#241432] via-[#120c18] to-[#08080c] p-4 pb-12 transition duration-300 group-hover:-translate-y-1 group-hover:border-pink-500/40">
+        <article
+          data-card="1"
+          data-img-status={image ? "photo" : "designed"}
+          data-img-src={image || ""}
+          className="flex h-full flex-col gap-2 overflow-hidden rounded-[24px] border border-white/10 bg-gradient-to-br from-[#241432] via-[#120c18] to-[#08080c] pb-12 transition duration-300 group-hover:-translate-y-1 group-hover:border-pink-500/40"
+        >
+          {image ? (
+            <div className="relative aspect-[16/10] w-full">
+              <Image src={image} alt={imageAlt || mission.name} fill sizes="(max-width: 640px) 100vw, 320px" className="object-cover" />
+            </div>
+          ) : null}
+          <div className="flex flex-col gap-2 px-4">
           <div className="flex items-center justify-between gap-2">
             <p className="whitespace-nowrap text-[11px] font-black uppercase tracking-[0.14em] text-pink-300">
               {mission.order ? `Mission ${number}` : chapterEyebrow(mission)}
@@ -58,6 +69,7 @@ export default function MissionCard({ mission }: { mission: Mission }) {
               ))}
             </div>
           ) : null}
+          </div>
         </article>
       </Link>
       <div className="absolute bottom-3 left-3 z-[30]">

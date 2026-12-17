@@ -31,6 +31,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { mapPinHref } from "@/components/map/MapPinLink";
+import DesignedPlate from "@/components/media/DesignedPlate";
 import { cardArt, kindFromHref, resolveRealImage } from "@/lib/simple/cardImage";
 import type { CatalogMark } from "@/lib/simple/marks";
 import { imageForPath } from "@/lib/simple/placeImages";
@@ -183,6 +184,7 @@ export default function SimpleCard({
   frame = false,
   ownImagesOnly = false,
 }: SimpleCardProps) {
+  void ownImagesOnly;
   const kind = kindProp ?? kindFromHref(href);
   const shortLine = oneLine(line);
   const place = href ? imageForPath(href.split("#")[0]) : undefined;
@@ -192,6 +194,7 @@ export default function SimpleCard({
   // A real photo, a painted scene, or the ocean-drive set. Class silhouettes stay off the cards.
   const resolved = real.src ? real : cardArt(title, kind);
   const isArt = resolved.source === "art";
+  const designed = !resolved.src;
   const studioPlate = typeof resolved.src === "string" && resolved.src.endsWith("-designed.webp");
   const meta = [eyebrow, shortLine].filter(Boolean).join(" · ");
   const code = (chips ?? []).find((chip) => /^code$/i.test(chip.label ?? ""))?.value;
@@ -208,7 +211,10 @@ export default function SimpleCard({
       data-maker={markLabel || undefined}
       data-art-key={isArt ? resolved.artKey : undefined}
       data-artwork={resolved.isArtwork ? "painted" : undefined}
-      className={`relative h-full w-full min-w-0 overflow-hidden rounded-[24px] border border-white/5 bg-[#08080A] transition duration-300 group-hover:-translate-y-1 group-hover:border-pink-500/40 ${
+      data-card="1"
+      data-img-status={designed ? "designed" : "photo"}
+      data-img-src={resolved.src || ""}
+      className={`relative h-full w-full min-w-0 overflow-hidden rounded-[24px] border border-white/10 bg-[#08080A] shadow-[0_16px_40px_-28px_rgba(0,0,0,.8)] transition duration-300 group-hover:-translate-y-1 group-hover:border-pink-400/50 group-active:scale-[0.99] ${
         logo ? "flex flex-col bg-[#07070c]" : frame ? "aspect-[16/10] min-h-[8.75rem]" : "aspect-[16/10]"
       }`}
     >
@@ -227,7 +233,7 @@ export default function SimpleCard({
           />
         </div>
       ) : (
-        <BlankSurface />
+        <DesignedPlate title={title} kind={kind} />
       )}
       {logo ? null : studioPlate ? (
         <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#07070b] via-[#07070b]/75 to-transparent" />
@@ -350,6 +356,7 @@ export function CardGrid({
         </div>
       ) : null}
       <div
+        data-card-grid={heading || "cards"}
         className={`mt-5 grid ${dense ? "grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-6" : "gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"}`}
       >
         {children}
@@ -380,7 +387,7 @@ export function QuickFacts({
         {list.map((fact) => (
           <div
             key={`${fact.label ?? ""}${fact.value}`}
-            className="rounded-[18px] border border-white/10 bg-white/[0.03] px-4 py-3"
+            className="rounded-[18px] border border-white/10 bg-gradient-to-br from-white/[0.05] to-emerald-400/[0.04] px-4 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,.06)]"
           >
             {fact.label ? (
               <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-zinc-500">{fact.label}</p>
@@ -430,7 +437,9 @@ export function SimpleHero({
           <Image src={photo.src} alt={imageAlt || title} fill priority sizes="100vw" className="object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#07020f] via-[#07020f]/55 to-transparent" />
         </>
-      ) : null}
+      ) : (
+        <DesignedPlate title={title} kind={kind} large />
+      )}
       <div
         className={`z-20 flex flex-wrap items-end justify-between gap-3 p-6 sm:p-8 ${
           framed ? "absolute inset-0" : `relative ${photo ? "min-h-[220px] sm:min-h-[300px]" : ""}`

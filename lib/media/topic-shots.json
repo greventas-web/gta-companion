@@ -1,0 +1,157 @@
+{
+  "guides": {
+    "card-sets": {
+      "src": "/images/official/frames/store-robbery.webp",
+      "alt": "Jason and Lucia in a store aisle. Image: Rockstar Games",
+      "credit": "Image: Rockstar Games",
+      "fit": "closest"
+    },
+    "cocaine-flamingos": {
+      "src": "/images/official/frames/flamingo.webp",
+      "alt": "Flamingos over a wetland. Image: Rockstar Games",
+      "credit": "Image: Rockstar Games",
+      "fit": "matched"
+    },
+    "stunt-jumps": {
+      "src": "/images/official/vehicles/vapid-dominator-buggy-01-2560.webp",
+      "alt": "An off-road buggy. Image: Rockstar Games",
+      "credit": "Image: Rockstar Games",
+      "fit": "closest"
+    },
+    "meditation-spots": {
+      "src": "/images/official/media/screenshots-places-mount-kalaga-national-park-mount-kalaga-national-park-05.webp",
+      "alt": "Mount Kalaga National Park. Image: Rockstar Games",
+      "credit": "Image: Rockstar Games",
+      "fit": "closest"
+    },
+    "race-challenges": {
+      "src": "/images/official/frames/track-racing.webp",
+      "alt": "Stock cars on a road course. Image: Rockstar Games",
+      "credit": "Image: Rockstar Games",
+      "fit": "matched"
+    },
+    "golf-courses": {
+      "src": "/images/official/frames/mini-golf.webp",
+      "alt": "Cal Hampton on a mini-golf course. Image: Rockstar Games",
+      "credit": "Image: Rockstar Games",
+      "fit": "matched"
+    },
+    "pool-opponents": {
+      "src": "/images/footage/businesses/the-rusty-anchor.webp",
+      "alt": "The Rusty Anchor bar interior, from our gameplay",
+      "credit": "Gameplay still",
+      "fit": "closest"
+    },
+    "video-games": {
+      "src": "/images/official/frames/watching-tv.webp",
+      "alt": "A television in a Leonida interior. Image: Rockstar Games",
+      "credit": "Image: Rockstar Games",
+      "fit": "closest"
+    },
+    "unique-playlists": {
+      "src": "/images/official/news/radio-stations.webp",
+      "alt": "GTA 6 radio stations. Image: Rockstar Games",
+      "credit": "Image: Rockstar Games",
+      "fit": "closest"
+    },
+    "waink-locations": {
+      "src": "/images/official/media/artwork-jason-and-lucia-02-jason-and-lucia-02-phone-a.webp",
+      "alt": "Jason and Lucia with a phone. Image: Rockstar Games",
+      "credit": "Image: Rockstar Games",
+      "fit": "closest"
+    },
+    "magazines-books-comics": {
+      "src": "/images/official/editions/ultimate_edition_vice_city_style_01.webp",
+      "alt": "Vice City style looks. Image: Rockstar Games",
+      "credit": "Image: Rockstar Games",
+      "fit": "closest"
+    },
+    "unique-races": {
+      "src": "/images/official/media/screenshots-places-ambrosia-ambrosia-05.webp",
+      "alt": "Jason at the wheel of a car. Image: Rockstar Games",
+      "credit": "Image: Rockstar Games",
+      "fit": "closest"
+    },
+    "knife-flights": {
+      "src": "/images/official/locations/vice-city-2560.webp",
+      "alt": "The Vice City skyline. Image: Rockstar Games",
+      "credit": "Image: Rockstar Games",
+      "fit": "closest"
+    },
+    "base-jumps": {
+      "src": "/images/official/frames/parachuting.webp",
+      "alt": "A parachute over Leonida. Image: Rockstar Games",
+      "credit": "Image: Rockstar Games",
+      "fit": "matched"
+    },
+    "under-the-bridges": {
+      "src": "/images/official/media/screenshots-places-port-gellhorn-port-gellhorn-01.webp",
+      "alt": "Port Gellhorn. Image: Rockstar Games",
+      "credit": "Image: Rockstar Games",
+      "fit": "closest"
+    },
+    "gang-operations": {
+      "src": "/images/official/frames/jewelry-robbery.webp",
+      "alt": "An armed robbery. Image: Rockstar Games",
+      "credit": "Image: Rockstar Games",
+      "fit": "closest"
+    },
+    "snapmatic-animals": {
+      "src": "/images/official/frames/wildcat.webp",
+      "alt": "A wildcat. Image: Rockstar Games",
+      "credit": "Image: Rockstar Games",
+      "fit": "matched"
+    },
+    "luxury-watches": {
+      "src": "/images/official/frames/high-rollerz-lifestyle.webp",
+      "alt": "A High Rollerz lifestyle still. Image: Rockstar Games",
+      "credit": "Image: Rockstar Games",
+      "fit": "closest"
+    },
+    "magazine-tattoos": {
+      "src": "/images/official/editions/ultimate_edition_electric_fang_01.webp",
+      "alt": "Electric Fang tattoo art. Image: Rockstar Games",
+      "credit": "Image: Rockstar Games",
+      "fit": "matched"
+    },
+    "magazine-styles": {
+      "src": "/images/official/editions/ultimate_edition_vice_city_style_02.webp",
+      "alt": "Vice City style looks. Image: Rockstar Games",
+      "credit": "Image: Rockstar Games",
+      "fit": "closest"
+    },
+    "target-decks": {
+      "src": "/images/official/frames/hunting.webp",
+      "alt": "Hunters in the wetlands. Image: Rockstar Games",
+      "credit": "Image: Rockstar Games",
+      "fit": "matched"
+    },
+    "burg-underwater-labs": {
+      "src": "/images/official/media/screenshots-places-leonida-keys-leonida-keys-04.webp",
+      "alt": "The Leonida Keys, where the dive sites are. Image: Rockstar Games",
+      "credit": "Image: Rockstar Games",
+      "fit": "closest"
+    },
+    "animal-crackers-big-pine": {
+      "src": "/images/official/vehicles/dinka-enduro-01-2560.webp",
+      "alt": "A dirt bike. Image: Rockstar Games",
+      "credit": "Image: Rockstar Games",
+      "fit": "closest"
+    },
+    "big-entrance": {
+      "src": "/images/official/media/screenshots-places-vice-city-vice-city-11.webp",
+      "alt": "Vice City in daylight. Image: Rockstar Games",
+      "credit": "Image: Rockstar Games",
+      "fit": "closest"
+    }
+  },
+  "items": {
+    "pool-opponents/delights-cabaret": {
+      "src": "/images/footage/businesses/delights.webp",
+      "alt": "The Delights Cabaret sign in Port Gellhorn, from our gameplay",
+      "credit": "Gameplay still",
+      "caption": "Delights in Port Gellhorn. The pool table is in the middle of the club.",
+      "fit": "matched"
+    }
+  }
+}

@@ -75,6 +75,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/updates",
     "/about",
     "/editorial",
+    "/image-credits",
     "/news",
     "/vehicles",
     "/characters",
@@ -152,6 +153,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ]);
   const lowPriority = new Set([
     "/about",
+    "/image-credits",
     "/contact",
     "/privacy",
     "/delete-account",

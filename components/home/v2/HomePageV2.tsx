@@ -2,7 +2,9 @@ import Link from "next/link";
 import SimpleCard from "@/components/simple/SimpleCard";
 import SupportCta from "@/components/support/SupportCta";
 import { homeHubs } from "@/lib/simple/hubs";
+import { assignCards } from "@/lib/media/assignCards.mjs";
 import { longGuides } from "@/src/data/launch/long-guides";
+import { START_HERE } from "./StartHere";
 
 import FeaturedNewsV2 from "./FeaturedNewsV2";
 import HomeHero from "./HomeHero";
@@ -21,20 +23,37 @@ const HUBS = [
 ] as const;
 
 const NEW_GUIDE_SLUGS = [
-  "fishing",
-  "hunting-with-bret",
-  "street-races",
-  "character-skills",
-  "diving-and-shipwrecks",
-  "studying-animals",
-  "pool-golf-and-meditation",
-  "health-and-wasted",
-  "collectible-cards",
+  "photo-studio",
+  "fuel-and-gas",
+  "nightlife-and-clubs",
+  "car-washes",
+  "electronics-and-headphones",
+  "weather-and-sleep",
+  "impound-lots",
+  "where-to-eat",
+  "beaches",
+  "airports-and-no-fly",
+  "payday-and-marked-bills",
+  "quality-time",
 ];
 
 const newGuides = NEW_GUIDE_SLUGS.map((slug) => longGuides.find((guide) => guide.slug === slug)).filter((guide) => guide != null);
 
 export default function HomePageV2() {
+  const filled = assignCards([
+    ...newGuides.map((guide) => ({
+      id: `new:${guide.path}`,
+      title: guide.heading,
+      kind: guide.kind,
+      preferred: guide.image,
+      imageAlt: guide.imageAlt,
+      href: guide.path,
+      line: guide.intro[0].split(". ")[0] + ".",
+    })),
+    ...START_HERE.map((item) => ({ id: `start:${item.href}`, title: item.title, kind: item.kind, preferred: item.image, imageAlt: item.imageAlt, href: item.href, line: item.line })),
+    ...homeHubs.map((hub) => ({ id: `hub:${hub.href}`, title: hub.title, kind: hub.kind, preferred: hub.image, imageAlt: hub.imageAlt, href: hub.href, line: hub.line })),
+  ]);
+  const byId = new Map(filled.map((card: { id: string }) => [card.id, card]));
   return (
     <main className="overflow-x-hidden bg-[#040404] text-white">
       <HomeHero />
@@ -48,7 +67,7 @@ export default function HomePageV2() {
           </p>
           <p>
             Start with the guides if you are planning a session.             The long guides cover money, guns, cars, the story through Chapter 3, and 100% completion.
-            Newer ones go deep on fishing, hunting, races, skills, diving, animals, sports, health, and collectible cards.
+            The newest twelve cover the camera, fuel, clubs, car washes, headphones, weather, the impound, food, beaches, aircraft, marked bills, and time with your partner.
             A code or a price goes on a page only after we have checked it in the game. If we have not checked it, it is left off.
           </p>
           <p>
@@ -88,39 +107,50 @@ export default function HomePageV2() {
       <section className="mx-auto max-w-[1600px] px-6 pt-12 sm:px-10 lg:px-14">
         <h2 className="text-3xl font-black tracking-[-0.03em] text-white sm:text-4xl">New guides</h2>
         <p className="mt-3 max-w-3xl text-base leading-7 text-zinc-400">
-          Nine longer pages for searches the older guides only mentioned in passing. Each one says when a detail is still unconfirmed.
+          Twelve pages for jobs the older guides only mentioned in passing. Each one says when a detail is still unconfirmed.
         </p>
         <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {newGuides.map((guide) => (
+          {newGuides.map((guide) => {
+            const card = byId.get(`new:${guide.path}`) as { src?: string; alt?: string; line?: string } | undefined;
+            return (
             <SimpleCard
               key={guide.path}
               href={guide.path}
               title={guide.heading}
-              image={guide.image}
-              imageAlt={guide.imageAlt}
-              line={guide.intro[0].split(". ")[0] + "."}
+              image={card?.src}
+              imageAlt={card?.alt}
+              line={card?.line}
               kind={guide.kind}
             />
-          ))}
+            );
+          })}
         </div>
       </section>
 
-      <StartHere />
+      <StartHere
+        items={START_HERE.map((item) => {
+          const card = byId.get(`start:${item.href}`) as { src?: string; alt?: string } | undefined;
+          return { ...item, image: card?.src || item.image, imageAlt: card?.alt || item.imageAlt };
+        })}
+      />
 
       <section className="mx-auto max-w-[1600px] px-6 py-12 sm:px-10 lg:px-14 lg:py-16">
         <h2 className="mb-8 text-3xl font-black tracking-[-0.03em] text-white sm:text-4xl">Browse</h2>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {homeHubs.map((hub) => (
+          {homeHubs.map((hub) => {
+            const card = byId.get(`hub:${hub.href}`) as { src?: string; alt?: string } | undefined;
+            return (
             <SimpleCard
               key={hub.href}
               href={hub.href}
               title={hub.title}
-              image={hub.image}
-              imageAlt={hub.imageAlt}
+              image={card?.src}
+              imageAlt={card?.alt}
               line={hub.line}
               kind={hub.kind}
             />
-          ))}
+            );
+          })}
         </div>
       </section>
 

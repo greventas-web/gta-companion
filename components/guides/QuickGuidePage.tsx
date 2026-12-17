@@ -6,10 +6,11 @@ import { faqPageJsonLd } from "@/components/intent/FaqSection";
 import JsonLd from "@/components/JsonLd";
 import PageShell from "@/components/PageShell";
 import { SourceList } from "@/components/SourceLink";
+import DesignedPlate from "@/components/media/DesignedPlate";
+import { assignCards } from "@/lib/media/assignCards.mjs";
 import Fold from "@/components/simple/Fold";
 import SimpleCard, { CardGrid, PriceChip, QuickFacts } from "@/components/simple/SimpleCard";
 import SupportCta from "@/components/support/SupportCta";
-import { photoForCard } from "@/lib/simple/realPhotos";
 import { SITE } from "@/lib/site";
 import { type QuickGuide, quickGuides } from "@/src/data/launch/quick-guides";
 
@@ -37,7 +38,7 @@ function moreGuides(guide: QuickGuide, count = 4) {
  * sentences, key facts and card links. Built for players searching one question.
  */
 export default function QuickGuidePage({ guide }: { guide: QuickGuide }) {
-  const photo = guide.image || photoForCard(guide.heading, guide.kind);
+  const photo = guide.image;
   const [lead, ...rest] = guide.answer;
   const fold = rest.length >= 3;
   return (
@@ -46,7 +47,11 @@ export default function QuickGuidePage({ guide }: { guide: QuickGuide }) {
       <JsonLd data={breadcrumbJsonLd(guide)} />
       <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Guides", href: "/guides" }, { label: guide.heading }]} />
       <header className="relative mt-5 min-h-[280px] overflow-hidden rounded-[28px] border border-white/10 bg-[#08080A] sm:min-h-[380px]">
-        <Image src={photo} alt={guide.imageAlt || `Artwork: ${guide.heading}`} fill priority sizes="(max-width: 1600px) 100vw, 1600px" className="object-cover object-[center_30%]" />
+        {photo ? (
+          <Image src={photo} alt={guide.imageAlt || guide.heading} fill priority sizes="(max-width: 1600px) 100vw, 1600px" className="object-cover object-[center_30%]" />
+        ) : (
+          <DesignedPlate title={guide.heading} kind={guide.kind} large />
+        )}
         <div className="absolute inset-0 bg-gradient-to-t from-[#07020f] via-[#07020f]/60 to-[#07020f]/20" />
         <div className="relative z-20 flex min-h-[280px] flex-col justify-end gap-3 p-5 sm:min-h-[380px] sm:p-8">
           <p className="text-[11px] font-black uppercase tracking-[0.22em] text-pink-200">Quick answer</p>
@@ -123,13 +128,43 @@ export default function QuickGuidePage({ guide }: { guide: QuickGuide }) {
 }
 
 /** Card grid of quick guides for hub pages. */
-export function QuickGuideGrid({ guides, heading = "Quick answers" }: { guides: readonly QuickGuide[]; heading?: string }) {
+export function QuickGuideGrid({
+  guides,
+  heading = "Quick answers",
+  reserved = [],
+}: {
+  guides: readonly QuickGuide[];
+  heading?: string;
+  reserved?: string[];
+}) {
   if (guides.length === 0) return null;
+  const filled = assignCards(
+    guides.map((guide) => ({
+      id: guide.slug,
+      title: guide.heading,
+      kind: guide.kind,
+      preferred: guide.image || "",
+      imageAlt: guide.imageAlt,
+      href: guide.href ?? `/guides/${guide.slug}`,
+    })),
+    { reserved }
+  );
   return (
     <CardGrid heading={heading} dense>
-      {guides.map((guide) => (
-        <SimpleCard key={guide.slug} href={guide.href ?? `/guides/${guide.slug}`} title={guide.heading} image={guide.image} imageAlt={guide.imageAlt} kind={guide.kind} small ownImagesOnly />
-      ))}
+      {filled.map((guide: { id: string; title?: string; href?: string; src?: string; alt?: string; kind?: string }) => {
+        const source = guides.find((item) => item.slug === guide.id);
+        return (
+          <SimpleCard
+            key={guide.id}
+            href={guide.href}
+            title={guide.title || source?.heading || ""}
+            image={guide.src}
+            imageAlt={guide.alt}
+            kind={guide.kind || source?.kind}
+            small
+          />
+        );
+      })}
     </CardGrid>
   );
 }
