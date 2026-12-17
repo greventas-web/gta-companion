@@ -160,7 +160,6 @@ export const hundredPercentGuide: LongGuide = {
     { href: "/guides/permanent-stat-upgrades", title: "Permanent stat upgrades", kind: "guide" },
   ],
   replaces: [
-    "collectible-cards",
     "flamingos",
     "stunt-jumps",
     "shipwrecks",

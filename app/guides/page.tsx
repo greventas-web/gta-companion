@@ -73,6 +73,14 @@ const BRIGHT = [
   "/images/official/media/screenshots-places-vice-city-vice-city-22.webp",
   "/images/official/media/screenshots-places-vice-city-vice-city-23.webp",
   "/images/official/media/screenshots-places-vice-city-vice-city-24.webp",
+  "/images/official/media/screenshots-places-vice-city-vice-city-01.webp",
+  "/images/official/media/screenshots-places-vice-city-vice-city-02.webp",
+  "/images/official/media/screenshots-places-vice-city-vice-city-12.webp",
+  "/images/official/media/screenshots-places-vice-city-vice-city-14.webp",
+  "/images/official/media/screenshots-places-vice-city-vice-city-16.webp",
+  "/images/official/media/screenshots-places-vice-city-vice-city-21.webp",
+  "/images/official/media/screenshots-places-vice-city-vice-city-25.webp",
+  "/images/official/media/screenshots-places-vice-city-vice-city-26.webp",
 ] as const;
 
 const BRIGHT_ALT = "Daylight in Leonida. Image: Rockstar Games";
@@ -92,7 +100,7 @@ export default function GuidesPage() {
         <Link href="/editorial" className="text-pink-300 underline underline-offset-4">
           editorial page
         </Link>
-        . Last updated December 16, 2026.
+        . Last updated December 17, 2026.
       </p>
       <CardGrid heading="Full guides" count={longGuides.length}>
         {longGuides.map((guide, index) => (

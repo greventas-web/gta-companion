@@ -30,6 +30,18 @@ export type UpdateGroup = {
  */
 export const updateGroups: readonly UpdateGroup[] = [
   {
+    id: "december-17",
+    title: "December 17",
+    entries: [
+      {
+        date: "2026-12-17",
+        title: "Nine new activity guides",
+        href: "/guides",
+        body: "New guides cover fishing, hunting, races, skills, diving, animals, sports, health, and collectible cards. Each one links to the map, the checklist, and the older pages it builds on.",
+      },
+    ],
+  },
+  {
     id: "december-16",
     title: "December 16",
     entries: [

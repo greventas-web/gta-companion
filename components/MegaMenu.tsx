@@ -38,10 +38,14 @@ const groups = [
   {
     title: "Play",
     links: [
-      { title: "Guides", href: "/guides" },
-      { title: "Money", href: "/guides/make-money-fast" },
-      { title: "Fastest Cars", href: "/fastest-cars" },
+      { title: "All guides", href: "/guides" },
       { title: "Missions", href: "/missions" },
+      { title: "Money", href: "/guides/make-money-fast" },
+      { title: "Weapons", href: "/weapons" },
+      { title: "Vehicles", href: "/vehicles" },
+      { title: "Collectibles", href: "/collectibles" },
+      { title: "Properties", href: "/properties" },
+      { title: "Fastest Cars", href: "/fastest-cars" },
       { title: "Challenges", href: "/challenges" },
       { title: "Trophies", href: "/trophies" },
       { title: "Cheats", href: "/cheats" },
