@@ -8,6 +8,7 @@ import { trailerFrames } from "@/lib/media/trailerCatalog";
 import { CardGrid, SimpleHero, TrackProgress } from "@/components/simple/SimpleCard";
 import { launchMetadata } from "@/lib/launch";
 import { itemListJsonLd } from "@/lib/seo";
+import { assignCards } from "@/lib/media/assignCards.mjs";
 import { editionMissions, missions, sideMissions, storyChapters } from "@/src/data/missions";
 import { QuickGuideGrid } from "@/components/guides/QuickGuidePage";
 import { quickGuideCards } from "@/src/data/launch/quick-guides";
@@ -22,6 +23,12 @@ export const metadata: Metadata = {
 };
 
 export default function MissionsPage() {
+  const listed = [...storyChapters.flatMap((chapter) => chapter.missions), ...sideMissions, ...editionMissions];
+  const photos = new Map(
+    assignCards(listed.map((mission) => ({ id: mission.slug, title: mission.name, kind: "mission" }))).map(
+      (card: { id: string; src?: string; alt?: string }) => [card.id, card]
+    )
+  );
   return (
     <PageShell>
       <JsonLd
@@ -44,9 +51,10 @@ export default function MissionsPage() {
           dense
           trackIds={chapter.missions.map((mission) => `mission:${mission.slug}`)}
         >
-          {chapter.missions.map((mission) => (
-            <MissionCard key={mission.slug} mission={mission} />
-          ))}
+          {chapter.missions.map((mission) => {
+            const shot = photos.get(mission.slug) as { src?: string; alt?: string } | undefined;
+            return <MissionCard key={mission.slug} mission={mission} image={shot?.src} imageAlt={shot?.alt} />;
+          })}
         </CardGrid>
       ))}
 
@@ -56,19 +64,24 @@ export default function MissionsPage() {
         dense
         trackIds={sideMissions.map((mission) => `mission:${mission.slug}`)}
       >
-        {sideMissions.map((mission) => (
-          <MissionCard key={mission.slug} mission={mission} />
-        ))}
+        {sideMissions.map((mission) => {
+          const shot = photos.get(mission.slug) as { src?: string; alt?: string } | undefined;
+          return <MissionCard key={mission.slug} mission={mission} image={shot?.src} imageAlt={shot?.alt} />;
+        })}
       </CardGrid>
 
       <CardGrid heading="Edition jobs">
-        {editionMissions.map((mission) => (
-          <MissionCard key={mission.slug} mission={mission} />
-        ))}
+        {editionMissions.map((mission) => {
+          const shot = photos.get(mission.slug) as { src?: string; alt?: string } | undefined;
+          return <MissionCard key={mission.slug} mission={mission} image={shot?.src} imageAlt={shot?.alt} />;
+        })}
       </CardGrid>
 
       <p className="mt-10 text-sm text-zinc-500">Chapters 4 and 5 stay hidden so nothing gets spoiled.</p>
-      <QuickGuideGrid guides={quickGuideCards(["how-to-save", "replay-missions", "switch-characters", "fix-railing", "beginner-tips", "lab-fees-codes", "pipework", "hey-arnold", "missing-tourists", "final-flush", "feng-shui", "island-dreams", "pick-up-groceries", "new-game", "how-many-chapters", "unwanted-attention", "just-a-scratch", "halifax-statue", "bank-jobs", "relationship", "call-partner"])} />
+      <QuickGuideGrid
+        reserved={[...photos.values()].map((shot) => (shot as { src?: string }).src || "").filter(Boolean)}
+        guides={quickGuideCards(["how-to-save", "replay-missions", "switch-characters", "fix-railing", "beginner-tips", "lab-fees-codes", "pipework", "hey-arnold", "missing-tourists", "final-flush", "feng-shui", "island-dreams", "pick-up-groceries", "new-game", "how-many-chapters", "unwanted-attention", "just-a-scratch", "halifax-statue", "bank-jobs", "relationship", "call-partner"])}
+      />
     </PageShell>
   );
 }

@@ -50,6 +50,14 @@ export default function Page() {
       chips: guide.quick.slice(0, 2),
     }))
   );
+  const guideSrcs = cards.map((card: { src?: string }) => card.src || "").filter(Boolean);
+  const moreCards = assignCards(
+    otherTypes.map((type) => ({ id: type.href, title: type.title, kind: "collectible", href: type.href, line: type.line })),
+    { reserved: guideSrcs }
+  );
+  const moreSrcs = moreCards.map((card: { src?: string }) => card.src || "").filter(Boolean);
+  const rangeCards = assignCards([{ id: "/shooting-ranges", title: "Shooting ranges", kind: "range" }], { reserved: [...guideSrcs, ...moreSrcs] });
+  const quickReserved = [...guideSrcs, ...moreSrcs, ...rangeCards.map((card: { src?: string }) => card.src || "").filter(Boolean)];
   return (
     <PageShell>
       <JsonLd
@@ -108,19 +116,19 @@ export default function Page() {
       </CardGrid>
 
       <CardGrid heading="More to find">
-        {otherTypes.map((type) => (
-          <SimpleCard key={type.href} {...type} />
+        {moreCards.map((card: { id: string; title?: string; src?: string; alt?: string; line?: string }) => (
+          <SimpleCard key={card.id} href={card.id} title={card.title || ""} image={card.src} imageAlt={card.alt} line={card.line} kind="collectible" />
         ))}
       </CardGrid>
 
       <CardGrid heading="More">
-        <SimpleCard href="/shooting-ranges" title="Shooting ranges" kind="range" chips={[{ value: "42 golds" }]} />
+        {rangeCards.map((card: { src?: string; alt?: string }) => (
+          <SimpleCard key="ranges" href="/shooting-ranges" title="Shooting ranges" kind="range" chips={[{ value: "42 golds" }]} image={card.src} imageAlt={card.alt} />
+        ))}
       </CardGrid>
       <QuickGuideGrid
-        guides={quickGuideCards(["100-percent-completion", "flamingos", "collectible-cards", "stunt-jumps", "waink-scans", "1010-murals", "shipwrecks", "shooting-ranges", "meditation"]).map((guide) => {
-          const taken = new Set(cards.map((card: { src?: string }) => card.src).filter(Boolean));
-          return taken.has(guide.image) ? { ...guide, image: undefined } : guide;
-        })}
+        reserved={quickReserved}
+        guides={quickGuideCards(["100-percent-completion", "flamingos", "collectible-cards", "stunt-jumps", "waink-scans", "1010-murals", "shipwrecks", "shooting-ranges", "meditation"])}
       />
     </PageShell>
   );

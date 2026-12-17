@@ -7,6 +7,7 @@ import JsonLd from "@/components/JsonLd";
 import PageShell from "@/components/PageShell";
 import { SourceList } from "@/components/SourceLink";
 import DesignedPlate from "@/components/media/DesignedPlate";
+import { assignCards } from "@/lib/media/assignCards.mjs";
 import Fold from "@/components/simple/Fold";
 import SimpleCard, { CardGrid, PriceChip, QuickFacts } from "@/components/simple/SimpleCard";
 import SupportCta from "@/components/support/SupportCta";
@@ -127,13 +128,43 @@ export default function QuickGuidePage({ guide }: { guide: QuickGuide }) {
 }
 
 /** Card grid of quick guides for hub pages. */
-export function QuickGuideGrid({ guides, heading = "Quick answers" }: { guides: readonly QuickGuide[]; heading?: string }) {
+export function QuickGuideGrid({
+  guides,
+  heading = "Quick answers",
+  reserved = [],
+}: {
+  guides: readonly QuickGuide[];
+  heading?: string;
+  reserved?: string[];
+}) {
   if (guides.length === 0) return null;
+  const filled = assignCards(
+    guides.map((guide) => ({
+      id: guide.slug,
+      title: guide.heading,
+      kind: guide.kind,
+      preferred: guide.image || "",
+      imageAlt: guide.imageAlt,
+      href: guide.href ?? `/guides/${guide.slug}`,
+    })),
+    { reserved }
+  );
   return (
     <CardGrid heading={heading} dense>
-      {guides.map((guide) => (
-        <SimpleCard key={guide.slug} href={guide.href ?? `/guides/${guide.slug}`} title={guide.heading} image={guide.image} imageAlt={guide.imageAlt} kind={guide.kind} small ownImagesOnly />
-      ))}
+      {filled.map((guide: { id: string; title?: string; href?: string; src?: string; alt?: string; kind?: string }) => {
+        const source = guides.find((item) => item.slug === guide.id);
+        return (
+          <SimpleCard
+            key={guide.id}
+            href={guide.href}
+            title={guide.title || source?.heading || ""}
+            image={guide.src}
+            imageAlt={guide.alt}
+            kind={guide.kind || source?.kind}
+            small
+          />
+        );
+      })}
     </CardGrid>
   );
 }

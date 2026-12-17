@@ -6,6 +6,7 @@ import { pickHubs } from "@/lib/simple/hubs";
 import GuideBrowser from "@/components/guides/GuideBrowser";
 import { QuickGuideGrid } from "@/components/guides/QuickGuidePage";
 import { guideCategory } from "@/lib/guides/categories";
+import { assignCards } from "@/lib/media/assignCards.mjs";
 import { longGuides } from "@/src/data/launch/long-guides";
 import { quickGuides } from "@/src/data/launch/quick-guides";
 
@@ -98,6 +99,29 @@ const BRIGHT = [
 const BRIGHT_ALT = "Daylight in Leonida. Image: Rockstar Games";
 
 export default function GuidesPage() {
+  const raw = [
+    ...longGuides.map((guide, index) => ({
+      id: guide.path,
+      href: guide.path,
+      title: guide.heading,
+      line: `${guide.intro[0].split(". ")[0]}.`,
+      category: guideCategory(guide.slug),
+      preferred: BRIGHT[index] ?? guide.image,
+      imageAlt: BRIGHT_ALT,
+      kind: guide.kind,
+    })),
+    ...hubs.map((hub, index) => ({
+      id: hub.href,
+      href: hub.href,
+      title: hub.title,
+      line: hub.line,
+      category: "Hubs",
+      preferred: BRIGHT[longGuides.length + index] ?? hub.image,
+      imageAlt: BRIGHT_ALT,
+      kind: hub.kind,
+    })),
+  ];
+  const items = assignCards(raw);
   return (
     <PageShell>
       <SimpleHero
@@ -115,26 +139,15 @@ export default function GuidesPage() {
         . Last updated December 17, 2026.
       </p>
       <GuideBrowser
-        items={[
-          ...longGuides.map((guide, index) => ({
-            href: guide.path,
-            title: guide.heading,
-            line: `${guide.intro[0].split(". ")[0]}.`,
-            category: guideCategory(guide.slug),
-            image: BRIGHT[index] ?? guide.image,
-            imageAlt: BRIGHT_ALT,
-            kind: guide.kind,
-          })),
-          ...hubs.map((hub, index) => ({
-            href: hub.href,
-            title: hub.title,
-            line: hub.line,
-            category: "Hubs",
-            image: BRIGHT[longGuides.length + index] ?? hub.image,
-            imageAlt: BRIGHT_ALT,
-            kind: hub.kind,
-          })),
-        ]}
+        items={items.map((item: { href: string; title: string; line?: string; category?: string; src?: string; alt?: string; imageAlt?: string; kind?: string }) => ({
+          href: item.href,
+          title: item.title,
+          line: item.line || "",
+          category: item.category || "More",
+          image: item.src || "",
+          imageAlt: item.alt || item.imageAlt || "",
+          kind: item.kind,
+        }))}
       />
       <QuickGuideGrid guides={quickGuides} />
     </PageShell>

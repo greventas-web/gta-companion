@@ -291,8 +291,8 @@ export default function LongGuidePage({ guide, children }: { guide: LongGuide; c
       <SourceList sources={guide.sources} className="mt-8 max-w-3xl" />
 
       <CardGrid heading="Related">
-        {assignCards(guide.related.map((link) => ({ ...link, id: link.href, preferred: link.image || "", fit: "matched" }))).map((link: { href: string; title: string; line?: string; src?: string; imageAlt?: string; kind?: string }) => (
-          <SimpleCard key={link.href} href={link.href} title={link.title} line={link.line} image={link.src || undefined} imageAlt={link.imageAlt} kind={link.kind} />
+        {assignCards(guide.related.map((link) => ({ ...link, id: link.href, title: link.title, kind: link.kind, preferred: link.image || "", imageAlt: link.imageAlt })), { reserved: guide.image ? [guide.image] : [] }).map((link: { href: string; title: string; line?: string; src?: string; alt?: string; imageAlt?: string; kind?: string }) => (
+          <SimpleCard key={link.href} href={link.href} title={link.title} line={link.line} image={link.src || undefined} imageAlt={link.alt || link.imageAlt} kind={link.kind} />
         ))}
       </CardGrid>
 

@@ -17,6 +17,7 @@ import { imageForPath } from "@/lib/simple/placeImages";
 import FenceGuide from "@/components/guides/FenceGuide";
 import { UpdatedLine } from "@/components/simple/AnchorList";
 import WhereFaq from "@/components/where-to-find/WhereFaq";
+import { assignCards } from "@/lib/media/assignCards.mjs";
 import { findWhereTopic, whereToFindTopics, wherePlaces, type WhereTopic } from "@/src/data/launch/where-to-find";
 
 type Props = {
@@ -71,6 +72,13 @@ export default async function WhereToFindTopicPage({ params }: Props) {
     }, {})
   ).sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0]));
   const showChains = chains.length >= 2 && chains.some(([, count]) => count > 1);
+  const photos = assignCards(
+    places.map((place) => {
+      const own = imageForPath(`/where-to-find/${topic.slug}/${place.slug}`) ?? imageForPin(place.pin);
+      return { id: place.slug, title: place.name, kind: "store", preferred: own?.src || "", imageAlt: own?.alt, href: `/where-to-find/${topic.slug}` };
+    })
+  );
+  const photoBySlug = new Map(photos.map((card: { id: string; src?: string; alt?: string }) => [card.id, card]));
 
   return (
     <PageShell>
@@ -123,7 +131,8 @@ export default async function WhereToFindTopicPage({ params }: Props) {
           {places
             .filter((place) => place.group === group)
             .map((place) => {
-              const image = imageForPath(`/where-to-find/${topic.slug}/${place.slug}`) ?? imageForPin(place.pin);
+              const found = photoBySlug.get(place.slug) as { src?: string; alt?: string } | undefined;
+              const image = { src: found?.src, alt: found?.alt };
               if (!place.note) {
                 return (
                   <SimpleCard

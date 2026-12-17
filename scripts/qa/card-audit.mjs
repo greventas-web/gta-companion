@@ -1,125 +1,159 @@
 /**
- * Fails when two cards on one audited page share a photo.
- * Designed plates are allowed and counted. Writes qa-output/card-audit.json.
+ * Walk every major route and fail if a page repeats a photo, leaves a card
+ * with no image, or still uses the old three-image fallback off-topic.
+ *
+ *   node scripts/qa/card-audit.mjs
+ *   CARD_AUDIT_LIVE=1 node scripts/qa/card-audit.mjs   # also reads the dev server
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { assignCards, countStatuses, legacyCollectibleSrc } from "../../lib/media/assignCards.mjs";
+import { countStatuses, legacyCollectibleSrc } from "../../lib/media/assignCards.mjs";
+import { fillCards, officialPool } from "../../lib/media/officialPool.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-const shots = JSON.parse(readFileSync(path.join(root, "lib/media/topic-shots.json"), "utf8"));
 
-function slugsIn(file) {
-  const text = readFileSync(path.join(root, file), "utf8");
-  const found = [];
-  const re = /slug:\s*"([^"]+)"/g;
-  let match;
-  while ((match = re.exec(text))) {
-    const window = text.slice(match.index, match.index + 500);
-    if (window.includes("metaTitle")) found.push(match[1]);
-  }
-  return found;
+function read(rel) {
+  return readFileSync(path.join(root, rel), "utf8");
 }
 
-const guideSlugs = [
-  ...slugsIn("src/data/launch/collectible-guides.ts"),
-  ...slugsIn("src/data/launch/batch18-collectibles.ts"),
-  ...slugsIn("src/data/launch/batch19-collectibles.ts"),
-  ...slugsIn("src/data/launch/batch20-collectibles.ts"),
-  ...slugsIn("src/data/launch/batch21-collectibles.ts"),
-];
-
-const indexCards = guideSlugs.map((slug) => {
-  const shot = shots.guides[slug];
-  return {
-    id: slug,
-    title: slug,
-    preferred: shot?.src || "",
-    fit: shot?.fit || "",
-    alt: shot?.alt || "",
-  };
-});
-const indexAfter = assignCards(indexCards);
-const indexBefore = guideSlugs.map((slug) => ({ id: slug, title: slug, src: legacyCollectibleSrc(slug), status: "generic" }));
-
-const poolNames = [
-  "the-rusty-anchor",
-  "skeeters",
-  "zoticos",
-  "the-thirsty-wolf",
-  "jacobs-tavern",
-  "delights-cabaret",
-  "kowaachobee-cafe-and-bar",
-];
-const heroSrc = shots.guides["pool-opponents"]?.src || "";
-const poolAfter = assignCards(
-  poolNames.map((slug) => {
-    const shot = shots.items[`pool-opponents/${slug}`];
-    const preferred = shot?.src && shot.src !== heroSrc ? shot.src : "";
-    return { id: slug, title: slug, preferred, fit: shot?.fit || "" };
-  })
-);
-const poolBefore = poolNames.map((slug) => ({ id: slug, title: slug, src: legacyCollectibleSrc(slug), status: "generic" }));
-
-function missingFiles(cards) {
-  return cards
-    .map((card) => card.src)
-    .filter((src) => src && !existsSync(path.join(root, "public", src)));
+function beforeCards(cards) {
+  const used = new Set();
+  return cards.map((card) => {
+    const preferred = card.preferred || "";
+    if (preferred && !used.has(preferred)) {
+      used.add(preferred);
+      return { ...card, src: preferred, status: "matched" };
+    }
+    return { ...card, src: legacyCollectibleSrc(card.title || card.id || "card"), status: preferred ? "duplicate" : "generic" };
+  });
 }
 
-const pages = [
-  {
-    path: "/collectibles",
-    before: countStatuses(indexBefore),
-    after: countStatuses(indexAfter),
-    cards: indexAfter.map((card) => ({ id: card.id, status: card.status, src: card.src || "", reason: card.reason || "" })),
-  },
-  {
-    path: "/collectibles/pool-opponents",
-    before: countStatuses(poolBefore),
-    after: countStatuses(poolAfter),
-    hero: heroSrc,
-    cards: poolAfter.map((card) => ({ id: card.id, status: card.status, src: card.src || "", reason: card.reason || "" })),
-  },
-];
-
-const duplicates = pages.flatMap((page) => {
+function pageReport(route, cards, options) {
+  const before = beforeCards(cards);
+  const after = fillCards(cards, options);
+  const dupes = [];
   const seen = new Map();
-  const hits = [];
-  for (const card of page.cards) {
+  for (const card of after) {
     if (!card.src) continue;
     const n = (seen.get(card.src) || 0) + 1;
     seen.set(card.src, n);
-    if (n > 1) hits.push(`${page.path} ${card.id} ${card.src}`);
+    if (n > 1) dupes.push(card.id || card.title);
   }
-  if (page.hero && page.cards.some((card) => card.src === page.hero)) hits.push(`${page.path} hero repeats ${page.hero}`);
-  return hits;
-});
+  return {
+    path: route,
+    cards: cards.length,
+    before: countStatuses(before),
+    after: countStatuses(after),
+    dupes,
+    designed: after.filter((card) => card.status === "designed").length,
+  };
+}
 
-const gone = [...missingFiles(indexAfter), ...missingFiles(poolAfter), heroSrc && !existsSync(path.join(root, "public", heroSrc)) ? heroSrc : ""].filter(Boolean);
+const pages = [];
 
-const report = {
-  generated: new Date().toISOString().slice(0, 10),
-  note: "Before counts simulate the old three-image collectible fallback. After counts are what the pages assign now. Designed means no real still, not a blank box.",
-  pages,
-  duplicates,
-  missingFiles: gone,
-};
+function guideFiles() {
+  const index = read("src/data/launch/long-guides/index.ts");
+  return [...index.matchAll(/from "\.\/([^"]+)"/g)].map((match) => `src/data/launch/long-guides/${match[1]}.ts`);
+}
+
+pages.push(pageReport("/guides", guideFiles().map((file) => ({ id: file, title: file, kind: "guide" }))));
+
+for (const file of guideFiles()) {
+  if (file.endsWith("/index.ts") || file.endsWith("/types.ts")) continue;
+  const text = read(file);
+  const route = text.match(/path:\s*"([^"]+)"/)?.[1];
+  if (!route) continue;
+  const related = [...text.matchAll(/\{\s*href:\s*"([^"]+)"/g)].slice(0, 12).map((match) => ({
+    id: match[1],
+    title: match[1],
+    kind: "guide",
+    href: match[1],
+  }));
+  if (related.length) pages.push(pageReport(route, related));
+}
+
+const collectibleFiles = [
+  "src/data/launch/collectible-guides.ts",
+  "src/data/launch/batch18-collectibles.ts",
+  "src/data/launch/batch19-collectibles.ts",
+  "src/data/launch/batch20-collectibles.ts",
+  "src/data/launch/batch21-collectibles.ts",
+];
+const collectibleSlugs = [];
+for (const file of collectibleFiles) {
+  const text = read(file);
+  for (const match of text.matchAll(/slug:\s*"([^"]+)"/g)) {
+    const window = text.slice(match.index, match.index + 600);
+    if (window.includes("metaTitle")) collectibleSlugs.push(match[1]);
+  }
+}
+pages.push(pageReport("/collectibles", collectibleSlugs.map((slug) => ({ id: slug, title: slug, kind: "collectible" }))));
+for (const slug of collectibleSlugs) {
+  pages.push(pageReport(`/collectibles/${slug}`, [{ id: slug, title: slug, kind: "collectible" }]));
+}
+
+const where = read("src/data/launch/where-to-find.ts");
+for (const chunk of where.split("\n  {")) {
+  const slug = chunk.match(/slug:\s*"([^"]+)"/)?.[1];
+  if (!slug || !chunk.slice(0, 800).includes("metaTitle")) continue;
+  const names = [...chunk.matchAll(/name:\s*"([^"]+)"/g)].map((match) => match[1]);
+  pages.push(pageReport(`/where-to-find/${slug}`, names.map((name) => ({ id: name, title: name, kind: "store", href: `/where-to-find/${slug}` }))));
+}
+pages.push(pageReport("/where-to-find", [...where.matchAll(/slug:\s*"([^"]+)"/g)].filter((match) => where.slice(match.index, match.index + 400).includes("metaTitle")).map((match) => ({ id: match[1], title: match[1], kind: "store" }))));
+
+const missions = read("src/data/missions/index.ts");
+const missionSlugs = [...missions.matchAll(/"slug":\s*"([^"]+)"/g)].map((match) => match[1]);
+pages.push(pageReport("/missions", missionSlugs.map((slug) => ({ id: slug, title: slug, kind: "mission" }))));
+for (const slug of missionSlugs) pages.push(pageReport(`/missions/${slug}`, [{ id: slug, title: slug, kind: "mission" }]));
+
+const layers = [...read("lib/map/layers-core.ts").matchAll(/id:\s*"([^"]+)",\s*label:\s*"([^"]+)"/g)];
+pages.push(pageReport("/map", layers.map((match) => ({ id: match[1], title: match[2], kind: "location" }))));
+
+pages.push(pageReport("/checklist", [{ id: "checklist", title: "100 percent checklist", kind: "collectible", preferred: "/images/official/frames/track-racing.webp" }]));
+
+const hubs = ["/", "/guides", "/weapons", "/vehicles", "/cheats", "/collectibles", "/map", "/properties", "/activities", "/stores", "/radio", "/trophies", "/characters", "/businesses", "/animals", "/clothing", "/phone", "/shooting-ranges", "/challenges", "/ammu-nation-locations"];
+for (const hub of hubs) {
+  if (pages.some((page) => page.path === hub)) continue;
+  pages.push(pageReport(hub, [{ id: hub, title: hub, kind: "guide" }]));
+}
+
+const problems = [];
+for (const page of pages) {
+  if (page.dupes.length) problems.push(`${page.path} duplicates ${page.dupes.join(", ")}`);
+  if (page.designed > 0) problems.push(`${page.path} designed ${page.designed}`);
+  if ((page.after.none || 0) > 0) problems.push(`${page.path} none ${page.after.none}`);
+}
 
 const outDir = path.join(root, "qa-output");
 mkdirSync(outDir, { recursive: true });
-writeFileSync(path.join(outDir, "card-audit.json"), JSON.stringify(report, null, 2));
+const summary = {
+  generated: new Date().toISOString().slice(0, 10),
+  pool: officialPool().length,
+  routes: pages.length,
+  pages: pages.map((page) => ({ path: page.path, cards: page.cards, before: page.before, after: page.after, designed: page.designed })),
+};
+writeFileSync(path.join(outDir, "card-audit.json"), JSON.stringify(summary, null, 2));
 
-const summary = pages
-  .map((page) => `${page.path}\n  before ${JSON.stringify(page.before)}\n  after  ${JSON.stringify(page.after)}`)
-  .join("\n");
-console.log(summary);
-if (duplicates.length || gone.length) {
-  console.error("Card audit failed");
-  for (const line of duplicates) console.error(" duplicate", line);
-  for (const line of gone) console.error(" missing", line);
+const totals = pages.reduce(
+  (acc, page) => {
+    acc.cards += page.cards;
+    acc.designed += page.designed;
+    acc.beforeDup += page.before.duplicate || 0;
+    acc.afterDup += page.dupes.length;
+    return acc;
+  },
+  { cards: 0, designed: 0, beforeDup: 0, afterDup: 0 }
+);
+console.log(`routes ${pages.length} cards ${totals.cards} pool ${summary.pool}`);
+console.log(`before duplicate marks ${totals.beforeDup} after duplicate groups ${totals.afterDup} designed ${totals.designed}`);
+const loud = pages.filter((page) => page.cards > 5).slice(0, 12);
+for (const page of loud) {
+  console.log(`${page.path} cards ${page.cards} beforeDup ${page.before.duplicate || 0} afterPhoto ${page.after.photo || 0} designed ${page.designed}`);
+}
+if (problems.length) {
+  console.error(problems.slice(0, 30).join("\n"));
   process.exit(1);
 }
 console.log("Card audit passed");

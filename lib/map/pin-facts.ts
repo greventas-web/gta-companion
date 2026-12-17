@@ -1,3 +1,5 @@
+import { assignCards } from "@/lib/media/assignCards.mjs";
+import { LAYER_DEFS } from "@/lib/map/layers-core";
 import type { MapCategoryId } from "@/lib/map/model";
 
 /**
@@ -241,6 +243,25 @@ const FALLBACK: PinFact = {
   rockstar: false,
 };
 
+const layerPhotos = new Map(
+  assignCards(
+    LAYER_DEFS.map((layer) => ({
+      id: layer.id,
+      title: `${layer.label} ${layer.blurb}`,
+      kind: layer.entityType,
+      preferred: FACTS[layer.id as MapCategoryId]?.photo || "",
+    }))
+  ).map((card: { id: string; src?: string; alt?: string }) => [card.id, card])
+);
+
 export function pinFact(id: MapCategoryId): PinFact {
-  return FACTS[id] ?? FALLBACK;
+  const base = FACTS[id] ?? FALLBACK;
+  const photo = layerPhotos.get(id) as { src?: string; alt?: string } | undefined;
+  if (!photo?.src) return { ...base, photo: "" };
+  return {
+    ...base,
+    photo: photo.src,
+    alt: photo.alt || base.alt,
+    rockstar: photo.src.includes("/images/official/"),
+  };
 }

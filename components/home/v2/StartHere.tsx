@@ -3,7 +3,7 @@ import SimpleCard from "@/components/simple/SimpleCard";
 /**
  * The longest guides. Each card is a different real still, not the painted sunset set.
  */
-const START_HERE: { href: string; title: string; line: string; image: string; imageAlt: string; kind: string }[] = [
+export const START_HERE: { href: string; title: string; line: string; image: string; imageAlt: string; kind: string }[] = [
   { href: "/where-to-find/fences", title: "Fences", line: "Where to sell stolen goods", image: "/images/footage/guides/watkins-auto-parts-moses.webp", imageAlt: "Watkins Auto Parts, where stolen cars are sold", kind: "money" },
   { href: "/guides/hidden-cars", title: "Hidden cars", line: "Garage codes and the Dubsta", image: "/images/footage/vehicles/gunrunner-kamacho-on-the-road.webp", imageAlt: "The Canis Gunrunner Kamacho on a Leonida road", kind: "vehicle" },
   { href: "/cheats", title: "Cheats", line: "All 61 codes in one table", image: "/images/official/media/artwork-jason-and-lucia-02-jason-and-lucia-02-phone-b.webp", imageAlt: "Jason and Lucia with a phone. Image: Rockstar Games", kind: "cheat" },
@@ -22,7 +22,7 @@ const START_HERE: { href: string; title: string; line: string; image: string; im
   { href: "/missions", title: "Missions", line: "Story list, spoiler-safe", image: "/images/official/media/screenshots-people-lucia-caminos-lucia-caminos-03.webp", imageAlt: "Lucia Caminos. Image: Rockstar Games", kind: "mission" },
 ];
 
-export default function StartHere() {
+export default function StartHere({ items = START_HERE }: { items?: typeof START_HERE }) {
   return (
     <section className="mx-auto max-w-[1600px] px-6 pt-12 sm:px-10 lg:px-14 lg:pt-16">
       <h2 className="text-3xl font-black tracking-[-0.03em] text-white sm:text-4xl">Start here</h2>
@@ -30,7 +30,7 @@ export default function StartHere() {
         The fullest guides. One question each, with nothing past Chapter 3.
       </p>
       <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {START_HERE.map((item) => (
+        {items.map((item) => (
           <SimpleCard key={item.href} {...item} />
         ))}
       </div>
