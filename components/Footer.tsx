@@ -185,6 +185,10 @@ export default function Footer() {
           </div>
 
           <div className="flex flex-wrap gap-x-8 gap-y-3">
+            <Link href="/image-credits" className="rounded-md transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-400">
+              Image credits
+            </Link>
+
             <Link href="/privacy" className="rounded-md transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-400">
               Privacy Policy
             </Link>

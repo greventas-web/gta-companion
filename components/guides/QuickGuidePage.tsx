@@ -6,10 +6,10 @@ import { faqPageJsonLd } from "@/components/intent/FaqSection";
 import JsonLd from "@/components/JsonLd";
 import PageShell from "@/components/PageShell";
 import { SourceList } from "@/components/SourceLink";
+import DesignedPlate from "@/components/media/DesignedPlate";
 import Fold from "@/components/simple/Fold";
 import SimpleCard, { CardGrid, PriceChip, QuickFacts } from "@/components/simple/SimpleCard";
 import SupportCta from "@/components/support/SupportCta";
-import { photoForCard } from "@/lib/simple/realPhotos";
 import { SITE } from "@/lib/site";
 import { type QuickGuide, quickGuides } from "@/src/data/launch/quick-guides";
 
@@ -37,7 +37,7 @@ function moreGuides(guide: QuickGuide, count = 4) {
  * sentences, key facts and card links. Built for players searching one question.
  */
 export default function QuickGuidePage({ guide }: { guide: QuickGuide }) {
-  const photo = guide.image || photoForCard(guide.heading, guide.kind);
+  const photo = guide.image;
   const [lead, ...rest] = guide.answer;
   const fold = rest.length >= 3;
   return (
@@ -46,7 +46,11 @@ export default function QuickGuidePage({ guide }: { guide: QuickGuide }) {
       <JsonLd data={breadcrumbJsonLd(guide)} />
       <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Guides", href: "/guides" }, { label: guide.heading }]} />
       <header className="relative mt-5 min-h-[280px] overflow-hidden rounded-[28px] border border-white/10 bg-[#08080A] sm:min-h-[380px]">
-        <Image src={photo} alt={guide.imageAlt || `Artwork: ${guide.heading}`} fill priority sizes="(max-width: 1600px) 100vw, 1600px" className="object-cover object-[center_30%]" />
+        {photo ? (
+          <Image src={photo} alt={guide.imageAlt || guide.heading} fill priority sizes="(max-width: 1600px) 100vw, 1600px" className="object-cover object-[center_30%]" />
+        ) : (
+          <DesignedPlate title={guide.heading} kind={guide.kind} large />
+        )}
         <div className="absolute inset-0 bg-gradient-to-t from-[#07020f] via-[#07020f]/60 to-[#07020f]/20" />
         <div className="relative z-20 flex min-h-[280px] flex-col justify-end gap-3 p-5 sm:min-h-[380px] sm:p-8">
           <p className="text-[11px] font-black uppercase tracking-[0.22em] text-pink-200">Quick answer</p>

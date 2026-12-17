@@ -4,6 +4,7 @@ import Image from "next/image";
 import AdSlot from "@/components/ads/AdSlot";
 import Breadcrumb from "@/components/Breadcrumb";
 import { mapPinHref } from "@/components/map/MapPinLink";
+import DesignedPlate from "@/components/media/DesignedPlate";
 import { cardArt, kindFromHref, resolveRealImage } from "@/lib/simple/cardImage";
 import type { CatalogMark } from "@/lib/simple/marks";
 import { isRadioLogoSrc } from "@/lib/simple/radio";
@@ -146,7 +147,9 @@ export default function SimpleDetail({
             sizes="(max-width: 1400px) 100vw, 1400px"
             className={`object-cover object-[center_30%] ${visual || logo ? "opacity-45" : ""}`}
           />
-          ) : null}
+          ) : (
+            <DesignedPlate title={title} kind={kind} large />
+          )}
           <div className="absolute inset-0 bg-gradient-to-t from-[#07020f] via-[#07020f]/75 to-[#07020f]/20" />
           <div className="absolute inset-0 bg-gradient-to-r from-[#07020f]/80 via-transparent to-transparent" />
         </div>

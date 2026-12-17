@@ -1,7 +1,6 @@
 import { isPlaceholderSrc } from "@/lib/media/catalog";
 
 import artManifest from "./artManifest.json";
-import { photoForCard } from "./realPhotos";
 
 /**
  * Card and detail images.
@@ -10,7 +9,7 @@ import { photoForCard } from "./realPhotos";
  * 3. otherwise another real in-game still for that kind of card.
  * Painted sunset scenes are not used. Official stills are credited Images: Rockstar Games.
  */
-export type CardImageSource = "own" | "art" | "none";
+export type CardImageSource = "own" | "art" | "none" | "designed";
 export type CardImage = {
   src?: string;
   source: CardImageSource;
@@ -95,10 +94,11 @@ export function artKind(kind?: string) {
  * A real in-game still when the item has no photo of its own.
  * Painted sunset scenes are not used. Official Rockstar stills are credited on the page.
  */
+/** No shared photo pool. A card without its own still uses a designed plate. */
 export function cardArt(title: string, kind?: string): CardImage {
   const theme = artKind(kind);
   const key = `${theme}/${artSlug(title)}`;
-  return { src: photoForCard(title, kind), source: "own", imageKind: "photo", artKey: key };
+  return { source: "designed", imageKind: "art", artKey: key };
 }
 
 /** Real image when there is one, including official Rockstar stills. */

@@ -715,13 +715,14 @@ export const collectibleGuides: CollectibleGuide[] = [
     metaTitle: "GTA 6 Pool Locations – All Pool Opponents",
     metaDescription:
       "Where to play pool in GTA 6: the bars with a pool opponent, where the table is in each one, and how many wins you need for 100%. Unofficial.",
-    line: "7 opponents. Beat 5 for 100%.",
+    line: "7 named bars. Beat any 5 for 100%.",
     intro:
-      "There are 17 pool tables, but only 7 have an opponent you can challenge. Beat any 5 different opponents for 100%. Six are known so far.",
+      "The in-game list is 7 opponents. Beat any 5 different ones for 100%. This page names all 7: The Rusty Anchor, which we filmed in Key Lento, and six more from the location list. There are also 17 pool tables, and most of those have no opponent. We have not sat at every named table ourselves. If Progress on your save uses a different seventh bar, follow Progress.",
     quick: [
-      { label: "Opponents", value: "7" },
-      { label: "Pool tables", value: "17" },
+      { label: "Named here", value: "7 bars" },
       { label: "For 100%", value: "Beat any 5" },
+      { label: "Pool tables", value: "17, most with no opponent" },
+      { label: "Filmed", value: "The Rusty Anchor" },
       { label: "Track them", value: "Progress > Activities > Sports > Pool" },
     ],
     groups: [
@@ -729,6 +730,14 @@ export const collectibleGuides: CollectibleGuide[] = [
         heading: "Pool opponents",
         itemPages: true,
         items: [
+          {
+            slug: "the-rusty-anchor",
+            name: "The Rusty Anchor",
+            value: "Key Lento",
+            line: "The bar we filmed in Key Lento. The pool guide names this as the first table. The photo at the top of the page is this room.",
+            facts: [{ label: "Where", value: "Key Lento, Leonida Keys" }],
+            pin: "confirmed:the-rusty-anchor",
+          },
           {
             slug: "skeeters",
             name: "Skeeter's",
@@ -781,6 +790,7 @@ export const collectibleGuides: CollectibleGuide[] = [
     ],
     itemsLabel: "Other pool opponents",
     mapLinks: [
+      { pin: "confirmed:the-rusty-anchor", label: "The Rusty Anchor" },
       { pin: "confirmed:hamlet", label: "Hamlet" },
       { pin: "confirmed:balsero", label: "Balsero" },
       { pin: "confirmed:belville", label: "Belville" },
@@ -796,12 +806,12 @@ export const collectibleGuides: CollectibleGuide[] = [
     faqs: [
       {
         question: "Where can you play pool in GTA 6?",
-        answer: "At bars with a pool opponent: Skeeter's in Hamlet, Zotico's in Balsero, The Thirsty Wolf in Belville, Jacob's Tavern in Millport, Delights in Port Gellhorn and Kowaachobee Cafe & Bar in Buckskin Swamp.",
+        answer: "At a bar with an opponent. We name seven: The Rusty Anchor in Key Lento, Skeeter's in Hamlet, Zotico's in Balsero, The Thirsty Wolf in Belville, Jacob's Tavern in Millport, Delights in Port Gellhorn, and Kowaachobee Cafe & Bar in Buckskin Swamp. The Anchor is the one we filmed. The other six are from the location list.",
         sources: poolSources,
       },
       {
         question: "How many pool opponents do you need for 100% in GTA 6?",
-        answer: "Beat any 5 of the 7 opponents.",
+        answer: "Beat any 5 of the 7 opponents. This page names 7 bars. The in-game counter under Progress, Activities, Sports, Pool is the one that counts.",
         sources: poolSources,
       },
     ],

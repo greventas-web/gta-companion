@@ -1,6 +1,8 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import DesignedPlate from "@/components/media/DesignedPlate";
+import { PhotoThumb, type GalleryShot } from "@/components/media/ShotLightbox";
 import { mapPinHref } from "@/components/map/MapPinLink";
 import { TrackButton, TrackProgress } from "@/components/simple/Track";
 
@@ -11,6 +13,7 @@ export type AnchorEntry = {
   line?: string;
   facts?: readonly { label: string; value: string }[];
   pin?: string;
+  shot?: GalleryShot;
   extra?: ReactNode;
   /** Progress tracking id (same ids the old item pages used). */
   trackId?: string;
@@ -72,15 +75,31 @@ export default function AnchorList({
           ))}
         </dl>
       ) : null}
-      <ol className="mt-5 grid gap-3 sm:grid-cols-2">
+      <ol data-card-grid={heading} className="mt-5 grid gap-3 sm:grid-cols-2">
         {rows.map((entry) => {
           const href = entry.pin ? mapPinHref(entry.pin) : undefined;
           return (
-            <li key={entry.id} id={entry.id} className="scroll-mt-24 rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-4">
+            <li
+              key={entry.id}
+              id={entry.id}
+              data-card="1"
+              data-img-status={entry.shot ? "photo" : "designed"}
+              data-img-src={entry.shot?.src || ""}
+              className="scroll-mt-28 overflow-hidden rounded-[22px] border border-white/10 bg-[#0c0c10] shadow-[0_18px_40px_-30px_rgba(0,0,0,.85)]"
+            >
+              <div className="relative aspect-[16/10] bg-[#08080A]">
+                {entry.shot ? (
+                  <PhotoThumb shot={entry.shot} className="absolute inset-0 block h-full w-full" />
+                ) : (
+                  <DesignedPlate title={entry.name} kind="activity" />
+                )}
+              </div>
+              <div className="px-4 py-4">
               <h3 className="text-lg font-black leading-6 text-white">
                 {entry.name}
-                {entry.value ? <span className="ml-2 align-middle text-xs font-bold text-violet-200">{entry.value}</span> : null}
+                {entry.value ? <span className="ml-2 align-middle text-xs font-bold text-emerald-200">{entry.value}</span> : null}
               </h3>
+              {entry.shot?.credit ? <p className="mt-1 text-[11px] font-bold uppercase tracking-[0.14em] text-zinc-500">{entry.shot.credit}</p> : <p className="mt-1 text-[11px] font-bold uppercase tracking-[0.14em] text-zinc-500">Designed card</p>}
               {entry.line ? <p className="mt-1.5 text-[15px] leading-6 text-zinc-300">{entry.line}</p> : null}
               {entry.facts && entry.facts.length > 0 ? (
                 <dl className="mt-2 space-y-1 text-sm leading-6">
@@ -99,10 +118,11 @@ export default function AnchorList({
                 </div>
               ) : null}
               {href ? (
-                <Link href={href} className="mt-2 inline-block text-sm font-semibold text-violet-200 underline-offset-4 hover:underline">
+                <Link href={href} className="mt-3 inline-flex min-h-11 items-center rounded-full border border-pink-300/40 bg-pink-500/15 px-4 text-sm font-bold text-pink-100 transition hover:bg-pink-500/25 active:scale-[0.98]">
                   See on map
                 </Link>
               ) : null}
+              </div>
             </li>
           );
         })}

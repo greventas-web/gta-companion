@@ -14,6 +14,8 @@ import { pageMetadata } from "@/lib/launch";
 import { withRobotsForPath } from "@/lib/thin-content";
 import { getLayerPins, getStaticPins } from "@/lib/map/catalog";
 import { layerForGuide } from "@/lib/map/layers";
+import { assignCards } from "@/lib/media/assignCards.mjs";
+import shots from "@/lib/media/topic-shots.json";
 import { collectibleGuides, findCollectibleGuide } from "@/src/data/launch/collectible-guides";
 
 function checkPins(pins: string[]) {
@@ -49,6 +51,12 @@ export default async function CollectibleGuidePage({ params }: Props) {
   const layer = layerForGuide(slug);
   const layerCount = layer ? getLayerPins().filter((pin) => pin.category === layer.id).length : 0;
 
+  const guideShots = shots.guides as Record<string, { src: string; alt: string; credit: string; fit: string }>;
+  const itemShots = shots.items as Record<string, { src: string; alt: string; credit: string; caption?: string; fit: string }>;
+  const hero = guideShots[guide.slug];
+  const heroClaim = assignCards([{ id: "hero", title: guide.heading, preferred: hero?.src || guide.image, fit: hero?.fit }]);
+  const heroSrc = heroClaim[0]?.src || "";
+
   checkPins([
     ...guide.mapLinks.map((link) => link.pin),
     ...(guide.groups ?? []).flatMap((group) => group.items.map((item) => item.pin).filter((pin): pin is string => Boolean(pin))),
@@ -73,8 +81,21 @@ export default async function CollectibleGuidePage({ params }: Props) {
         ]}
       />
       <div className="mt-6">
-        <SimpleHero title={guide.heading} image={guide.image} />
+        <SimpleHero
+          title={guide.heading}
+          image={heroSrc || undefined}
+          imageAlt={hero?.alt || guide.heading}
+          credit={heroSrc ? hero?.credit : undefined}
+          kind="collectible"
+        />
       </div>
+      {guide.slug === "pool-opponents" && heroSrc ? (
+        <p className="mt-3 max-w-3xl text-sm leading-6 text-zinc-400">
+          The hero is the closest real bar interior we have, The Rusty Anchor in Key Lento. It is a gameplay still. Rockstar has not published a pool-table press still, so the other bars use designed cards unless we filmed that building.
+        </p>
+      ) : heroSrc ? (
+        <p className="mt-3 text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-500">{hero?.credit}</p>
+      ) : null}
 
       <UpdatedLine />
       <p className="mt-4 max-w-3xl text-lg font-semibold leading-8 text-zinc-100">{guide.intro}</p>
@@ -88,15 +109,29 @@ export default async function CollectibleGuidePage({ params }: Props) {
           <AnchorList
             key={group.heading}
             heading={group.heading}
-            entries={group.items.map((item) => ({
-              id: item.slug,
-              name: item.name,
-              value: item.value,
-              line: item.line,
-              facts: item.facts?.filter((fact) => fact.label !== "Track it" && fact.value && fact.value !== item.value.replace(/\D+$/, "")),
-              pin: item.pin,
-              trackId: `${guide.slug}:${item.slug}`,
-            }))}
+            entries={(() => {
+              const assigned = assignCards(
+                group.items.map((item) => {
+                  const shot = itemShots[`${guide.slug}/${item.slug}`];
+                  const preferred = shot?.src && shot.src !== heroSrc ? shot.src : "";
+                  return { id: item.slug, title: item.name, preferred, fit: shot?.fit, shot };
+                })
+              );
+              return assigned.map((card: { id: string; src?: string; shot?: { src: string; alt: string; credit: string; caption?: string } }) => {
+                const item = group.items.find((entry) => entry.slug === card.id)!;
+                const shot = card.src && card.shot ? { src: card.shot.src, alt: card.shot.alt, credit: card.shot.credit, caption: card.shot.caption || item.line } : undefined;
+                return {
+                  id: item.slug,
+                  name: item.name,
+                  value: item.value,
+                  line: item.line,
+                  facts: item.facts?.filter((fact) => fact.label !== "Track it" && fact.value && fact.value !== item.value.replace(/\D+$/, "")),
+                  pin: item.pin,
+                  trackId: `${guide.slug}:${item.slug}`,
+                  shot,
+                };
+              });
+            })()}
           />
         ) : (
           <CardGrid key={group.heading} heading={group.heading} count={group.items.length} dense>
