@@ -1,33 +1,54 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useMemo, useSyncExternalStore } from "react";
 
 const STORAGE_KEY = "gta-companion-100-checklist";
+const CHANGE_EVENT = "gta-companion-100-checklist";
 
 type Row = readonly [string, string];
 
-export default function CompletionChecklist({ rows }: { rows: readonly Row[] }) {
-  const [done, setDone] = useState<Record<string, boolean>>({});
+function subscribe(onStoreChange: () => void) {
+  window.addEventListener("storage", onStoreChange);
+  window.addEventListener(CHANGE_EVENT, onStoreChange);
+  return () => {
+    window.removeEventListener("storage", onStoreChange);
+    window.removeEventListener(CHANGE_EVENT, onStoreChange);
+  };
+}
 
-  useEffect(() => {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) setDone(JSON.parse(raw) as Record<string, boolean>);
-    } catch {
-      /* ignore a bad saved list */
-    }
-  }, []);
+function readRaw() {
+  try {
+    return localStorage.getItem(STORAGE_KEY) ?? "";
+  } catch {
+    return "";
+  }
+}
+
+function parseDone(raw: string): Record<string, boolean> {
+  if (!raw) return {};
+  try {
+    return JSON.parse(raw) as Record<string, boolean>;
+  } catch {
+    return {};
+  }
+}
+
+function writeDone(next: Record<string, boolean> | null) {
+  try {
+    if (next) localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    else localStorage.removeItem(STORAGE_KEY);
+  } catch {
+    /* storage full or blocked */
+  }
+  window.dispatchEvent(new Event(CHANGE_EVENT));
+}
+
+export default function CompletionChecklist({ rows }: { rows: readonly Row[] }) {
+  const raw = useSyncExternalStore(subscribe, readRaw, () => "");
+  const done = useMemo(() => parseDone(raw), [raw]);
 
   function toggle(task: string) {
-    setDone((current) => {
-      const next = { ...current, [task]: !current[task] };
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-      } catch {
-        /* storage full or blocked */
-      }
-      return next;
-    });
+    writeDone({ ...done, [task]: !done[task] });
   }
 
   const finished = rows.filter(([task]) => done[task]).length;
@@ -42,12 +63,7 @@ export default function CompletionChecklist({ rows }: { rows: readonly Row[] }) 
         <button
           type="button"
           onClick={() => {
-            setDone({});
-            try {
-              localStorage.removeItem(STORAGE_KEY);
-            } catch {
-              /* storage blocked */
-            }
+            writeDone(null);
           }}
           className="rounded-full border border-white/15 px-3 py-1.5 text-xs font-semibold text-zinc-200"
         >

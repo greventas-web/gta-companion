@@ -23,6 +23,46 @@ const keyArtAlt =
 
 export const news: NewsArticle[] = [
   {
+    id: 31,
+    slug: "gta-vi-biggest-us-launch",
+    title: "GTA 6 becomes the biggest US game launch ever",
+    image: "/images/official/media/screenshots-places-vice-city-vice-city-22.webp",
+    imageAlt: "A Vice City gas station at dusk, with the skyline behind it. Image: Rockstar Games",
+    summary:
+      "Rockstar Report says GTA 6 had the biggest US video game launch ever measured by dollar sales, and that it is the top-selling PS5 and Xbox Series game to date. The same news page also notes a sub-22-hour Any% speedrun and a Standard Edition Transgressor spawn that is not the Ultimate reward.",
+    date: "2026-12-18",
+    category: "Official News",
+    paragraphs: [
+      "On December 18, 2026, Rockstar Report reported that Grand Theft Auto VI had the biggest US video game launch ever, measured by dollar sales. The same write-up says the game is already the top-selling PS5 and Xbox Series title to date.",
+      "The US record is Circana's November market report, as Rockstar Report describes it. Ten days of tracked sales after the November 19 launch were enough for the PlayStation 5 and Xbox Series dollar-sales marks. Circana's public report ranks games by dollar sales. It does not print a GTA 6 unit total or a US dollar figure for the game, so this note does not add one.",
+      "Two community notes from the same Rockstar Report news page sit beside that sales story. They are player and leaderboard items, not Rockstar announcements.",
+      "Speedrun.com lists EBen as the GTA 6 Any% world-record holder with a verified PS5 run of 21 hours, 38 minutes and 6 seconds. Rockstar Report's December 16 note is the source for that time. Any% is a finish-as-fast-as-the-rules-allow category, not a normal playthrough length.",
+      "A spawn trick lets Standard Edition players get a '67 Transgressor by reloading a Crosstown save. Rockstar Report says that car is not the custom Axanthic Transgressor from the Ultimate-only Wyman quest. The spawned car is the ordinary model. The Axanthic reward stays tied to that Ultimate Edition quest.",
+      "Unofficial fan note. Grand Theft Auto VI is by Rockstar Games. GTA Companion is not affiliated with Rockstar Games, Take-Two Interactive, Circana or Rockstar Report.",
+    ],
+    points: [
+      "US launch: biggest ever by dollar sales, per Circana via Rockstar Report (Dec 18, 2026).",
+      "Also the top-selling PS5 and Xbox Series game to date, measured in dollars.",
+      "Any% world record: EBen, verified PS5 run, 21:38:06 on speedrun.com.",
+      "Crosstown reload spawn: a '67 Transgressor for Standard Edition. Not the Ultimate Axanthic Transgressor from Wyman.",
+    ],
+    sources: [
+      { label: "Rockstar Report, news (Dec 18, 2026)", href: "https://rockstarreport.com/news" },
+      {
+        label: "Rockstar Report, biggest US launch in dollar sales (Dec 18, 2026)",
+        href: "https://rockstarreport.com/news/gta-6-biggest-us-launch-sales-record",
+      },
+      {
+        label: "Rockstar Report, Any% world record under 22 hours (Dec 16, 2026)",
+        href: "https://rockstarreport.com/news/gta-6-any-speedrun-world-record-under-22-hours",
+      },
+      {
+        label: "Rockstar Report, spawn trick and the Ultimate Transgressor (Dec 17, 2026)",
+        href: "https://rockstarreport.com/news/gta-6-spawn-trick-ultimate-transgressor",
+      },
+    ],
+  },
+  {
     id: 30,
     slug: "gta-vi-update-1-003-001",
     title: "Update 1.003.001 fixes story blockers and autosaves",

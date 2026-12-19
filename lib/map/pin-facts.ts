@@ -1,6 +1,45 @@
-import { assignCards } from "@/lib/media/assignCards.mjs";
-import { LAYER_DEFS } from "@/lib/map/layers-core";
 import type { MapCategoryId } from "@/lib/map/model";
+
+/**
+ * Layer card photos, frozen from the official pool so this module can run in
+ * the browser. The map is a client component, and the pool reader uses node:fs.
+ * Preferred stills stay on FACTS. These fills are the unique pool picks for
+ * layers that had no preferred photo, plus two preferred stills that collided.
+ */
+const LAYER_PHOTOS: Partial<Record<MapCategoryId, { src: string; alt: string }>> = {
+  "street-art": { src: "/images/official/categories/locations.webp", alt: "Leonida locations. Image: Rockstar Games" },
+  murals: { src: "/images/official/locations/ambrosia-2560.webp", alt: "Ambrosia. Image: Rockstar Games" },
+  meteorites: { src: "/images/official/locations/ambrosia.webp", alt: "Ambrosia. Image: Rockstar Games" },
+  doubloons: { src: "/images/official/locations/grassrivers.webp", alt: "Grassrivers. Image: Rockstar Games" },
+  magazines: { src: "/images/official/locations/leonida-keys.webp", alt: "The Leonida Keys. Image: Rockstar Games" },
+  watches: { src: "/images/official/locations/mount-kalaga-2560.webp", alt: "Mount Kalaga. Image: Rockstar Games" },
+  safes: { src: "/images/official/locations/mount-kalaga.webp", alt: "Mount Kalaga. Image: Rockstar Games" },
+  "car-meets": { src: "/images/official/categories/vehicles.webp", alt: "A Leonida vehicle. Image: Rockstar Games" },
+  "rare-animals": {
+    src: "/images/official/media/artwork-postcards-mount-kalaga-national-park-mount-kalaga-national-park-postcard-landscape.webp",
+    alt: "Mount Kalaga National Park. Image: Rockstar Games",
+  },
+  "drone-races": { src: "/images/official/editions/ultimate_edition_grotti_cheetah_01.webp", alt: "A Grotti Cheetah. Image: Rockstar Games" },
+  fishing: { src: "/images/official/editions/ultimate_edition_squalo_01.webp", alt: "A Shitzu Squalo. Image: Rockstar Games" },
+  meditation: { src: "/images/official/locations/port-gellhorn.webp", alt: "Port Gellhorn. Image: Rockstar Games" },
+  "pawn-shops": { src: "/images/official/locations/vice-city.webp", alt: "Vice City. Image: Rockstar Games" },
+  jewelry: { src: "/images/official/media/screenshots-people-boobie-ike-boobie-ike-01.webp", alt: "Boobie Ike. Image: Rockstar Games" },
+  convenience: { src: "/images/official/media/screenshots-people-boobie-ike-boobie-ike-02.webp", alt: "Boobie Ike. Image: Rockstar Games" },
+  clothing: { src: "/images/official/media/screenshots-people-boobie-ike-boobie-ike-03.webp", alt: "Boobie Ike. Image: Rockstar Games" },
+  barbers: { src: "/images/official/media/screenshots-people-boobie-ike-boobie-ike-04.webp", alt: "Boobie Ike. Image: Rockstar Games" },
+  "car-services": { src: "/images/official/editions/vintage_vice_city_pack_vapid_stanier_01.webp", alt: "A Vapid Stanier. Image: Rockstar Games" },
+  "food-drink": { src: "/images/official/media/screenshots-people-brian-heder-brian-heder-01.webp", alt: "Brian Heder. Image: Rockstar Games" },
+  scoop: { src: "/images/official/media/screenshots-people-brian-heder-brian-heder-02.webp", alt: "Brian Heder. Image: Rockstar Games" },
+  packages: { src: "/images/official/media/screenshots-people-brian-heder-brian-heder-03.webp", alt: "Brian Heder. Image: Rockstar Games" },
+  loot: { src: "/images/official/media/screenshots-people-brian-heder-brian-heder-04.webp", alt: "Brian Heder. Image: Rockstar Games" },
+  kitty: { src: "/images/official/media/screenshots-people-cal-hampton-cal-hampton-01.webp", alt: "Cal Hampton. Image: Rockstar Games" },
+  bottles: { src: "/images/official/media/screenshots-people-cal-hampton-cal-hampton-02.webp", alt: "Cal Hampton. Image: Rockstar Games" },
+  "weapon-finds": { src: "/images/official/categories/weapons.webp", alt: "A weapon. Image: Rockstar Games" },
+  eggs: { src: "/images/official/media/screenshots-people-cal-hampton-cal-hampton-03.webp", alt: "Cal Hampton. Image: Rockstar Games" },
+  "book-swaps": { src: "/images/official/media/screenshots-people-cal-hampton-cal-hampton-04.webp", alt: "Cal Hampton. Image: Rockstar Games" },
+  playlists: { src: "/images/official/news/radio-stations.webp", alt: "Vehicles on a Leonida highway. Image: Rockstar Games" },
+  "tow-atms": { src: "/images/official/media/screenshots-people-drequan-priest-drequan-priest-01.webp", alt: "DreQuan Priest. Image: Rockstar Games" },
+};
 
 /**
  * What a pin card can say beyond its own title.
@@ -243,25 +282,15 @@ const FALLBACK: PinFact = {
   rockstar: false,
 };
 
-const layerPhotos = new Map(
-  assignCards(
-    LAYER_DEFS.map((layer) => ({
-      id: layer.id,
-      title: `${layer.label} ${layer.blurb}`,
-      kind: layer.entityType,
-      preferred: FACTS[layer.id as MapCategoryId]?.photo || "",
-    }))
-  ).map((card: { id: string; src?: string; alt?: string }) => [card.id, card])
-);
-
 export function pinFact(id: MapCategoryId): PinFact {
   const base = FACTS[id] ?? FALLBACK;
-  const photo = layerPhotos.get(id) as { src?: string; alt?: string } | undefined;
-  if (!photo?.src) return { ...base, photo: "" };
+  const filled = LAYER_PHOTOS[id];
+  const photo = filled?.src || base.photo;
+  if (!photo) return { ...base, photo: "" };
   return {
     ...base,
-    photo: photo.src,
-    alt: photo.alt || base.alt,
-    rockstar: photo.src.includes("/images/official/"),
+    photo,
+    alt: filled?.alt || base.alt,
+    rockstar: photo.includes("/images/official/"),
   };
 }
