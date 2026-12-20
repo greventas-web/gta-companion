@@ -180,7 +180,7 @@ export const editionsPriceAndPcGuide: LongGuide = {
     { href: "/guides/beginners-guide", title: "Beginner's guide", image: "/images/footage/locations/key-lento.webp", imageAlt: "Key Lento waterfront", kind: "guide" },
     { href: "/guides/hidden-cars#wyman", title: "Wyman's car collection", kind: "vehicle" },
   ],
-  replaces: ["ultimate-edition", "platforms", "physical-copy", "file-size", "performance-mode", "ps5-pro", "patch-notes", "online"],
+  replaces: ["ultimate-edition", "platforms", "physical-copy", "file-size", "performance-mode", "ps5-pro", "online"],
   sources: [
     { label: "Our PS5 playthrough: Chapter 1 to 3 maps and Ammu-Nation lockers" },
     { label: "GameSpot, price and Ultimate Edition contents", href: "https://www.gamespot.com/articles/heres-how-much-youll-pay-for-gta-6-and-whats-included-in-the-ultimate-edition/" },

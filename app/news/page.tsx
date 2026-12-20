@@ -53,6 +53,10 @@ export default function NewsPage() {
             <Link href="/guides/since-launch" className="text-pink-200 underline decoration-white/20 underline-offset-4">
               since-launch guide
             </Link>
+            . Current version numbers and mission blockers are on the{" "}
+            <Link href="/guides/patch-notes" className="text-pink-200 underline decoration-white/20 underline-offset-4">
+              patch notes tracker
+            </Link>
             . {UNOFFICIAL_DISCLAIMER}
           </p>
         </div>

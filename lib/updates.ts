@@ -30,6 +30,18 @@ export type UpdateGroup = {
  */
 export const updateGroups: readonly UpdateGroup[] = [
   {
+    id: "december-20-patch-notes",
+    title: "December 20",
+    entries: [
+      {
+        date: "2026-12-20",
+        title: "Patch notes tracker",
+        href: "/guides/patch-notes",
+        body: "A patch notes and known-bugs page now lists the 8 December update, the 30 November fix patch, and the mission checks to run if a job will not finish.",
+      },
+    ],
+  },
+  {
     id: "december-17-more-guides",
     title: "December 17",
     entries: [

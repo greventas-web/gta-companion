@@ -23,6 +23,31 @@ const keyArtAlt =
 
 export const news: NewsArticle[] = [
   {
+    id: 32,
+    slug: "gta-vi-this-week-scores-and-mackie",
+    title: "GTA 6 this week: critic scores and Anthony Mackie",
+    image: "/images/official/media/screenshots-people-lucia-caminos-lucia-caminos-01.webp",
+    imageAlt: "Lucia Caminos. Image: Rockstar Games",
+    summary:
+      "On December 18, 2026 Metacritic showed Grand Theft Auto VI at 98 from 161 critic reviews, and OpenCritic showed 98 from 92 Top Critic reviews with 100% recommending. On December 17, Anthony Mackie said he had the game months before launch through his Sony work on Twisted Metal.",
+    date: "2026-12-18",
+    category: "News",
+    paragraphs: [
+      "Two items from this week were not yet on this site. GTA 6 DB's December 18, 2026 check of the review aggregators put Metacritic at 98 from 161 critic reviews. The same check put OpenCritic at 98 from 92 Top Critic reviews, with 100% recommending.",
+      "Those figures are a later snapshot than the Metacritic 99 we recorded on December 3, 2026, when the page showed 157 critic reviews. Review counts move as more outlets file, so treat 98 from 161 and OpenCritic's 98 from 92 as the numbers reported for December 18, not as a permanent score.",
+      "On December 17, 2026 Rockstar Report wrote that Anthony Mackie said he had Grand Theft Auto VI months before launch. He tied that early copy to his work with Sony on Twisted Metal. The report is Mackie's account of how he got the game. It is not a Rockstar announcement of a public preview program.",
+      "Unofficial fan note. Grand Theft Auto VI is by Rockstar Games. GTA Companion is not affiliated with Rockstar Games, Take-Two Interactive, Metacritic, OpenCritic or Anthony Mackie.",
+    ],
+    sources: [
+      { label: "GTA 6 DB, what's new (December 18, 2026)", href: "https://gta6db.io/whats-new" },
+      { label: "Rockstar Report, news (December 17, 2026)", href: "https://rockstarreport.com/news" },
+      {
+        label: "Rockstar Report, Anthony Mackie (December 17, 2026)",
+        href: "https://rockstarreport.com/news/anthony-mackie-played-gta-6-months-early",
+      },
+    ],
+  },
+  {
     id: 31,
     slug: "gta-vi-biggest-us-launch",
     title: "GTA 6 becomes the biggest US game launch ever",
@@ -38,6 +63,7 @@ export const news: NewsArticle[] = [
       "Two community notes from the same Rockstar Report news page sit beside that sales story. They are player and leaderboard items, not Rockstar announcements.",
       "Speedrun.com lists EBen as the GTA 6 Any% world-record holder with a verified PS5 run of 21 hours, 38 minutes and 6 seconds. Rockstar Report's December 16 note is the source for that time. Any% is a finish-as-fast-as-the-rules-allow category, not a normal playthrough length.",
       "A spawn trick lets Standard Edition players get a '67 Transgressor by reloading a Crosstown save. Rockstar Report says that car is not the custom Axanthic Transgressor from the Ultimate-only Wyman quest. The spawned car is the ordinary model. The Axanthic reward stays tied to that Ultimate Edition quest.",
+      "There is still no Rockstar-announced patch before Christmas. The latest build remains 1.003.001 on PS5 and 1.0.3.1 on Xbox, from December 8, 2026. Our patch notes tracker lists that build, and the next expected update still has no date.",
       "Unofficial fan note. Grand Theft Auto VI is by Rockstar Games. GTA Companion is not affiliated with Rockstar Games, Take-Two Interactive, Circana or Rockstar Report.",
     ],
     points: [
@@ -45,6 +71,7 @@ export const news: NewsArticle[] = [
       "Also the top-selling PS5 and Xbox Series game to date, measured in dollars.",
       "Any% world record: EBen, verified PS5 run, 21:38:06 on speedrun.com.",
       "Crosstown reload spawn: a '67 Transgressor for Standard Edition. Not the Ultimate Axanthic Transgressor from Wyman.",
+      "No Rockstar-announced patch before Christmas. Latest build: 1.003.001 on PS5, 1.0.3.1 on Xbox, from December 8, 2026.",
     ],
     sources: [
       { label: "Rockstar Report, news (Dec 18, 2026)", href: "https://rockstarreport.com/news" },
