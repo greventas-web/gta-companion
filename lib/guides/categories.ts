@@ -1,5 +1,6 @@
 const CATEGORY_BY_SLUG: Record<string, string> = {
   "since-launch": "Getting started",
+  "patch-notes": "Getting started",
   "beginners-guide": "Getting started",
   "editions-price-and-pc": "Getting started",
   "controls-and-settings": "Getting started",

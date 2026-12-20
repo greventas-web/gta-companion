@@ -94,6 +94,8 @@ const BRIGHT = [
   "/images/official/media/screenshots-people-lucia-caminos-lucia-caminos-08.webp",
   "/images/official/media/screenshots-people-lucia-caminos-lucia-caminos-09.webp",
   "/images/official/media/screenshots-people-cal-hampton-cal-hampton-02.webp",
+  "/images/official/media/screenshots-places-ambrosia-ambrosia-02.webp",
+  "/images/official/media/screenshots-places-port-gellhorn-port-gellhorn-03.webp",
 ] as const;
 
 const BRIGHT_ALT = "Daylight in Leonida. Image: Rockstar Games";

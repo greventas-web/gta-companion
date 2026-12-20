@@ -14,7 +14,7 @@ import Fold from "@/components/simple/Fold";
 import SimpleCard, { CardGrid, QuickFacts } from "@/components/simple/SimpleCard";
 import SupportCta from "@/components/support/SupportCta";
 import { SITE } from "@/lib/site";
-import type { LongGuide, LongGuideSection } from "@/src/data/launch/long-guides/types";
+import type { LongGuide, LongGuideSection, LongGuideTimelineItem } from "@/src/data/launch/long-guides/types";
 
 function formatDate(iso: string) {
   return new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-US", {
@@ -25,16 +25,25 @@ function formatDate(iso: string) {
   });
 }
 
-/** Turns [label](/path) into a link. Plain sentences pass through unchanged. */
+/** Turns [label](/path) or [label](https://...) into a link. Plain sentences pass through unchanged. */
 function RichText({ text }: { text: string }) {
-  const parts = text.split(/(\[[^\]]+\]\(\/[^)]+\))/g);
+  const parts = text.split(/(\[[^\]]+\]\((?:\/|https:\/\/)[^)]+\))/g);
   return (
     <>
       {parts.map((part, index) => {
-        const match = part.match(/^\[([^\]]+)\]\((\/[^)]+)\)$/);
+        const match = part.match(/^\[([^\]]+)\]\(((?:\/|https:\/\/)[^)]+)\)$/);
         if (!match) return <span key={index}>{part}</span>;
+        const href = match[2];
+        const className = "font-semibold text-pink-300 underline decoration-pink-300/40 underline-offset-4 hover:text-white";
+        if (href.startsWith("https://")) {
+          return (
+            <a key={index} href={href} target="_blank" rel="noopener noreferrer" className={className}>
+              {match[1]}
+            </a>
+          );
+        }
         return (
-          <Link key={index} href={match[2]} className="font-semibold text-pink-300 underline decoration-pink-300/40 underline-offset-4 hover:text-white">
+          <Link key={index} href={href} className={className}>
             {match[1]}
           </Link>
         );
@@ -44,7 +53,32 @@ function RichText({ text }: { text: string }) {
 }
 
 function plainText(text: string) {
-  return text.replace(/\[([^\]]+)\]\(\/[^)]+\)/g, "$1");
+  return text.replace(/\[([^\]]+)\]\((?:\/|https:\/\/)[^)]+\)/g, "$1");
+}
+
+function TimelineCards({ items }: { items: LongGuideTimelineItem[] }) {
+  return (
+    <section id="timeline" className="mt-10 max-w-5xl scroll-mt-28">
+      <h2 className="border-l-2 border-pink-400 pl-4 text-2xl font-black tracking-[-0.02em] text-white sm:text-3xl">Version timeline</h2>
+      <ol className="mt-6 grid gap-4 md:grid-cols-3">
+        {items.map((item) => (
+          <li key={item.version} className="flex h-full flex-col overflow-hidden rounded-[24px] border border-white/10 bg-white/[0.03]">
+            {item.image ? (
+              <div className="relative aspect-[16/10] bg-black">
+                <Image src={item.image.src} alt={item.image.alt} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
+              </div>
+            ) : null}
+            <div className="flex flex-1 flex-col p-5">
+              <p className="text-[11px] font-black uppercase tracking-[0.18em] text-pink-300">{item.date}</p>
+              <h3 className="mt-2 text-xl font-black tracking-[-0.03em] text-white">{item.version}</h3>
+              {item.size ? <p className="mt-2 text-sm font-semibold text-zinc-400">{item.size}</p> : null}
+              <p className="mt-3 text-sm leading-6 text-zinc-300">{item.summary}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
 }
 
 function articleJsonLd(guide: LongGuide) {
@@ -236,9 +270,21 @@ export default function LongGuidePage({ guide, children }: { guide: LongGuide; c
 
       {guide.facts ? <QuickFacts wide facts={guide.facts} /> : null}
 
+      {guide.timeline && guide.timeline.length > 0 ? <TimelineCards items={guide.timeline} /> : null}
+
       <nav aria-label="On this page" className="sticky top-16 z-30 mt-8 max-w-3xl rounded-2xl border border-white/10 bg-[#07020f]/95 px-3 py-3">
         <p className="text-[11px] font-black uppercase tracking-[0.18em] text-zinc-400">On this page</p>
         <ol className="mt-3 flex flex-wrap gap-2">
+          {guide.timeline && guide.timeline.length > 0 ? (
+            <li>
+              <a
+                href="#timeline"
+                className="inline-flex min-h-11 items-center rounded-full border border-white/10 bg-white/[0.04] px-3 py-2 text-sm font-semibold text-zinc-100 hover:border-pink-400/40 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-400"
+              >
+                Version timeline
+              </a>
+            </li>
+          ) : null}
           {guide.sections.map((section) => (
             <li key={section.id}>
               <a
