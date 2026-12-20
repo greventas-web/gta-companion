@@ -9,6 +9,15 @@ export type LongGuideImage = {
   height: number;
 };
 
+/** One card in an optional version timeline, newest first. */
+export type LongGuideTimelineItem = {
+  version: string;
+  date: string;
+  size?: string;
+  summary: string;
+  image?: LongGuideImage;
+};
+
 export type LongGuideSection = {
   /** Anchor id for the "On this page" list. */
   id: string;
@@ -47,6 +56,8 @@ export type LongGuide = {
   /** Opening paragraphs, before the sections. */
   intro: string[];
   facts?: { label: string; value: string }[];
+  /** Optional version cards, shown after the facts. */
+  timeline?: LongGuideTimelineItem[];
   sections: LongGuideSection[];
   faqs: { question: string; answer: string }[];
   related: QuickGuideLink[];

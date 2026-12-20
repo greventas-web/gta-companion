@@ -23,6 +23,31 @@ const keyArtAlt =
 
 export const news: NewsArticle[] = [
   {
+    id: 32,
+    slug: "gta-vi-this-week-scores-and-mackie",
+    title: "GTA 6 this week: critic scores and Anthony Mackie",
+    image: "/images/official/media/screenshots-people-lucia-caminos-lucia-caminos-01.webp",
+    imageAlt: "Lucia Caminos. Image: Rockstar Games",
+    summary:
+      "On December 18, 2026 Metacritic showed Grand Theft Auto VI at 98 from 161 critic reviews, and OpenCritic showed 98 from 92 Top Critic reviews with 100% recommending. On December 17, Anthony Mackie said he had the game months before launch through his Sony work on Twisted Metal.",
+    date: "2026-12-18",
+    category: "News",
+    paragraphs: [
+      "Two items from this week were not yet on this site. GTA 6 DB's December 18, 2026 check of the review aggregators put Metacritic at 98 from 161 critic reviews. The same check put OpenCritic at 98 from 92 Top Critic reviews, with 100% recommending.",
+      "Those figures are a later snapshot than the Metacritic 99 we recorded on December 3, 2026, when the page showed 157 critic reviews. Review counts move as more outlets file, so treat 98 from 161 and OpenCritic's 98 from 92 as the numbers reported for December 18, not as a permanent score.",
+      "On December 17, 2026 Rockstar Report wrote that Anthony Mackie said he had Grand Theft Auto VI months before launch. He tied that early copy to his work with Sony on Twisted Metal. The report is Mackie's account of how he got the game. It is not a Rockstar announcement of a public preview program.",
+      "Unofficial fan note. Grand Theft Auto VI is by Rockstar Games. GTA Companion is not affiliated with Rockstar Games, Take-Two Interactive, Metacritic, OpenCritic or Anthony Mackie.",
+    ],
+    sources: [
+      { label: "GTA 6 DB, what's new (December 18, 2026)", href: "https://gta6db.io/whats-new" },
+      { label: "Rockstar Report, news (December 17, 2026)", href: "https://rockstarreport.com/news" },
+      {
+        label: "Rockstar Report, Anthony Mackie (December 17, 2026)",
+        href: "https://rockstarreport.com/news/anthony-mackie-played-gta-6-months-early",
+      },
+    ],
+  },
+  {
     id: 30,
     slug: "gta-vi-update-1-003-001",
     title: "Update 1.003.001 fixes story blockers and autosaves",

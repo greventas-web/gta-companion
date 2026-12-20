@@ -19,6 +19,7 @@ import { sellingToFencesGuide } from "./selling-to-fences";
 import { strangersAndFreaksGuide } from "./strangers-and-freaks";
 import { trophyRoadmapGuide } from "./trophy-roadmap";
 import { sinceLaunchGuide } from "./since-launch";
+import { patchNotesGuide } from "./patch-notes";
 import { clothingHairTattoosGuide } from "./clothing-hair-tattoos";
 import { jasonAndLuciaGuide } from "./jason-and-lucia";
 import { permanentStatUpgradesGuide } from "./permanent-stat-upgrades";
@@ -55,6 +56,7 @@ export type { LongGuide, LongGuideImage, LongGuideSection } from "./types";
 export const longGuides: LongGuide[] = [
   ...dec17Guides,
   sinceLaunchGuide,
+  patchNotesGuide,
   beginnersGuide,
   fishingGuide,
   huntingWithBretGuide,

@@ -162,6 +162,7 @@ export const sinceLaunchGuide: LongGuide = {
     },
   ],
   related: [
+    { href: "/guides/patch-notes", title: "Patch notes and known bugs", kind: "guide" },
     { href: "/news/gta-vi-update-1-003-001", title: "December 8 update", kind: "news" },
     { href: "/news/gta-vi-players-voice-final-round-and-blimp", title: "Players' Voice final round", kind: "news" },
     { href: "/news/gta-vi-title-update-930", title: "November 30 patch notes", kind: "news" },

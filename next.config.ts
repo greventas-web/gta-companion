@@ -234,7 +234,6 @@ const nextConfig: NextConfig = {
       { source: "/guides/file-size", destination: "/guides/editions-price-and-pc", permanent: true },
       { source: "/guides/performance-mode", destination: "/guides/editions-price-and-pc", permanent: true },
       { source: "/guides/ps5-pro", destination: "/guides/editions-price-and-pc", permanent: true },
-      { source: "/guides/patch-notes", destination: "/guides/editions-price-and-pc", permanent: true },
       { source: "/guides/online", destination: "/guides/editions-price-and-pc", permanent: true },
       { source: "/guides/fix-railing", destination: "/guides/properties-and-garages", permanent: true },
       { source: "/guides/pet-snake", destination: "/guides/properties-and-garages", permanent: true },
