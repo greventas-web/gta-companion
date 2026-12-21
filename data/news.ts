@@ -23,6 +23,31 @@ const keyArtAlt =
 
 export const news: NewsArticle[] = [
   {
+    id: 33,
+    slug: "gta-vi-iran-sales-ban",
+    title: "Iran bans GTA VI sales in shops and online",
+    image: "/images/official/news/announcement.webp",
+    imageAlt:
+      "Official Grand Theft Auto VI key art: a collage around the VI logo, with Lucia, Jason, a flamingo, an alligator, and Vice City scenes.",
+    summary:
+      "On December 20, 2026 Iran banned the sale and distribution of Grand Theft Auto VI in shops and on websites. The country's gaming regulator cited violence, nudity, sexual content, drug use and other adult themes. Rockstar has not published a reply in the reports we read.",
+    date: "2026-12-20",
+    category: "News",
+    paragraphs: [
+      "Iran has banned the sale and distribution of Grand Theft Auto VI. Reza Ahmadi, deputy director of the National Foundation for Computer Games, said the ban covers retail stores and websites. BBC, CNN, Newsweek and UPI all reported the decision on December 20, 2026.",
+      "Ahmadi said the game includes intense and realistic violence, adult humor and language, nudity, sexual content, drug and alcohol use, \"unconventional relationships\" and portrayals of criminal activity, and that those themes make it unsuitable for children and teenagers. The BBC and Newsweek say the order came from Iran's Committee for Determining Instances of Criminal Content. CNN and UPI date Ahmadi's announcement to Sunday. The BBC says the regulator reported the ban on Saturday.",
+      "The same reports say many people in Iran had already bought copies after the November 19 launch. AFP, cited by the BBC and Newsweek, put a typical price at about $100. The regulator said it would work to limit disruption to gaming businesses. Iraq banned the game on December 9, citing public morals. CNN and the BBC also report that Jordan's telecom regulator is moving toward a ban, and they describe that Jordan step as still in progress.",
+      "The ban covers sales in Iran. The PlayStation 5 and Xbox Series X|S release is unchanged, and Rockstar has still not given a PC date. The BBC and Newsweek said they had asked Rockstar for comment. Neither article printed a reply. Day-one sales figures already on this site stay Take-Two's $3.79 billion estimate.",
+      "Unofficial fan note. Grand Theft Auto VI is by Rockstar Games. GTA Companion is not affiliated with Rockstar Games, Take-Two Interactive, or the governments and news outlets named above.",
+    ],
+    sources: [
+      { label: "BBC, Iran bans sale of GTA 6 (December 20, 2026)", href: "https://www.bbc.com/news/articles/ckddd77d0769o" },
+      { label: "Newsweek, Iran bans GTA 6 sales (December 20, 2026)", href: "https://www.newsweek.com/iran-ban-gta-6-sales-12843759" },
+      { label: "CNN en Español, Iran bans GTA 6 (December 20, 2026)", href: "https://cnnespanol.cnn.com/2026/12/20/mundo/gta-6-iran-prohibe-videojuego-trax" },
+      { label: "UPI, Iran bans Grand Theft Auto (December 20, 2026)", href: "https://www.upi.com/Top_News/World-News/2026/12/20/iran-grand-theft-auto-ban/5501797781050/" },
+    ],
+  },
+  {
     id: 32,
     slug: "gta-vi-this-week-scores-and-mackie",
     title: "GTA 6 this week: critic scores and Anthony Mackie",
