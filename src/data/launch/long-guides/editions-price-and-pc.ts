@@ -20,7 +20,7 @@ export const editionsPriceAndPcGuide: LongGuide = {
     "GTA 6 patch notes November 30",
     "GTA 6 title update 930.087.001",
   ],
-  updated: "2026-12-01",
+  updated: "2026-12-10",
   image: "/images/footage/locations/watson-bay.webp",
   imageAlt: "Driving a red convertible under a Route 82 East sign for Watson Bay and Hamlet, with a Grassrivers sign by the road",
   kind: "guide",
@@ -130,6 +130,7 @@ export const editionsPriceAndPcGuide: LongGuide = {
       id: "updates",
       heading: "Title updates and online",
       paragraphs: [
+        "On December 8, 2026 Rockstar posted a third update for PS5 and Xbox Series X|S. PS5 shows it as 1.003.001 and Xbox as 1.0.3.1. It is still bug fixes: three story missions that could block progress, including Fully Catered appearing twice, more reliable autosaves, a heat haze fix, and getting stuck in Joey's Mod Shop. It does not add a mission, a mode, or a PC date. Rockstar's support article is still headed Title Update 930.087.001, with a section for each date.",
         "On November 30, 2026 Rockstar released Title Update 930.087.001 for PS5 and Xbox Series X|S (shown as version 01.003.000). It's a bug-fix update with no new missions, vehicles or modes.",
         "The notes cover progress blockers across every chapter and optional missions that got stuck, plus story missions that weren't showing up. Rebooting now clears Fully Catered when that mission shows up twice, and it fixes the Chapter 3 problem with switching characters after Missing Tourists. It also covers weather that stuck or changed too fast, a Chapter 2 clock that had stopped, black screens, crashes and audio trouble, false warnings that you were unable to autosave, the wrong frame rate on Xbox Series X|S after you resume, GPS trouble, Ultimate Edition items missing from stores, BuckMe interest that wasn't paying, stunt jumps that weren't registering (which had blocked the reward for finishing them all), Progress Menu entries that weren't updating, and running out of oxygen in scuba gear.",
         "The first update is version 01.002.002 on PS5 and 1.0.2.2 on Xbox, released on November 23, 2026. Rockstar's notes list seven bug fixes: crashes, weather that stayed the same for long stretches, autosaves that didn't save properly, phone calls that didn't come through (including ones that move the story on), a wanted level you couldn't lose, the gym deadlift bar you couldn't use, and partners not handing over bags to sell. It added no new content.",
@@ -141,7 +142,7 @@ export const editionsPriceAndPcGuide: LongGuide = {
     {
       question: "What is the latest GTA 6 update?",
       answer:
-        "Title Update 930.087.001, shown as version 01.003.000, released on November 30, 2026 for PS5 and Xbox Series X|S. It is bug fixes only, with no new missions, vehicles or modes.",
+        "The December 8, 2026 update, shown as 1.003.001 on PS5 and 1.0.3.1 on Xbox. It is bug fixes only. Rockstar's support article is still titled Title Update 930.087.001.",
     },
     {
       question: "Does GTA 6 have a 60 fps mode?",
@@ -173,6 +174,7 @@ export const editionsPriceAndPcGuide: LongGuide = {
     },
   ],
   related: [
+    { href: "/news/gta-vi-update-1-003-001", title: "December 8 update", kind: "news" },
     { href: "/guides/since-launch", title: "Three weeks after launch", image: "/images/footage/locations/hamlet.webp", imageAlt: "The Hamlet Police Department building behind a chain-link fence, with a red car in front", kind: "guide" },
     { href: "/guides/properties-and-garages", title: "Garages and safehouses", image: "/images/footage/properties/starlet-motel-sign.webp", imageAlt: "The Starlet Motel sign", kind: "property" },
     { href: "/guides/controls-and-settings", title: "Controls and settings", kind: "guide" },
@@ -204,5 +206,7 @@ export const editionsPriceAndPcGuide: LongGuide = {
     { label: "Rockstar Support", href: "https://x.com/RockstarSupport/status/2127437872064037302" },
     { label: "Game Rant", href: "https://gamerant.com/new-gta-6-update-patch-notes-november-30-2026/" },
     { label: "VICE", href: "https://www.vice.com/en/article/gta-6-update-1-003-000-patch-notes/" },
+    { label: "Rockstar Support on X, new Title Update (Dec 8, 2026)", href: "https://x.com/RockstarSupport/status/2130346176981402105" },
+    { label: "VICE, update 1.003.001 (Dec 8, 2026)", href: "https://www.vice.com/en/article/gta-6-update-1-003-001-patch-notes/" },
   ],
 };
