@@ -23,10 +23,20 @@ export const metadata: Metadata = {
 };
 
 const more = [
-  { href: "/ammu-nation-locations", label: "Ammu-Nation", image: undefined },
-  { href: "/shooting-ranges", label: "Shooting ranges", image: undefined },
-  { href: "/collectibles", label: "Collectibles", image: undefined },
-  { href: "/properties", label: "Properties", image: undefined },
+  { href: "/ammu-nation-locations", label: "Ammu-Nation", image: undefined, imageAlt: undefined },
+  {
+    href: "/shooting-ranges",
+    label: "Shooting ranges",
+    image: "/images/where-to-find/shooting-ranges.webp",
+    imageAlt: "An indoor shooting range with paper silhouette targets and ear protection on the bench",
+  },
+  {
+    href: "/collectibles",
+    label: "Collectibles",
+    image: "/images/where-to-find/collectibles.webp",
+    imageAlt: "A gold trophy, toy flamingo, model car, camera, playing cards, and a map on a wooden table",
+  },
+  { href: "/properties", label: "Properties", image: undefined, imageAlt: undefined },
 ];
 
 function firstSentence(text: string) {
@@ -69,9 +79,18 @@ export default function WhereToFindHubPage() {
             />
           );
         })}
-        {more.map((link) => (
-          <SimpleCard key={link.href} href={link.href} title={link.label} image={link.image ?? imageForPath(link.href)?.src} />
-        ))}
+        {more.map((link) => {
+          const image = imageForPath(link.href);
+          return (
+            <SimpleCard
+              key={link.href}
+              href={link.href}
+              title={link.label}
+              image={link.image ?? image?.src}
+              imageAlt={link.imageAlt ?? image?.alt}
+            />
+          );
+        })}
       </CardGrid>
       <section className="mt-12 max-w-3xl">
         <h2 className="text-2xl font-black tracking-[-0.02em] sm:text-3xl">Quick answers</h2>

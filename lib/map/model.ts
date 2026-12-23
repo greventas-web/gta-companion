@@ -36,6 +36,26 @@ export const MAP_ISLAND_BOUNDS = {
   east: 3450,
 } as const;
 
+/**
+ * Stay inside the vendored yanis tiles. Zoom 4 coverage is south -9216,
+ * west -11264, north 11264. A small inset keeps Leaflet from asking for
+ * the missing ocean tiles just outside that box.
+ */
+export const MAP_TILE_MAX_BOUNDS = {
+  south: -9160,
+  west: -11200,
+  north: 11200,
+  east: MAP_POSTER_EAST,
+} as const;
+
+/** Lat/lng box passed to the tile layer so it never loads a missing file. */
+export const MAP_TILE_LAYER_BOUNDS = {
+  south: -9216,
+  west: -11264,
+  north: 11264,
+  east: MAP_POSTER_EAST,
+} as const;
+
 const BASE_CATEGORIES = [
   {
     id: "locations",
@@ -46,7 +66,7 @@ const BASE_CATEGORIES = [
   },
   {
     id: "businesses",
-    group: "places",
+    group: "activities",
     label: "Businesses",
     entityType: "business",
     blurb: "Named businesses in the database",
@@ -60,7 +80,7 @@ const BASE_CATEGORIES = [
   },
   {
     id: "weapons",
-    group: "gear",
+    group: "shops",
     label: "Weapons",
     entityType: "weapon",
     blurb: "Where to buy or find a weapon",
@@ -88,14 +108,14 @@ const BASE_CATEGORIES = [
   },
   {
     id: "missions",
-    group: "story",
+    group: "places",
     label: "Missions",
     entityType: "mission",
     blurb: "Mission starts and objectives",
   },
   {
     id: "safehouses",
-    group: "places",
+    group: "vehicles",
     label: "Safehouses",
     entityType: "safehouse",
     blurb: "Hideouts and garages",
@@ -109,14 +129,14 @@ const BASE_CATEGORIES = [
   },
   {
     id: "animals",
-    group: "animals",
+    group: "activities",
     label: "Animals",
     entityType: "animal",
     blurb: "Where an animal shows up",
   },
   {
     id: "characters",
-    group: "story",
+    group: "places",
     label: "Characters",
     entityType: "character",
     blurb: "Where a character is seen",
@@ -138,7 +158,11 @@ export type MapCategoryDef = {
 };
 
 export const MAP_CATEGORIES: readonly MapCategoryDef[] = [
-  ...BASE_CATEGORIES.map((item) => ({ ...item, layer: false, defaultOn: false })),
+  ...BASE_CATEGORIES.map((item) => ({
+    ...item,
+    layer: false,
+    defaultOn: item.id === "locations" || item.id === "businesses" || item.id === "stores" || item.id === "safehouses",
+  })),
   ...LAYER_DEFS.map((item) => ({
     id: item.id,
     label: item.label,

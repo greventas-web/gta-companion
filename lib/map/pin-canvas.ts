@@ -53,9 +53,9 @@ type ClusterHit = { x: number; y: number; r: number; gx: number; gy: number };
 /** Overscan around the viewport, as a fraction of its size, on each side. */
 const PADDING = 0.4;
 /** Screen cell for grouping crowded pins. */
-const CLUSTER_CELL_PX = 52;
+const CLUSTER_CELL_PX = 34;
 /** Pins stop grouping once the map is at least this zoomed in. */
-const CLUSTER_UNTIL_ZOOM = 3.6;
+const CLUSTER_UNTIL_ZOOM = 2.7;
 
 const CLUSTER_COLOR: Record<PinGroup, string> = {
   landmark: "#7c3aed",
@@ -299,7 +299,7 @@ export function mountPinCanvas(map: LeafletMap, handlers: PinCanvasHandlers) {
     ctx.lineWidth = 2;
     ctx.strokeStyle = "#ffffff";
     for (const bubble of bubbles) {
-      const radius = Math.min(22, 11 + Math.log2(bubble.n) * 1.8);
+      const radius = Math.min(16, 8 + Math.log2(bubble.n) * 1.4);
       ctx.beginPath();
       ctx.arc(bubble.cx, bubble.cy, radius, 0, Math.PI * 2);
       ctx.fillStyle = CLUSTER_COLOR[bubble.group];

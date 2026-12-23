@@ -60,7 +60,7 @@ export const LANDMARK_GLYPH: Record<LandmarkIconId, string> = {
   place: `<circle cx="12" cy="12" r="3.2" fill="currentColor"/>`,
 };
 
-export const LANDMARK_MARKER_PX = 22;
+export const LANDMARK_MARKER_PX = 18;
 
 export function landmarkLabel(id: LandmarkIconId): string {
   if (id === "place") return "Place";

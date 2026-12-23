@@ -10,7 +10,7 @@ const CommunityMap = dynamic(() => import("./CommunityMap"), {
 });
 
 export function MapLoading() {
-  return <div className="h-full min-h-[560px] w-full animate-pulse bg-[#120818]" aria-hidden />;
+  return <div className="h-full w-full animate-pulse bg-[#120818]" aria-hidden />;
 }
 
 type Props = {
