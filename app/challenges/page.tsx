@@ -37,7 +37,7 @@ export default function ChallengesPage() {
         )}
       />
       <JsonLd data={faqPageJsonLd(challengeFaqs)} />
-      <SimpleHero title="Challenges" kind="challenge">
+      <SimpleHero title="Challenges" kind="challenge" image="/images/official/frames/gym-workout.webp" imageAlt="Lucia training in a gym. Image: Rockstar Games" credit="Image: Rockstar Games">
         <TrackProgress ids={allIds} />
       </SimpleHero>
 

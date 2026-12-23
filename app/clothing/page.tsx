@@ -31,7 +31,7 @@ export default function ClothingPage() {
           [...items.map((item) => ({ name: item.name, url: `/clothing/${item.slug}` })), ...extras.clothing.map((entry) => ({ name: entry.name, url: extraHref("clothing", entry) }))]
         )}
       />
-      <SimpleHero title="Clothing" kind="clothing" />
+      <SimpleHero title="Clothing" kind="clothing" image="/images/footage/guides/big-shots-outfit.webp" imageAlt="An outfit from our gameplay" />
       {groups.map((group) => (
         <CardGrid key={group.name} heading={groups.length > 1 ? group.name : "Editions and looks"} count={group.list.length} dense>
           {group.list.map((item) => (

@@ -46,7 +46,7 @@ export default function WhereToFindHubPage() {
       />
       <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Where to find" }]} />
       <div className="mt-6">
-        <SimpleHero title="Where to find" kind="guide" />
+        <SimpleHero title="Where to find" kind="guide" image="/images/footage/places/uncle-jacks-liquor-bayside.webp" imageAlt="Uncle Jack's Liquor in Bayside" />
       </div>
       <UpdatedLine />
       <p className="mt-6 max-w-3xl text-lg font-semibold leading-8 text-zinc-100">

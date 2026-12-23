@@ -75,7 +75,7 @@ export default function WeaponsPage() {
           weapons.map((weapon) => ({ name: weapon.name, url: `/weapons/${weapon.slug}` }))
         )}
       />
-      <SimpleHero title="Weapons" kind="weapon" />
+      <SimpleHero title="Weapons" kind="weapon" image="/images/official/weapons/girardi-es9.webp" imageAlt="A Girardi pistol. Image: Rockstar Games" credit="Image: Rockstar Games" />
       <TrailerStrip frames={trailerFrames("/weapons")} />
 
       <WeaponStatsTable rows={statRows} />

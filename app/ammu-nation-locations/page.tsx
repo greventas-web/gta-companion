@@ -50,7 +50,7 @@ export default function AmmuNationLocationsPage() {
         )}
       />
       <JsonLd data={faqPageJsonLd(faqs)} />
-      <SimpleHero title="Ammu-Nation" kind="gunstore" />
+      <SimpleHero title="Ammu-Nation" kind="gunstore" image="/images/footage/brands/ammu-nation.webp" imageAlt="The Ammu-Nation sign at Chuck's Tackle and Shot" />
       <UpdatedLine />
       <section className="mt-6 max-w-3xl space-y-4">
         <p className="text-lg font-semibold leading-8 text-zinc-100">

@@ -131,7 +131,7 @@ export default function AnchorList({
   );
 }
 
-export function UpdatedLine({ updated = "2026-11-28" }: { updated?: string }) {
+export function UpdatedLine({ updated = "2026-12-23" }: { updated?: string }) {
   const label = new Date(`${updated}T12:00:00Z`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
   return (
     <p className="mt-4 max-w-3xl text-sm font-semibold text-zinc-400">

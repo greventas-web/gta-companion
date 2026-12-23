@@ -38,7 +38,7 @@ export default function MissionsPage() {
           missions.map((mission) => ({ name: mission.name, url: `/missions/${mission.slug}` }))
         )}
       />
-      <SimpleHero title="Missions" kind="mission">
+      <SimpleHero title="Missions" kind="mission" image="/images/official/media/artwork-jason-and-lucia-01-jason-and-lucia-01-landscape.webp" imageAlt="Jason and Lucia on a Vice City street at sunset. Image: Rockstar Games" credit="Image: Rockstar Games">
         <TrackProgress ids={storyChapters.flatMap((chapter) => chapter.missions.map((mission) => `mission:${mission.slug}`))} />
       </SimpleHero>
       <TrailerStrip frames={trailerFrames("/missions")} />

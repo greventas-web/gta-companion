@@ -11,7 +11,7 @@ import { shortDate } from "@/lib/simple/text";
 
 export const metadata = pageMetadata(
   "GTA 6 news",
-  "Unofficial GTA 6 news since launch: day-one sales, PlayStation figures, and Rockstar's two patches. Not affiliated with Rockstar Games."
+  "Unofficial GTA 6 news since launch: day-one sales, PlayStation figures, and Rockstar's patches through 1.003.001. Not affiliated with Rockstar Games."
 );
 
 export default function NewsPage() {
@@ -24,7 +24,7 @@ export default function NewsPage() {
           news.map((article) => ({ name: article.title, url: `/news/${article.slug}` }))
         )}
       />
-      <SimpleHero title="News" kind="news" />
+      <SimpleHero title="News" kind="news" image="/images/official/media/screenshots-places-vice-city-vice-city-08.webp" imageAlt="Vice City at night, with the Ferris wheel and skyline. Image: Rockstar Games" credit="Image: Rockstar Games" />
       <p className="mt-6 max-w-3xl text-lg font-semibold leading-8 text-zinc-100">
         Out since November 19, 2026 on PlayStation 5 and Xbox Series X|S. The cards below are what Take-Two, Sony and Rockstar have published, then the earlier trailers.
       </p>
@@ -35,7 +35,7 @@ export default function NewsPage() {
           { label: "Units before release", value: "32.5 million" },
           { label: "PS5 players, 4 days", value: "39 million+" },
           { label: "Hours on PS5", value: "683 million" },
-          { label: "Latest notes", value: "Title Update 930.087.001" },
+          { label: "Latest notes", value: "1.003.001, December 8" },
           { label: "PC and online", value: "No date announced" },
         ]}
       />
@@ -46,7 +46,7 @@ export default function NewsPage() {
             Take-Two&apos;s $3.79 billion is a company estimate of day-one retail sales through the end of November 19, and the 32.5 million is units sold before release on every platform. Sony&apos;s 39 million is unique PlayStation 5 players from November 19 through November 22, who logged 683 million hours. Do not add the two counts together.
           </p>
           <p>
-            Rockstar has shipped two patches and, in the notes, no new missions or modes. The November 23 update is version 01.002.002 on PS5: crashes, weather that would not change, autosave, story phone calls, a wanted level that would not clear, the gym deadlift, and fence bags a partner would not hand over. On November 30, Title Update 930.087.001 fixed progress blockers, weather, the Chapter 2 clock, crashes, and impound alarms that were not sounding. VICE says PlayStation shows that update as 1.003.000. Rockstar has not announced a PC version or an online mode.
+            Rockstar has shipped three bug-fix patches and, in the notes, no new missions or modes. The November 23 update is version 01.002.002 on PS5: crashes, weather that would not change, autosave, story phone calls, a wanted level that would not clear, the gym deadlift, and fence bags a partner would not hand over. On November 30, Title Update 930.087.001 fixed progress blockers, weather, the Chapter 2 clock, crashes, and impound alarms that were not sounding. VICE says PlayStation shows that update as 1.003.000. On December 8, Rockstar Support posted another Title Update: PS5 shows it as 1.003.001 and Xbox as 1.0.3.1. Rockstar has not announced a PC version or an online mode.
           </p>
           <p>
             The practical write-up is the{" "}

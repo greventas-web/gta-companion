@@ -19,8 +19,8 @@ export const permanentStatUpgradesGuide: LongGuide = {
     "GTA 6 brainwashing focus",
   ],
   updated: "2026-12-02",
-  image: "/images/footage/phone/fitness-app.webp",
-  imageAlt: "The Fitness app on the phone, where Strength, Cardio and Focus are tracked",
+  image: "/images/official/frames/gym-workout.webp",
+  imageAlt: "Lucia training in a gym. Image: Rockstar Games",
   kind: "guide",
   intro: [
     "Seven activities give a permanent boost in GTA 6. One raises all three stats, two raise health, three raise stamina and one raises Focus. None of them are needed to finish the story.",

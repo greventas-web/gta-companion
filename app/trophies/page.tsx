@@ -52,7 +52,7 @@ export default function TrophiesPage() {
           trophies.map((trophy) => ({ name: trophy.name, url: `/trophies/${trophy.slug}` }))
         )}
       />
-      <SimpleHero title="Trophies" kind="trophy">
+      <SimpleHero title="Trophies" kind="trophy" image="/images/official/frames/parachuting.webp" imageAlt="A parachute over Vice City in daylight. Image: Rockstar Games" credit="Image: Rockstar Games">
         <TrackProgress ids={trophies.map((trophy) => trackId(trophy.slug))} />
       </SimpleHero>
       <UpdatedLine />

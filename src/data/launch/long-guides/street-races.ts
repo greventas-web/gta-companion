@@ -116,7 +116,7 @@ export const streetRacesGuide: LongGuide = {
     { href: "/guides/fastest-cars", title: "Fastest cars", line: "Cars you keep, not rentals", image: "/images/official/vehicles/grotti-cheetah-1995-01-2560.webp", imageAlt: "A Grotti Cheetah. Image: Rockstar Games", kind: "vehicle" },
     { href: "/guides/mod-shops-and-customization", title: "Mod shops", line: "Whisler Motorsport", image: "/images/footage/places/pay-n-spray-hamlet.webp", imageAlt: "A shop front in Hamlet, from our gameplay", kind: "mod" },
     { href: "/guides/100-percent-completion", title: "100% completion", line: "30 races and 10 golds", image: "/images/official/media/screenshots-places-ambrosia-ambrosia-05.webp", imageAlt: "Jason at the wheel of a car in daylight. Image: Rockstar Games", kind: "collectible" },
-    { href: "/cheats", title: "Cheats", line: "Repair Vehicle and the rest", image: "/images/official/media/artwork-jason-and-lucia-02-jason-and-lucia-02-phone-a.webp", imageAlt: "Jason and Lucia with a phone. Image: Rockstar Games", kind: "cheat" },
+    { href: "/cheats", title: "Cheats", line: "Repair Vehicle and the rest", image: "/images/official/media/artwork-jason-and-lucia-02-jason-and-lucia-02-landscape.webp", imageAlt: "Jason and Lucia on a Vice City dock. Image: Rockstar Games", kind: "cheat" },
     { href: "/guides/side-activities", title: "Side activities", line: "Racing next to the other hustles", image: "/images/official/activities/basketball.webp", imageAlt: "An outdoor basketball court. Image: Rockstar Games", kind: "activity" },
   ],
   replaces: [],

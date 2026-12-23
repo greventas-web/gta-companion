@@ -435,7 +435,7 @@ export function SimpleHero({
     >
       {photo ? (
         <>
-          <Image src={photo.src} alt={imageAlt || title} fill priority sizes="100vw" className="object-cover" />
+          <Image src={photo.src} alt={imageAlt || title} fill priority sizes="100vw" className="object-cover object-[center_18%]" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#07020f] via-[#07020f]/55 to-transparent" />
         </>
       ) : (
@@ -443,7 +443,7 @@ export function SimpleHero({
       )}
       <div
         className={`z-20 flex flex-wrap items-end justify-between gap-3 p-6 sm:p-8 ${
-          framed ? "absolute inset-0" : `relative ${photo ? "min-h-[220px] sm:min-h-[300px]" : ""}`
+          framed ? "absolute inset-0" : "relative min-h-[220px] sm:min-h-[320px]"
         }`}
       >
         <div>

@@ -29,7 +29,7 @@ export default function StoresPage() {
           [...items.map((item) => ({ name: item.name, url: `/stores/${item.slug}` })), ...extras.stores.map((entry) => ({ name: entry.name, url: extraHref("stores", entry) }))]
         )}
       />
-      <SimpleHero title="Stores" kind="store" />
+      <SimpleHero title="Stores" kind="store" image="/images/official/media/screenshots-places-vice-city-vice-city-09.webp" imageAlt="A Vice City street under an overpass. Image: Rockstar Games" credit="Image: Rockstar Games" />
       <TrailerStrip frames={trailerFrames("/stores")} />
       {groups.map((group) => (
         <CardGrid key={group.name} heading={groups.length > 1 ? group.name : "Featured"} count={group.list.length} dense>

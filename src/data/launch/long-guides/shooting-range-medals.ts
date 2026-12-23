@@ -121,7 +121,7 @@ export const shootingRangeMedalsGuide: LongGuide = {
   related: [
     { href: "/shooting-ranges", title: "Shooting ranges hub", line: "The two range pages", image: "/images/official/weapons/klose-k17.webp", imageAlt: "A Klose pistol. Image: Rockstar Games", kind: "range" },
     { href: "/guides/combat-and-weapons", title: "Combat and weapons", line: "The guns you bring", image: "/images/official/weapons/girardi-es9.webp", imageAlt: "A Girardi pistol. Image: Rockstar Games", kind: "weapon" },
-    { href: "/cheats", title: "Cheats", line: "Medal cheats after the story", image: "/images/official/media/artwork-jason-and-lucia-02-jason-and-lucia-02-phone-a.webp", imageAlt: "Jason and Lucia with a phone. Image: Rockstar Games", kind: "cheat" },
+    { href: "/cheats", title: "Cheats", line: "Medal cheats after the story", image: "/images/official/media/artwork-jason-and-lucia-02-jason-and-lucia-02-landscape.webp", imageAlt: "Jason and Lucia on a Vice City dock. Image: Rockstar Games", kind: "cheat" },
     { href: "/guides/100-percent-completion", title: "100% completion", line: "Why all 42 count", image: "/images/official/frames/flamingo.webp", imageAlt: "Flamingos over a wetland. Image: Rockstar Games", kind: "collectible" },
     { href: "/guides/character-skills", title: "Focus", line: "What a range run refills", image: "/images/official/frames/gym-workout.webp", imageAlt: "Lucia training in a gym. Image: Rockstar Games", kind: "guide" },
   ],

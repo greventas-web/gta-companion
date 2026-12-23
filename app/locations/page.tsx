@@ -41,9 +41,9 @@ export default function LocationsPage() {
       <SimpleHero
         title="Locations"
         kind="location"
-        image={heroStill?.src}
-        imageAlt={heroStill?.alt}
-        credit={heroStill ? "Image: Rockstar Games" : undefined}
+        image="/images/official/media/screenshots-places-vice-city-vice-city-01.webp"
+        imageAlt="The Vice City sign at sunset, with a plane overhead. Image: Rockstar Games"
+        credit="Image: Rockstar Games"
       />
       <TrailerStrip frames={stills.slice(1)} heading="Leonida" />
       {groups.map((group) => (

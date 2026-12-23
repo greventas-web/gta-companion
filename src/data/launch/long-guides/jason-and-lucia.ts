@@ -18,8 +18,8 @@ export const jasonAndLuciaGuide: LongGuide = {
     "GTA 6 stats",
   ],
   updated: "2026-12-02",
-  image: "/images/footage/phone/fitness-app.webp",
-  imageAlt: "Lucia's Fitness app showing Strength, Cardio and Focus at level 1 of 4 and an open workout window",
+  image: "/images/official/media/artwork-jason-and-lucia-01-jason-and-lucia-01-landscape.webp",
+  imageAlt: "Jason and Lucia on a Vice City street at sunset. Image: Rockstar Games",
   kind: "character",
   intro: [
     "GTA 6 gives you two leads, Jason Duval and Lucia Caminos, and for most of the game you're playing a couple rather than two separate stories. That changes a few things you'd expect from GTA V: switching runs through a partner menu, the pair have a relationship meter, and each of them keeps their own criminal profile and fitness levels.",

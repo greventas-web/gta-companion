@@ -221,7 +221,7 @@ export default function LongGuidePage({ guide, children }: { guide: LongGuide; c
       <JsonLd data={breadcrumbJsonLd(guide)} />
       <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Guides", href: "/guides" }, { label: guide.heading }]} />
       <header className="relative mt-5 min-h-[280px] overflow-hidden rounded-[28px] border border-white/10 bg-[#08080A] sm:min-h-[400px]">
-        <Image src={guide.image} alt={guide.imageAlt} fill priority sizes="(max-width: 1600px) 100vw, 1600px" className="object-cover object-[center_30%]" />
+        <Image src={guide.image} alt={guide.imageAlt} fill priority sizes="(max-width: 1600px) 100vw, 1600px" className="object-cover object-top" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#07020f] via-[#07020f]/55 to-[#07020f]/15" />
         <div className="relative z-20 flex min-h-[280px] flex-col justify-end gap-3 p-5 sm:min-h-[400px] sm:p-8">
           <p className="text-[11px] font-black uppercase tracking-[0.22em] text-pink-200">Guide</p>

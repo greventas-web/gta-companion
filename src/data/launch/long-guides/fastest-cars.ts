@@ -18,8 +18,8 @@ export const fastestCarsGuide: LongGuide = {
     "GTA 6 Carbonizzare",
   ],
   updated: "2026-11-28",
-  image: "/images/footage/vehicles/pegassi-charred-toros.webp",
-  imageAlt: "A yellow and black Pegassi Charred Toros parked at a gas station",
+  image: "/images/official/vehicles/grotti-cheetah-1995-01-2560.webp",
+  imageAlt: "A Grotti Cheetah parked at Pegassi South Tower. Image: Rockstar Games",
   kind: "vehicle",
   intro: [
     "GTA 6 doesn't show a top speed in mph or km/h anywhere. What it does show is a Speed rating out of 10 for every vehicle, on the vehicle cards under Progress > Vehicles, next to Acceleration, handling and Strength. Every \"fastest car\" list you will find, this one included, is built on that rating.",

@@ -112,7 +112,7 @@ export const trophyRoadmapGuide: LongGuide = {
     { href: "/guides/100-percent-completion", title: "100% completion", line: "A Long Road, line by line", image: "/images/official/frames/flamingo.webp", imageAlt: "Flamingos over a wetland. Image: Rockstar Games", kind: "collectible" },
     { href: "/checklist", title: "Checklist", line: "The same tasks, saved here", image: "/images/official/frames/track-racing.webp", imageAlt: "A race in Leonida. Image: Rockstar Games", kind: "collectible" },
     { href: "/guides/strangers-and-freaks", title: "Strangers and Freaks", line: "Which strands actually count", image: "/images/official/media/screenshots-people-drequan-priest-drequan-priest-01.webp", imageAlt: "Dre'Quan Priest. Image: Rockstar Games", kind: "mission" },
-    { href: "/cheats", title: "Cheats", line: "Why a session goes dirty", image: "/images/official/media/artwork-jason-and-lucia-02-jason-and-lucia-02-phone-b.webp", imageAlt: "Jason and Lucia with a phone. Image: Rockstar Games", kind: "cheat" },
+    { href: "/cheats", title: "Cheats", line: "Why a session goes dirty", image: "/images/official/media/artwork-jason-and-lucia-02-jason-and-lucia-02-landscape.webp", imageAlt: "Jason and Lucia on a Vice City dock. Image: Rockstar Games", kind: "cheat" },
   ],
   replaces: [],
   sources: [

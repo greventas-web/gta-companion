@@ -47,7 +47,7 @@ export default function PropertiesPage() {
         )}
       />
       <JsonLd data={faqPageJsonLd(faqs)} />
-      <SimpleHero title="Properties" kind="property" />
+      <SimpleHero title="Properties" kind="property" image="/images/footage/properties/jasons-place.webp" imageAlt="Jason's place" />
       <TrailerStrip frames={trailerFrames("/properties")} heading="Interiors" />
       <UpdatedLine />
       <p className="mt-6 max-w-3xl text-lg font-semibold leading-8 text-zinc-100">

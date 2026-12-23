@@ -39,9 +39,9 @@ export default function CharactersPage() {
       <SimpleHero
         title="Characters"
         kind="character"
-        image={heroStill?.src}
-        imageAlt={heroStill?.alt}
-        credit={heroStill ? "Image: Rockstar Games" : undefined}
+        image="/images/official/media/artwork-jason-and-lucia-01-jason-and-lucia-01-landscape.webp"
+        imageAlt="Jason and Lucia on a Vice City street at sunset. Image: Rockstar Games"
+        credit="Image: Rockstar Games"
       />
       <TrailerStrip frames={stills.slice(1)} heading="From the trailers" />
       {groups.map((group) => (

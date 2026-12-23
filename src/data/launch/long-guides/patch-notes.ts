@@ -22,8 +22,8 @@ export const patchNotesGuide: LongGuide = {
     "GTA 6 Cartel Heist bug",
   ],
   updated: "2026-12-20",
-  image: "/images/official/media/screenshots-places-port-gellhorn-port-gellhorn-03.webp",
-  imageAlt: "Port Gellhorn in daylight. Image: Rockstar Games",
+  image: "/images/official/media/screenshots-places-vice-city-vice-city-08.webp",
+  imageAlt: "Vice City at night, with the Ferris wheel and skyline. Image: Rockstar Games",
   kind: "guide",
   intro: [
     "The latest GTA 6 update is 1.003.001, released on 8 December 2026. Xbox Series X|S shows the same build as 1.0.3.1. It is a fix patch with no new content: about 600 MB on PS5 and about 1.8 GB on Xbox.",

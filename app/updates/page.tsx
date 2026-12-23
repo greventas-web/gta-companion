@@ -50,8 +50,9 @@ export default function UpdatesPage() {
     <PageShell>
       <SimpleHero
         title="Updates"
-        image="/images/official/media/screenshots-places-vice-city-vice-city-14.webp"
-        imageAlt="A palm-lined ocean drive at sunset"
+        image="/images/official/media/screenshots-places-vice-city-vice-city-01.webp"
+        imageAlt="The Vice City sign at sunset, with a plane overhead. Image: Rockstar Games"
+        credit="Image: Rockstar Games"
       />
       <p className="mt-6 max-w-3xl text-lg font-semibold leading-8 text-zinc-100">
         GTA VI news from December 9 to 23, 2026, then the bigger changes on this site, newest first.

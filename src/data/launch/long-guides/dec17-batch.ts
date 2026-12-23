@@ -11,9 +11,9 @@ export const photoStudioGuide: LongGuide = {
   description:
     "How GTA 6 Photo Studio works, what the Camera and Overlays pages change, and how that differs from the phone camera, WAiNK scans, and Snapmatic. Unofficial.",
   keywords: ["GTA 6 photo mode", "GTA 6 Photo Studio", "GTA 6 camera app"],
-  updated: "2026-12-17",
-  image: "/images/official/media/artwork-jason-and-lucia-02-jason-and-lucia-02-phone-a.webp",
-  imageAlt: "Jason and Lucia with a phone. Image: Rockstar Games",
+  updated: "2026-12-23",
+  image: "/images/official/media/artwork-jason-and-lucia-02-jason-and-lucia-02-landscape.webp",
+  imageAlt: "Jason and Lucia on a Vice City dock. Image: Rockstar Games",
   kind: "guide",
   intro: [
     "Photo Studio is the pause-menu camera. It is not the WAiNK scanner, and it is not Snapmatic. A pretty shot does not tick a landmark, a magazine, or a car on the [checklist](/checklist).",

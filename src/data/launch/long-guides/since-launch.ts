@@ -14,7 +14,7 @@ export const sinceLaunchGuide: LongGuide = {
   slug: "since-launch",
   path: "/guides/since-launch",
   title: "GTA 6 Since Launch: Sales, Patches, and What Is Still Unannounced",
-  heading: "Three weeks after launch",
+  heading: "Since launch",
   description:
     "What is confirmed about GTA 6 since November 19, 2026: Take-Two's day-one sales, Sony's PlayStation figures, the three patches, and the PC and online dates Rockstar has not given. Unofficial.",
   keywords: [
@@ -32,7 +32,7 @@ export const sinceLaunchGuide: LongGuide = {
   imageAlt: "The Hamlet Police Department building behind a chain-link fence, with a red car in front",
   kind: "guide",
   intro: [
-    "Grand Theft Auto VI came out on November 19, 2026 for PlayStation 5 and Xbox Series X|S. Three weeks in, Rockstar has shipped three bug-fix updates and has not announced a new mission, a new mode, a PC version, or an online mode.",
+    "Grand Theft Auto VI came out on November 19, 2026 for PlayStation 5 and Xbox Series X|S. Since launch, Rockstar has shipped three bug-fix updates and has not announced a new mission, a new mode, a PC version, or an online mode.",
     "This page is the status as of December 3, 2026, with the first week of December added on December 6 and the December 8 update added on December 8. Figures are attributed to the company that published them. Where a number comes from a dataminer rather than Rockstar, it is marked. Nothing here describes how the story ends.",
   ],
   facts: [

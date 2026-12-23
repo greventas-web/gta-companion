@@ -6,7 +6,7 @@ export function hubArticleJsonLd({
   description,
   path,
   image,
-  updated = "2026-11-28",
+  updated = "2026-12-23",
 }: {
   title: string;
   description: string;

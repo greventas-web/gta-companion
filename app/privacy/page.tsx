@@ -31,7 +31,7 @@ export default function PrivacyPage() {
 
           <Card className="mt-16 rounded-[40px] border-zinc-800 bg-zinc-900 p-6 sm:p-12">
 
-            <div className="space-y-10">
+            <div className="space-y-10 break-words [overflow-wrap:anywhere]">
 
               <div>
                 <h2 className="text-3xl font-black">
