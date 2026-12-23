@@ -4,7 +4,8 @@
  * Put a later 4K trailer grab in that file's trailerFrames array.
  * 1. Official Rockstar screenshots we host.
  * 2. Our own stills only when the subject is clear.
- * 3. Otherwise the page draws a class icon.
+ * 3. A showroom still when no gameplay photo exists yet.
+ * 4. Otherwise the page draws a class icon.
  */
 import { framesFor } from "@/data/vehicles/images";
 

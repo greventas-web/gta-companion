@@ -2,7 +2,14 @@ import type { VehicleImageMap } from "./types";
 
 const map: VehicleImageMap = {
   slug: "drifter-elegy",
-  frames: [],
+  frames: [
+    {
+      src: "/images/showroom/vehicles/drifter-elegy.webp",
+      alt: "Drifter Elegy on a sunlit Vice City coastal road",
+      kind: "still",
+      credit: "Showroom still",
+    }
+  ],
   trailerFrames: [],
 };
 
