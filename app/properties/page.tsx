@@ -33,15 +33,18 @@ const groupDefs: { name: string; match: (type: string) => boolean }[] = [
   { name: "Story and edition garages", match: (type) => type === "Story garage" || type === "Garage" },
   { name: "Hideouts", match: (type) => type === "Hideout" },
 ];
-const groups = groupDefs
-  .map((group) => ({
-    name: group.name,
-    list: photoFirst(
-      items.filter((item) => group.match(item.type)),
-      (item) => Boolean(item.image)
-    ),
-  }))
-  .filter((group) => group.list.length > 0);
+const groups = photoFirst(
+  groupDefs
+    .map((group) => ({
+      name: group.name,
+      list: photoFirst(
+        items.filter((item) => group.match(item.type)),
+        (item) => Boolean(item.image)
+      ),
+    }))
+    .filter((group) => group.list.length > 0),
+  (group) => group.list.some((item) => Boolean(item.image))
+);
 
 export default function PropertiesPage() {
   return (
