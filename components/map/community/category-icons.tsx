@@ -92,8 +92,8 @@ export function CategoryMark({ id }: { id: MapCategoryId }) {
   );
 }
 
-/** Colored category marker. Large enough to read when the whole island is on screen. */
-export const PIN_MARKER_PX = 42;
+/** Colored category marker. Small circular pins, readable without covering the island. */
+export const PIN_MARKER_PX = 22;
 
 /** Screen-space marker markup. Grey and faded in CSS when the pin is done. */
 export function pinMarkerHtml(id: MapCategoryId, done: boolean): string {

@@ -1,0 +1,65 @@
+/* Full-viewport Leonida atlas. Scoped to the /map route. */
+html:has(.map-atlas-page),
+body:has(.map-atlas-page) {
+  overflow: hidden;
+  height: 100dvh;
+}
+
+body:has(.map-atlas-page) footer {
+  display: none;
+}
+
+.map-atlas-page {
+  --map-header: 5.25rem;
+  height: 100dvh;
+  padding-top: var(--map-header);
+  overflow: hidden;
+  background: #07060c;
+}
+
+@media (min-width: 640px) {
+  .map-atlas-page {
+    --map-header: 5.5rem;
+  }
+}
+
+.map-atlas-page .companion-map {
+  height: 100%;
+}
+
+.companion-map.is-night .companion-tiles {
+  filter: brightness(0.7) saturate(1.2) contrast(1.08) hue-rotate(-10deg);
+}
+
+.companion-map .atlas-sidebar {
+  background: linear-gradient(180deg, rgba(12, 7, 20, 0.98), rgba(8, 6, 16, 0.98));
+}
+
+.companion-map .atlas-switch {
+  position: relative;
+  width: 36px;
+  height: 20px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  transition: background 0.15s ease;
+}
+
+.companion-map .atlas-switch[aria-checked="true"] {
+  background: #ec4899;
+}
+
+.companion-map .atlas-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #fff;
+  transition: transform 0.15s ease;
+}
+
+.companion-map .atlas-switch[aria-checked="true"]::after {
+  transform: translateX(16px);
+}
