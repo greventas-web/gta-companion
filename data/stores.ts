@@ -401,11 +401,10 @@ export const stores: Store[] = [
     area: "Tisha-Wocka",
     editionRequirement: "none",
     editionLabel: "Not an edition bonus",
+    image: "/images/sweep/stores/tisha-wocka-flea-market.webp",
+    imageAlt: "An outdoor flea market with striped stall awnings, clothing racks, and palm trees",
     summary:
       "Vice City flea market named on Rockstar's Only in Leonida page, known there for bootleg brands.",
-    image: "/images/wiki/places/tisha-wocka-flea-market.webp",
-    imageAlt: "The Tisha-Wocka flea market from above, with the yellow Flea Market building and rows of stalls",
-    imageCaption: "In-game still of the flea market. Image: Rockstar Games, via GTA Wiki.",
     hasPin: true,
     mapNote:
       "The name is official. gtadb.org tagged its landmark demolished in the November 17, 2026 dump, so the mapped building may have changed.",

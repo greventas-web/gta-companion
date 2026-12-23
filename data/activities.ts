@@ -109,7 +109,8 @@ export const activities: Activity[] = [
     name: "Pool (billiards)",
     category: "Activity",
     location: "Leonida",
-    image: "",
+    image: "/images/sweep/activities/pool.webp",
+    imageAlt: "A green pool table under hanging lamps in a neon-lit Vice City bar",
     description:
       "Rob Nelson lists playing pool alongside mini golf and kayaking as things Jason and Lucia can do together to build their relationship.",
     firstAppearance: "Pre-launch interview",
@@ -279,7 +280,8 @@ export const activities: Activity[] = [
     name: "Zoo visits",
     category: "Activity",
     location: "Leonida",
-    image: "",
+    image: "/images/sweep/activities/zoo-visits.webp",
+    imageAlt: "Pink flamingos in a tropical zoo lagoon with palms and a wooden boardwalk",
     description:
       "Rob Nelson lists going to a zoo among the things that count as quality time for Jason and Lucia.",
     firstAppearance: "IGN interview",
@@ -340,7 +342,8 @@ export const activities: Activity[] = [
     name: "Stunts",
     category: "Driving",
     location: "Leonida",
-    image: "",
+    image: "/images/sweep/activities/stunts.webp",
+    imageAlt: "A dark sports car airborne over a highway at sunset, with the Vice City skyline behind it",
     description:
       "Stunts are tracked in four categories. Two published counts agree on 130 stunt jumps, 202 under-the-bridge stunts, 40 knife flights, and 25 base jumps, for 397 in total. The published trophy Cunning Stunts asks for 250 stunts.",
     firstAppearance: "Launch (November 18, 2026)",
@@ -358,7 +361,8 @@ export const activities: Activity[] = [
     name: "Top Fun drone races",
     category: "Activity",
     location: "Leonida",
-    image: "",
+    image: "/images/sweep/activities/top-fun-drone-races.webp",
+    imageAlt: "A racing drone flying through glowing rings over the ocean at sunset",
     description:
       "Top Fun Drone Races are time trials at locations across Leonida. The trophy Top Fun asks you to win one at every location.",
     firstAppearance: "Launch (November 18, 2026)",
@@ -375,7 +379,8 @@ export const activities: Activity[] = [
     name: "Arcade games",
     category: "Entertainment",
     location: "Leonida",
-    image: "",
+    image: "/images/sweep/activities/arcade-games.webp",
+    imageAlt: "A neon arcade hall with glowing cabinets and a sunset skyline through the windows",
     description:
       "You can play arcade video games. The trophy Stick Fiddler asks you to complete one.",
     firstAppearance: "Launch (November 18, 2026)",
@@ -406,7 +411,8 @@ export const activities: Activity[] = [
     name: "Meditation",
     category: "Outdoor",
     location: "Leonida",
-    image: "",
+    image: "/images/sweep/activities/meditation.webp",
+    imageAlt: "Stacked stones on a round mat facing a calm ocean at sunset",
     description:
       "Meditation spots are spread across Leonida. The trophy Positive Mental Attitude asks you to meditate at every spot.",
     firstAppearance: "Launch (November 18, 2026)",
@@ -437,7 +443,8 @@ export const activities: Activity[] = [
     name: "Gang illegal operations",
     category: "Activity",
     location: "Leonida",
-    image: "",
+    image: "/images/sweep/activities/gang-illegal-operations.webp",
+    imageAlt: "A dim warehouse office with cash, crates, and a red-lit doorway",
     description:
       "Each gang runs Illegal Operations you can rob. The trophy Pest Control asks you to rob one from every gang.",
     firstAppearance: "Launch (November 18, 2026)",
@@ -450,7 +457,8 @@ export const activities: Activity[] = [
     name: "Laundering marked bills",
     category: "Money",
     location: "Leonida",
-    image: "",
+    image: "/images/sweep/activities/laundering-marked-bills.webp",
+    imageAlt: "A closed briefcase and cash on a desk in a dark office with blinds",
     description:
       "Marked Bills are laundered through your contacts. The trophy Dime on the Dollar asks you to launder $250,000.",
     firstAppearance: "Launch (November 18, 2026)",
@@ -463,7 +471,8 @@ export const activities: Activity[] = [
     name: "Robbing with your partner",
     category: "Activity",
     location: "Leonida",
-    image: "",
+    image: "/images/sweep/activities/partner-robberies.webp",
+    imageAlt: "A neon-lit Vice City street at night seen through a shop window",
     description:
       "Jason and Lucia can rob shops together. The trophy Retail Therapy asks for 3 shops back-to-back without losing your Wanted Level.",
     firstAppearance: "Launch (November 18, 2026)",

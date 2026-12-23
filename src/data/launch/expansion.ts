@@ -40,10 +40,10 @@ const p = (id: string) => `confirmed:${id}`;
 
 const locations: ExtraEntry[] = [
   // Vice-Dale County
-  { slug: "ocean-beach", name: "Ocean Beach", group: "Vice-Dale County", meta: "Vice City", pin: p("ocean-beach"), summary: "Vice City beachfront inspired by South Beach and Ocean Drive, and the densest district in Leonida with 114 map pins: 54 enterable landmarks, 12 stunt jumps, 9 lifeguard towers, and 7 banks or vaults. Shore Drive runs along the water past the Ocean View Hotel, a Clevelander homage, and Hotel Boardwalk, a Hotel Breakwater homage.", facts: [{ label: "Map pins", value: "114" }, { label: "Landmarks", value: "54 enterable" }, { label: "Stunt jumps", value: "12" }, { label: "Banks / vaults", value: "7" }, { label: "Inspired by", value: "South Beach / Ocean Drive" }], links: [{ href: "/where-to-find/clothing-stores", label: "Clothing stores here" }, { href: "/locations/ocean-view-hotel", label: "Ocean View Hotel" }] },
-  { slug: "washington-beach", name: "Washington Beach", group: "Vice-Dale County", meta: "Vice City", pin: p("washington-beach"), summary: "Beachfront nightlife strip just north of Ocean Beach, with 20 map pins, 6 WAiNK scan spots, a Fleeca branch, the Y Hotel, and the Northside Ave helipad rooftop holding the Internal Affairs FF-SR unique sniper. The Ultimate Edition Shitzu Squalo is docked here.", facts: [{ label: "Map pins", value: "20" }, { label: "WAiNK scans", value: "6" }, { label: "Unique sniper", value: "Internal Affairs FF-SR" }] },
-  { slug: "little-cuba", name: "Little Cuba", group: "Vice-Dale County", meta: "Vice City", pin: p("little-cuba"), summary: "Vibrant Vice City cultural neighborhood inspired by Little Havana, with 23 map pins, Cuban cafes, restaurants, 9 landmarks, a Payday Loans store, busy panaderías, a souvenir store, and the Euroform Automotive mod shop.", facts: [{ label: "Map pins", value: "23" }, { label: "Landmarks", value: "9" }, { label: "Inspired by", value: "Little Havana" }] },
-  { slug: "stockyard", name: "Stockyard", group: "Vice-Dale County", meta: "Vice City", pin: p("stockyard"), summary: "Street-art and warehouse district inspired by Wynwood, home to Stock 305, Electric Fang Tattoo, Vice Vinyl, Stockyard Speedshop, and the garage housing the Invetero Vice Vinyl Coquette. A standout survey parks a Sunrise Emperor in an alley here, next to Chido! and Clip & Fade.", facts: [{ label: "Inspired by", value: "Wynwood" }, { label: "Standout car", value: "Invetero Vice Vinyl Coquette" }] },
+  { slug: "ocean-beach", name: "Ocean Beach", group: "Vice-Dale County", meta: "Vice City", image: "/images/sweep/locations/ocean-beach.webp", imageAlt: "A sunny Ocean Beach boardwalk with palms, pastel umbrellas, and the ocean", pin: p("ocean-beach"), summary: "Vice City beachfront inspired by South Beach and Ocean Drive, and the densest district in Leonida with 114 map pins: 54 enterable landmarks, 12 stunt jumps, 9 lifeguard towers, and 7 banks or vaults. Shore Drive runs along the water past the Ocean View Hotel, a Clevelander homage, and Hotel Boardwalk, a Hotel Breakwater homage.", facts: [{ label: "Map pins", value: "114" }, { label: "Landmarks", value: "54 enterable" }, { label: "Stunt jumps", value: "12" }, { label: "Banks / vaults", value: "7" }, { label: "Inspired by", value: "South Beach / Ocean Drive" }], links: [{ href: "/where-to-find/clothing-stores", label: "Clothing stores here" }, { href: "/locations/ocean-view-hotel", label: "Ocean View Hotel" }] },
+  { slug: "washington-beach", name: "Washington Beach", group: "Vice-Dale County", meta: "Vice City", image: "/images/sweep/locations/washington-beach.webp", imageAlt: "A wet Washington Beach nightlife street at night, lined with neon signs and palms", pin: p("washington-beach"), summary: "Beachfront nightlife strip just north of Ocean Beach, with 20 map pins, 6 WAiNK scan spots, a Fleeca branch, the Y Hotel, and the Northside Ave helipad rooftop holding the Internal Affairs FF-SR unique sniper. The Ultimate Edition Shitzu Squalo is docked here.", facts: [{ label: "Map pins", value: "20" }, { label: "WAiNK scans", value: "6" }, { label: "Unique sniper", value: "Internal Affairs FF-SR" }] },
+  { slug: "little-cuba", name: "Little Cuba", group: "Vice-Dale County", meta: "Vice City", image: "/images/sweep/locations/little-cuba.webp", imageAlt: "A colorful Little Cuba street with pastel storefronts, a vintage car, and palms", pin: p("little-cuba"), summary: "Vibrant Vice City cultural neighborhood inspired by Little Havana, with 23 map pins, Cuban cafes, restaurants, 9 landmarks, a Payday Loans store, busy panaderías, a souvenir store, and the Euroform Automotive mod shop.", facts: [{ label: "Map pins", value: "23" }, { label: "Landmarks", value: "9" }, { label: "Inspired by", value: "Little Havana" }] },
+  { slug: "stockyard", name: "Stockyard", group: "Vice-Dale County", meta: "Vice City", image: "/images/sweep/locations/stockyard.webp", imageAlt: "A Stockyard alley with colorful murals, a parked car, and warehouse walls", pin: p("stockyard"), summary: "Street-art and warehouse district inspired by Wynwood, home to Stock 305, Electric Fang Tattoo, Vice Vinyl, Stockyard Speedshop, and the garage housing the Invetero Vice Vinyl Coquette. A standout survey parks a Sunrise Emperor in an alley here, next to Chido! and Clip & Fade.", facts: [{ label: "Inspired by", value: "Wynwood" }, { label: "Standout car", value: "Invetero Vice Vinyl Coquette" }] },
   { slug: "downtown-vice-city", name: "Downtown Vice City", group: "Vice-Dale County", meta: "Vice City", pin: p("downtown-vice-city"), summary: "High-rise financial core inspired by Downtown Miami and Brickell, with 35 map pins, a lit Ferris wheel skyline, Lombank branches, 2 major vaults, Slinger, Alpha Sports and Endzone clothing stores, and a Pay 'n' Spray.", facts: [{ label: "Map pins", value: "35" }, { label: "Major vaults", value: "2" }, { label: "Inspired by", value: "Downtown Miami and Brickell" }] },
   { slug: "hamlet", name: "Hamlet", group: "Vice-Dale County", meta: "Vice-Dale County", image: "/images/footage/locations/hamlet.webp", pin: p("hamlet"), summary: "A town in Vice-Dale County with Sara's Unisex Salon, Kurt's Barber Shop, Hamlet Thrift and a Pay 'n' Spray." },
   { slug: "tequesta", name: "Tequesta", group: "Vice-Dale County", meta: "Vice City", pin: p("tequesta"), summary: "A Vice City neighborhood with a Slinger clothing store. The 7th Avenue Garage is just to its northwest." },
@@ -98,16 +98,16 @@ const locations: ExtraEntry[] = [
 ];
 
 const businesses: ExtraEntry[] = [
-  { slug: "starlet-motel", name: "Starlet Motel", group: "Motels and hotels", meta: "Kelly County", image: "/images/official/media/screenshots-places-port-gellhorn-port-gellhorn-01.webp", imageAlt: "The Starlet Motel sign beside the road, with the motel office behind it", pin: p("starlet-motel"), summary: "A motel on Historic Route 628, just east of Port Gellhorn. Jason and Lucia use it as a hideout in Chapter 2." },
-  { slug: "allied-crystal-sugar-refinery", name: "Allied Crystal sugar refinery", group: "Industry", meta: "Ambrosia", pin: p("allied-crystal-sugar-refinery"), summary: "The sugar refinery that gives Ambrosia most of its jobs." },
+  { slug: "starlet-motel", name: "Starlet Motel", group: "Motels and hotels", meta: "Kelly County", image: "/images/footage/properties/starlet-motel.webp", imageAlt: "The Starlet Motel sign beside the road, with the motel office behind it", pin: p("starlet-motel"), summary: "A motel on Historic Route 628, just east of Port Gellhorn. Jason and Lucia use it as a hideout in Chapter 2." },
+  { slug: "allied-crystal-sugar-refinery", name: "Allied Crystal sugar refinery", group: "Industry", meta: "Ambrosia", image: "/images/sweep/businesses/allied-crystal-sugar-refinery.webp", imageAlt: "A sugar refinery complex with silos and smokestacks at sunset", pin: p("allied-crystal-sugar-refinery"), summary: "The sugar refinery that gives Ambrosia most of its jobs." },
   { slug: "delights", name: "Delights", group: "Bars and clubs", meta: "Port Gellhorn", image: "/images/footage/businesses/delights.webp", imageAlt: "The Delights Cabaret sign at night, with neon Girls signs and a marquee", pin: p("delights"), summary: "A strip club on Interstate 404 in Port Gellhorn." },
   { slug: "the-rusty-anchor", name: "The Rusty Anchor", group: "Bars and clubs", meta: "Key Lento", image: "/images/footage/businesses/the-rusty-anchor.webp", imageAlt: "Inside The Rusty Anchor, with a band on stage and the name on the backdrop", pin: p("the-rusty-anchor"), summary: "A bar in Key Lento that you can walk into." },
-  { slug: "vyb-club", name: "VYB Club", group: "Bars and clubs", meta: "Ocean Beach", pin: p("y-hotel"), summary: "A club in Ocean Beach, near the Y Hotel." },
-  { slug: "gellhorn-raceway", name: "Gellhorn Raceway", group: "Race venues", meta: "Racing", summary: "A race venue. Ten wins across it, Thrillbilly Mud Club and Boone Speedway unlock the Repair Vehicle cheat.", links: [{ href: "/cheats#repair-vehicle", label: "Repair Vehicle cheat" }] },
-  { slug: "thrillbilly-mud-club", name: "Thrillbilly Mud Club", group: "Race venues", meta: "Mud racing", summary: "A mud racing venue. Its wins count toward the Repair Vehicle cheat.", links: [{ href: "/cheats#repair-vehicle", label: "Repair Vehicle cheat" }] },
-  { slug: "boone-speedway", name: "Boone Speedway", group: "Race venues", meta: "Racing", summary: "A speedway. Its wins count toward the Repair Vehicle cheat.", links: [{ href: "/cheats#repair-vehicle", label: "Repair Vehicle cheat" }] },
+  { slug: "vyb-club", name: "VYB Club", group: "Bars and clubs", meta: "Ocean Beach", image: "/images/sweep/businesses/vyb-club.webp", imageAlt: "A neon-lit club entrance on a wet Ocean Beach street at dusk", pin: p("y-hotel"), summary: "A club in Ocean Beach, near the Y Hotel." },
+  { slug: "gellhorn-raceway", name: "Gellhorn Raceway", group: "Race venues", meta: "Racing", image: "/images/sweep/businesses/gellhorn-raceway.webp", imageAlt: "A dirt oval raceway with a control tower and palm trees at sunset", summary: "A race venue. Ten wins across it, Thrillbilly Mud Club and Boone Speedway unlock the Repair Vehicle cheat.", links: [{ href: "/cheats#repair-vehicle", label: "Repair Vehicle cheat" }] },
+  { slug: "thrillbilly-mud-club", name: "Thrillbilly Mud Club", group: "Race venues", meta: "Mud racing", image: "/images/sweep/businesses/thrillbilly-mud-club.webp", imageAlt: "A muddy off-road track with tire ruts and palms at sunset", summary: "A mud racing venue. Its wins count toward the Repair Vehicle cheat.", links: [{ href: "/cheats#repair-vehicle", label: "Repair Vehicle cheat" }] },
+  { slug: "boone-speedway", name: "Boone Speedway", group: "Race venues", meta: "Racing", image: "/images/sweep/businesses/boone-speedway.webp", imageAlt: "An empty oval speedway with grandstands and a sunset skyline", summary: "A speedway. Its wins count toward the Repair Vehicle cheat.", links: [{ href: "/cheats#repair-vehicle", label: "Repair Vehicle cheat" }] },
   { slug: "fleeca", name: "Fleeca", group: "Chains", meta: "Bank", image: "/images/footage/brands/fleeca.webp", imageAlt: "A Fleeca Bank teller counter, with FLEECA BANK lettering on the green wall", summary: "A bank chain. Its branches pay far more than small stores when robbed." },
-  { slug: "pay-n-spray", name: "Pay 'n' Spray", group: "Chains", meta: "19 shops", summary: "Repaint your car to lose the cops, or sell older cars here.", links: [{ href: "/where-to-find/pay-n-spray", label: "All 19 Pay 'n' Spray shops" }] },
+  { slug: "pay-n-spray", name: "Pay 'n' Spray", group: "Chains", meta: "19 shops", image: "/images/sweep/businesses/pay-n-spray.webp", imageAlt: "A teal sports car parked in a Pay 'n' Spray garage bay at sunset", summary: "Repaint your car to lose the cops, or sell older cars here.", links: [{ href: "/where-to-find/pay-n-spray", label: "All 19 Pay 'n' Spray shops" }] },
   { slug: "janjaks-garage", name: "Janjak's Garage", group: "Garages and workshops", meta: "La Perle", image: "/images/footage/businesses/janjaks-garage.webp", imageAlt: "The front office wall at Janjak's Garage, with Automobile Parts and Service and Break Repair & Service signs, a window, notices and a Haitian flag over the door", pin: p("la-perle"), summary: "A San4San garage in La Perle. Its signs read Automobile Parts and Service and Break Repair & Service, and a Haitian flag hangs over the office door.", facts: [{ label: "Where", value: "La Perle, Vice City" }, { label: "Gang", value: "San4San, named on screen while you are inside" }, { label: "Notices", value: "Full payment must be made, no excuses, no exceptions. All used tire sales are final." }, { label: "Tire room", value: "Terada Tires and T-East signs, with stacks of tires" }, { label: "Safe", value: "A keypad safe in the back office. In our run it gave $3,882 and $1,517 in cash. Code in the safe codes guide." }, { label: "In the yard", value: "A Vapid Stanier G2 taxi was parked in the lot in our run" }], links: [{ href: "/brands/terada-tires", label: "Terada Tires" }, { href: "/guides/safe-codes", label: "Safe codes" }, { href: "/vehicles/vapid-stanier-g2-taxi", label: "Vapid Stanier G2" }, { href: "/locations/la-perle", label: "La Perle" }, { href: "/locations/san4san-stash-house", label: "San4San Stash House" }] },
   { slug: "watkins-auto-parts", name: "Watkins Auto Parts", group: "Chains", meta: "Port Gellhorn", image: "/images/footage/guides/watkins-auto-parts-moses.webp", imageAlt: "The Watkins Auto Parts building, with a van parked at the open garage door", pin: p("pay-n-spray-port-gellhorn"), summary: "A Port Gellhorn auto parts shop with a Pay 'n' Spray." },
 ];
@@ -164,27 +164,76 @@ function whereStores(topicSlug: string, group: string, meta: string): ExtraEntry
     }));
 }
 
+const tattooPhotos: Record<string, { image: string; imageAlt: string }> = {
+  "the-inked-mermaid": {
+    image: "/images/sweep/stores/the-inked-mermaid.webp",
+    imageAlt: "A beach tattoo studio with a mermaid mural, flash art, and the ocean outside",
+  },
+  "layin-ink": {
+    image: "/images/sweep/stores/layin-ink.webp",
+    imageAlt: "A dark tattoo studio with a black chair, flash sheets, and a window with blinds",
+  },
+  "dominion-ink": {
+    image: "/images/sweep/stores/dominion-ink.webp",
+    imageAlt: "A neon tattoo studio with pink and blue murals and two tattoo chairs",
+  },
+  "hyper-ink": {
+    image: "/images/sweep/stores/hyper-ink.webp",
+    imageAlt: "A tattoo studio with illustrated wall art, a leather chair, and a city window",
+  },
+  "cross-my-heart": {
+    image: "/images/sweep/stores/cross-my-heart.webp",
+    imageAlt: "A pink-lit tattoo studio with mural walls, a chair, and a neon heart sign",
+  },
+  "inkomplete-tattoo-co": {
+    image: "/images/sweep/stores/inkomplete-tattoo-co.webp",
+    imageAlt: "A tattoo studio with flash-covered walls, a chair, and a magenta neon strip",
+  },
+  "twa-ponya-tattoo": {
+    image: "/images/sweep/stores/twa-ponya-tattoo.webp",
+    imageAlt: "A tattoo studio with purple curtains, framed flash, and a black chair",
+  },
+  "black-spot-tattoo": {
+    image: "/images/sweep/stores/black-spot-tattoo.webp",
+    imageAlt: "A bright tattoo studio with a black chair, framed geometric flash, and a street window",
+  },
+  "blood-sugar-tattoo": {
+    image: "/images/sweep/stores/blood-sugar-tattoo.webp",
+    imageAlt: "A dim tattoo studio with a leather chair, flash art, and an open door to the street",
+  },
+  "freedom-tattoo": {
+    image: "/images/sweep/stores/freedom-tattoo.webp",
+    imageAlt: "A rustic tattoo studio with flash-covered walls, a chair, and a rainy window",
+  },
+};
+
 const stores: ExtraEntry[] = [
-  ...tattoo.map(([name, area, county, style, slug]) => ({
-    slug: slug ?? extraSlug(name),
-    name,
-    group: "Tattoo studios",
-    meta: `${style} · ${area}`,
-    pin: areaPin[area],
-    summary: `A tattoo studio in ${area}, ${county}. Its style is ${style}.`,
-    facts: [
-      { label: "Style", value: style },
-      { label: "Where", value: `${area}, ${county}` },
-    ],
-  })),
+  ...tattoo.map(([name, area, county, style, slug]) => {
+    const id = slug ?? extraSlug(name);
+    const photo = tattooPhotos[id];
+    return {
+      slug: id,
+      name,
+      group: "Tattoo studios",
+      meta: `${style} · ${area}`,
+      pin: areaPin[area],
+      image: photo?.image,
+      imageAlt: photo?.imageAlt,
+      summary: `A tattoo studio in ${area}, ${county}. Its style is ${style}.`,
+      facts: [
+        { label: "Style", value: style },
+        { label: "Where", value: `${area}, ${county}` },
+      ],
+    };
+  }),
   {
     slug: "uncle-jacks-liquor",
     name: "Uncle Jack's Liquor",
     group: "Other shops",
     meta: "Port Gellhorn",
     pin: p("uncle-jacks-liquor"),
-    image: "/images/footage/places/uncle-jacks-liquor-bayside.webp",
-    imageAlt: "The Uncle Jack's Liquor storefront, with the liquor store sign above the windows",
+    image: "/images/sweep/stores/uncle-jacks-liquor.webp",
+    imageAlt: "A liquor store interior with bottle shelves, a cooler, and neon signs",
     summary: "A liquor store in Port Gellhorn.",
   },
   ...whereStores("clothing-stores", "Clothing stores", "Clothes"),
@@ -206,10 +255,10 @@ const characters: ExtraEntry[] = [
   { slug: "lori", name: "Lori", group: "Story characters", meta: "Leonida Keys", image: "/images/footage/characters/lori.webp", summary: "Brian Heder's third wife. She helps run his boat yard in the Keys and is known for her sangria.", links: [{ href: "/characters/brian-heder", label: "Brian Heder" }] },
   { slug: "kenton-rees", name: "Kenton Rees", group: "Story characters", meta: "Treasure diving", image: "/images/footage/characters/kenton-rees.webp", summary: "An old friend of Brian who runs a scuba boat business in Key Lento. He sends Jason on treasure dives.", links: [{ href: "/guides/make-money-fast#chapter-1", label: "Treasure diving for Kenton" }] },
   { slug: "moses-watkins", name: "Moses Watkins", group: "Story characters", meta: "Car fence · Port Gellhorn", image: "/images/footage/characters/moses-watkins.webp", imageAlt: "Moses Watkins in a garage, facing the camera, with stacked tires behind him", summary: "A Port Gellhorn car fence you meet in Chapter 2. He gives you the tools to steal mid-range cars and buys them.", links: [{ href: "/guides/make-money-fast#chapter-2", label: "Sell cars to Moses" }] },
-  { slug: "dunk-porter", name: "Dunk Porter", group: "Story characters", meta: "Fence", image: "/images/wiki/characters/dunk-porter.webp", imageAlt: "Dunk Porter in GTA VI", summary: "A Chapter 2 contact who buys drugs, jewelry and marked bills." },
-  { slug: "yasmani-cabrera", name: "Yasmani Cabrera", group: "Story characters", meta: "Fence · Jewelry", image: "/images/wiki/characters/yasmani-cabrera.webp", imageAlt: "Yasmani Cabrera in GTA VI", summary: "Your jewelry buyer from early Chapter 3. He sends tips on stores to rob.", links: [{ href: "/guides/make-money-fast#chapter-3-jewelry", label: "Rob jewelry stores" }] },
-  { slug: "randy-kozlov", name: "Randy Kozlov", group: "Story characters", meta: "Car fence · Vice City", image: "/images/wiki/characters/randy-kozlov.webp", imageAlt: "Randy Kozlov in GTA VI", summary: "A car fence in western Vice City from mid Chapter 3. He wants high-end cars and pays more for clean ones.", links: [{ href: "/guides/make-money-fast#chapter-3-cars-banks", label: "Randy's wish list" }] },
-  { slug: "wyman", name: "Wyman", group: "Ultimate Edition", meta: "Car collector", image: "/images/official/editions/ultimate_edition_wyman_car_collection_01.webp", imageAlt: "Wyman at Wyman's World Auto Salvage. Image: Rockstar Games", summary: "A car collector who asks you to find and restore abandoned classic cars. Ultimate Edition only.", links: [{ href: "/where-to-find/garages/paradise-garage", label: "Paradise Garage" }, { href: "/guides/hidden-cars#wyman", label: "Wyman car locations" }] },
+  { slug: "dunk-porter", name: "Dunk Porter", group: "Story characters", meta: "Fence", image: "/images/sweep/characters/dunk-porter.webp", imageAlt: "A dark alley storefront with neon signs and a wet street at night", summary: "A Chapter 2 contact who buys drugs, jewelry and marked bills." },
+  { slug: "yasmani-cabrera", name: "Yasmani Cabrera", group: "Story characters", meta: "Fence · Jewelry", image: "/images/sweep/characters/yasmani-cabrera.webp", imageAlt: "A jewelry display case with gold pieces and a city skyline at dusk", summary: "Your jewelry buyer from early Chapter 3. He sends tips on stores to rob.", links: [{ href: "/guides/make-money-fast#chapter-3-jewelry", label: "Rob jewelry stores" }] },
+  { slug: "randy-kozlov", name: "Randy Kozlov", group: "Story characters", meta: "Car fence · Vice City", image: "/images/sweep/characters/randy-kozlov.webp", imageAlt: "Three sports cars parked in a dark garage with palm trees outside", summary: "A car fence in western Vice City from mid Chapter 3. He wants high-end cars and pays more for clean ones.", links: [{ href: "/guides/make-money-fast#chapter-3-cars-banks", label: "Randy's wish list" }] },
+  { slug: "wyman", name: "Wyman", group: "Ultimate Edition", meta: "Car collector", image: "/images/sweep/characters/wyman.webp", imageAlt: "A dusty barn garage with a covered classic car and workshop tools", summary: "A car collector who asks you to find and restore abandoned classic cars. Ultimate Edition only.", links: [{ href: "/where-to-find/garages/paradise-garage", label: "Paradise Garage" }, { href: "/guides/hidden-cars#wyman", label: "Wyman car locations" }] },
 ];
 
 const chain = (name: string, kind: string, where: string): ExtraEntry => ({
@@ -245,7 +294,7 @@ const clothing: ExtraEntry[] = [
   { slug: "sportswear", name: "Sportswear", group: "Styles", meta: "Alpha Sports, Endzone, Eris", image: "/images/official/frames/gym-workout.webp", summary: "Sports clothes from Alpha Sports, Endzone and Eris.", facts: [{ label: "Stores", value: "11 sportswear stores: 6 Alpha Sports, 4 Endzone and 1 Eris" }], links: [{ href: "/where-to-find/clothing-stores", label: "Where to buy" }] },
   { slug: "formal-wear", name: "Formal wear", group: "Styles", meta: "Nola, Ferruccio Tucci", image: "/images/official/editions/vintage_vice_city_pack_exclusive_looks_01.webp", summary: "Suits and dresses from Nola and Ferruccio Tucci.", facts: [{ label: "Stores", value: "10 formal stores: 5 Nola and 5 Ferruccio Tucci, in Capri, Peacock Bay, Ocean Beach, Decor District and Waning Sands" }], links: [{ href: "/where-to-find/clothing-stores", label: "Where to buy" }] },
   { slug: "souvenirs-and-swimwear", name: "Souvenirs and swimwear", group: "Styles", meta: "24 shops", image: "/images/official/media/screenshots-places-vice-city-vice-city-05.webp", summary: "Tourist tees and swimwear from 24 beach and gift shops, such as The Wonder Whale and De'luge Swimwear.", facts: [{ label: "Stores", value: "24 souvenir and swimwear shops: 5 in Mariana County and 19 in Vice-Dale County" }, { label: "Ultimate Edition", value: "The Wonder Whale in Key Lento sells the Goodtime Gear pieces from Chapter 1" }], links: [{ href: "/where-to-find/clothing-stores", label: "Where to buy" }] },
-  { slug: "thrift-clothes", name: "Thrift clothes", group: "Styles", meta: "5 thrift stores", price: "From $7", summary: "Second-hand clothes from Nifty Threads Island Wear, Hamlet Thrift, Aline's Thrift Store, Dr Froogal and Bargain World. The cheapest clothes in the game.", facts: [{ label: "Stores", value: "Nifty Threads Island Wear (Mariana County), Hamlet Thrift, Aline's Thrift Store, Dr Froogal (Vice-Dale County) and Bargain World (Kelly County)" }, { label: "Prices", value: "Bargain World pieces cost about $7 to $35, and a full outfit off its Bargains rack about $9" }], links: [{ href: "/clothing/bargain-world-thrift-clothes", label: "Bargain World prices" }, { href: "/where-to-find/clothing-stores", label: "Where to buy" }] },
+  { slug: "thrift-clothes", name: "Thrift clothes", group: "Styles", meta: "5 thrift stores", price: "From $7", image: "/images/sweep/clothing/thrift-clothes.webp", imageAlt: "A sunlit thrift shop with clothing racks, plants, and a ceiling fan", summary: "Second-hand clothes from Nifty Threads Island Wear, Hamlet Thrift, Aline's Thrift Store, Dr Froogal and Bargain World. The cheapest clothes in the game.", facts: [{ label: "Stores", value: "Nifty Threads Island Wear (Mariana County), Hamlet Thrift, Aline's Thrift Store, Dr Froogal (Vice-Dale County) and Bargain World (Kelly County)" }, { label: "Prices", value: "Bargain World pieces cost about $7 to $35, and a full outfit off its Bargains rack about $9" }], links: [{ href: "/clothing/bargain-world-thrift-clothes", label: "Bargain World prices" }, { href: "/where-to-find/clothing-stores", label: "Where to buy" }] },
   { slug: "haircuts", name: "Haircuts", group: "Styles", meta: "18 salons", price: "$52 to $95", image: "/images/official/editions/ultimate_edition_saras_salon_02.webp", summary: "Change your hair at 18 salons and barbers across Leonida.", facts: [{ label: "Prices seen", value: "Cuts at Pearl House in Port Gellhorn cost $52 to $95" }, { label: "Menu", value: "Hairstyle, Hair Color and Makeup tabs, with a preview before you pay" }], links: [{ href: "/clothing/pearl-house-hairstyles", label: "Pearl House prices" }, { href: "/where-to-find/hair-salons", label: "All salons" }] },
   { slug: "tattoos", name: "Tattoos", group: "Styles", meta: "11 studios", image: "/images/official/editions/ultimate_edition_electric_fang_01.webp", summary: "Eleven tattoo studios, each with its own style, from American Traditional to Anime.", links: [{ href: "/stores#tattoo-studios", label: "All tattoo studios" }] },
 ];
@@ -284,9 +333,9 @@ const animals: ExtraEntry[] = [
 ];
 
 const activities: ExtraEntry[] = [
-  { slug: "street-races", name: "Street races", group: "More things to do", meta: "40 races", summary: "There are 40 races in 6 groups, open from Chapter 1. Win for prize money.", links: [{ href: "/guides/make-money-fast#chapter-1", label: "Race prize money" }] },
+  { slug: "street-races", name: "Street races", group: "More things to do", meta: "40 races", image: "/images/sweep/activities/street-races.webp", imageAlt: "Two sports cars racing down a wet neon Vice City street at sunset", summary: "There are 40 races in 6 groups, open from Chapter 1. Win for prize money.", links: [{ href: "/guides/make-money-fast#chapter-1", label: "Race prize money" }] },
   { slug: "treasure-diving", name: "Treasure diving", group: "More things to do", meta: "Key Lento", image: "/images/footage/activities/treasure-diving.webp", pin: p("activity-scuba-leonida-keys"), summary: "Dive at shipwrecks off Key Lento for Kenton and sell what you find.", links: [{ href: "/guides/make-money-fast#chapter-1", label: "Treasure diving for Kenton" }] },
-  { slug: "dates", name: "Dates", group: "More things to do", meta: "With your partner", summary: "Take your partner to bars, diners, coffee shops and rooftop restaurants." },
+  { slug: "dates", name: "Dates", group: "More things to do", meta: "With your partner", image: "/images/sweep/activities/dates.webp", imageAlt: "A rooftop table with drinks overlooking the Vice City skyline at sunset", summary: "Take your partner to bars, diners, coffee shops and rooftop restaurants." },
   { slug: "stealing-cars-to-sell", name: "Stealing cars to sell", group: "More things to do", meta: "Moses and Randy", image: "/images/footage/guides/watkins-auto-parts-moses.webp", imageAlt: "Watkins Auto Parts in Port Gellhorn", summary: "Steal cars on order and sell them to Moses or Randy, or sell older cars at a Pay 'n' Spray.", links: [{ href: "/guides/make-money-fast#chapter-2", label: "Sell cars to Moses" }] },
 ];
 

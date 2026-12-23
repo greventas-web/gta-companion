@@ -31,6 +31,10 @@ const SHOPPING_PHOTOS: Record<string, { image: string; imageAlt: string }> = {
     image: "/images/challenges/challenge-vehicle-modder.webp",
     imageAlt: "A modified sports car in a neon-lit mod shop, with wheel racks and palm trees at sunset outside",
   },
+  "grocery-shopper": {
+    image: "/images/challenges/challenge-grocery-shopper.webp",
+    imageAlt: "A convenience store aisle with stocked shelves and a shopping basket at sunset",
+  },
   "well-armed": {
     image: "/images/challenges/challenge-well-armed.webp",
     imageAlt: "A gun-shop wall of rifles above a glass counter of pistols and ammunition",
@@ -58,6 +62,10 @@ const SHOPPING_PHOTOS: Record<string, { image: string; imageAlt: string }> = {
   "serious-modder": {
     image: "/images/challenges/challenge-serious-modder.webp",
     imageAlt: "Two heavily modified sports cars with neon underglow in a dark wheel-lined mod shop",
+  },
+  "nest-egg": {
+    image: "/images/challenges/challenge-nest-egg.webp",
+    imageAlt: "An open bank vault filled with gold bars and warm interior light",
   },
 };
 

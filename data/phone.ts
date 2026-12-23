@@ -71,6 +71,8 @@ export const phoneItems: PhoneItem[] = [
   {
     slug: "waink",
     name: "WAINK",
+    image: "/images/sweep/phone/waink.webp",
+    imageAlt: "A phone scanner beam lighting a dark Vice City street at night",
     group: "App",
     kind: "Vehicle app",
     origin: "Interview",
@@ -100,6 +102,8 @@ export const phoneItems: PhoneItem[] = [
   {
     slug: "scooter-bros",
     name: "Scooter Bros",
+    image: "/images/sweep/phone/scooter-bros.webp",
+    imageAlt: "A row of pastel scooters parked along a palm-lined Vice City street",
     group: "App",
     kind: "Vehicle app",
     origin: "Interview",
@@ -129,6 +133,8 @@ export const phoneItems: PhoneItem[] = [
   {
     slug: "video-app",
     name: "Video app",
+    image: "/images/sweep/phone/video-app.webp",
+    imageAlt: "A phone held up to film a sunny beach boardwalk with palms",
     group: "App",
     kind: "Video app",
     origin: "Interview",
@@ -191,6 +197,8 @@ export const phoneItems: PhoneItem[] = [
   {
     slug: "vice-city-real-estate",
     name: "Vice City Real Estate",
+    image: "/images/sweep/phone/vice-city-real-estate.webp",
+    imageAlt: "A modern Vice City house with an open garage holding two sports cars",
     group: "App",
     kind: "Property app",
     origin: "Launch",
@@ -214,6 +222,8 @@ export const phoneItems: PhoneItem[] = [
   {
     slug: "podcasts",
     name: "On-demand podcasts",
+    image: "/images/sweep/phone/podcasts.webp",
+    imageAlt: "A studio microphone and headphones on a desk facing a neon city skyline",
     group: "Listening",
     kind: "Audio",
     origin: "Rockstar Newswire",
@@ -235,6 +245,8 @@ export const phoneItems: PhoneItem[] = [
   {
     slug: "headphones",
     name: "Headphones and earbuds",
+    image: "/images/sweep/phone/headphones.webp",
+    imageAlt: "Black over-ear headphones on a wet ledge with neon city lights behind them",
     group: "Listening",
     kind: "Phone audio",
     origin: "Rockstar Newswire",
