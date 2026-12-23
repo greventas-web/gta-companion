@@ -22,7 +22,7 @@ export default function SearchBar() {
       </span>
 
       <span className="min-w-0 flex-1 truncate text-left text-sm font-medium text-zinc-400 transition-colors duration-300 group-hover:text-white">
-        Search vehicles, characters, locations...
+        Search the database
       </span>
 
       <span className="hidden shrink-0 rounded-full border border-white/10 bg-black/30 px-2.5 py-1 text-[10px] font-bold tracking-[0.16em] text-zinc-500 transition-all duration-300 group-hover:border-pink-500/20 group-hover:text-pink-400 @[260px]:inline-flex">

@@ -27,7 +27,7 @@ export default function WeaponsPage() {
         )}
       />
       <header className="relative overflow-hidden rounded-[28px] border border-white/10 bg-[#08080A]">
-        <div className="relative aspect-[16/9] min-h-[220px] sm:aspect-[21/9]">
+        <div className="relative aspect-[16/9] min-h-[220px]">
           {banner?.image ? (
             <Image
               src={banner.image}

@@ -56,8 +56,8 @@ export const activities: Activity[] = [
     name: "Off-Roading",
     category: "Driving",
     location: "Mount Kalaga",
-    image: "/images/footage/vehicles/vapid-reclaimer.webp",
-    imageAlt: "A Vapid Reclaimer pickup from our GTA 6 footage",
+    image: "/images/showroom/vehicles/vapid-reclaimer.webp",
+    imageAlt: "A Vapid Reclaimer pickup on a sunlit Vice City coastal road",
     description:
       "Mount Kalaga, up against the state's northern border, has prime hunting, fishing, and off-road trails.",
     firstAppearance: "Rockstar Games Website",
@@ -247,8 +247,8 @@ export const activities: Activity[] = [
     name: "Hunting",
     category: "Outdoor",
     location: "Mount Kalaga",
-    image: "/images/footage/animals/american-alligator.webp",
-    imageAlt: "An American alligator in the grass, from our GTA 6 footage",
+    image: "/images/official/animals/american-alligator.webp",
+    imageAlt: "Hunters with alligators on an airboat. Image: Rockstar Games",
     description:
       "Mount Kalaga has prime hunting, fishing, and off-road trails. Official screenshot Mount Kalaga National Park 03 shows two men with rifles in the woods and a downed animal in the lower right. Rob Nelson told TGG that hunting is one of the ways to make money, and that it's unlocked through a friend of Jason's.",
     firstAppearance: "Rockstar screenshot",

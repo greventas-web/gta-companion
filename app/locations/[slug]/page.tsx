@@ -7,8 +7,6 @@ import { ExtraDetail } from "@/components/simple/Extras";
 import { extraPages, findExtra } from "@/src/data/launch/expansion";
 import SimpleDetail from "@/components/simple/SimpleDetail";
 import ShotGallery from "@/components/media/ShotGallery";
-import TrailerStrip from "@/components/media/TrailerStrip";
-import { trailerFrames } from "@/lib/media/trailerCatalog";
 import { locations } from "@/data/locations";
 import { locationPhoto } from "@/lib/images/locationPhotos";
 import { LOCATION_GALLERY } from "@/lib/vehicles/photos";
@@ -72,7 +70,6 @@ export default async function LocationsDetailPage({ params }: Props) {
         summary={item.description}
         facts={[{ label: "Region", value: item.region }, { label: "Type", value: item.type }]}
         mapHref={map}
-        
         related={related.map((entry) => ({
           href: `/locations/${entry.slug}`,
           title: entry.name,
@@ -83,7 +80,6 @@ export default async function LocationsDetailPage({ params }: Props) {
       >
         {map ? null : <ViewOnMap entityType="location" entitySlug={item.slug} />}
         <ShotGallery shots={LOCATION_GALLERY[item.slug] ?? []} />
-        <TrailerStrip frames={trailerFrames(`/locations/${item.slug}`)} />
       </SimpleDetail>
     </PageShell>
   );

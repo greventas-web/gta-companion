@@ -37,12 +37,7 @@ export default function ChallengesPage() {
         )}
       />
       <JsonLd data={faqPageJsonLd(challengeFaqs)} />
-      <SimpleHero
-        title="Challenges"
-        kind="challenge"
-        image="/images/challenges/challenge-speed-kills.webp"
-        imageAlt="A neon alley fight at night"
-      >
+      <SimpleHero title="Challenges" kind="challenge" image="/images/official/media/screenshots-places-vice-city-vice-city-10.webp" imageAlt="Vice City waterfront towers in daylight. Image: Rockstar Games" credit="Image: Rockstar Games">
         <TrackProgress ids={allIds} />
       </SimpleHero>
 

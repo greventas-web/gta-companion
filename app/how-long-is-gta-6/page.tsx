@@ -20,7 +20,7 @@ export const metadata: Metadata = withThinRobots({
 export default function HowLongIsGta6Page() {
   return (
     <PageShell>
-      <SimpleHero title="How long is GTA 6?" kind="mission" />
+      <SimpleHero title="How long is GTA 6?" kind="mission" image="/images/official/media/screenshots-places-vice-city-vice-city-11.webp" imageAlt="Vice City at dusk. Image: Rockstar Games" credit="Image: Rockstar Games" />
       <QuickFacts
         facts={[
           { label: "Story missions", value: `${storyLength.pcGamerMissions} to ${storyLength.pressStartMissions}` },

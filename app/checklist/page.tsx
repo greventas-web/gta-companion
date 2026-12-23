@@ -24,8 +24,8 @@ export default function ChecklistPage() {
     <PageShell>
       <SimpleHero
         title="100% checklist"
-        image="/images/official/frames/track-racing.webp"
-        imageAlt="A race in Leonida. Image: Rockstar Games"
+        image="/images/official/media/screenshots-places-leonida-keys-leonida-keys-01.webp"
+        imageAlt="The Leonida Keys from the air. Image: Rockstar Games"
         credit="Image: Rockstar Games"
       />
       <div className="mt-8 max-w-3xl space-y-4 text-base leading-8 text-zinc-200">

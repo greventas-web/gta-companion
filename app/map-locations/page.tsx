@@ -20,7 +20,7 @@ const hubs: { href: string; title: string; image?: string; imageAlt?: string; li
 export default function MapLocationsPage() {
   return (
     <PageShell>
-      <SimpleHero title="Map locations" kind="location" />
+      <SimpleHero title="Map locations" kind="location" image="/images/official/locations/vice-city-2560.webp" imageAlt="The Vice City sign. Image: Rockstar Games" credit="Image: Rockstar Games" />
       {mapLocations.length > 0 ? (
         <CardGrid count={mapLocations.length}>
           {mapLocations.map((entry) => (

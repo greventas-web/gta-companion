@@ -26,8 +26,8 @@ const VEHICLES = [
   "/images/official/vehicles/vapid-dominator-buggy-01-2560.webp",
   "/images/official/vehicles/dinka-enduro-01-2560.webp",
   "/images/official/vehicles/vapid-stanier-1955-01-2560.webp",
-  "/images/footage/vehicles/benefactor-schafter-v12.webp",
-  "/images/footage/manufacturers/bravado-bison-1800.webp",
+  "/images/showroom/vehicles/benefactor-schafter-v12.webp",
+  "/images/showroom/vehicles/bravado-buffalo.webp",
 ];
 
 const PEOPLE = [
@@ -62,9 +62,9 @@ const BY_KIND: Record<string, string[]> = {
   activity: ACTION,
   range: ACTION,
   collectible: ["/images/official/frames/flamingo.webp", "/images/official/frames/hunting.webp", "/images/official/frames/dolphin.webp"],
-  animal: ["/images/official/frames/wildcat.webp", "/images/official/frames/dolphin.webp", "/images/official/frames/pelican.webp", "/images/footage/animals/american-alligator.webp"],
+  animal: ["/images/official/frames/wildcat.webp", "/images/official/frames/dolphin.webp", "/images/official/frames/pelican.webp", "/images/official/animals/american-alligator.webp"],
   money: ["/images/official/frames/jewelry-robbery.webp", "/images/official/frames/store-robbery.webp"],
-  store: ["/images/official/frames/store-robbery.webp", "/images/footage/places/sarenas-bargain-store.webp"],
+  store: ["/images/official/frames/store-robbery.webp", "/images/official/media/screenshots-places-vice-city-vice-city-09.webp"],
   business: ["/images/footage/businesses/the-rusty-anchor.webp", "/images/official/frames/store-robbery.webp"],
   guide: PLACES,
   news: PLACES,

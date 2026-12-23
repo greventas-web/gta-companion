@@ -71,11 +71,11 @@ export const controlsAndSettingsGuide: LongGuide = {
         "The vehicle menu has the rest. Hold D-pad Left, push the right stick up to switch from radio to vehicle, then move with L1 and R1 to find headlight modes (Automatic, Low Beam, High Beam, Off), hazards, the engine and the windows. Press Cross or A to pick one.",
       ],
       image: {
-        src: "/images/footage/vehicles/vapid-shifter.webp",
-        alt: "A grey Vapid Shifter van parked on gravel behind a building",
+        src: "/images/showroom/vehicles/vapid-shifter.webp",
+        alt: "A Vapid Shifter on a sunlit Vice City coastal road",
         caption: "Everything past the signals and lights lives in the held D-pad Left menu.",
-        width: 1600,
-        height: 900,
+        width: 1280,
+        height: 720,
       },
     },
     {

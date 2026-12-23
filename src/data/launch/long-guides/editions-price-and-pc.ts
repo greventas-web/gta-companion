@@ -20,9 +20,9 @@ export const editionsPriceAndPcGuide: LongGuide = {
     "GTA 6 patch notes November 30",
     "GTA 6 title update 930.087.001",
   ],
-  updated: "2026-12-01",
-  image: "/images/footage/locations/watson-bay.webp",
-  imageAlt: "Driving a red convertible under a Route 82 East sign for Watson Bay and Hamlet, with a Grassrivers sign by the road",
+  updated: "2026-12-23",
+  image: "/images/official/media/screenshots-places-vice-city-vice-city-22.webp",
+  imageAlt: "Vice City at dusk, with the skyline, a gas station, and neon lights. Image: Rockstar Games",
   kind: "guide",
   intro: [
     "GTA 6 came out on November 19, 2026 in two editions, Standard and Ultimate. The story, the map and every mission are the same in both. The Ultimate Edition adds a long list of cars, guns, clothes and extra shops that turn up as you play through the chapters.",
@@ -173,8 +173,8 @@ export const editionsPriceAndPcGuide: LongGuide = {
     },
   ],
   related: [
-    { href: "/guides/since-launch", title: "Three weeks after launch", image: "/images/footage/locations/hamlet.webp", imageAlt: "The Hamlet Police Department building behind a chain-link fence, with a red car in front", kind: "guide" },
-    { href: "/guides/properties-and-garages", title: "Garages and safehouses", image: "/images/footage/properties/starlet-motel-sign.webp", imageAlt: "The Starlet Motel sign", kind: "property" },
+    { href: "/guides/since-launch", title: "Since launch", image: "/images/footage/locations/hamlet.webp", imageAlt: "The Hamlet Police Department building behind a chain-link fence, with a red car in front", kind: "guide" },
+    { href: "/guides/properties-and-garages", title: "Garages and safehouses", image: "/images/official/media/screenshots-places-port-gellhorn-port-gellhorn-01.webp", imageAlt: "The Starlet Motel sign", kind: "property" },
     { href: "/guides/controls-and-settings", title: "Controls and settings", kind: "guide" },
     { href: "/guides/best-early-guns", title: "Best early guns", image: "/images/footage/brands/ammu-nation.webp", imageAlt: "Chuck's Tackle & Shot with its Ammu-Nation counter", kind: "weapon" },
     { href: "/guides/beginners-guide", title: "Beginner's guide", image: "/images/footage/locations/key-lento.webp", imageAlt: "Key Lento waterfront", kind: "guide" },

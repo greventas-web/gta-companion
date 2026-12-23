@@ -19,8 +19,8 @@ export const permanentStatUpgradesGuide: LongGuide = {
     "GTA 6 brainwashing focus",
   ],
   updated: "2026-12-02",
-  image: "/images/footage/phone/fitness-app.webp",
-  imageAlt: "The Fitness app on the phone, where Strength, Cardio and Focus are tracked",
+  image: "/images/official/frames/gym-workout.webp",
+  imageAlt: "Lucia training in a gym. Image: Rockstar Games",
   kind: "guide",
   intro: [
     "Seven activities give a permanent boost in GTA 6. One raises all three stats, two raise health, three raise stamina and one raises Focus. None of them are needed to finish the story.",
@@ -37,11 +37,11 @@ export const permanentStatUpgradesGuide: LongGuide = {
       id: "boosts",
       heading: "The seven permanent boosts",
       image: {
-        src: "/images/footage/phone/fitness-app.webp",
-        alt: "The Fitness app showing Strength, Cardio and Focus",
-        caption: "Strength, Cardio and Focus on the phone. The boosts below raise the maximum, which is separate from the bars you train.",
-        width: 1024,
-        height: 640,
+        src: "/images/official/frames/gym-workout.webp",
+        alt: "A gym workout. Image: Rockstar Games",
+        caption: "Gym work raises the bars you train. The boosts below raise the maximum, which is a separate thing. Image: Rockstar Games",
+        width: 1600,
+        height: 900,
       },
       paragraphs: [
         "Each row is a one-off. Doing it raises the maximum of the stat in the second column, and the everyday workouts are a separate thing. A dash means the guides we used did not pin that activity to a chapter.",

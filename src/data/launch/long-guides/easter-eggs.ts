@@ -18,8 +18,8 @@ export const easterEggsGuide: LongGuide = {
     "GTA 6 secrets",
   ],
   updated: "2026-12-06",
-  image: "/images/footage/properties/starlet-motel-sign.webp",
-  imageAlt: "The neon Starlet Motel sign by the road in Kelly County",
+  image: "/images/official/media/screenshots-places-port-gellhorn-port-gellhorn-01.webp",
+  imageAlt: "The Starlet Motel sign at dusk. Image: Rockstar Games",
   kind: "guide",
   intro: [
     "Rockstar hid more in Leonida than in any GTA before it, and players are still finding new things a week after launch. Some are one-line jokes, some are full side quests with puzzles and rewards you keep, like permanent stat boosts, unique weapons and a motorcycle.",

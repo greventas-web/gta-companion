@@ -210,7 +210,7 @@ export default function SimpleDetail({
             fill
             priority
             sizes="(max-width: 1400px) 100vw, 1400px"
-            className={`object-cover object-[center_30%] ${visual || logo ? "opacity-45" : ""}`}
+            className={`object-cover object-top ${visual || logo ? "opacity-45" : ""}`}
           />
           ) : (
             <DesignedPlate title={title} kind={kind} large />

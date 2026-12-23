@@ -86,12 +86,12 @@ export default function RegisterPage() {
           {/* LEFT */}
 
           <div>
-            <div className="inline-flex items-center gap-3 rounded-full border border-pink-500/30 bg-pink-500/10 px-6 py-3 text-[11px] font-black uppercase tracking-[0.4em] text-pink-400">
+            <div className="inline-flex max-w-full items-center gap-3 rounded-full border border-pink-500/30 bg-pink-500/10 px-4 py-3 text-[11px] font-black uppercase tracking-[0.18em] text-pink-400 sm:px-6 sm:tracking-[0.4em]">
               <Sparkles size={14} />
               PRE-REGISTER TODAY
             </div>
 
-            <h1 className="mt-8 text-7xl font-black leading-[0.92] tracking-[-0.03em]">
+            <h1 className="mt-8 break-words text-5xl font-black leading-[0.92] tracking-[-0.03em] sm:text-7xl">
               Join
               <br />
               GTA Companion

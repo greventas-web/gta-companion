@@ -12,8 +12,8 @@ export default function PageHero({
   description,
 }: Props) {
   return (
-    <section className="relative mb-12 min-h-[240px] overflow-hidden rounded-[28px] border border-white/10 bg-[#08080A] px-6 py-10 sm:min-h-[300px] sm:px-10 sm:py-14">
-      <Image src="/images/official/media/screenshots-places-vice-city-vice-city-03.webp" alt="" fill priority sizes="(max-width: 1600px) 100vw, 1600px" className="object-cover object-[center_30%]" />
+    <section className="relative mb-12 aspect-[16/9] min-h-[240px] overflow-hidden rounded-[28px] border border-white/10 bg-[#08080A] px-6 py-10 sm:px-10 sm:py-14">
+      <Image src="/images/official/media/screenshots-places-vice-city-vice-city-03.webp" alt="" fill priority sizes="(max-width: 1600px) 100vw, 1600px" className="object-cover object-center" />
       <div className="absolute inset-0 bg-gradient-to-t from-[#07020f] via-[#07020f]/75 to-[#07020f]/35" />
 
       <div className="relative z-10">

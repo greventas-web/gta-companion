@@ -9,8 +9,6 @@ import { NotConfirmed, ProseSection, UpdatedLine } from "@/components/simple/Anc
 import SimpleCard, { CardGrid, QuickFacts, SimpleHero } from "@/components/simple/SimpleCard";
 import { hubArticleJsonLd, hubBreadcrumbJsonLd } from "@/lib/article-jsonld";
 import { pageMetadata } from "@/lib/launch";
-import TrailerStrip from "@/components/media/TrailerStrip";
-import { trailerFrames } from "@/lib/media/trailerCatalog";
 import { radioLogoSize, stationPages } from "@/lib/simple/radio";
 
 /**
@@ -122,7 +120,6 @@ export default function RadioPage() {
       <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Radio stations" }]} />
       <div className="mt-6">
         <SimpleHero title="GTA 6 radio stations" kind="radio" image="/images/official/news/radio-stations.webp" imageAlt="GTA 6 radio stations. Image: Rockstar Games" credit="Image: Rockstar Games" />
-        <TrailerStrip frames={trailerFrames("/radio")} />
       </div>
       <UpdatedLine />
 

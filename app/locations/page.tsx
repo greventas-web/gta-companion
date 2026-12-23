@@ -8,9 +8,7 @@ import { QuickGuideGrid } from "@/components/guides/QuickGuidePage";
 import { pageMetadata } from "@/lib/launch";
 import { staticMapHref } from "@/lib/map/catalog";
 import { itemListJsonLd } from "@/lib/seo";
-import TrailerStrip from "@/components/media/TrailerStrip";
 import { locationPhoto } from "@/lib/images/locationPhotos";
-import { trailerFrames } from "@/lib/media/trailerCatalog";
 import { quickGuideCards } from "@/src/data/launch/quick-guides";
 
 export const metadata = pageMetadata(
@@ -19,10 +17,8 @@ export const metadata = pageMetadata(
 );
 
 const items = locations;
-const stills = trailerFrames("/locations");
-const heroStill = locationPhoto("vice-city")!;
 
-/** Our own gameplay stills for the region cards. Regions without one get a designed card. */
+/** Our own gameplay stills for the region cards. */
 const groupNames = ["all"];
 const groups = groupNames
   .map((name) => ({ name, list: items.filter((item) => "all" === name) }))
@@ -41,11 +37,10 @@ export default function LocationsPage() {
       <SimpleHero
         title="Locations"
         kind="location"
-        image={heroStill.src}
-        imageAlt={heroStill.alt}
-        credit={heroStill.src.startsWith("/images/official/") ? "Image: Rockstar Games" : undefined}
+        image="/images/official/media/screenshots-places-vice-city-vice-city-01.webp"
+        imageAlt="The Vice City sign at sunset, with a plane overhead. Image: Rockstar Games"
+        credit="Image: Rockstar Games"
       />
-      <TrailerStrip frames={stills.slice(1)} heading="Leonida" />
       {groups.map((group) => (
         <CardGrid key={group.name} heading={groups.length > 1 ? group.name : "Regions"} count={group.list.length} dense>
           {group.list.map((item) => (

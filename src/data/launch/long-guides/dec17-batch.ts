@@ -11,9 +11,9 @@ export const photoStudioGuide: LongGuide = {
   description:
     "How GTA 6 Photo Studio works, what the Camera and Overlays pages change, and how that differs from the phone camera, WAiNK scans, and Snapmatic. Unofficial.",
   keywords: ["GTA 6 photo mode", "GTA 6 Photo Studio", "GTA 6 camera app"],
-  updated: "2026-12-17",
-  image: "/images/official/media/artwork-jason-and-lucia-02-jason-and-lucia-02-phone-a.webp",
-  imageAlt: "Jason and Lucia with a phone. Image: Rockstar Games",
+  updated: "2026-12-23",
+  image: "/images/official/media/artwork-jason-and-lucia-02-jason-and-lucia-02-landscape.webp",
+  imageAlt: "Jason and Lucia on a Vice City dock. Image: Rockstar Games",
   kind: "guide",
   intro: [
     "Photo Studio is the pause-menu camera. It is not the WAiNK scanner, and it is not Snapmatic. A pretty shot does not tick a landmark, a magazine, or a car on the [checklist](/checklist).",
@@ -211,8 +211,8 @@ export const carWashGuide: LongGuide = {
     "GTA 6 how to wash car",
   ],
   updated: "2026-12-19",
-  image: "/images/footage/places/pay-n-spray-salton.webp",
-  imageAlt: "A yellow Pegassi Charred Toros in the Salton Pay 'n' Spray, with Repair highlighted",
+  image: "/images/official/vehicles/grotti-cheetah-1995-02-2560.webp",
+  imageAlt: "A Grotti Cheetah in daylight. Image: Rockstar Games",
   kind: "vehicle",
   intro: [
     "There are six car washes in GTA 6, and every one of them is in Vice City. Drive through a wash and the dirt comes off. That is the whole job. A wash does not fix dents, change the paint, or stop the police recognizing a car they already know.",
@@ -313,7 +313,7 @@ export const carWashGuide: LongGuide = {
         height: 720,
       },
       bullets: [
-        "Salton: [area pin](/map?pin=confirmed:salton). Repair photo at the top of this page is the Salton Pay 'n' Spray, not the wash.",
+        "Salton: [area pin](/map?pin=confirmed:salton). The Salton Pay 'n' Spray is a repair stop, not one of the six washes.",
         "La Perle: [Pay 'n' Spray pin](/map?pin=confirmed:pay-n-spray-la-perle) if the car is also damaged.",
         "Southside: [area pin](/map?pin=confirmed:southside-vice-city). The collectible line is on the cards list, next to the Xero wash.",
         "Bayside: no separate wash pin on our map yet. Use the in-game Car Washes filter, or start from the Bayside apartment.",
@@ -328,9 +328,9 @@ export const carWashGuide: LongGuide = {
         "Game8 also says a car can be cleaned by repairing it or by having it delivered by Joey. Joey's Chapter 1 repair call is on the mod shops page. Outside Vice City there is no wash on the six-count lists, so a repair is the clean you can actually get in the Keys, Port Gellhorn, or the northern counties.",
       ],
       image: {
-        src: "/images/footage/guides/gas-station-services.webp",
-        alt: "A pickup stopped beside a gas pump with the Services prompt on screen",
-        caption: "The pump Services prompt from our playthrough. Repair here cleans the car. This is not a car wash bay.",
+        src: "/images/footage/guides/refuel-nozzle.webp",
+        alt: "A fuel nozzle at a gas pump",
+        caption: "A gas pump from our playthrough. Repair here cleans the car. This is not a car wash bay.",
         width: 1280,
         height: 720,
       },

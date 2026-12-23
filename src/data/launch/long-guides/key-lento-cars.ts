@@ -42,9 +42,9 @@ export const keyLentoCarsGuide: LongGuide = {
       heading: "All 12",
       paragraphs: ["Places below are shortened from that November 25 survey. The steps above are how each row is used."],
       image: {
-        src: "/images/footage/places/pay-n-spray-key-lento.webp",
-        alt: "A rusty blue pickup outside a Key Lento garage with Vapid and Mammoth banners",
-        caption: "A garage in Key Lento from our playthrough. The standout cars in the table are scanned with WAiNK, not bought off this lot.",
+        src: "/images/footage/locations/key-lento.webp",
+        alt: "The Key Lento Marina Club seen from a seaplane",
+        caption: "Key Lento from our playthrough. The standout cars in the table are scanned with WAiNK, not bought off a lot.",
         width: 1280,
         height: 720,
       },

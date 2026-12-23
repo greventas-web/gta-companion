@@ -10,8 +10,6 @@ import { vehicles } from "@/data/vehicles";
 import { pageMetadata } from "@/lib/launch";
 import { makerLabel, vehicleMark } from "@/lib/simple/marks";
 import { itemListJsonLd } from "@/lib/seo";
-import TrailerStrip from "@/components/media/TrailerStrip";
-import { trailerFrames } from "@/lib/media/trailerCatalog";
 import { ROCKSTAR_CREDIT, shotsFor } from "@/lib/vehicles/photos";
 import { quickGuideCards } from "@/src/data/launch/quick-guides";
 import { vehicleCounts } from "@/src/data/launch/launch-facts";
@@ -54,7 +52,7 @@ export default function VehiclesPage() {
         )}
       />
       <header className="relative overflow-hidden rounded-[28px] border border-white/10 bg-[#08080A]">
-        <div className="relative aspect-[16/9] min-h-[220px] sm:aspect-[21/9]">
+        <div className="relative aspect-[16/9] min-h-[220px]">
           {banner ? (
             <Image
               src={banner.src}
@@ -62,7 +60,7 @@ export default function VehiclesPage() {
               fill
               priority
               sizes="(max-width: 1400px) 100vw, 1400px"
-              className="object-cover object-[center_60%]"
+              className="object-cover object-center"
             />
           ) : null}
           <div className="absolute inset-0 bg-gradient-to-t from-[#07020f] via-[#07020f]/55 to-transparent" />
@@ -75,8 +73,6 @@ export default function VehiclesPage() {
         </div>
         <p className="px-5 py-3 text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-400 sm:px-8">{ROCKSTAR_CREDIT}</p>
       </header>
-
-      <TrailerStrip frames={trailerFrames("/vehicles")} heading="Boats, bikes and other vehicles" />
 
       <QuickFacts
         facts={[

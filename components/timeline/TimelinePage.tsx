@@ -7,12 +7,7 @@ import { timeline } from "../../src/data/timeline/timeline";
 export default function TimelinePage() {
   return (
     <PageShell>
-      <SimpleHero
-        title="Timeline"
-        kind="news"
-        image="/images/locations/downtown-vice-city.webp"
-        imageAlt="Rainy neon downtown Vice City at night"
-      />
+      <SimpleHero title="Timeline" kind="news" image="/images/official/locations/vice-city-2560.webp" imageAlt="The Vice City sign at sunset. Image: Rockstar Games" credit="Image: Rockstar Games" />
       <CardGrid count={timeline.length}>
         {timeline.map((event) => (
           <SimpleCard
