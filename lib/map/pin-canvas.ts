@@ -31,6 +31,10 @@ export type CanvasPin = {
   sprite: string;
   done: boolean;
   title: string;
+  /** Draw the title beside the pin. Used for the opening Key Points. */
+  label?: boolean;
+  /** When false, the pin stays drawn even if neighbours cluster. */
+  cluster?: boolean;
 };
 
 export type PinSprite = { canvas: HTMLCanvasElement | HTMLImageElement; size: number } | null;
@@ -48,14 +52,15 @@ type ClusterHit = { x: number; y: number; r: number; gx: number; gy: number };
 
 /** Overscan around the viewport, as a fraction of its size, on each side. */
 const PADDING = 0.4;
-/** Screen cell for grouping crowded bulk-layer pins. */
-const LAYER_CELL_PX = 46;
-/** Layer pins stop grouping once the map is at least this zoomed in. */
-const LAYER_CLUSTER_UNTIL_ZOOM = 4.25;
+/** Screen cell for grouping crowded pins. */
+const CLUSTER_CELL_PX = 52;
+/** Pins stop grouping once the map is at least this zoomed in. */
+const CLUSTER_UNTIL_ZOOM = 3.6;
 
-const CLUSTER_COLOR: Record<Exclude<PinGroup, "core">, string> = {
+const CLUSTER_COLOR: Record<PinGroup, string> = {
   landmark: "#7c3aed",
   layer: "#c026d3",
+  core: "#db2777",
 };
 
 type Bucket = { sx: number; sy: number; n: number; first: number };
@@ -164,34 +169,29 @@ export function mountPinCanvas(map: LeafletMap, handlers: PinCanvasHandlers) {
     const yMax = (oy + margin) / k;
     const yMin = (oy - h - margin) / k;
 
-    const clusterLayer = paintZoom < LAYER_CLUSTER_UNTIL_ZOOM;
-    const clusterLandmarks = paintZoom < 0.25;
-    const layerCell = LAYER_CELL_PX;
-    const landmarkCell = 3200 * k;
+    const clustering = paintZoom < CLUSTER_UNTIL_ZOOM;
+    const cell = CLUSTER_CELL_PX;
 
-    const buckets: Map<number, Bucket>[] = [new Map(), new Map()]; // 0 landmark, 1 layer
+    const buckets: Map<number, Bucket>[] = [new Map(), new Map(), new Map()]; // landmark, layer, core
     const single: number[][] = [[], [], []]; // draw order lists: landmark, layer, core
     const stride = 100000;
+    const groupIndex = (group: PinGroup) => (group === "landmark" ? 0 : group === "layer" ? 1 : 2);
 
     for (let i = 0; i < pins.length; i += 1) {
       const x = xs[i];
       const y = ys[i];
       if (x < xMin || x > xMax || y < yMin || y > yMax) continue;
-      const group = pins[i].group;
+      const pin = pins[i];
+      const group = pin.group;
       const px = k * x + ox;
       const py = -k * y + oy;
-      if (group === "core") {
-        single[2].push(i);
+      const index = groupIndex(group);
+      if (!clustering || pin.cluster === false) {
+        single[index].push(i);
         continue;
       }
-      const clustered = group === "landmark" ? clusterLandmarks : clusterLayer;
-      if (!clustered) {
-        single[group === "landmark" ? 0 : 1].push(i);
-        continue;
-      }
-      const cell = group === "landmark" ? landmarkCell : layerCell;
       const key = Math.floor(px / cell) * stride + Math.floor(py / cell);
-      const map2 = buckets[group === "landmark" ? 0 : 1];
+      const map2 = buckets[index];
       const bucket = map2.get(key);
       if (bucket) {
         bucket.sx += px;
@@ -204,16 +204,26 @@ export function mountPinCanvas(map: LeafletMap, handlers: PinCanvasHandlers) {
 
     const nextScreen: Screen[] = [];
     const nextClusters: ClusterHit[] = [];
-    const bubbles: { cx: number; cy: number; n: number; group: Exclude<PinGroup, "core"> }[] = [];
+    const bubbles: { cx: number; cy: number; n: number; group: PinGroup }[] = [];
 
     // A bucket with a single pin is drawn as that pin; larger ones become a bubble.
     for (let index = 0; index < buckets.length; index += 1) {
-      const group = index === 0 ? "landmark" : "layer";
+      const group = index === 0 ? "landmark" : index === 1 ? "layer" : "core";
       for (const bucket of buckets[index].values()) {
         if (bucket.n === 1) single[index].push(bucket.first);
         else bubbles.push({ cx: bucket.sx / bucket.n, cy: bucket.sy / bucket.n, n: bucket.n, group });
       }
     }
+
+    const labelBoxes: { x: number; y: number; w: number; h: number }[] = [];
+    const overlaps = (box: { x: number; y: number; w: number; h: number }) =>
+      labelBoxes.some(
+        (other) =>
+          box.x < other.x + other.w &&
+          box.x + box.w > other.x &&
+          box.y < other.y + other.h &&
+          box.y + box.h > other.y
+      );
 
     for (const order of single) {
       for (const i of order) {
@@ -233,16 +243,63 @@ export function mountPinCanvas(map: LeafletMap, handlers: PinCanvasHandlers) {
           title: pin.title,
           group: pin.group,
         });
+        if (pin.label) {
+          const text = pin.title.length > 22 ? `${pin.title.slice(0, 20)}…` : pin.title;
+          ctx.font = "700 11px ui-sans-serif, system-ui, sans-serif";
+          ctx.textAlign = "left";
+          ctx.textBaseline = "middle";
+          const tw = ctx.measureText(text).width;
+          const pillW = tw + 12;
+          const pillH = 18;
+          const gap = (sprite?.size ?? 22) / 2 + 6;
+          const candidates = [
+            { x: px + gap, y: py - pillH / 2 },
+            { x: px - gap - pillW, y: py - pillH / 2 },
+            { x: px - pillW / 2, y: py - gap - pillH },
+            { x: px - pillW / 2, y: py + gap },
+          ];
+          const visPadX = (w * PADDING) / (1 + PADDING * 2);
+          const visPadY = (h * PADDING) / (1 + PADDING * 2);
+          const visRight = w - visPadX;
+          const visBottom = h - visPadY;
+          const placed = candidates.find((candidate) => {
+            const box = { ...candidate, w: pillW, h: pillH };
+            if (box.x < visPadX + 4 || box.y < visPadY + 4 || box.x + box.w > visRight - 4 || box.y + box.h > visBottom - 4) {
+              return false;
+            }
+            return !overlaps(box);
+          });
+          if (placed) {
+            labelBoxes.push({ x: placed.x, y: placed.y, w: pillW, h: pillH });
+            const lx = placed.x;
+            const ly = placed.y + pillH / 2;
+            ctx.fillStyle = "rgba(12, 7, 20, 0.88)";
+            ctx.beginPath();
+            const radius = 9;
+            ctx.moveTo(lx + radius, ly - pillH / 2);
+            ctx.arcTo(lx + pillW, ly - pillH / 2, lx + pillW, ly + pillH / 2, radius);
+            ctx.arcTo(lx + pillW, ly + pillH / 2, lx, ly + pillH / 2, radius);
+            ctx.arcTo(lx, ly + pillH / 2, lx, ly - pillH / 2, radius);
+            ctx.arcTo(lx, ly - pillH / 2, lx + pillW, ly - pillH / 2, radius);
+            ctx.closePath();
+            ctx.fill();
+            ctx.strokeStyle = "rgba(244, 114, 182, 0.55)";
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            ctx.fillStyle = "#ffffff";
+            ctx.fillText(text, lx + 6, ly + 0.5);
+          }
+        }
       }
     }
 
-    ctx.font = "700 11px ui-sans-serif, system-ui, sans-serif";
+    ctx.font = "700 12px ui-sans-serif, system-ui, sans-serif";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.lineWidth = 2;
     ctx.strokeStyle = "#ffffff";
     for (const bubble of bubbles) {
-      const radius = Math.min(19, 9 + Math.log2(bubble.n) * 1.6);
+      const radius = Math.min(22, 11 + Math.log2(bubble.n) * 1.8);
       ctx.beginPath();
       ctx.arc(bubble.cx, bubble.cy, radius, 0, Math.PI * 2);
       ctx.fillStyle = CLUSTER_COLOR[bubble.group];

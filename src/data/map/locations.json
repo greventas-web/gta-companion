@@ -2069,5 +2069,72 @@
       }
     ],
     "notes": "In-game Souvenir & Swimwear clothing store. PowerPyx lists Little Cuba Souvenir Store among 67 clothing stores, under Vice-Dale County. gtadb L3079 is the Little Cuba Souvenir Shop in Little Cuba, Vice City."
+  },
+  {
+    "id": "starfish-island",
+    "name": "Starfish Island",
+    "category": "landmark",
+    "region": "Vice City",
+    "area": "Starfish Island",
+    "position": {
+      "gtadb_landmark_id": null,
+      "x": 777.4,
+      "y": 469.8,
+      "placement": "gtadb-region-centroid",
+      "landmark_count": 10,
+      "address_match": "Starfish Island"
+    },
+    "linked_site_entity_slug": "locations/vice-city",
+    "confirmed_by": [
+      {
+        "name": "gtadb.org GTA VI landmarks data (CC BY 4.0)",
+        "url": "https://github.com/rolux/gtadb.org/blob/main/map/data/6/landmarks.json"
+      }
+    ],
+    "notes": "Named island on the Vice City map. Position is the centroid of 10 gtadb landmarks whose address includes Starfish Island, including the Vercetti Estate point already stored for this site (L2731). Area pin, not a single building."
+  },
+  {
+    "id": "rialto-islands",
+    "name": "Rialto Islands",
+    "category": "landmark",
+    "region": "Vice City",
+    "area": "Rialto Islands",
+    "position": {
+      "gtadb_landmark_id": null,
+      "x": 495.2,
+      "y": 1252.7,
+      "placement": "gtadb-region-centroid",
+      "landmark_count": 77,
+      "address_match": "Rialto Islands"
+    },
+    "linked_site_entity_slug": "locations/vice-city",
+    "confirmed_by": [
+      {
+        "name": "gtadb.org GTA VI landmarks data (CC BY 4.0)",
+        "url": "https://github.com/rolux/gtadb.org/blob/main/map/data/6/landmarks.json"
+      }
+    ],
+    "notes": "Island chain on the Vice City map, named on the in-game map and in our footage. Older lists sometimes call this stretch Vespucci Island. Position is the centroid of 77 gtadb landmarks whose address includes Rialto Islands. Area pin, not a single building."
+  },
+  {
+    "id": "christmas-house",
+    "name": "Christmas House",
+    "category": "landmark",
+    "region": "Leonida Keys",
+    "area": "Key Lento",
+    "position": {
+      "gtadb_landmark_id": null,
+      "x": -2777,
+      "y": -6145,
+      "placement": "gtadb-point"
+    },
+    "linked_site_entity_slug": "locations/leonida-keys",
+    "confirmed_by": [
+      {
+        "name": "GTA Companion map layer pins, WAiNK Curiosities: Christmas House",
+        "url": "https://www.gta-companion.com/map"
+      }
+    ],
+    "notes": "Year-round Christmas House on Sunset Drive in Key Lento. The pin uses the same Key Lento metres already stored for the WAiNK curiosity pin on this map (layer waink f5feb2ab). Scanning it counts toward WAiNK Curiosities."
   }
 ]
