@@ -1,3 +1,4 @@
+import { fallbackPhoto } from "@/lib/images/siteFallbacks";
 import { isPlaceholderSrc } from "@/lib/media/catalog";
 
 import artManifest from "./artManifest.json";
@@ -94,11 +95,10 @@ export function artKind(kind?: string) {
  * A real in-game still when the item has no photo of its own.
  * Painted sunset scenes are not used. Official Rockstar stills are credited on the page.
  */
-/** No shared photo pool. A card without its own still uses a designed plate. */
+/** A card without its own still uses a thematic real photo, never a blank plate. */
 export function cardArt(title: string, kind?: string): CardImage {
-  const theme = artKind(kind);
-  const key = `${theme}/${artSlug(title)}`;
-  return { source: "designed", imageKind: "art", artKey: key };
+  const photo = fallbackPhoto(title, kind);
+  return { src: photo.src, source: "own", imageKind: "photo" };
 }
 
 /** Real image when there is one, including official Rockstar stills. */

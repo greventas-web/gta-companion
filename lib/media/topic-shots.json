@@ -49,10 +49,10 @@
       "fit": "closest"
     },
     "unique-playlists": {
-      "src": "/images/official/news/radio-stations.webp",
-      "alt": "GTA 6 radio stations. Image: Rockstar Games",
-      "credit": "Image: Rockstar Games",
-      "fit": "closest"
+      "src": "/images/collectibles/collectibles-unique-playlists.webp",
+      "alt": "Neon music posters on a wall above a turntable",
+      "credit": "",
+      "fit": "matched"
     },
     "waink-locations": {
       "src": "/images/official/media/artwork-jason-and-lucia-02-jason-and-lucia-02-phone-a.webp",

@@ -78,7 +78,7 @@ export default function ShootingRangesPage() {
           <SimpleCard
             key={range.slug}
             title={range.name}
-            image={range.image}
+            image={range.image ?? "/images/where-to-find/shooting-ranges.webp"}
             eyebrow={range.area}
             line={range.line}
             price="$5"
@@ -116,6 +116,8 @@ export default function ShootingRangesPage() {
             <SimpleCard
               key={course.name}
               title={course.name}
+              image="/images/where-to-find/shooting-ranges.webp"
+              imageAlt="An indoor shooting range with paper targets, a bench, and ear protection"
               eyebrow={range.name}
               chips={[{ value: `${course.goldMedals} golds` }]}
               small

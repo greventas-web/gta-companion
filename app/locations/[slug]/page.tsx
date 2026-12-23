@@ -8,8 +8,8 @@ import { extraPages, findExtra } from "@/src/data/launch/expansion";
 import SimpleDetail from "@/components/simple/SimpleDetail";
 import ShotGallery from "@/components/media/ShotGallery";
 import { locations } from "@/data/locations";
-import { OWN_LOCATION_STILLS } from "@/lib/images/ownLocationStills";
-import { LOCATION_GALLERY, LOCATION_HERO } from "@/lib/vehicles/photos";
+import { locationPhoto } from "@/lib/images/locationPhotos";
+import { LOCATION_GALLERY } from "@/lib/vehicles/photos";
 import { staticMapHref } from "@/lib/map/catalog";
 import { detailMetadata } from "@/lib/pages";
 import { shortText } from "@/lib/simple/text";
@@ -55,8 +55,7 @@ export default async function LocationsDetailPage({ params }: Props) {
   
   const map = staticMapHref("location", item.slug);
   const related = items.filter((entry) => entry.slug !== item.slug && true).slice(0, 4);
-  const hero = LOCATION_HERO[item.slug];
-  const own = OWN_LOCATION_STILLS[item.slug];
+  const hero = locationPhoto(item.slug);
 
   return (
     <PageShell>
@@ -64,18 +63,18 @@ export default async function LocationsDetailPage({ params }: Props) {
         crumbs={[{ label: "Home", href: "/" }, { label: 'Locations', href: "/locations" }, { label: item.name }]}
         eyebrow={item.type}
         title={item.name}
-        image={hero?.src ?? own?.src}
-        imageAlt={hero?.alt ?? own?.alt}
-        allowOfficial={Boolean(hero)}
-        ownImagesOnly={!hero}
+        image={hero?.src}
+        imageAlt={hero?.alt}
+        allowOfficial={Boolean(hero?.src.startsWith("/images/official/"))}
+        ownImagesOnly={!hero?.src.startsWith("/images/official/")}
         summary={item.description}
         facts={[{ label: "Region", value: item.region }, { label: "Type", value: item.type }]}
         mapHref={map}
         related={related.map((entry) => ({
           href: `/locations/${entry.slug}`,
           title: entry.name,
-          image: OWN_LOCATION_STILLS[entry.slug]?.src,
-          imageAlt: OWN_LOCATION_STILLS[entry.slug]?.alt,
+          image: locationPhoto(entry.slug)?.src,
+          imageAlt: locationPhoto(entry.slug)?.alt,
           small: true,
         }))}
       >

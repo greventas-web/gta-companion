@@ -18,8 +18,8 @@ export const phoneAndAppsGuide: LongGuide = {
     "GTA 6 WAiNK scan car",
   ],
   updated: "2026-11-28",
-  image: "/images/footage/phone/phone-home.webp",
-  imageAlt: "The GTA 6 phone home screen held up in a car, with a Reminders widget and fourteen app icons",
+  image: "/images/footage/guides/guides-phone-and-apps.webp",
+  imageAlt: "A hand holding a phone with colorful app icons on a sunny street",
   kind: "phone",
   intro: [
     "The phone does more work in GTA 6 than in any earlier GTA. It's your bank, your taxi, your car delivery service and the scanner that tells you whether a car is worth stealing. Most of the useful apps arrive through the story, so if something's missing, it usually just means you haven't reached that mission yet.",

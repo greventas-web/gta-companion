@@ -6,6 +6,7 @@ import MissionCard from "@/components/simple/MissionCard";
 import { CardGrid, SimpleHero, TrackProgress } from "@/components/simple/SimpleCard";
 import { launchMetadata } from "@/lib/launch";
 import { itemListJsonLd } from "@/lib/seo";
+import { fallbackPhoto } from "@/lib/images/siteFallbacks";
 import { assignCards } from "@/lib/media/assignCards.mjs";
 import { editionMissions, missions, sideMissions, storyChapters } from "@/src/data/missions";
 import { QuickGuideGrid } from "@/components/guides/QuickGuidePage";
@@ -50,7 +51,8 @@ export default function MissionsPage() {
         >
           {chapter.missions.map((mission) => {
             const shot = photos.get(mission.slug) as { src?: string; alt?: string } | undefined;
-            return <MissionCard key={mission.slug} mission={mission} image={shot?.src} imageAlt={shot?.alt} />;
+            const fallback = fallbackPhoto(mission.name, "mission");
+            return <MissionCard key={mission.slug} mission={mission} image={shot?.src || fallback.src} imageAlt={shot?.alt || fallback.alt} />;
           })}
         </CardGrid>
       ))}
@@ -63,14 +65,16 @@ export default function MissionsPage() {
       >
         {sideMissions.map((mission) => {
           const shot = photos.get(mission.slug) as { src?: string; alt?: string } | undefined;
-          return <MissionCard key={mission.slug} mission={mission} image={shot?.src} imageAlt={shot?.alt} />;
+          const fallback = fallbackPhoto(mission.name, "mission");
+          return <MissionCard key={mission.slug} mission={mission} image={shot?.src || fallback.src} imageAlt={shot?.alt || fallback.alt} />;
         })}
       </CardGrid>
 
       <CardGrid heading="Edition jobs">
         {editionMissions.map((mission) => {
           const shot = photos.get(mission.slug) as { src?: string; alt?: string } | undefined;
-          return <MissionCard key={mission.slug} mission={mission} image={shot?.src} imageAlt={shot?.alt} />;
+          const fallback = fallbackPhoto(mission.name, "mission");
+          return <MissionCard key={mission.slug} mission={mission} image={shot?.src || fallback.src} imageAlt={shot?.alt || fallback.alt} />;
         })}
       </CardGrid>
 

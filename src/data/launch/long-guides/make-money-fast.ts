@@ -18,8 +18,8 @@ export const makeMoneyFastGuide: LongGuide = {
     "GTA 6 sell cars Moses",
   ],
   updated: "2026-11-28",
-  image: "/images/footage/money-methods/kenton-treasure-diving.webp",
-  imageAlt: "Jason pulling a treasure chest out of a shipwreck on one of Kenton's dives",
+  image: "/images/footage/guides/guides-make-money-fast.webp",
+  imageAlt: "Stacks of cash and a duffel bag on a table",
   kind: "money",
   intro: [
     "The best money in GTA 6 depends on which chapter you are in. Each chapter opens bigger jobs and better buyers, so grinding one method for hours rarely pays. This guide goes chapter by chapter, using the amounts we were actually paid in our own playthrough and in Laura's run, and checks the bigger claims against published guides.",

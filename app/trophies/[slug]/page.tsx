@@ -6,6 +6,7 @@ import SimpleDetail from "@/components/simple/SimpleDetail";
 import SpoilerReveal from "@/components/SpoilerReveal";
 import { detailMetadata } from "@/lib/pages";
 import { shortText } from "@/lib/simple/text";
+import { trophyPhoto } from "@/lib/images/siteFallbacks";
 import { findTrophy, trophies, trophyPlatformLabel } from "@/src/data/trophies";
 import { THIN_ROBOTS } from "@/lib/thin-content";
 
@@ -52,6 +53,7 @@ export default async function TrophyPage({ params }: Props) {
   if (!trophy) notFound();
   const others = trophies.filter((item) => item.slug !== trophy.slug && item.psGrade === trophy.psGrade).slice(0, 4);
   const tip = shortText(trophy.tips, 2);
+  const photo = trophyPhoto(trophy.slug, trophy.name);
 
   return (
     <PageShell>
@@ -59,6 +61,8 @@ export default async function TrophyPage({ params }: Props) {
         crumbs={[{ label: "Home", href: "/" }, { label: "Trophies", href: "/trophies" }, { label: trophy.name }]}
         eyebrow={trophy.psGrade ? `${trophy.psGrade} trophy` : "Trophy"}
         title={trophy.name}
+        image={photo.src}
+        imageAlt={photo.alt}
         summary={trophy.description}
         facts={[
           { label: "Platform", value: trophyPlatformLabel(trophy) },
@@ -68,7 +72,13 @@ export default async function TrophyPage({ params }: Props) {
         mapPin={trophy.mapPinId}
         links={TROPHY_GUIDES[trophy.slug]}
         trackId={`trophy:${trophy.slug}`}
-        related={others.map((item) => ({ href: `/trophies/${item.slug}`, title: item.name, small: true }))}
+        related={others.map((item) => ({
+          href: `/trophies/${item.slug}`,
+          title: item.name,
+          image: trophyPhoto(item.slug, item.name).src,
+          imageAlt: trophyPhoto(item.slug, item.name).alt,
+          small: true,
+        }))}
       >
         {tip && trophy.tipsSpoiler ? <SpoilerReveal>{tip}</SpoilerReveal> : null}
       </SimpleDetail>

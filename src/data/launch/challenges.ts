@@ -5,6 +5,7 @@
  * two differ (Throttled: minutes vs miles) the goal leaves the unit out.
  */
 import type { FaqItem } from "@/components/intent/FaqSection";
+import { challengePhoto } from "@/lib/images/siteFallbacks";
 import { challengeSources, type Batch3Source } from "./batch3-sources";
 
 export type ChallengeCategory = {
@@ -24,49 +25,6 @@ export type Challenge = {
   link?: { href: string; label: string };
   image?: string;
   imageAlt?: string;
-};
-
-const SHOPPING_PHOTOS: Record<string, { image: string; imageAlt: string }> = {
-  "vehicle-modder": {
-    image: "/images/challenges/challenge-vehicle-modder.webp",
-    imageAlt: "A modified sports car in a neon-lit mod shop, with wheel racks and palm trees at sunset outside",
-  },
-  "grocery-shopper": {
-    image: "/images/challenges/challenge-grocery-shopper.webp",
-    imageAlt: "A convenience store aisle with stocked shelves and a shopping basket at sunset",
-  },
-  "well-armed": {
-    image: "/images/challenges/challenge-well-armed.webp",
-    imageAlt: "A gun-shop wall of rifles above a glass counter of pistols and ammunition",
-  },
-  "well-groomed": {
-    image: "/images/challenges/challenge-well-groomed.webp",
-    imageAlt: "A dark salon with leather barber chairs, product shelves, and a sunset city view through the windows",
-  },
-  "stylishly-armed": {
-    image: "/images/challenges/challenge-stylishly-armed.webp",
-    imageAlt: "A luxury gun boutique with gold and silver pistols in a glass case and rifles in lit wall cabinets",
-  },
-  "well-dressed": {
-    image: "/images/challenges/challenge-well-dressed.webp",
-    imageAlt: "A clothing boutique with suits on mannequins, shoe shelves, and a palm-lined street outside",
-  },
-  "custom-ride": {
-    image: "/images/challenges/challenge-custom-ride.webp",
-    imageAlt: "A purple-and-teal custom sports car parked on a wet neon street at night",
-  },
-  "heavily-armed": {
-    image: "/images/challenges/challenge-heavily-armed.webp",
-    imageAlt: "An armory wall of rifles and shotguns, with ammo crates, a helmet, and body armor nearby",
-  },
-  "serious-modder": {
-    image: "/images/challenges/challenge-serious-modder.webp",
-    imageAlt: "Two heavily modified sports cars with neon underglow in a dark wheel-lined mod shop",
-  },
-  "nest-egg": {
-    image: "/images/challenges/challenge-nest-egg.webp",
-    imageAlt: "An open bank vault filled with gold bars and warm interior light",
-  },
 };
 
 export const challengeCategories: ChallengeCategory[] = [
@@ -192,13 +150,15 @@ function slugify(value: string) {
 export const challenges: Challenge[] = challengeCategories.flatMap((category) =>
   (rows[category.slug] ?? []).map(([name, goal, link]) => {
     const slug = slugify(name);
+    const photo = challengePhoto(slug, category.slug);
     return {
       slug,
       name,
       category: category.slug,
       goal,
       link,
-      ...SHOPPING_PHOTOS[slug],
+      image: photo.src,
+      imageAlt: photo.alt,
     };
   })
 );

@@ -1,8 +1,9 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-import DesignedPlate from "@/components/media/DesignedPlate";
+import Image from "next/image";
 import { PhotoThumb, type GalleryShot } from "@/components/media/ShotLightbox";
+import { fallbackPhoto } from "@/lib/images/siteFallbacks";
 import { mapPinHref } from "@/components/map/MapPinLink";
 import { TrackButton, TrackProgress } from "@/components/simple/Track";
 
@@ -83,15 +84,15 @@ export default function AnchorList({
               key={entry.id}
               id={entry.id}
               data-card="1"
-              data-img-status={entry.shot ? "photo" : "designed"}
-              data-img-src={entry.shot?.src || ""}
+              data-img-status="photo"
+              data-img-src={entry.shot?.src || fallbackPhoto(entry.name, "activity").src}
               className="scroll-mt-28 overflow-hidden rounded-[22px] border border-white/10 bg-[#0c0c10] shadow-[0_18px_40px_-30px_rgba(0,0,0,.85)]"
             >
               <div className="relative aspect-[16/10] bg-[#08080A]">
                 {entry.shot ? (
                   <PhotoThumb shot={entry.shot} className="absolute inset-0 block h-full w-full" />
                 ) : (
-                  <DesignedPlate title={entry.name} kind="activity" />
+                  <Image src={fallbackPhoto(entry.name, "activity").src} alt={entry.name} fill sizes="(max-width: 640px) 100vw, 320px" className="object-cover" />
                 )}
               </div>
               <div className="px-4 py-4">
@@ -99,7 +100,7 @@ export default function AnchorList({
                 {entry.name}
                 {entry.value ? <span className="ml-2 align-middle text-xs font-bold text-emerald-200">{entry.value}</span> : null}
               </h3>
-              {entry.shot?.credit ? <p className="mt-1 text-[11px] font-bold uppercase tracking-[0.14em] text-zinc-500">{entry.shot.credit}</p> : <p className="mt-1 text-[11px] font-bold uppercase tracking-[0.14em] text-zinc-500">Designed card</p>}
+              {entry.shot?.credit ? <p className="mt-1 text-[11px] font-bold uppercase tracking-[0.14em] text-zinc-500">{entry.shot.credit}</p> : null}
               {entry.line ? <p className="mt-1.5 text-[15px] leading-6 text-zinc-300">{entry.line}</p> : null}
               {entry.facts && entry.facts.length > 0 ? (
                 <dl className="mt-2 space-y-1 text-sm leading-6">

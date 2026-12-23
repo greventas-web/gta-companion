@@ -10,6 +10,8 @@ import { THIN_ROBOTS } from "@/lib/thin-content";
 import { isIndexableMissionSlug, missionDepth } from "@/src/data/missions/depth";
 import { longGuides } from "@/src/data/launch/long-guides";
 import { findQuickGuide, missionGuides } from "@/src/data/launch/quick-guides";
+import { fallbackPhoto } from "@/lib/images/siteFallbacks";
+import { assignCards } from "@/lib/media/assignCards.mjs";
 import { findMission, missions } from "@/src/data/missions";
 import {
   chapterEyebrow,
@@ -54,6 +56,8 @@ export default async function MissionPage({ params }: Props) {
       ? { href: longGuide.path, label: longGuide.heading }
       : undefined;
   const neighbors = missionNeighbors(mission);
+  const shot = assignCards([{ id: mission.slug, title: mission.name, kind: "mission" }])[0] as { src?: string; alt?: string } | undefined;
+  const photo = shot?.src ? { src: shot.src, alt: shot.alt || mission.name } : fallbackPhoto(mission.name, "mission");
   const reward = rewardText(mission.rewards);
   const moneyPill = reward && /\$/.test(reward) ? (reward.length <= 48 ? reward : reward.match(/\$[\d,]+/)?.[0]) : undefined;
   const rewardBadge = reward && !moneyPill && reward.length <= 48 ? reward : undefined;
@@ -70,6 +74,8 @@ export default async function MissionPage({ params }: Props) {
         ]}
         eyebrow={chapterEyebrow(mission)}
         title={mission.name}
+        image={photo.src}
+        imageAlt={photo.alt}
         visual={<MissionPlate mission={mission} />}
         compactVisual
         summary={missionLead(mission)}
