@@ -221,9 +221,9 @@ export const stores: Store[] = [
     editionLabel: "Ultimate Edition only",
     summary:
       "Ultimate Edition mod shop in Crosstown, Vice City, for interiors, rims, and donk styling.",
-    image: "/images/official/places/rideout-customs.webp",
-    imageAlt: "The Rideout Customs storefront, with the shop name on the sign above the closed bay door",
-    imageCaption: "Rideout Customs exterior from An Extended Look. Image: Rockstar Games.",
+    image: "/images/official/editions/ultimate_edition_rideout_customs_03.webp",
+    imageAlt: "Inside Rideout Customs, with a yellow car in the bay and mechanics working on it",
+    imageCaption: "Official Ultimate Edition still of the shop interior. Image: Rockstar Games.",
     hasPin: true,
     mapNote:
       "The pin is a gtadb.org landmark for the shop in Crosstown. The editions stills of the customized car are not used on this page.",

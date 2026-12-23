@@ -28,7 +28,7 @@ const R = `${O}/radio`;
 const SPECIFIC: [RegExp, string[]][] = [
   [/^electric fang( tattoo)?$/i, [1, 2, 3, 4].map((n) => `${E}/ultimate_edition_electric_fang_0${n}.webp`)],
   [/^sara['’]?s unisex salon$/i, [1, 2, 3].map((n) => `${E}/ultimate_edition_saras_salon_0${n}.webp`)],
-  [/^rideout customs$/i, ["/images/official/places/rideout-customs.webp"]],
+  [/^rideout customs$/i, [`${E}/ultimate_edition_rideout_customs_03.webp`]],
   [/^one-eyed willie['’]?s( auto shop)?$/i, [`${E}/ultimate_edition_one_eyed_willie_03.webp`]],
   [/^stock 305$/i, [1, 2, 3, 4].map((n) => `${E}/ultimate_edition_stock_305_0${n}.webp`)],
   [/^ptt youngin\$ illegal goods store$/i, [`${E}/ultimate_edition_ptt_store_01.webp`]],
