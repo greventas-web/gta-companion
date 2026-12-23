@@ -9,10 +9,12 @@ import { Weapon } from "@/types/weapon";
 import { batch1Sources as src } from "@/src/data/launch/batch1-sources";
 import { batch2Sources as src2 } from "@/src/data/launch/batch2-sources";
 import {
+  armoryWeaponImage,
   launchWeapons,
   PRICE_CHECKED,
   type LaunchWeapon,
 } from "@/src/data/weapons/launch-weapons";
+import { legacyWeaponStills } from "@/src/data/weapons/legacy-stills";
 import { fillSources } from "@/src/data/launch/fill-sources";
 import { gtaPlaybookWeapons, shopNotes } from "@/src/data/weapons/shop-notes";
 
@@ -28,7 +30,7 @@ const baseWeapons: Weapon[] = [
     name: "Hawk & Little Morgan Revolvers",
     manufacturer: "Hawk & Little",
     category: "Handgun",
-    image: "/images/official/weapons/hawk-little-morgan.webp",
+    image: "/images/armory/weapons/hawk-little-morgan.webp",
     description:
       "A matching pair of engraved revolvers that comes with the Ultimate Edition.",
     firstAppearance: "Ultimate Edition",
@@ -43,7 +45,7 @@ const baseWeapons: Weapon[] = [
     name: "Girardi ES9",
     manufacturer: "Girardi",
     category: "Handgun",
-    image: "/images/official/weapons/girardi-es9.webp",
+    image: "/images/armory/weapons/girardi-es9.webp",
     description:
       "Jason's pistol. The Ultimate Edition gives him an engraved version.",
     firstAppearance: "Ultimate Edition",
@@ -58,7 +60,7 @@ const baseWeapons: Weapon[] = [
     name: "Klose K17",
     manufacturer: "Klose",
     category: "Handgun",
-    image: "/images/official/weapons/klose-k17.webp",
+    image: "/images/armory/weapons/klose-k17.webp",
     description:
       "Lucia's pistol. The Ultimate Edition gives her an engraved version.",
     firstAppearance: "Ultimate Edition",
@@ -286,6 +288,17 @@ function makerName(name: string) {
   return value;
 }
 
+function galleryFor(weapon: LaunchWeapon, primary: string, base?: Weapon) {
+  const seen = new Set<string>([primary]);
+  const gallery: string[] = [];
+  for (const src of [...(legacyWeaponStills[weapon.slug] ?? []), ...(base?.gallery ?? [])]) {
+    if (!src || seen.has(src)) continue;
+    seen.add(src);
+    gallery.push(src);
+  }
+  return gallery;
+}
+
 function toWeapon(weapon: LaunchWeapon, id: number, base?: Weapon): Weapon {
   const get = howToGet(weapon);
   const sources = [
@@ -294,6 +307,7 @@ function toWeapon(weapon: LaunchWeapon, id: number, base?: Weapon): Weapon {
     ...get.sources,
     ...(PRICE_CHECKED.has(weapon.slug) ? PRICE_SOURCES : []),
   ].filter((source, index, all) => all.findIndex((item) => item.href === source.href) === index);
+  const image = armoryWeaponImage(weapon.slug);
 
   return {
     id,
@@ -301,14 +315,14 @@ function toWeapon(weapon: LaunchWeapon, id: number, base?: Weapon): Weapon {
     name: weapon.name,
     manufacturer: weapon.manufacturer,
     category: weapon.category,
-    image: weapon.image ?? base?.image ?? "",
-    imageAlt: weapon.image ? weapon.imageAlt : base?.imageAlt,
+    image,
+    imageAlt: weapon.imageAlt ?? weapon.name,
     imageRepresentative: base?.imageRepresentative,
     description: describe(weapon),
     firstAppearance: base?.firstAppearance ?? "Grand Theft Auto VI",
     ammunition: weapon.caliber ?? "",
     status: "Confirmed",
-    gallery: base?.gallery ?? [],
+    gallery: galleryFor(weapon, image, base),
     source: sources[0]?.href,
     sourceLabel: sources[0]?.label,
     type: weapon.type,

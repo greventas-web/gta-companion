@@ -115,6 +115,8 @@ export default function WeaponsPage() {
         </div>
       </section>
 
+      <p className="mt-8 text-sm font-semibold text-zinc-300">{weapons.length} weapons</p>
+
       <nav className="mt-6 flex flex-wrap gap-2">
         {groups.map((group) => (
           <a

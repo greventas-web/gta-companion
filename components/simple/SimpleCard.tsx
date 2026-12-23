@@ -203,6 +203,7 @@ export default function SimpleCard({
   const logo = isRadioLogoSrc(resolved.src);
   const logoAlt = imageAlt || title;
   const clearStill = !logo && !isArt && Boolean(real.src) && kind === "phone";
+  const weaponPhoto = kind === "weapon" && Boolean(real.src) && !studioPlate;
 
   const body = (
     <article
@@ -215,7 +216,7 @@ export default function SimpleCard({
       data-img-status={designed ? "designed" : "photo"}
       data-img-src={resolved.src || ""}
       className={`relative h-full w-full min-w-0 overflow-hidden rounded-[24px] border border-white/10 bg-[#08080A] shadow-[0_16px_40px_-28px_rgba(0,0,0,.8)] transition duration-300 group-hover:-translate-y-1 group-hover:border-pink-400/50 group-active:scale-[0.99] ${
-        logo ? "flex flex-col bg-[#07070c]" : frame ? "aspect-[16/10] min-h-[8.75rem]" : "aspect-[16/10]"
+        logo ? "flex flex-col bg-[#07070c]" : weaponPhoto ? "aspect-video" : frame ? "aspect-[16/10] min-h-[8.75rem]" : "aspect-[16/10]"
       }`}
     >
       {logo && resolved.src ? (
@@ -229,7 +230,7 @@ export default function SimpleCard({
             alt={isArt ? `Artwork: ${title}` : imageAlt || place?.alt || title}
             fill
             sizes={small ? "(max-width: 640px) 50vw, 300px" : "(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 400px"}
-            className={`transition duration-500 ${studioPlate ? "object-contain object-[0%_bottom] sm:object-[22%_bottom]" : "object-cover group-hover:scale-105"}`}
+            className={`transition duration-500 ${studioPlate ? "object-contain object-[0%_bottom] sm:object-[22%_bottom]" : weaponPhoto ? "object-cover object-center" : "object-cover group-hover:scale-105"}`}
           />
         </div>
       ) : (
@@ -241,7 +242,7 @@ export default function SimpleCard({
         clearStill ? (
           <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#07070b] via-[#07070b]/80 to-transparent" />
         ) : (
-        <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-[#07020f] via-[#07020f]/75 to-transparent" />
+        <div className={`absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#07020f] to-transparent ${weaponPhoto ? "h-1/3 via-[#07020f]/55" : "h-2/5 via-[#07020f]/75"}`} />
         )
       )}
       {price ? (
