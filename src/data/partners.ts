@@ -48,6 +48,14 @@ export const partners: readonly Partner[] = [
     ],
   },
   {
+    name: "Vice Soluce",
+    url: "https://vicesoluce.com",
+    description:
+      "An independent GTA 6 guide in English and French, with mission walkthroughs, an interactive map, cheat codes and collectibles.",
+    category: "Fan site",
+    rel: ["noopener"],
+  },
+  {
     name: "ZoneX",
     url: "https://www.youtube.com/@ZoneXbez",
     description: "GTA 6 videos from ZoneX on YouTube.",
