@@ -278,7 +278,7 @@ export default function VehicleEntry({ vehicle }: { vehicle: Vehicle }) {
         </section>
       ) : null}
 
-      <ShotGallery shots={shots.slice(1)} />
+      <ShotGallery shots={shots.slice(1)} heading="More frames" />
 
       <Similar vehicles={similar(vehicle)} />
 

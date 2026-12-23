@@ -2,10 +2,10 @@
  * Vehicle photography.
  * Each car has its own file in data/vehicles/images/<slug>.ts.
  * Put a later 4K trailer grab in that file's trailerFrames array.
- * 1. Official Rockstar screenshots we host.
- * 2. Our own stills only when the subject is clear.
- * 3. A showroom still when no gameplay photo exists yet.
- * 4. Otherwise the page draws a class icon.
+ * 1. The matching Vice City coastal showroom still in
+ *    `/images/showroom/vehicles/<slug>.webp` for every confirmed car.
+ * 2. Official Rockstar screenshots and our own gameplay stills as later frames.
+ * 3. Otherwise the page draws a class icon.
  */
 import { framesFor } from "@/data/vehicles/images";
 

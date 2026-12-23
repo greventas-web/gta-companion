@@ -6,6 +6,12 @@ const map: VehicleImageMap = {
   slug: "canis-gunrunner-kamacho",
   frames: [
     {
+      src: "/images/showroom/vehicles/canis-gunrunner-kamacho.webp",
+      alt: "Canis Gunrunner Kamacho on a sunlit Vice City coastal road",
+      kind: "still",
+      credit: "Showroom still",
+    },
+    {
       src: "/images/footage/vehicles/gunrunner-kamacho-warehouse-garage.webp",
       alt: "The camo Canis Gunrunner Kamacho parked in the back garage of the Leonida Carrier arms warehouse in Balsero",
       kind: "still",
