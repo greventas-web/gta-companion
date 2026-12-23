@@ -34,6 +34,10 @@ export default function ImageCreditsPage() {
           from other fan sites.
         </p>
         <p>
+          Some character and store cards use in-game stills collected by GTA Wiki. Those files are community
+          captures of Rockstar Games footage. Copyright remains with Rockstar Games. Wiki text is CC BY-NC-SA.
+        </p>
+        <p>
           A designed card is a purple and green plate with an icon. It is used when we do not have a real still of that
           exact place. It is not a photograph, and it is not a painted sunset.
         </p>

@@ -5,6 +5,8 @@ import { ExtraGrids, extraHref } from "@/components/simple/Extras";
 import { extras } from "@/src/data/launch/expansion";
 import { stores } from "@/data/stores";
 import { pageMetadata } from "@/lib/launch";
+import { resolveRealImage } from "@/lib/simple/cardImage";
+import { photoFirst } from "@/lib/simple/photoFirst";
 import { staticMapHref } from "@/lib/map/catalog";
 import { itemListJsonLd } from "@/lib/seo";
 
@@ -13,7 +15,7 @@ export const metadata = pageMetadata(
   'Unofficial GTA 6 stores, salons, tattoo parlors and mod shops, with pictures and map links.'
 );
 
-const items = stores;
+const items = photoFirst(stores, (item) => Boolean(resolveRealImage({ image: item.image, title: item.name }).src));
 /** The Rockstar-featured stores first, then every shop by type below. */
 const groups = [{ name: "Featured", list: items }];
 
