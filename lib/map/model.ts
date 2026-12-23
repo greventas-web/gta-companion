@@ -138,7 +138,7 @@ export type MapCategoryDef = {
 };
 
 export const MAP_CATEGORIES: readonly MapCategoryDef[] = [
-  ...BASE_CATEGORIES.map((item) => ({ ...item, layer: false, defaultOn: true })),
+  ...BASE_CATEGORIES.map((item) => ({ ...item, layer: false, defaultOn: false })),
   ...LAYER_DEFS.map((item) => ({
     id: item.id,
     label: item.label,

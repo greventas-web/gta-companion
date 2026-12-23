@@ -21,8 +21,9 @@ import { pinFact } from "@/lib/map/pin-facts";
 import { mapPinHref } from "@/components/map/MapPinLink";
 import { LAYER_DEFS } from "@/lib/map/layers-core";
 import { expandLayerPins, type RawLayerData } from "@/lib/map/layers";
-import { mountPinCanvas, type CanvasPin } from "@/lib/map/pin-canvas";
+import { mountPinCanvas, type CanvasPin, type PinGroup } from "@/lib/map/pin-canvas";
 import { createSpriteStore } from "@/lib/map/pin-sprites";
+import { isKeyPoint, KEY_POINT_LABEL, KEY_POINTS } from "@/src/data/map/key-points";
 import {
   categoryById,
   categoryHasDetailPages,
@@ -111,7 +112,8 @@ export default function CommunityMap({
   const catalogRef = useRef<Map<string, CompanionPin>>(new Map());
   const nearMeRef = useRef(false);
   const landmarksRef = useRef<LandmarkRecord[]>([]);
-  const landmarkTypesRef = useRef<LandmarkFilterId[]>(LANDMARK_FILTERS.map((item) => item.id));
+  const landmarkTypesRef = useRef<LandmarkFilterId[]>([]);
+  const framePinsRef = useRef<() => void>(() => undefined);
   const draftMarker = useRef<CircleMarker | null>(null);
   const highlightMarker = useRef<CircleMarker | null>(null);
   const suggestingRef = useRef(false);
@@ -127,18 +129,15 @@ export default function CommunityMap({
   const [approved, setApproved] = useState<CompanionPin[]>([]);
   const [layerPins, setLayerPins] = useState<CompanionPin[]>([]);
   const [landmarksReady, setLandmarksReady] = useState(false);
-  const [enabled, setEnabled] = useState<MapCategoryId[]>(() =>
-    MAP_CATEGORIES.filter((category) => category.defaultOn).map((category) => category.id)
-  );
-  const [landmarkTypes, setLandmarkTypes] = useState<LandmarkFilterId[]>(
-    LANDMARK_FILTERS.map((item) => item.id)
-  );
+  const [enabled, setEnabled] = useState<MapCategoryId[]>([]);
+  const [keyPointsOn, setKeyPointsOn] = useState(true);
+  const [landmarkTypes, setLandmarkTypes] = useState<LandmarkFilterId[]>([]);
   const [search, setSearch] = useState("");
   const [hideFound, setHideFound] = useState(false);
   const [picked, setPicked] = useState<Selection | null>(null);
   const [dismissedFocus, setDismissedFocus] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(() => {
-    if (typeof window === "undefined") return true;
+    if (typeof window === "undefined") return false;
     return window.matchMedia("(min-width: 768px)").matches;
   });
   useEffect(() => {
@@ -273,8 +272,8 @@ export default function CommunityMap({
       attributionControl: true,
       zoomSnap: 0.25,
       wheelPxPerZoomLevel: 70,
+      tapTolerance: 18,
     });
-    L.control.zoom({ position: "topright" }).addTo(map);
     L.tileLayer(`${tileBaseUrl()}/{z}/{z},{y},{x}.jpg`, {
       className: "companion-tiles",
       opacity: 1,
@@ -296,7 +295,7 @@ export default function CommunityMap({
     pinCanvas.current = mountPinCanvas(map, {
       spriteFor,
       allowPick: () => !suggestingRef.current,
-      onPin: (id, group) => {
+      onPin: (id, group: PinGroup) => {
         setDismissedFocus(false);
         const mobile = map.getSize().x < 768;
         if (mobile) setSheetOpen(false);
@@ -342,24 +341,23 @@ export default function CommunityMap({
       const size = map.getSize();
       if (size.x < 40 || size.y < 40) return;
       const desktop = size.x >= 768;
-      const points = curatedRef.current.map((pin) => L.latLng(pin.y, pin.x));
+      const keyPins = curatedRef.current.filter((pin) => isKeyPoint(pin.id));
+      const points = (keyPins.length > 0 ? keyPins : curatedRef.current).map((pin) => L.latLng(pin.y, pin.x));
       const bounds =
         points.length > 0
-          ? L.latLngBounds(points).pad(0.08)
+          ? L.latLngBounds(points).pad(0.12)
           : L.latLngBounds(
               [MAP_ISLAND_BOUNDS.south, MAP_ISLAND_BOUNDS.west],
               [MAP_ISLAND_BOUNDS.north, MAP_ISLAND_BOUNDS.east]
             );
       map.fitBounds(bounds, {
-        paddingTopLeft: L.point(desktop ? 340 : 20, desktop ? 28 : 48),
-        paddingBottomRight: L.point(28, desktop ? 24 : 72),
+        paddingTopLeft: L.point(desktop && sheetOpenRef.current ? 360 : 16, desktop ? 56 : 72),
+        paddingBottomRight: L.point(56, desktop ? 36 : 96),
         animate: false,
         maxZoom: 3,
       });
-      // A narrow phone would otherwise snap to zoom 0 and collapse the icons
-      // into clusters. 0.25 still fits the island and keeps every icon drawn.
-      if (map.getZoom() < 0.25) map.setZoom(0.25, { animate: false });
     };
+    framePinsRef.current = framePins;
     framePins();
     requestAnimationFrame(() => {
       // Strict mode remounts the map. Ignore a callback whose map is gone.
@@ -398,7 +396,9 @@ export default function CommunityMap({
   const nearMeOn = nearMe && pro && center !== null;
 
   const companionPins = useMemo(() => {
-    let visible = catalog.filter((pin) => enabledSet.has(pin.category));
+    let visible = catalog.filter(
+      (pin) => enabledSet.has(pin.category) || (keyPointsOn && isKeyPoint(pin.id))
+    );
     if (hideFound) visible = visible.filter((pin) => !tracked.has(pinTrackId(pin)));
     if (!nearMeOn || !center) return visible;
     return visible.filter(
@@ -406,7 +406,7 @@ export default function CommunityMap({
         !tracked.has(pinTrackId(pin)) &&
         Math.hypot(pin.x - center.x, pin.y - center.y) <= NEAR_ME_RADIUS_M
     );
-  }, [catalog, center, enabledSet, hideFound, nearMeOn, tracked]);
+  }, [catalog, center, enabledSet, hideFound, keyPointsOn, nearMeOn, tracked]);
 
   const nearestLeft = useMemo(() => {
     if (!nearMeOn || !center) return [];
@@ -473,18 +473,20 @@ export default function CommunityMap({
     for (const pin of companionPins) {
       const done = tracked.has(pinTrackId(pin));
       const layer = categoryById(pin.category)?.layer ?? false;
+      const key = keyPointsOn && isKeyPoint(pin.id);
       out.push({
         id: pin.id,
-        group: layer ? "layer" : "core",
+        group: key && !enabledSet.has(pin.category) ? "key" : layer ? "layer" : "core",
         x: pin.x,
         y: pin.y,
         sprite: `${layer ? "layer" : "core"}:${pin.category}`,
         done,
         title: done ? `${pin.title} · done` : pin.title,
+        label: key ? KEY_POINT_LABEL[pin.id] : undefined,
       });
     }
     return out;
-  }, [companionPins, hideFound, landmarkTypes, landmarks, tracked]);
+  }, [companionPins, enabledSet, hideFound, keyPointsOn, landmarkTypes, landmarks, tracked]);
 
   useEffect(() => {
     pinCanvas.current?.set(canvasPins);
@@ -514,7 +516,7 @@ export default function CommunityMap({
     if (!selected || suggesting) return;
     if (
       selected.kind === "companion" &&
-      (!enabledSet.has(selected.pin.category) ||
+      ((!enabledSet.has(selected.pin.category) && !(keyPointsOn && isKeyPoint(selected.pin.id))) ||
         (hideFound && tracked.has(pinTrackId(selected.pin))))
     ) {
       return;
@@ -528,7 +530,7 @@ export default function CommunityMap({
       fillOpacity: 0.12,
       interactive: false,
     }).addTo(map);
-  }, [enabledSet, hideFound, ready, selected, suggesting, tracked]);
+  }, [enabledSet, hideFound, keyPointsOn, ready, selected, suggesting, tracked]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -569,9 +571,9 @@ export default function CommunityMap({
         search,
         search.trim() ? catalog : companionPins,
         landmarks,
-        landmarkTypes
+        LANDMARK_FILTERS.map((item) => item.id)
       ),
-    [catalog, companionPins, landmarkTypes, landmarks, search]
+    [catalog, companionPins, landmarks, search]
   );
 
   function nextUnfound(pin: CompanionPin): CompanionPin | null {
@@ -588,9 +590,12 @@ export default function CommunityMap({
   }
 
   function openSelection(x: number, y: number, selection: Selection) {
-    if (selection.kind === "companion" && !enabled.includes(selection.pin.category)) {
+    if (selection.kind === "companion" && !enabled.includes(selection.pin.category) && !isKeyPoint(selection.pin.id)) {
       const categoryId = selection.pin.category;
       setEnabled((current) => (current.includes(categoryId) ? current : [...current, categoryId]));
+    }
+    if (selection.kind === "companion" && isKeyPoint(selection.pin.id)) {
+      setKeyPointsOn(true);
     }
     if (selection.kind === "landmark" && selection.icon !== "place") {
       const typeId = selection.icon;
@@ -621,15 +626,27 @@ export default function CommunityMap({
   function showAllCategories() {
     setEnabled(MAP_CATEGORIES.map((item) => item.id));
     setLandmarkTypes(LANDMARK_FILTERS.map((item) => item.id));
+    setKeyPointsOn(true);
   }
 
   function hideAllCategories() {
     setEnabled([]);
     setLandmarkTypes([]);
+    setKeyPointsOn(false);
+  }
+
+  function resetKeyPoints() {
+    setEnabled([]);
+    setLandmarkTypes([]);
+    setKeyPointsOn(true);
+    setHideFound(false);
+    framePinsRef.current();
   }
 
   function onlyCategory(id: MapCategoryId) {
     setEnabled([id]);
+    setKeyPointsOn(false);
+    setLandmarkTypes([]);
   }
 
   function toggleLandmarkType(id: LandmarkFilterId) {
@@ -640,6 +657,8 @@ export default function CommunityMap({
 
   function onlyLandmarkType(id: LandmarkFilterId) {
     setLandmarkTypes([id]);
+    setEnabled([]);
+    setKeyPointsOn(false);
   }
 
   function nextLandmark(current: LandmarkRecord, icon: LandmarkIconId): LandmarkRecord | null {
@@ -749,24 +768,73 @@ export default function CommunityMap({
     <div className={`companion-map relative isolate z-0 h-full w-full overflow-hidden bg-[#2c66a5] ${selected && !suggesting ? "has-pin-card" : ""}`}>
       <div ref={frameRef} className="absolute inset-0" aria-label="Leonida map" role="application" />
 
-      <div className={`pointer-events-none absolute top-3 z-[400] right-16 ${sheetOpen ? "left-3 hidden md:left-[392px] md:block" : "left-[8.5rem]"}`}>
-        <p className="pointer-events-auto inline-block max-w-full rounded-2xl bg-black/75 px-3 py-2 text-[11px] leading-4 text-zinc-200 shadow-lg">
-          Unofficial. Tiles and landmarks by{" "}
-          <a className="text-pink-200 underline decoration-pink-300/50" href="https://gtadb.org" rel="noopener noreferrer">
-            gtadb.org and all contributors
-          </a>{" "}
-          (CC BY 4.0). Rockstar Games made Grand Theft Auto VI.
-        </p>
-      </div>
-      {sheetOpen ? null : (
+      <div
+        className={`pointer-events-none absolute top-3 z-[430] flex items-start gap-2 ${
+          sheetOpen ? "left-3 right-3 md:left-[364px]" : "left-3 right-3"
+        }`}
+      >
+        <label className={`pointer-events-auto relative min-w-0 flex-1 ${sheetOpen ? "md:hidden" : "md:max-w-md"}`}>
+          <span className="sr-only">Search locations, safes, cars</span>
+          <input
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+            placeholder="Search locations, safes, cars..."
+            className="w-full rounded-full border border-white/15 bg-[#120816]/95 px-4 py-2.5 text-sm text-white shadow-lg outline-none ring-pink-400/40 placeholder:text-zinc-500 focus:ring-2"
+          />
+        </label>
         <button
           type="button"
-          onClick={() => setSheetOpen(true)}
-          className="absolute left-3 top-3 z-[500] rounded-full border border-pink-400/35 bg-[#120816]/95 px-4 py-2.5 text-sm font-semibold text-white shadow-lg"
+          onClick={() => setSheetOpen((value) => !value)}
+          className={`pointer-events-auto shrink-0 rounded-full border border-pink-400/35 bg-[#120816]/95 px-4 py-2.5 text-sm font-semibold text-white shadow-lg ${
+            sheetOpen ? "md:ml-auto" : ""
+          }`}
         >
-          Layers
+          {sheetOpen ? "Hide" : "Layers"}
         </button>
-      )}
+      </div>
+      {search.trim() && !sheetOpen ? (
+        <ul className="absolute left-3 right-3 top-[3.6rem] z-[435] max-h-64 overflow-y-auto rounded-2xl border border-white/10 bg-[#120816]/97 p-2 shadow-2xl md:left-[364px] md:right-auto md:w-[22rem]">
+          {results.map((result) => (
+            <li key={result.key}>
+              <button
+                type="button"
+                onClick={() => openSelection(result.x, result.y, result.selection)}
+                className="w-full rounded-xl px-3 py-2 text-left hover:bg-white/5"
+              >
+                <span className="block truncate text-sm font-medium text-white">{result.title}</span>
+                <span className="block truncate text-[11px] text-zinc-400">{result.subtitle}</span>
+              </button>
+            </li>
+          ))}
+          {results.length === 0 ? <li className="px-3 py-2 text-xs text-zinc-500">Nothing matches that search.</li> : null}
+        </ul>
+      ) : null}
+      <div className="absolute bottom-4 right-3 z-[430] flex flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#120816]/95 shadow-lg">
+        <button
+          type="button"
+          aria-label="Zoom in"
+          onClick={() => mapRef.current?.zoomIn()}
+          className="grid h-11 w-11 place-items-center text-lg font-semibold text-white hover:bg-white/10"
+        >
+          +
+        </button>
+        <button
+          type="button"
+          aria-label="Zoom out"
+          onClick={() => mapRef.current?.zoomOut()}
+          className="grid h-11 w-11 place-items-center border-t border-white/10 text-lg font-semibold text-white hover:bg-white/10"
+        >
+          −
+        </button>
+        <button
+          type="button"
+          aria-label="Reset view"
+          onClick={() => framePinsRef.current()}
+          className="grid h-11 w-11 place-items-center border-t border-white/10 text-[10px] font-semibold uppercase tracking-wide text-white hover:bg-white/10"
+        >
+          Reset
+        </button>
+      </div>
       <LayerPanel
         open={sheetOpen}
         onClose={() => setSheetOpen(false)}
@@ -792,6 +860,10 @@ export default function CommunityMap({
         onSetGroup={setGroup}
         onShowAll={showAllCategories}
         onHideAll={hideAllCategories}
+        onResetKeyPoints={resetKeyPoints}
+        keyPointsOn={keyPointsOn}
+        keyPointCount={KEY_POINTS.length}
+        onToggleKeyPoints={() => setKeyPointsOn((value) => !value)}
         landmarkTotals={landmarkChecklist.totals}
         landmarkOn={(id) => landmarkTypes.includes(id)}
         onToggleLandmark={toggleLandmarkType}
@@ -950,8 +1022,8 @@ export default function CommunityMap({
         </section>
       </LayerPanel>
       {selected && !suggesting ? (
-        <div className="pointer-events-none absolute inset-x-3 bottom-3 z-[480] md:inset-x-auto md:bottom-auto md:right-3 md:top-16 md:w-[22rem]">
-          <div className="pointer-events-auto max-h-[46vh] overflow-y-auto md:max-h-[calc(100%-8rem)]">
+        <div className="pointer-events-none absolute inset-x-3 bottom-3 z-[480] md:inset-x-auto md:bottom-auto md:right-16 md:top-16 md:w-[22rem]">
+          <div className="pointer-events-auto max-h-[38vh] overflow-y-auto md:max-h-[calc(100%-8rem)]">
             <SelectionCard
               selection={selected}
               done={
@@ -1058,24 +1130,9 @@ export default function CommunityMap({
           }
         }
         .companion-map .leaflet-control-attribution a { color: #d8b4fe; }
-        .companion-map .leaflet-control-zoom {
-          border: 1px solid rgba(244, 114, 182, 0.4) !important;
-          border-radius: 14px;
-          overflow: hidden;
-          box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
-        }
-        .companion-map .leaflet-bar a,
-        .companion-map .leaflet-bar a:hover {
-          width: 36px;
-          height: 36px;
-          line-height: 36px;
-          background: #140a22;
-          color: #fff;
-          border-bottom-color: rgba(255,255,255,.12);
-        }
         @media (max-width: 767px) {
           .companion-map.has-pin-card .leaflet-bottom.leaflet-right {
-            margin-bottom: min(46vh, 22rem);
+            margin-bottom: min(38vh, 18rem);
           }
         }
       `}</style>
