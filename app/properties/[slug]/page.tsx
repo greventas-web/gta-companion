@@ -60,6 +60,7 @@ export default async function PropertiesDetailPage({ params }: Props) {
           href: `/properties/${entry.slug}`,
           title: entry.name,
           image: entry.image,
+          imageAlt: entry.imageAlt,
           price: entry.price,
           small: true,
         }))}

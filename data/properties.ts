@@ -66,6 +66,57 @@ const gamesradarTrophies = {
 
 const garageSources = [powerpyxGarages, gamespotGarages, gamesradarTrophies] as const;
 
+const GARAGE_PHOTOS: Record<string, { image: string; imageAlt: string }> = {
+  "mitchell-auto-center": {
+    image: "/images/properties/garages/mitchell-auto-center.webp",
+    imageAlt: "Mitchell Auto Center, a cinder-block garage with dusty cars parked on the gravel lot and inside the open bay",
+  },
+  "persistence-road-garage": {
+    image: "/images/properties/garages/persistence-road-garage.webp",
+    imageAlt: "Persistence Road Garage, a suburban two-car garage with a sedan and an SUV parked on the floor at sunset",
+  },
+  "7th-avenue-garage": {
+    image: "/images/properties/garages/7th-avenue-garage.webp",
+    imageAlt: "7th Avenue Garage, a concrete parking deck with two cars parked on the floor and planes in the sunset sky",
+  },
+  "store-n-bolt": {
+    image: "/images/properties/garages/store-n-bolt.webp",
+    imageAlt: "Store N Bolt, a row of storage garages with a classic coupe parked on the floor of the open bay",
+  },
+  "wyatt-motors": {
+    image: "/images/properties/garages/wyatt-motors.webp",
+    imageAlt: "Wyatt Motors, an open workshop with a pink classic car and a dark sports car parked on the floor",
+  },
+  "vela-rota-drive-garage": {
+    image: "/images/properties/garages/vela-rota-drive-garage.webp",
+    imageAlt: "Vela Rota Drive Garage, a white coastal garage with a red convertible parked on the floor facing the ocean",
+  },
+  "bonita-court-garage": {
+    image: "/images/properties/garages/bonita-court-garage.webp",
+    imageAlt: "Bonita Court Garage, a modern waterfront garage with two sports cars parked on the polished floor at sunset",
+  },
+  "atlantic-court-garage": {
+    image: "/images/properties/garages/atlantic-court-garage.webp",
+    imageAlt: "Atlantic Court Garage, a neon-lit beach garage with three sports cars parked on the floor at sunset",
+  },
+  "shore-court": {
+    image: "/images/properties/garages/shore-court.webp",
+    imageAlt: "Shore Court, a residential garage with a bronze sports car parked on the floor beside pastel apartments at dusk",
+  },
+  "paradise-garage": {
+    image: "/images/properties/garages/paradise-garage.webp",
+    imageAlt: "Paradise Garage, a waterfront bay with a red muscle car and a motorcycle parked on the floor beside the marina",
+  },
+  "port-gellhorn-station-garage": {
+    image: "/images/properties/garages/port-gellhorn-station-garage.webp",
+    imageAlt: "Port Gellhorn Station Garage, a brick warehouse bay with a jeep and a sedan parked on the floor at sunset",
+  },
+};
+
+function garagePhoto(slug: string) {
+  return GARAGE_PHOTOS[slug] ?? {};
+}
+
 /** One of the 8 garages for sale (content batch 3). */
 function saleGarage(
   slug: string,
@@ -100,6 +151,7 @@ function saleGarage(
       label: pinLabel,
       note: "The garage has no exact pin yet, so this opens the area.",
     },
+    ...garagePhoto(slug),
   };
 }
 
@@ -123,6 +175,7 @@ export const properties: PropertyRecord[] = [
   {
     slug: "shore-court",
     name: "Shore Court",
+    ...garagePhoto("shore-court"),
     type: "Garage",
     region: "Vice City",
     area: "Ocean Beach",
@@ -154,6 +207,7 @@ export const properties: PropertyRecord[] = [
   {
     slug: "paradise-garage",
     name: "Paradise Garage",
+    ...garagePhoto("paradise-garage"),
     type: "Garage",
     region: "Watson Bay",
     area: "Watson Bay",
@@ -224,6 +278,7 @@ properties.push(
   {
     slug: "port-gellhorn-station-garage",
     name: "Port Gellhorn Station Garage",
+    ...garagePhoto("port-gellhorn-station-garage"),
     type: "Story garage",
     region: "Kelly County",
     area: "Port Gellhorn",

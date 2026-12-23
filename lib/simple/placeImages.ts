@@ -81,7 +81,19 @@ const PLACE_IMAGES: Record<string, PlaceImage> = {
   "/where-to-find/pay-n-spray": paynsprayKeyLento,
   "/where-to-find/garages": {
     src: `${W}/garages.webp`,
-    alt: "A silver sports car raised on a lift in an open garage facing the ocean",
+    alt: "Three cars parked on the floor of a luxury garage, with palm trees and the ocean beyond the open bay",
+  },
+  "/where-to-find/clothing-stores": {
+    src: "/images/official/editions/ultimate_edition_stock_305_01.webp",
+    alt: "Stock 305 clothing store",
+  },
+  "/where-to-find/clubs": {
+    src: "/images/official/media/screenshots-people-boobie-ike-boobie-ike-02.webp",
+    alt: "A Vice City club scene",
+  },
+  "/where-to-find/bars": {
+    src: "/images/official/locations/vice-city.webp",
+    alt: "Official screenshot of the Vice City sign at dusk, with a jet overhead",
   },
   "/where-to-find/melee-and-explosives": {
     src: `${W}/melee-and-explosives.webp`,
@@ -229,4 +241,21 @@ const PLACE_IMAGES: Record<string, PlaceImage> = {
 
 export function imageForPath(path: string): PlaceImage | undefined {
   return PLACE_IMAGES[path];
+}
+
+/**
+ * Photo for one /where-to-find place page. Prefer a still of that exact shop,
+ * then fall back to the parent category photo so the detail hero is never blank.
+ */
+export function imageForWherePlace(
+  topicSlug: string,
+  placeSlug: string,
+  pinImage?: { src?: string; alt?: string }
+): PlaceImage | undefined {
+  const pinned = pinImage?.src ? { src: pinImage.src, alt: pinImage.alt ?? "" } : undefined;
+  return (
+    PLACE_IMAGES[`/where-to-find/${topicSlug}/${placeSlug}`] ??
+    pinned ??
+    PLACE_IMAGES[`/where-to-find/${topicSlug}`]
+  );
 }
