@@ -303,7 +303,7 @@ properties.push(
   {
     slug: "starlet-motel",
     name: "Starlet Motel",
-    image: "/images/official/media/screenshots-places-port-gellhorn-port-gellhorn-01.webp",
+    image: "/images/footage/properties/starlet-motel.webp",
     imageAlt: "The Starlet Motel sign beside the road, with the motel office behind it",
     type: "Hideout",
     region: "Kelly County",

@@ -17,7 +17,7 @@ const chucks: PlaceImage = {
 const bigShots: PlaceImage = { src: `${F}/places/big-shots.webp`, alt: "Big Shots gun store" };
 const coastal: PlaceImage = { src: `${F}/places/coastal-auto-care.webp`, alt: "Coastal Auto Care" };
 const jasonsHouse: PlaceImage = { src: `${F}/properties/jasons-place.webp`, alt: "Jason's house in the Keys" };
-const paynsprayKeyLento: PlaceImage = { src: `${F}/places/pay-n-spray-hamlet-garage.webp`, alt: "A Pay 'n' Spray garage bay" };
+const paynsprayKeyLento: PlaceImage = { src: `${F}/places/pay-n-spray-key-lento.webp`, alt: "Pay 'n' Spray Key Lento" };
 const paynsprayGarage: PlaceImage = {
   src: `${F}/places/pay-n-spray-hamlet-garage.webp`,
   alt: "The Imponte Phoenix inside the Pay 'n' Spray in Hamlet",
@@ -27,16 +27,16 @@ const mosesSell: PlaceImage = {
   alt: "Watkins Auto Parts in Port Gellhorn",
 };
 const starlet: PlaceImage = {
-  src: "/images/official/media/screenshots-places-port-gellhorn-port-gellhorn-01.webp",
-  alt: "The Starlet Motel sign at dusk. Image: Rockstar Games",
+  src: `${F}/properties/starlet-motel.webp`,
+  alt: "The Starlet Motel sign beside the road, with the motel office behind it",
 };
 const sarenas: PlaceImage = {
-  src: "/images/official/frames/store-robbery.webp",
-  alt: "A convenience store interior. Image: Rockstar Games",
+  src: `${F}/places/sarenas-bargain-store.webp`,
+  alt: "Inside Sarena's Bargain Store, with a sale sign, clothes racks, and snack shelves",
 };
 const gellhorn: PlaceImage = {
-  src: `${F}/brands/ammu-nation.webp`,
-  alt: "An Ammu-Nation gun store storefront",
+  src: `${F}/places/gellhorn-outfitters.webp`,
+  alt: "Inside Gellhorn Outfitters, with the shop banner behind the counter and rifles on the wall",
 };
 const fleeca: PlaceImage = {
   src: `${F}/brands/fleeca.webp`,
@@ -65,12 +65,12 @@ const PLACE_IMAGES: Record<string, PlaceImage> = {
   "/where-to-find/mod-shops": coastal,
   "/where-to-find/mod-shops/coastal-auto-care": coastal,
   "/where-to-find/pay-n-spray/key-lento": {
-    src: `${F}/places/pay-n-spray-hamlet-garage.webp`,
-    alt: "A Pay 'n' Spray garage bay",
+    src: `${F}/places/pay-n-spray-key-lento.webp`,
+    alt: "Pay 'n' Spray Key Lento",
   },
   "/where-to-find/pay-n-spray/hamlet": {
-    src: `${F}/places/pay-n-spray-hamlet-garage.webp`,
-    alt: "The Imponte Phoenix inside the Pay 'n' Spray in Hamlet",
+    src: `${F}/places/pay-n-spray-hamlet.webp`,
+    alt: "Pay 'n' Spray Hamlet",
   },
   "/where-to-find/garages/jasons-house": jasonsHouse,
   "/ammu-nation-locations": chucks,
@@ -174,8 +174,8 @@ const PLACE_IMAGES: Record<string, PlaceImage> = {
   "/ammu-nation-locations/gellhorn-outfitters": gellhorn,
   "/where-to-find/gun-stores/gellhorn-outfitters": gellhorn,
   "/where-to-find/pay-n-spray/salton": {
-    src: "/images/official/vehicles/grotti-cheetah-1995-02-2560.webp",
-    alt: "A Grotti Cheetah in daylight. Image: Rockstar Games",
+    src: `${F}/places/pay-n-spray-salton.webp`,
+    alt: "The Pay 'n' Spray garage in Salton, with a yellow Pegassi Charred Toros in the service bay",
   },
   // Gameplay stills, 23 Nov 2026. Our own footage of these exact places.
   "/brands/fleeca": fleeca,
