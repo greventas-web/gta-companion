@@ -448,6 +448,8 @@ export const clothing: ClothingItem[] = [
     appliesTo: "Both",
     editionRequirement: "none",
     editionLabel: "Every edition",
+    image: "/images/sweep/clothing/bargain-world-thrift-clothes.webp",
+    imageAlt: "A bright thrift shop interior with clothing racks, a ceiling fan, and fluorescent lights",
     howToGet:
       "Bargain World is a thrift store in Port Gellhorn, Kelly County, near the Eager Beaver gas station. Lucia's Chapter 2 task How Do I Look? sends you there.",
     summary:
@@ -492,6 +494,8 @@ export const clothing: ClothingItem[] = [
     appliesTo: "Both",
     editionRequirement: "none",
     editionLabel: "Every edition",
+    image: "/images/sweep/clothing/pearl-house-hairstyles.webp",
+    imageAlt: "A pastel salon with round mirrors, teal chairs, and a sunset ocean view",
     howToGet:
       "Pearl House Hair Salon is in a row of shops in Port Gellhorn. Lucia's Chapter 2 task New Look sends you there.",
     summary:
