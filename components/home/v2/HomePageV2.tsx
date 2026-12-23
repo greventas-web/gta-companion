@@ -10,6 +10,7 @@ import FeaturedNewsV2 from "./FeaturedNewsV2";
 import HolidaySpotlight from "./HolidaySpotlight";
 import HomeHero from "./HomeHero";
 import StartHere from "./StartHere";
+import { HERO_RESERVED_IMAGES } from "./heroMedia";
 
 const HUBS = [
   { href: "/guides", label: "All guides" },
@@ -53,42 +54,15 @@ export default function HomePageV2() {
     })),
     ...START_HERE.map((item) => ({ id: `start:${item.href}`, title: item.title, kind: item.kind, preferred: item.image, imageAlt: item.imageAlt, href: item.href, line: item.line })),
     ...homeHubs.map((hub) => ({ id: `hub:${hub.href}`, title: hub.title, kind: hub.kind, preferred: hub.image, imageAlt: hub.imageAlt, href: hub.href, line: hub.line })),
-  ]);
+  ], { reserved: [...HERO_RESERVED_IMAGES] });
   const byId = new Map(filled.map((card: { id: string }) => [card.id, card]));
   return (
-    <main className="overflow-x-hidden bg-[#040404] text-white">
+    <main className="overflow-x-hidden bg-[#07070c] text-white">
       <HomeHero />
 
       <HolidaySpotlight />
 
-      <section className="mx-auto max-w-[1600px] px-6 pt-10 sm:px-10 lg:px-14">
-        <h2 className="text-3xl font-black tracking-[-0.03em] text-white sm:text-4xl">How to use this site</h2>
-        <div className="mt-4 max-w-3xl space-y-4 text-base leading-8 text-zinc-300">
-          <p>
-            Start with the map if you are already in Leonida and need a place. Open Layers, turn on one category, and search the name.
-            Mark a pin found and it stays on this device. The card on a pin links to the guide for that subject.
-          </p>
-          <p>
-            Start with the guides if you are planning a session.             The long guides cover money, guns, cars, the story through Chapter 3, and 100% completion.
-            The newest twelve cover the camera, fuel, clubs, car washes, headphones, weather, the impound, food, beaches, aircraft, marked bills, and time with your partner.
-            A code or a price goes on a page only after we have checked it in the game. If we have not checked it, it is left off.
-          </p>
-          <p>
-            The{" "}
-            <Link href="/checklist" className="text-pink-300 underline underline-offset-4">
-              100% checklist
-            </Link>{" "}
-            is the task list from the completion guide, saved in this browser. It is separate from the pins on the map. Who writes the
-            notes, and how a guide is tested, is on the{" "}
-            <Link href="/editorial" className="text-pink-300 underline underline-offset-4">
-              editorial page
-            </Link>
-            .
-          </p>
-        </div>
-      </section>
-
-      <nav aria-label="Guide hubs" className="mx-auto max-w-[1600px] px-6 pt-8 sm:px-10 lg:px-14">
+      <nav aria-label="Guide hubs" className="mx-auto max-w-[1600px] px-6 pt-10 sm:px-10 lg:px-14">
         <h2 className="text-3xl font-black tracking-[-0.03em] text-white sm:text-4xl">Guide hubs</h2>
         <p className="mt-3 max-w-3xl text-base leading-7 text-zinc-400">
           The main catalogs. Open one of these before you scroll the longer lists.

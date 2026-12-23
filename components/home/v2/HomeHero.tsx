@@ -1,74 +1,98 @@
-import { MapPin, Sparkles } from "lucide-react";
+import { Car, MapPin, Newspaper } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
-const HERO_IMAGE = "/images/official/media/screenshots-places-vice-city-vice-city-03.webp";
-const HERO_ALT = "Vice City in daylight, Hotel Valetta and the skyline. Image: Rockstar Games";
+import HeroQuickHub from "./HeroQuickHub";
+import HeroSearch from "./HeroSearch";
+import { HERO_ALT, HERO_IMAGE } from "./heroMedia";
 
-/** Homepage hero: an official Vice City screenshot, title, map and updates buttons. */
+const CHIPS = [
+  { href: "/guides/safe-codes", label: "Safe Codes" },
+  { href: "/guides/fastest-car-andrew-nodes-thrax", label: "Fastest Car (Thrax)" },
+  { href: "/guides/gta-6-christmas-house-snow", label: "Christmas House" },
+  { href: "/guides/100-percent-completion", label: "100% Guide" },
+] as const;
+
+/** Flagship homepage hero: Vice City art, instant search, and a live database hub. */
 export default function HomeHero() {
   return (
-    <section className="mx-auto max-w-[1600px] px-6 pt-24 sm:px-10 sm:pt-28 lg:px-14">
-      <div className="relative isolate overflow-hidden rounded-[32px] border border-pink-400/20 shadow-[0_40px_140px_-30px_rgba(236,72,153,.45)] sm:rounded-[40px]">
-        <div className="relative min-h-[440px] sm:min-h-[560px] lg:min-h-[640px]">
-          <div className="hero-kenburns absolute inset-0">
-            <Image
-              src={HERO_IMAGE}
-              alt={HERO_ALT}
-              fill
-              priority
-              sizes="(max-width: 1600px) 100vw, 1600px"
-              className="object-cover object-center"
-            />
-          </div>
+    <section className="mx-auto max-w-[1600px] px-4 pt-24 sm:px-10 sm:pt-28 lg:px-14">
+      <div className="relative isolate rounded-[24px] border border-white/10 sm:rounded-[32px]">
+        <div className="absolute inset-0 overflow-hidden rounded-[24px] sm:rounded-[32px]">
+          <Image
+            src={HERO_IMAGE}
+            alt={HERO_ALT}
+            fill
+            preload
+            sizes="(max-width: 1600px) 100vw, 1600px"
+            className="object-cover object-[62%_center] sm:object-[58%_center]"
+          />
 
-          {/* Readability: dark fade at the bottom on phones, from the left on wide screens. */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#07020f] via-[#07020f]/55 to-transparent sm:via-[#07020f]/20" />
-          <div className="absolute inset-0 hidden bg-gradient-to-r from-[#0b0216]/90 via-[#1a0630]/45 to-transparent sm:block" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#06060b]/92 via-[#06060b]/50 to-[#06060b]/15" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#07070c] via-[#07070c]/35 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#07070c] to-transparent" />
+        </div>
 
-          {/* Pink-to-purple glow. */}
-          <div className="pointer-events-none absolute -bottom-32 -left-24 h-[420px] w-[520px] rounded-full bg-pink-500/45 blur-[120px] mix-blend-screen" />
-          <div className="pointer-events-none absolute -right-24 -top-32 h-[420px] w-[520px] rounded-full bg-violet-600/40 blur-[130px] mix-blend-screen" />
-          <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-pink-400 to-transparent" />
-
-          <div className="relative z-10 flex min-h-[440px] flex-col justify-end p-5 pb-6 sm:min-h-[560px] sm:p-12 sm:pb-12 lg:min-h-[640px] lg:max-w-[78%] lg:justify-center lg:p-16">
-            <span className="inline-flex w-fit items-center gap-2 rounded-full border border-pink-300/50 bg-pink-500/20 px-3.5 py-1.5 text-[11px] font-black uppercase tracking-[0.28em] text-pink-200 shadow-[0_0_30px_rgba(236,72,153,.45)] backdrop-blur">
+        <div className="relative z-10 grid gap-5 p-4 sm:gap-6 sm:p-7 lg:grid-cols-12 lg:items-stretch lg:gap-8 lg:p-10">
+          <div className="relative z-20 flex flex-col justify-center lg:col-span-7">
+            <span className="inline-flex w-fit items-center gap-2 rounded-full border border-pink-300/40 bg-black/45 px-3 py-1.5 text-[10px] font-black uppercase tracking-[0.2em] text-pink-100 sm:text-[11px]">
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full rounded-full bg-pink-400 opacity-75 motion-safe:animate-ping" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-pink-400" />
               </span>
-              Out now
+              Out now · Updated Dec 23, 2026
             </span>
 
-            <h1 className="mt-5 overflow-visible font-black leading-[0.85] tracking-[-0.04em]">
-              <span className="block text-[44px] text-white drop-shadow-[0_6px_30px_rgba(0,0,0,.55)] sm:text-[80px] lg:text-[clamp(4.5rem,8vw,7rem)]">
-                GTA 6
-              </span>
-              <span className="block bg-gradient-to-r from-pink-400 via-fuchsia-400 to-violet-400 bg-clip-text pb-1 pr-2 text-[40px] text-transparent sm:text-[72px] lg:text-[clamp(3.5rem,7vw,6rem)]">
-                Companion
-              </span>
+            <h1 className="mt-4 font-black leading-[0.9] tracking-[-0.045em] text-white drop-shadow-[0_8px_28px_rgba(0,0,0,.65)]">
+              <span className="block text-[40px] sm:text-[64px] lg:text-[72px]">GTA 6 Companion</span>
             </h1>
 
-            <p className="mt-3 max-w-xl text-base font-semibold leading-snug text-white/90 sm:text-xl">
-              Map, missions, and guides for Leonida. Unofficial, written from play.
+            <p className="mt-3 max-w-xl text-base font-semibold leading-snug text-white/90 sm:text-lg">
+              The unofficial Leonida database: map pins, 599 vehicles, 65 weapons, and checked guides.
             </p>
 
-            <div className="mt-6 flex w-full flex-col gap-3 sm:mt-7 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
+            <HeroSearch />
+
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {CHIPS.map((chip) => (
+                <li key={chip.href}>
+                  <Link
+                    href={chip.href}
+                    className="inline-flex min-h-9 items-center rounded-full border border-white/15 bg-black/40 px-3 py-1.5 text-xs font-bold text-white transition hover:border-pink-400/50 hover:bg-pink-500/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-300"
+                  >
+                    {chip.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-5 flex w-full flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
               <Link
                 href="/map"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-transparent bg-gradient-to-r from-pink-500 to-violet-600 px-4 py-3 text-[15px] font-black text-white shadow-[0_12px_40px_rgba(236,72,153,.55)] transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-200 active:scale-[0.97] sm:w-auto sm:px-7 sm:py-3.5 sm:text-base"
+                className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-pink-500 to-violet-600 px-5 py-2.5 text-sm font-black text-white shadow-[0_12px_32px_rgba(236,72,153,.4)] transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-200 sm:w-auto"
               >
-                <MapPin size={18} aria-hidden />
-                Open the map
+                <MapPin size={16} aria-hidden />
+                Open Interactive Map
               </Link>
               <Link
-                href="/updates"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/30 bg-white/10 px-4 py-3 text-[15px] font-black text-white shadow-[inset_0_1px_0_rgba(255,255,255,.28)] transition hover:border-pink-300/60 hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-200 active:scale-[0.97] sm:w-auto sm:px-7 sm:py-3.5 sm:text-base"
+                href="/vehicles"
+                className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-white/25 bg-white/10 px-5 py-2.5 text-sm font-black text-white transition hover:border-pink-300/60 hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-200 sm:w-auto"
               >
-                <Sparkles size={18} className="text-pink-200" aria-hidden />
-                What&apos;s new
+                <Car size={16} aria-hidden />
+                Browse 599 Vehicles
+              </Link>
+              <Link
+                href="/news"
+                className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-white/20 bg-black/35 px-5 py-2.5 text-sm font-black text-white transition hover:border-violet-300/50 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-200 sm:w-auto"
+              >
+                <Newspaper size={16} aria-hidden />
+                Latest News
               </Link>
             </div>
+          </div>
+
+          <div className="lg:col-span-5">
+            <HeroQuickHub />
           </div>
         </div>
       </div>
