@@ -30,7 +30,7 @@ export type UpdateGroup = {
  */
 export const updateGroups: readonly UpdateGroup[] = [
   {
-    id: "december-23-site-upgrades",
+    id: "december-23-christmas",
     title: "December 23",
     entries: [
       {
@@ -57,12 +57,6 @@ export const updateGroups: readonly UpdateGroup[] = [
         href: "/",
         body: "Index pages now use scenic hero banners, homepage badges were cleaned up, and the old trailer strips are gone. Structured data for search was fixed as well.",
       },
-    ],
-  },
-  {
-    id: "december-23-christmas",
-    title: "December 23",
-    entries: [
       {
         date: "2026-12-23",
         title: "Christmas House and snow status",
