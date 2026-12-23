@@ -96,6 +96,9 @@ const BRIGHT = [
   "/images/official/media/screenshots-people-cal-hampton-cal-hampton-02.webp",
   "/images/official/media/screenshots-places-ambrosia-ambrosia-02.webp",
   "/images/official/media/screenshots-places-port-gellhorn-port-gellhorn-03.webp",
+  "/images/official/media/screenshots-places-vice-city-vice-city-18.webp",
+  "/images/official/media/screenshots-places-mount-kalaga-national-park-mount-kalaga-national-park-02.webp",
+  "/images/official/media/screenshots-people-jason-duval-jason-duval-09.webp",
 ] as const;
 
 const BRIGHT_ALT = "Daylight in Leonida. Image: Rockstar Games";
@@ -138,7 +141,7 @@ export default function GuidesPage() {
         <Link href="/editorial" className="text-pink-300 underline underline-offset-4">
           editorial page
         </Link>
-        . Last updated December 17, 2026.
+        . Last updated December 23, 2026.
       </p>
       <GuideBrowser
         items={items.map((item: { href: string; title: string; line?: string; category?: string; src?: string; alt?: string; imageAlt?: string; kind?: string }) => ({

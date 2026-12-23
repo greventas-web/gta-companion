@@ -49,11 +49,17 @@ import { hundredPercentGuide } from "./100-percent-completion";
 import type { LongGuide } from "./types";
 import { wantedSystemGuide } from "./wanted-system";
 import { dec17Guides } from "./dec17-batch";
+import { christmasHouseSnowGuide } from "./gta-6-christmas-house-snow";
+import { andrewNodesThraxGuide } from "./fastest-car-andrew-nodes-thrax";
+import { bestLoadoutEarlyGameGuide } from "./best-gta-6-loadout-early-game";
 
 export type { LongGuide, LongGuideImage, LongGuideSection } from "./types";
 
 /** The long written guides, in the order they are listed on /guides. */
 export const longGuides: LongGuide[] = [
+  christmasHouseSnowGuide,
+  andrewNodesThraxGuide,
+  bestLoadoutEarlyGameGuide,
   ...dec17Guides,
   sinceLaunchGuide,
   patchNotesGuide,

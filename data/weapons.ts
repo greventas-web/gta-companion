@@ -270,7 +270,14 @@ function describe(weapon: LaunchWeapon) {
   const mag = weapon.magazine
     ? `, with ${/^(8|11|18)$/.test(String(weapon.magazine)) ? "an" : "a"} ${weapon.magazine}-round magazine`
     : "";
-  return `${articleWord} ${leadBits}${from}${mag}. ${buyLine(weapon)}`;
+  const extras = [
+    weapon.realWorldBasis ? `Real-world basis: ${weapon.realWorldBasis}.` : "",
+    weapon.roleNote ?? "",
+    weapon.buyOrder ?? "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+  return `${articleWord} ${leadBits}${from}${mag}. ${buyLine(weapon)}${extras ? ` ${extras}` : ""}`;
 }
 
 function makerName(name: string) {

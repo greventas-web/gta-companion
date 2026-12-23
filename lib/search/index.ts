@@ -17,6 +17,7 @@ import { vehicles } from "@/data/vehicles";
 import { weapons } from "@/data/weapons";
 import { manufacturerPortrait, vehicleImages } from "@/lib/media/catalog";
 import { missions } from "@/src/data/missions";
+import { longGuides } from "@/src/data/launch/long-guides";
 
 export const searchIndex: SearchItem[] = [
   ...vehicles.map((vehicle) => ({
@@ -194,6 +195,15 @@ export const searchIndex: SearchItem[] = [
     id: guide.id,
     title: guide.title,
     href: `/guides/${guide.slug}`,
+    category: "Guide" as const,
+    image: guide.image,
+    description: guide.description,
+  })),
+
+  ...longGuides.map((guide, index) => ({
+    id: 81000 + index,
+    title: guide.heading,
+    href: guide.path,
     category: "Guide" as const,
     image: guide.image,
     description: guide.description,

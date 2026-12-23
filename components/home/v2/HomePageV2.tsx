@@ -7,6 +7,7 @@ import { longGuides } from "@/src/data/launch/long-guides";
 import { START_HERE } from "./StartHere";
 
 import FeaturedNewsV2 from "./FeaturedNewsV2";
+import HolidaySpotlight from "./HolidaySpotlight";
 import HomeHero from "./HomeHero";
 import StartHere from "./StartHere";
 
@@ -57,6 +58,8 @@ export default function HomePageV2() {
   return (
     <main className="overflow-x-hidden bg-[#040404] text-white">
       <HomeHero />
+
+      <HolidaySpotlight />
 
       <section className="mx-auto max-w-[1600px] px-6 pt-10 sm:px-10 lg:px-14">
         <h2 className="text-3xl font-black tracking-[-0.03em] text-white sm:text-4xl">How to use this site</h2>

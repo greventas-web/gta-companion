@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import JsonLd from "@/components/JsonLd";
 import PageShell from "@/components/PageShell";
 import SimpleCard, { CardGrid, SimpleHero } from "@/components/simple/SimpleCard";
@@ -5,6 +7,7 @@ import TrailerStrip from "@/components/media/TrailerStrip";
 import WeaponStatsTable, { type WeaponStatRow } from "@/components/weapons/WeaponStatsTable";
 import { trailerFrames } from "@/lib/media/trailerCatalog";
 import { weapons } from "@/data/weapons";
+import { topUniqueWeaponVariants, uniqueWeaponNotes } from "@/src/data/weapons/unique-variants";
 import { makerLabel, weaponMark } from "@/lib/simple/marks";
 import { pageMetadata } from "@/lib/launch";
 import { itemListJsonLd } from "@/lib/seo";
@@ -13,7 +16,7 @@ import { quickGuideCards } from "@/src/data/launch/quick-guides";
 
 export const metadata = pageMetadata(
   "GTA 6 Weapons List: All Guns and Prices",
-  "Every GTA 6 gun with a picture, maker, and Ammu-Nation price where known, plus where to buy snipers, LMGs, and launchers. Unofficial fan site."
+  "Every GTA 6 gun with a picture, maker, real-world basis, Ammu-Nation price, buy-order notes, and the top unique weapon variants. Unofficial fan site."
 );
 
 const ORDER = [
@@ -76,6 +79,41 @@ export default function WeaponsPage() {
       <TrailerStrip frames={trailerFrames("/weapons")} />
 
       <WeaponStatsTable rows={statRows} />
+
+      <section className="mt-10">
+        <h2 className="text-3xl font-black tracking-[-0.03em]">Top unique weapon variants</h2>
+        <p className="mt-3 max-w-3xl text-base leading-7 text-zinc-300">
+          {uniqueWeaponNotes.countLabel}. {uniqueWeaponNotes.sharedRule} Buy the Duke 556 ($1,450) and Body Armor first.
+          The Fairview FF-SR is the best overall gun by combined stats. Full buy order:{" "}
+          <Link href="/guides/best-gta-6-loadout-early-game" className="font-semibold text-pink-300 underline decoration-pink-300/40 underline-offset-4">
+            best loadout and early-game gun order
+          </Link>
+          .
+        </p>
+        <div className="mt-5 overflow-x-auto rounded-[24px] border border-white/10">
+          <table className="min-w-full text-left text-sm">
+            <caption className="sr-only">Top 10 unique weapon variants in Leonida</caption>
+            <thead className="bg-white/[0.04] text-[11px] font-black uppercase tracking-[0.16em] text-zinc-400">
+              <tr>
+                <th className="px-4 py-3">Unique variant</th>
+                <th className="px-4 py-3">Base gun</th>
+                <th className="px-4 py-3">Where</th>
+                <th className="px-4 py-3">Standout trait</th>
+              </tr>
+            </thead>
+            <tbody>
+              {topUniqueWeaponVariants.map((row) => (
+                <tr key={row.name} className="border-t border-white/10 text-zinc-200">
+                  <td className="px-4 py-3 font-semibold text-white">{row.name}</td>
+                  <td className="px-4 py-3">{row.baseGun}</td>
+                  <td className="px-4 py-3">{row.location}</td>
+                  <td className="px-4 py-3">{row.trait}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
 
       <nav className="mt-6 flex flex-wrap gap-2">
         {groups.map((group) => (
