@@ -98,13 +98,6 @@ export const phoneAndAppsGuide: LongGuide = {
       paragraphs: [
         "RydeMe is GTA 6's fast travel, and it arrives with BuckMe in the same mission. Open it, pick your safehouse, your map marker or another destination, and get in the car that comes for you. You can sit through the ride, or hold L2 or LT and press Triangle or Y to skip it for $100 on top of the fare.",
       ],
-      image: {
-        src: "/images/footage/phone/ryde-me.webp",
-        alt: "The RydeMe app open on a phone held in both hands",
-        caption: "The RydeMe app.",
-        width: 720,
-        height: 450,
-      },
     },
     {
       id: "scooter-bros",

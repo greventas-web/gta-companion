@@ -97,7 +97,7 @@ export default function FAQPage() {
       <JsonLd data={hubBreadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "FAQ", path: "/faq" }])} />
       <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "FAQ" }]} />
       <div className="mt-6">
-        <SimpleHero title="Quick answers" kind="guide" />
+        <SimpleHero title="Quick answers" kind="guide" image="/images/official/media/screenshots-places-vice-city-vice-city-03.webp" imageAlt="Vice City in daylight. Image: Rockstar Games" credit="Image: Rockstar Games" />
       </div>
       <UpdatedLine />
       <p className="mt-6 max-w-3xl text-lg font-semibold leading-8 text-zinc-100">

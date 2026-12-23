@@ -2,9 +2,7 @@ import type { Metadata } from "next";
 
 import JsonLd from "@/components/JsonLd";
 import PageShell from "@/components/PageShell";
-import TrailerStrip from "@/components/media/TrailerStrip";
 import MissionCard from "@/components/simple/MissionCard";
-import { trailerFrames } from "@/lib/media/trailerCatalog";
 import { CardGrid, SimpleHero, TrackProgress } from "@/components/simple/SimpleCard";
 import { launchMetadata } from "@/lib/launch";
 import { itemListJsonLd } from "@/lib/seo";
@@ -38,10 +36,9 @@ export default function MissionsPage() {
           missions.map((mission) => ({ name: mission.name, url: `/missions/${mission.slug}` }))
         )}
       />
-      <SimpleHero title="Missions" kind="mission">
+      <SimpleHero title="Missions" kind="mission" image="/images/official/media/screenshots-places-vice-city-vice-city-17.webp" imageAlt="A Vice City canal at dusk, with a yacht and the skyline. Image: Rockstar Games" credit="Image: Rockstar Games">
         <TrackProgress ids={storyChapters.flatMap((chapter) => chapter.missions.map((mission) => `mission:${mission.slug}`))} />
       </SimpleHero>
-      <TrailerStrip frames={trailerFrames("/missions")} />
 
       {storyChapters.map((chapter) => (
         <CardGrid

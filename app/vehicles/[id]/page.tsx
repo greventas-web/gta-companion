@@ -8,7 +8,6 @@ import { vehicles } from "@/data/vehicles";
 import { pageMetadata } from "@/lib/launch";
 import { getStaticPins } from "@/lib/map/catalog";
 import { oneLine } from "@/lib/pages";
-import { makerLabel } from "@/lib/simple/marks";
 import { vehicleJsonLd } from "@/lib/seo";
 import { THIN_ROBOTS } from "@/lib/thin-content";
 import { shotsFor } from "@/lib/vehicles/photos";
@@ -65,9 +64,6 @@ export default async function VehicleDetailsPage({ params }: Props) {
             path: `/vehicles/${vehicle.slug}`,
             description,
             image: hero?.src,
-            manufacturer: makerLabel(vehicle.manufacturer) || undefined,
-            category: vehicle.category,
-            registerCost: vehicle.registerCost,
           })}
         />
       ) : null}

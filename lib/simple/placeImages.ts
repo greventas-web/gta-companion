@@ -23,8 +23,8 @@ const paynsprayGarage: PlaceImage = {
   alt: "The Imponte Phoenix inside the Pay 'n' Spray in Hamlet",
 };
 const mosesSell: PlaceImage = {
-  src: `${F}/money-methods/sell-cars-to-moses.webp`,
-  alt: "Moses standing in a garage doorway beside a prompt to sell a Shifter",
+  src: `${F}/guides/watkins-auto-parts-moses.webp`,
+  alt: "Watkins Auto Parts in Port Gellhorn",
 };
 const starlet: PlaceImage = {
   src: `${F}/properties/starlet-motel.webp`,
@@ -159,7 +159,7 @@ const PLACE_IMAGES: Record<string, PlaceImage> = {
   },
   // Gameplay stills, 22 Nov 2026. Our own footage of these exact places.
   "/businesses/watkins-auto-parts": {
-    src: `${F}/businesses/watkins-auto-parts.webp`,
+    src: `${F}/guides/watkins-auto-parts-moses.webp`,
     alt: "The Watkins Auto Parts building, with a van parked at the open garage door",
   },
   "/activities/stealing-cars-to-sell": mosesSell,
@@ -226,8 +226,8 @@ const PLACE_IMAGES: Record<string, PlaceImage> = {
     alt: "An overhead sign for 82 East toward Watson Bay and Hamlet",
   },
   "/manufacturers/karin": {
-    src: `${F}/manufacturers/karin.webp`,
-    alt: "The rear of a white Karin pickup, with KARIN stamped on the tailgate",
+    src: "/images/showroom/vehicles/moses-sultan.webp",
+    alt: "A Karin Sultan on a sunlit Vice City coastal road",
   },
   "/where-to-find/mod-shops/whisler-motorsport": {
     src: `${F}/mod-shops/whisler-motorsport.webp`,

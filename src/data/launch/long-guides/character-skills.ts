@@ -111,7 +111,7 @@ export const characterSkillsGuide: LongGuide = {
     },
   ],
   related: [
-    { href: "/guides/permanent-stat-upgrades", title: "Permanent stat upgrades", line: "The seven one-off boosts", image: "/images/footage/phone/fitness-app.webp", imageAlt: "The Fitness app on the phone", kind: "guide" },
+    { href: "/guides/permanent-stat-upgrades", title: "Permanent stat upgrades", line: "The seven one-off boosts", image: "/images/official/frames/gym-workout.webp", imageAlt: "The Fitness app on the phone", kind: "guide" },
     { href: "/guides/fishing", title: "Fishing", line: "A Focus refill with no gym", image: "/images/official/media/screenshots-people-jason-duval-jason-duval-03.webp", imageAlt: "Jason with a fishing rod. Image: Rockstar Games", kind: "activity" },
     { href: "/guides/pool-golf-and-meditation", title: "Pool, golf, meditation", line: "The other Focus builders", image: "/images/official/frames/mini-golf.webp", imageAlt: "A mini-golf course. Image: Rockstar Games", kind: "activity" },
     { href: "/guides/jason-and-lucia", title: "Jason and Lucia", line: "Separate stats, one relationship", image: "/images/official/characters/jason-duval.webp", imageAlt: "Jason Duval. Image: Rockstar Games", kind: "character" },

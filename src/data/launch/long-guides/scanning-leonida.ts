@@ -108,7 +108,7 @@ export const scanningLeonidaGuide: LongGuide = {
     },
   ],
   related: [
-    { href: "/guides/phone-and-apps", title: "Phone and apps", line: "The rest of the phone", image: "/images/footage/phone/ryde-me.webp", imageAlt: "The RydeMe app on the phone", kind: "phone" },
+    { href: "/guides/phone-and-apps", title: "Phone and apps", line: "The rest of the phone", image: "/images/footage/phone/phone-home.webp", imageAlt: "The GTA 6 phone home screen", kind: "phone" },
     { href: "/collectibles/waink-locations", title: "WAiNK locations", line: "The location catalog", image: "/images/official/media/screenshots-places-grassrivers-grassrivers-01.webp", imageAlt: "The Grassrivers. Image: Rockstar Games", kind: "collectible" },
     { href: "/guides/best-cars-to-steal", title: "Cars to steal", line: "What to do after the scan", image: "/images/official/vehicles/grotti-cheetah-1995-01-2560.webp", imageAlt: "A Grotti Cheetah. Image: Rockstar Games", kind: "vehicle" },
     { href: "/guides/clothing-hair-tattoos", title: "Styles", line: "What a magazine scan unlocks", image: "/images/footage/guides/big-shots-outfit.webp", imageAlt: "An outfit from our gameplay", kind: "clothing" },

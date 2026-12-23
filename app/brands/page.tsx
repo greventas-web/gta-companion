@@ -3,9 +3,7 @@ import PageShell from "@/components/PageShell";
 import SimpleCard, { CardGrid, SimpleHero } from "@/components/simple/SimpleCard";
 import { ExtraGrids, extraHref } from "@/components/simple/Extras";
 import { extras } from "@/src/data/launch/expansion";
-import TrailerStrip from "@/components/media/TrailerStrip";
 import { brands } from "@/data/brands";
-import { trailerFrames } from "@/lib/media/trailerCatalog";
 import { pageMetadata } from "@/lib/launch";
 import { withThinRobots } from "@/lib/thin-content";
 import { staticMapHref } from "@/lib/map/catalog";
@@ -32,8 +30,7 @@ export default function BrandsPage() {
           [...items.map((item) => ({ name: item.name, url: `/brands/${item.slug}` })), ...extras.brands.map((entry) => ({ name: entry.name, url: extraHref("brands", entry) }))]
         )}
       />
-      <SimpleHero title="Brands" kind="brand" />
-      <TrailerStrip frames={trailerFrames("/brands")} />
+      <SimpleHero title="Brands" kind="brand" image="/images/official/media/screenshots-places-ambrosia-ambrosia-02.webp" imageAlt="Ambrosia at night from above. Image: Rockstar Games" credit="Image: Rockstar Games" />
       {groups.map((group) => (
         <CardGrid key={group.name} heading={groups.length > 1 ? group.name : "Featured"} count={group.list.length} dense>
           {group.list.map((item) => (

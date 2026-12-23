@@ -46,14 +46,14 @@ export default function QuickGuidePage({ guide }: { guide: QuickGuide }) {
       <JsonLd data={faqPageJsonLd(guide.faqs)} />
       <JsonLd data={breadcrumbJsonLd(guide)} />
       <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Guides", href: "/guides" }, { label: guide.heading }]} />
-      <header className="relative mt-5 min-h-[280px] overflow-hidden rounded-[28px] border border-white/10 bg-[#08080A] sm:min-h-[380px]">
+      <header className="relative mt-5 aspect-[16/9] min-h-[220px] overflow-hidden rounded-[28px] border border-white/10 bg-[#08080A]">
         {photo ? (
-          <Image src={photo} alt={guide.imageAlt || guide.heading} fill priority sizes="(max-width: 1600px) 100vw, 1600px" className="object-cover object-[center_30%]" />
+          <Image src={photo} alt={guide.imageAlt || guide.heading} fill priority sizes="(max-width: 1600px) 100vw, 1600px" className="object-cover object-center" />
         ) : (
           <DesignedPlate title={guide.heading} kind={guide.kind} large />
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-[#07020f] via-[#07020f]/60 to-[#07020f]/20" />
-        <div className="relative z-20 flex min-h-[280px] flex-col justify-end gap-3 p-5 sm:min-h-[380px] sm:p-8">
+        <div className="relative z-20 flex h-full min-h-[220px] flex-col justify-end gap-3 p-5 sm:p-8">
           <p className="text-[11px] font-black uppercase tracking-[0.22em] text-pink-200">Quick answer</p>
           <h1 className="max-w-4xl break-words text-4xl font-black leading-[0.95] tracking-[-0.04em] text-white sm:text-6xl">{guide.heading}</h1>
           {guide.price ? <PriceChip price={guide.price} className="w-fit" /> : null}

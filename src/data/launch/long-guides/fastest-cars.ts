@@ -18,8 +18,8 @@ export const fastestCarsGuide: LongGuide = {
     "GTA 6 Carbonizzare",
   ],
   updated: "2026-11-28",
-  image: "/images/footage/vehicles/pegassi-charred-toros.webp",
-  imageAlt: "A yellow and black Pegassi Charred Toros parked at a gas station",
+  image: "/images/official/vehicles/grotti-cheetah-1995-01-2560.webp",
+  imageAlt: "A Grotti Cheetah parked at Pegassi South Tower. Image: Rockstar Games",
   kind: "vehicle",
   intro: [
     "GTA 6 doesn't show a top speed in mph or km/h anywhere. What it does show is a Speed rating out of 10 for every vehicle, on the vehicle cards under Progress > Vehicles, next to Acceleration, handling and Strength. Every \"fastest car\" list you will find, this one included, is built on that rating.",
@@ -77,15 +77,8 @@ export const fastestCarsGuide: LongGuide = {
       id: "carbonizzare",
       heading: "Grotti Carbonizzare",
       paragraphs: [
-        "Jason's red Carbonizzare is a lot of car to look at, but its stock Speed rating is a middling 6.3, the same as the Vapid Dominator GT. One list puts its Acceleration at 7.1, so it gets going quicker than it tops out. It is also one of the 20 cars on Randy's wish list. We drove ours across Vice Beach to a construction site, which is where the picture below comes from; on that drive it was a pleasure to look at, but nothing in the numbers says it will outrun a supercar.",
+        "Jason's red Carbonizzare is a lot of car to look at, but its stock Speed rating is a middling 6.3, the same as the Vapid Dominator GT. One list puts its Acceleration at 7.1, so it gets going quicker than it tops out. It is also one of the 20 cars on Randy's wish list. We drove ours across Vice Beach to a construction site; on that drive it was a pleasure to look at, but nothing in the numbers says it will outrun a supercar.",
       ],
-      image: {
-        src: "/images/footage/vehicles/grotti-carbonizzare.webp",
-        alt: "Jason's red Grotti Carbonizzare from the rear, parked on a dusty construction site",
-        caption: "Jason's Carbonizzare. Stock Speed 6.3, so looks over pace.",
-        width: 800,
-        height: 500,
-      },
     },
     {
       id: "toros",
@@ -109,9 +102,9 @@ export const fastestCarsGuide: LongGuide = {
         "On paper the Schafter V12 is nothing special: Speed 6.0. In practice it got Lucia through Steal The Car For Raul, where you steal one and the wanted level swings between three and five stars on the way to Leonida Auto World. We got it there. Laura drove one in her game too, in a separate job where it was the car for a hostage chase. Nobody picks it for the rating, but it held up both times.",
       ],
       image: {
-        src: "/images/footage/vehicles/benefactor-schafter-v12.webp",
-        alt: "A dark Benefactor Schafter V12 four-door parked on a street",
-        caption: "The Schafter V12 we took for Raul. Rated 6.0, steady in a long chase.",
+        src: "/images/showroom/vehicles/benefactor-schafter-v12.webp",
+        alt: "A silver Benefactor Schafter V12 on a sunlit Vice City coastal road",
+        caption: "The Schafter V12. Rated 6.0, steady in a long chase.",
         width: 1280,
         height: 720,
       },
@@ -152,7 +145,7 @@ export const fastestCarsGuide: LongGuide = {
     },
   ],
   related: [
-    { href: "/vehicles", title: "All vehicles", image: "/images/footage/vehicles/imponte-phoenix.webp", imageAlt: "The red Imponte Phoenix in the Hamlet police impound", kind: "vehicle" },
+    { href: "/vehicles", title: "All vehicles", image: "/images/showroom/vehicles/imponte-phoenix.webp", imageAlt: "An Imponte Phoenix on a sunlit Vice City coastal road", kind: "vehicle" },
     { href: "/guides/hidden-cars#randy", title: "Randy's wish list", kind: "vehicle" },
     { href: "/guides/make-money-fast#chapter-3-cars-banks", title: "Sell cars to Randy", kind: "money" },
     { href: "/where-to-find/mod-shops", title: "Mod shops", kind: "vehicle" },

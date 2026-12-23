@@ -50,7 +50,7 @@ export default function AmmuNationLocationsPage() {
         )}
       />
       <JsonLd data={faqPageJsonLd(faqs)} />
-      <SimpleHero title="Ammu-Nation" kind="gunstore" />
+      <SimpleHero title="Ammu-Nation" kind="gunstore" image="/images/official/media/screenshots-places-vice-city-vice-city-03.webp" imageAlt="Vice City in daylight. Image: Rockstar Games" credit="Image: Rockstar Games" />
       <UpdatedLine />
       <section className="mt-6 max-w-3xl space-y-4">
         <p className="text-lg font-semibold leading-8 text-zinc-100">

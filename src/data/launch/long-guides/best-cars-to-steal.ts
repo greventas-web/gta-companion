@@ -18,8 +18,8 @@ export const bestCarsToStealGuide: LongGuide = {
     "GTA 6 buy a car",
   ],
   updated: "2026-12-03",
-  image: "/images/footage/vehicles/pegassi-charred-toros.webp",
-  imageAlt: "A yellow Pegassi Charred Toros SUV parked on concrete, seen from above",
+  image: "/images/official/vehicles/grotti-cheetah-1995-02-2560.webp",
+  imageAlt: "A Grotti Cheetah in daylight. Image: Rockstar Games",
   kind: "vehicle",
   intro: [
     "There are no car dealers in GTA 6. Every car you own starts as one you took, and it only becomes yours when you register it. So the best early cars are the ones parked in a fixed spot that you can drive away and actually keep, not whatever happens to pass you on the highway.",
@@ -43,7 +43,7 @@ export const bestCarsToStealGuide: LongGuide = {
         "Registering costs money, and you also need an open garage space for the car, so buy a cheap garage early. You can't tear a tracker out. Registering is what switches it off.",
       ],
       image: {
-        src: "/images/footage/places/pay-n-spray-hamlet.webp",
+        src: "/images/footage/places/pay-n-spray-hamlet-garage.webp",
         alt: "The Pay 'n' Spray in Hamlet from the road",
         caption: "From Chapter 3, any Pay 'n' Spray registers cars with a standard tracker.",
         width: 1280,
@@ -163,9 +163,9 @@ export const bestCarsToStealGuide: LongGuide = {
     },
   ],
   related: [
-    { href: "/fastest-cars", title: "Fastest cars", image: "/images/footage/vehicles/grotti-carbonizzare.webp", imageAlt: "A Grotti Carbonizzare", kind: "vehicle" },
+    { href: "/fastest-cars", title: "Fastest cars", image: "/images/official/vehicles/grotti-cheetah-1995-02-2560.webp", imageAlt: "A Grotti Cheetah. Image: Rockstar Games", kind: "vehicle" },
     { href: "/guides/hidden-cars", title: "Hidden and rare cars", kind: "vehicle" },
-    { href: "/guides/properties-and-garages", title: "Garages to buy", image: "/images/footage/properties/starlet-motel-sign.webp", imageAlt: "The Starlet Motel sign", kind: "property" },
+    { href: "/guides/properties-and-garages", title: "Garages to buy", image: "/images/official/media/screenshots-places-port-gellhorn-port-gellhorn-01.webp", imageAlt: "The Starlet Motel sign", kind: "property" },
     { href: "/guides/hidden-cars#codes", title: "Party house garage", image: "/images/footage/locations/key-lento.webp", imageAlt: "Key Lento waterfront", kind: "garage" },
     { href: "/guides/hidden-cars#no-code", title: "Fast and Furious car", kind: "vehicle" },
     { href: "/guides/hidden-cars#gold-cars", title: "Gold cars", kind: "vehicle" },

@@ -112,7 +112,7 @@ export const collectibleCardsGuide: LongGuide = {
   related: [
     { href: "/guides/100-percent-completion", title: "100% completion", line: "Every other row on the list", image: "/images/official/frames/track-racing.webp", imageAlt: "A race in Leonida. Image: Rockstar Games", kind: "collectible" },
     { href: "/checklist", title: "Checklist", line: "Card and flamingo rows, saved here", image: "/images/official/media/screenshots-places-vice-city-vice-city-16.webp", imageAlt: "A man in a bucket hat on a Vice City street. Image: Rockstar Games", kind: "collectible" },
-    { href: "/cheats", title: "Cheats", line: "The flamingo cheat and the lock", image: "/images/official/media/artwork-jason-and-lucia-02-jason-and-lucia-02-phone-b.webp", imageAlt: "Jason and Lucia with a phone. Image: Rockstar Games", kind: "cheat" },
+    { href: "/cheats", title: "Cheats", line: "The flamingo cheat and the lock", image: "/images/official/media/artwork-jason-and-lucia-02-jason-and-lucia-02-landscape.webp", imageAlt: "Jason and Lucia on a Vice City dock. Image: Rockstar Games", kind: "cheat" },
     { href: "/collectibles", title: "Collectibles", line: "The rest of the catalog", image: "/images/official/media/screenshots-places-vice-city-vice-city-12.webp", imageAlt: "Vice City in daylight. Image: Rockstar Games", kind: "collectible" },
     { href: "/guides/clothing-hair-tattoos", title: "Styles and magazines", line: "WAiNK prompts that are not cards", image: "/images/footage/guides/big-shots-outfit.webp", imageAlt: "An outfit from our gameplay", kind: "clothing" },
   ],

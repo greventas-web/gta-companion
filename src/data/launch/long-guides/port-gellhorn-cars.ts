@@ -97,10 +97,10 @@ export const portGellhornCarsGuide: LongGuide = {
         "Sarena's Bargain Store in central Port Gellhorn is the densest easy stop. The Fruit Outlet Walton is by the fruit stand next door, the Partytime Caddy is outside the store, and the Candyman Scorcher leans on a bollard in front. GTABase and Game8 both describe the Caddy as a golf cart towing colorful balloons, which is how you pick it out of the lot. Polygon's intro also mentions a mobility scooter somewhere in the 31. Neither of those two pages names which vehicle that is, so it stays unnamed here.",
       ],
       image: {
-        src: "/images/footage/places/sarenas-bargain-store.webp",
-        alt: "Inside Sarena's Bargain Store, at a chip rack under a red sale sign",
+        src: "/images/official/frames/store-robbery.webp",
+        alt: "A convenience store interior. Image: Rockstar Games",
         caption:
-          "Inside Sarena's Bargain Store during our playthrough. The Walton, the Partytime Caddy, and the Candyman Scorcher are outside this shop, not on the shelves.",
+          "A convenience store interior. The Walton, the Partytime Caddy, and the Candyman Scorcher sit outside Sarena's Bargain Store, not on the shelves. Image: Rockstar Games",
         width: 1600,
         height: 900,
       },

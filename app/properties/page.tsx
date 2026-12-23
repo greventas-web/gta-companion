@@ -4,9 +4,7 @@ import { UpdatedLine } from "@/components/simple/AnchorList";
 import Link from "next/link";
 import PageShell from "@/components/PageShell";
 import SimpleCard, { CardGrid, SimpleHero } from "@/components/simple/SimpleCard";
-import TrailerStrip from "@/components/media/TrailerStrip";
 import { properties } from "@/data/properties";
-import { trailerFrames } from "@/lib/media/trailerCatalog";
 import { pageMetadata } from "@/lib/launch";
 import { photoFirst } from "@/lib/simple/photoFirst";
 import { staticMapHref } from "@/lib/map/catalog";
@@ -57,8 +55,7 @@ export default function PropertiesPage() {
         )}
       />
       <JsonLd data={faqPageJsonLd(faqs)} />
-      <SimpleHero title="Properties" kind="property" />
-      <TrailerStrip frames={trailerFrames("/properties")} heading="Interiors" />
+      <SimpleHero title="Properties" kind="property" image="/images/official/media/screenshots-places-vice-city-vice-city-27.webp" imageAlt="Vice City skyline at dusk from above the canals. Image: Rockstar Games" credit="Image: Rockstar Games" />
       <UpdatedLine />
       <p className="mt-6 max-w-3xl text-lg font-semibold leading-8 text-zinc-100">
         You can&apos;t buy a house. Safehouses come with the story, and the eight garages are what you can buy.

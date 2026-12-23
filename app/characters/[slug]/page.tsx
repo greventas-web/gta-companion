@@ -5,9 +5,7 @@ import ViewOnMap from "@/components/map/ViewOnMap";
 import PageShell from "@/components/PageShell";
 import { ExtraDetail } from "@/components/simple/Extras";
 import { extraPages, findExtra } from "@/src/data/launch/expansion";
-import TrailerStrip from "@/components/media/TrailerStrip";
 import SimpleDetail from "@/components/simple/SimpleDetail";
-import { trailerFrames } from "@/lib/media/trailerCatalog";
 import { characters } from "@/data/characters";
 import { staticMapHref } from "@/lib/map/catalog";
 import { detailMetadata } from "@/lib/pages";
@@ -60,7 +58,6 @@ export default async function CharactersDetailPage({ params }: Props) {
         summary={item.description}
         facts={[{ label: "Role", value: item.role }]}
         mapHref={map}
-        
         related={related.map((entry) => ({
           href: `/characters/${entry.slug}`,
           title: entry.name,
@@ -69,7 +66,6 @@ export default async function CharactersDetailPage({ params }: Props) {
         }))}
       >
         {map ? null : <ViewOnMap entityType="character" entitySlug={item.slug} />}
-        <TrailerStrip frames={trailerFrames(`/characters/${item.slug}`)} />
       </SimpleDetail>
     </PageShell>
   );

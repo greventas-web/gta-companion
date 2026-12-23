@@ -28,8 +28,8 @@ export const hiddenCarsGuide: LongGuide = {
     "GTA 6 gold vehicles",
   ],
   updated: "2026-12-06",
-  image: "/images/footage/vehicles/imponte-phoenix.webp",
-  imageAlt: "An orange Imponte Phoenix parked outside an open garage with tyres stacked by the door",
+  image: "/images/showroom/vehicles/imponte-phoenix.webp",
+  imageAlt: "An Imponte Phoenix on a sunlit Vice City coastal road",
   kind: "vehicle",
   intro: [
     "The catalogued total as of December 23, 2026 is 599 vehicles: 318 base models and 281 Standout vehicles, the named one-offs with their own paint and parts. You don't need them all. 100% only asks for 200 base-model scans with WAiNK, so the hidden cars are for your garage, not the checklist.",

@@ -108,7 +108,7 @@ export const clearingHideoutsGuide: LongGuide = {
   related: [
     { href: "/guides/heists-and-robberies", title: "Heists and robberies", line: "Stores, jewelry, and banks", image: "/images/footage/places/uncle-jacks-liquor-bayside.webp", imageAlt: "Uncle Jack's Liquor in Bayside", kind: "money" },
     { href: "/guides/selling-to-fences", title: "Fences", line: "Who pays for the bag", image: "/images/official/media/screenshots-people-brian-heder-brian-heder-04.webp", imageAlt: "Brian Heder. Image: Rockstar Games", kind: "money" },
-    { href: "/guides/make-money-fast", title: "Make money", line: "The chapter-by-chapter cash plan", image: "/images/footage/money-methods/sell-cars-to-moses.webp", imageAlt: "A car ready to sell, from our gameplay", kind: "money" },
+    { href: "/guides/make-money-fast", title: "Make money", line: "The chapter-by-chapter cash plan", image: "/images/footage/guides/watkins-auto-parts-moses.webp", imageAlt: "A car ready to sell, from our gameplay", kind: "money" },
     { href: "/wanted-system", title: "Wanted system", line: "The stars after a loud clear", image: "/images/official/media/screenshots-places-vice-city-vice-city-08.webp", imageAlt: "Vice City in daylight. Image: Rockstar Games", kind: "activity" },
     { href: "/map", title: "Map", line: "Gang operation pins", image: "/images/official/locations/vice-city-2560.webp", imageAlt: "The Vice City sign. Image: Rockstar Games", kind: "location" },
   ],

@@ -115,11 +115,11 @@ export const leonidaVsFloridaGuide: LongGuide = {
         "The name gives it away. \"River of Grass\" is the famous description of the Everglades, from Marjory Stoneman Douglas's 1947 book, and previews tie the Grassrivers to them. In the game it is swamp, airboats and alligators. Our own time there was a Chapter 3 robbery at Sunrise RV Park, a Kingfishers camp out in the swamp, with American alligators along the water.",
       ],
       image: {
-        src: "/images/footage/animals/american-alligator.webp",
-        alt: "An American alligator at the edge of the water in the Grassrivers",
-        caption: "An American alligator in the Grassrivers.",
-        width: 680,
-        height: 425,
+        src: "/images/official/animals/american-alligator.webp",
+        alt: "Hunters with alligators on an airboat. Image: Rockstar Games",
+        caption: "Alligators in the Grassrivers. Image: Rockstar Games",
+        width: 1600,
+        height: 900,
       },
     },
     {

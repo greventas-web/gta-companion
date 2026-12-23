@@ -20,8 +20,8 @@ export const controlsAndSettingsGuide: LongGuide = {
     "GTA 6 photo studio",
   ],
   updated: "2026-11-30",
-  image: "/images/footage/locations/watson-bay.webp",
-  imageAlt: "Driving a red sedan on the highway past the Watson Bay exit sign",
+  image: "/images/official/media/screenshots-places-vice-city-vice-city-22.webp",
+  imageAlt: "Vice City at dusk, with the skyline, a gas station, and neon lights. Image: Rockstar Games",
   kind: "guide",
   intro: [
     "GTA 6 moves a few buttons that GTA 5 players have in muscle memory. Running is a click of the left stick now, the bottom face button jumps, and a lot of the car's functions sit behind a held D-pad press. None of it is hard, but the game barely explains some of it, auto-drive in particular.",
@@ -71,11 +71,11 @@ export const controlsAndSettingsGuide: LongGuide = {
         "The vehicle menu has the rest. Hold D-pad Left, push the right stick up to switch from radio to vehicle, then move with L1 and R1 to find headlight modes (Automatic, Low Beam, High Beam, Off), hazards, the engine and the windows. Press Cross or A to pick one.",
       ],
       image: {
-        src: "/images/footage/vehicles/vapid-shifter.webp",
-        alt: "A grey Vapid Shifter van parked on gravel behind a building",
+        src: "/images/showroom/vehicles/vapid-shifter.webp",
+        alt: "A Vapid Shifter on a sunlit Vice City coastal road",
         caption: "Everything past the signals and lights lives in the held D-pad Left menu.",
-        width: 1600,
-        height: 900,
+        width: 1280,
+        height: 720,
       },
     },
     {

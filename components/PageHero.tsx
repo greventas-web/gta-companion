@@ -20,7 +20,7 @@ export default function PageHero({
   imageAlt = "",
 }: Props) {
   return (
-    <section className="relative mb-10 min-h-[240px] overflow-hidden rounded-[28px] border border-white/10 bg-[#08080A] px-6 py-8 shadow-[0_40px_120px_rgba(0,0,0,.45)] sm:min-h-[320px] sm:px-10 sm:py-10">
+    <section className="relative mb-10 aspect-[16/9] min-h-[240px] overflow-hidden rounded-[28px] border border-white/10 bg-[#08080A] px-6 py-8 shadow-[0_40px_120px_rgba(0,0,0,.45)] sm:px-10 sm:py-10">
 
       {image ? (
         <>
@@ -30,7 +30,7 @@ export default function PageHero({
             fill
             priority
             sizes="(max-width: 480px) 80vw, (max-width: 1600px) 100vw, 1600px"
-            className="object-cover"
+            className="object-cover object-center"
           />
           <div className="absolute inset-0 bg-black/55" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#040404] via-black/30 to-transparent" />
@@ -38,7 +38,7 @@ export default function PageHero({
         </>
       ) : (
         <>
-          <Image src="/images/official/media/screenshots-places-vice-city-vice-city-03.webp" alt="" fill priority sizes="(max-width: 1600px) 100vw, 1600px" className="object-cover object-[center_30%]" />
+          <Image src="/images/official/media/screenshots-places-vice-city-vice-city-03.webp" alt="" fill priority sizes="(max-width: 1600px) 100vw, 1600px" className="object-cover object-center" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#07020f] via-[#07020f]/75 to-[#07020f]/35" />
         </>
       )}

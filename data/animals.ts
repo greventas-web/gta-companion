@@ -16,7 +16,7 @@ export const animals: Animal[] = [
     name: "Alligator",
     category: "Wildlife",
     habitat: "Grassrivers",
-    image: "/images/footage/animals/american-alligator.webp",
+    image: "/images/official/animals/american-alligator.webp",
     imageAlt: "Alligator",
     description:
       "Alligators are in the Grassrivers, including one on an airboat. Alligators are among Leonida's animals. Rockstar has not published a species name.",

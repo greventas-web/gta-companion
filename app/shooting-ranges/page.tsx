@@ -58,7 +58,7 @@ export default function ShootingRangesPage() {
       <JsonLd data={hubArticleJsonLd({ title, description, path: "/shooting-ranges" })} />
       <JsonLd data={faqPageJsonLd(shootingRangeFaqs)} />
       <JsonLd data={hubBreadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Shooting ranges", path: "/shooting-ranges" }])} />
-      <SimpleHero title="Shooting ranges" kind="range" />
+      <SimpleHero title="Shooting ranges" kind="range" image="/images/official/media/screenshots-places-grassrivers-grassrivers-03.webp" imageAlt="An airboat on the Grassrivers. Image: Rockstar Games" credit="Image: Rockstar Games" />
       <UpdatedLine />
       <section className="mt-6 max-w-3xl space-y-4">
         <p className="text-lg font-semibold leading-8 text-zinc-100">

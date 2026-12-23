@@ -122,9 +122,9 @@ export const modShopsGuide: LongGuide = {
         "Fuel lasts a long time, and refueling is barely necessary. The pump's repair option is the more useful half of that menu.",
       ],
       image: {
-        src: "/images/footage/guides/gas-station-services.webp",
-        alt: "Jason's truck stopped beside a gas pump with the Services prompt on screen",
-        caption: "Pulling up to a pump brings up the Services prompt.",
+        src: "/images/footage/guides/refuel-nozzle.webp",
+        alt: "A fuel nozzle at a gas pump",
+        caption: "Pulling up to a pump brings up the Services menu.",
         width: 1280,
         height: 720,
       },
