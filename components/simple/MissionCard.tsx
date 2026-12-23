@@ -29,11 +29,9 @@ export default function MissionCard({ mission, image, imageAlt }: { mission: Mis
           data-img-src={image || ""}
           className="flex h-full flex-col gap-2 overflow-hidden rounded-[24px] border border-white/10 bg-gradient-to-br from-[#241432] via-[#120c18] to-[#08080c] pb-12 transition duration-300 group-hover:-translate-y-1 group-hover:border-pink-500/40"
         >
-          {image ? (
-            <div className="relative aspect-[16/10] w-full">
-              <Image src={image} alt={imageAlt || mission.name} fill sizes="(max-width: 640px) 100vw, 320px" className="object-cover" />
-            </div>
-          ) : null}
+          <div className="relative aspect-[16/10] w-full">
+            <Image src={image || "/images/locations/downtown-vice-city.webp"} alt={imageAlt || mission.name} fill sizes="(max-width: 640px) 100vw, 320px" className="object-cover" />
+          </div>
           <div className="flex flex-col gap-2 px-4">
           <div className="flex items-center justify-between gap-2">
             <p className="whitespace-nowrap text-[11px] font-black uppercase tracking-[0.14em] text-pink-300">

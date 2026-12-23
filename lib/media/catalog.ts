@@ -1,5 +1,6 @@
 import { Manufacturer } from "@/types/manufacturer";
 import { Vehicle } from "@/types/vehicle";
+import { manufacturerPhoto } from "@/lib/images/siteFallbacks";
 import { shotsFor } from "@/lib/vehicles/photos";
 
 /**
@@ -87,7 +88,7 @@ const officialMakerPhoto: Record<string, { src: string; alt: string }> = {
 export function manufacturerListImage(
   manufacturer: Pick<Manufacturer, "slug">
 ) {
-  return officialMakerPhoto[manufacturer.slug] ?? null;
+  return manufacturerPhoto(manufacturer.slug) ?? officialMakerPhoto[manufacturer.slug] ?? null;
 }
 
 /** Detail pages use a wordmark so a vehicle photo is not shown twice. */

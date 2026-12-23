@@ -20,8 +20,8 @@ export const controlsAndSettingsGuide: LongGuide = {
     "GTA 6 photo studio",
   ],
   updated: "2026-11-30",
-  image: "/images/footage/locations/watson-bay.webp",
-  imageAlt: "Driving a red sedan on the highway past the Watson Bay exit sign",
+  image: "/images/footage/guides/guides-controls-and-settings.webp",
+  imageAlt: "A game controller on a table overlooking a sunset city",
   kind: "guide",
   intro: [
     "GTA 6 moves a few buttons that GTA 5 players have in muscle memory. Running is a click of the left stick now, the bottom face button jumps, and a lot of the car's functions sit behind a held D-pad press. None of it is hard, but the game barely explains some of it, auto-drive in particular.",

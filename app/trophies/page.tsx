@@ -10,6 +10,7 @@ import SimpleCard, { CardGrid, QuickFacts, SimpleHero, TrackProgress } from "@/c
 import { launchMetadata } from "@/lib/launch";
 import { itemListJsonLd } from "@/lib/seo";
 import { quickGuideCards } from "@/src/data/launch/quick-guides";
+import { trophyPhoto } from "@/lib/images/siteFallbacks";
 import { TROPHY_COUNTS, trophies } from "@/src/data/trophies";
 import type { TrophyGrade } from "@/types/trophy";
 
@@ -52,7 +53,12 @@ export default function TrophiesPage() {
           trophies.map((trophy) => ({ name: trophy.name, url: `/trophies/${trophy.slug}` }))
         )}
       />
-      <SimpleHero title="Trophies" kind="trophy">
+      <SimpleHero
+        title="Trophies"
+        kind="trophy"
+        image="/images/where-to-find/collectibles.webp"
+        imageAlt="Collectibles laid out on a wooden table"
+      >
         <TrackProgress ids={trophies.map((trophy) => trackId(trophy.slug))} />
       </SimpleHero>
       <UpdatedLine />
@@ -89,6 +95,8 @@ export default function TrophiesPage() {
               key={trophy.slug}
               href={`/trophies/${trophy.slug}`}
               title={trophy.name}
+              image={trophyPhoto(trophy.slug, trophy.name).src}
+              imageAlt={trophyPhoto(trophy.slug, trophy.name).alt}
               line={trophy.description}
               chips={trophy.missable ? [{ value: "Missable" }] : undefined}
               trackId={trackId(trophy.slug)}

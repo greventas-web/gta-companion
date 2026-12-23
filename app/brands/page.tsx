@@ -32,7 +32,12 @@ export default function BrandsPage() {
           [...items.map((item) => ({ name: item.name, url: `/brands/${item.slug}` })), ...extras.brands.map((entry) => ({ name: entry.name, url: extraHref("brands", entry) }))]
         )}
       />
-      <SimpleHero title="Brands" kind="brand" />
+      <SimpleHero
+        title="Brands"
+        kind="brand"
+        image="/images/brands/burger-shot.webp"
+        imageAlt="A Burger Shot restaurant with outdoor tables and palm trees"
+      />
       <TrailerStrip frames={trailerFrames("/brands")} />
       {groups.map((group) => (
         <CardGrid key={group.name} heading={groups.length > 1 ? group.name : "Featured"} count={group.list.length} dense>

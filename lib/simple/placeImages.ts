@@ -240,7 +240,20 @@ const PLACE_IMAGES: Record<string, PlaceImage> = {
 };
 
 export function imageForPath(path: string): PlaceImage | undefined {
-  return PLACE_IMAGES[path];
+  if (PLACE_IMAGES[path]) return PLACE_IMAGES[path];
+  if (path === "/ammu-nation-locations" || path.startsWith("/ammu-nation-locations/")) {
+    return {
+      src: "/images/challenges/challenge-well-armed.webp",
+      alt: "A gun-shop wall of rifles above a glass counter of pistols and ammunition",
+    };
+  }
+  if (path === "/shooting-ranges" || path.startsWith("/shooting-ranges")) {
+    return {
+      src: "/images/where-to-find/shooting-ranges.webp",
+      alt: "An indoor shooting range with paper targets, a bench, and ear protection",
+    };
+  }
+  return undefined;
 }
 
 /**

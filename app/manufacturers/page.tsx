@@ -29,7 +29,12 @@ export default function ManufacturersPage() {
           items.map((item) => ({ name: item.name, url: `/manufacturers/${item.slug}` }))
         )}
       />
-      <SimpleHero title="Manufacturers" kind="vehicle" />
+      <SimpleHero
+        title="Manufacturers"
+        kind="vehicle"
+        image="/images/showroom/vehicles/bravado-banshee.webp"
+        imageAlt="Bravado Banshee on the coastal showroom road"
+      />
       {groups.map((group) => (
         <CardGrid key={group.name} heading={groups.length > 1 ? group.name : undefined} count={group.list.length} dense>
           {group.list.map((item) => {

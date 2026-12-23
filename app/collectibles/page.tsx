@@ -66,7 +66,12 @@ export default function Page() {
           ...otherTypes.map((type) => ({ name: type.title, url: type.href })),
         ])}
       />
-      <SimpleHero title="Collectibles" kind="collectible" />
+      <SimpleHero
+        title="Collectibles"
+        kind="collectible"
+        image="/images/collectibles/collectibles.webp"
+        imageAlt="Collectibles on a wooden table overlooking a sunset skyline"
+      />
       <UpdatedLine />
       <section className="mt-6 max-w-3xl space-y-4">
         <p className="text-lg font-semibold leading-8 text-zinc-100">

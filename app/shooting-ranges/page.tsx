@@ -58,7 +58,12 @@ export default function ShootingRangesPage() {
       <JsonLd data={hubArticleJsonLd({ title, description, path: "/shooting-ranges" })} />
       <JsonLd data={faqPageJsonLd(shootingRangeFaqs)} />
       <JsonLd data={hubBreadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Shooting ranges", path: "/shooting-ranges" }])} />
-      <SimpleHero title="Shooting ranges" kind="range" />
+      <SimpleHero
+        title="Shooting ranges"
+        kind="range"
+        image="/images/where-to-find/shooting-ranges.webp"
+        imageAlt="An indoor shooting range with paper targets, a bench, and ear protection"
+      />
       <UpdatedLine />
       <section className="mt-6 max-w-3xl space-y-4">
         <p className="text-lg font-semibold leading-8 text-zinc-100">
@@ -78,7 +83,7 @@ export default function ShootingRangesPage() {
           <SimpleCard
             key={range.slug}
             title={range.name}
-            image={range.image}
+            image={range.image ?? "/images/where-to-find/shooting-ranges.webp"}
             eyebrow={range.area}
             line={range.line}
             price="$5"
@@ -116,6 +121,8 @@ export default function ShootingRangesPage() {
             <SimpleCard
               key={course.name}
               title={course.name}
+              image="/images/where-to-find/shooting-ranges.webp"
+              imageAlt="An indoor shooting range with paper targets, a bench, and ear protection"
               eyebrow={range.name}
               chips={[{ value: `${course.goldMedals} golds` }]}
               small

@@ -9,7 +9,7 @@ import { pageMetadata } from "@/lib/launch";
 import { staticMapHref } from "@/lib/map/catalog";
 import { itemListJsonLd } from "@/lib/seo";
 import TrailerStrip from "@/components/media/TrailerStrip";
-import { OWN_LOCATION_STILLS } from "@/lib/images/ownLocationStills";
+import { locationPhoto } from "@/lib/images/locationPhotos";
 import { trailerFrames } from "@/lib/media/trailerCatalog";
 import { quickGuideCards } from "@/src/data/launch/quick-guides";
 
@@ -20,7 +20,7 @@ export const metadata = pageMetadata(
 
 const items = locations;
 const stills = trailerFrames("/locations");
-const heroStill = stills[0];
+const heroStill = locationPhoto("vice-city")!;
 
 /** Our own gameplay stills for the region cards. Regions without one get a designed card. */
 const groupNames = ["all"];
@@ -41,9 +41,9 @@ export default function LocationsPage() {
       <SimpleHero
         title="Locations"
         kind="location"
-        image={heroStill?.src}
-        imageAlt={heroStill?.alt}
-        credit={heroStill ? "Image: Rockstar Games" : undefined}
+        image={heroStill.src}
+        imageAlt={heroStill.alt}
+        credit={heroStill.src.startsWith("/images/official/") ? "Image: Rockstar Games" : undefined}
       />
       <TrailerStrip frames={stills.slice(1)} heading="Leonida" />
       {groups.map((group) => (
@@ -53,8 +53,8 @@ export default function LocationsPage() {
               key={item.slug}
               href={`/locations/${item.slug}`}
               title={item.name}
-              image={OWN_LOCATION_STILLS[item.slug]?.src}
-              imageAlt={OWN_LOCATION_STILLS[item.slug]?.alt}
+              image={locationPhoto(item.slug)?.src}
+              imageAlt={locationPhoto(item.slug)?.alt}
               eyebrow={item.type}
               line={item.region}
               mapHref={staticMapHref("location", item.slug) ?? undefined}

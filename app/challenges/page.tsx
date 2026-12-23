@@ -37,7 +37,12 @@ export default function ChallengesPage() {
         )}
       />
       <JsonLd data={faqPageJsonLd(challengeFaqs)} />
-      <SimpleHero title="Challenges" kind="challenge">
+      <SimpleHero
+        title="Challenges"
+        kind="challenge"
+        image="/images/challenges/challenge-speed-kills.webp"
+        imageAlt="A neon alley fight at night"
+      >
         <TrackProgress ids={allIds} />
       </SimpleHero>
 

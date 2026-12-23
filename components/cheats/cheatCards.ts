@@ -1,6 +1,7 @@
 import { vehicles } from "@/data/vehicles";
 import { weapons } from "@/data/weapons";
 import type { SimpleCardProps } from "@/components/simple/SimpleCard";
+import { cheatFallback } from "@/lib/images/siteFallbacks";
 import { shotsFor } from "@/lib/vehicles/photos";
 import type { Cheat } from "@/src/data/launch/cheat-list";
 import { arrowCode, cheatSlug } from "@/src/data/launch/cheats";
@@ -19,7 +20,8 @@ export function cheatImage(cheat: Cheat): { src?: string; alt?: string } {
     const weapon = weapons.find((item) => item.slug === slug);
     return { src: weapon?.image, alt: weapon?.imageAlt ?? weapon?.name };
   }
-  return {};
+  const fallback = cheatFallback(cheat.category, cheat.name);
+  return { src: fallback.src, alt: fallback.alt };
 }
 
 /** Each cheat is a row on /cheats (the old one-cheat pages 308 there, batch 5). */

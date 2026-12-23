@@ -131,9 +131,8 @@ export default function GuidesPage() {
     <PageShell>
       <SimpleHero
         title="Guide index"
-        image="/images/official/frames/parachuting.webp"
-        imageAlt="A parachute over Leonida in daylight. Image: Rockstar Games"
-        credit="Image: Rockstar Games"
+        image="/images/footage/guides/guides.webp"
+        imageAlt="An open map and camera on a car hood overlooking the coast"
       />
       <p className="mt-6 max-w-3xl text-base leading-8 text-zinc-300">
         These are the long guides, written from our own play through Chapter 3. A code or a price is on a page only

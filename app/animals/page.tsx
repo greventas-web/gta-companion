@@ -34,7 +34,12 @@ export default function AnimalsPage() {
           [...items.map((item) => ({ name: item.name, url: `/animals/${item.slug}` })), ...extras.animals.map((entry) => ({ name: entry.name, url: extraHref("animals", entry) }))]
         )}
       />
-      <SimpleHero title="Animals" kind="animal" />
+      <SimpleHero
+        title="Animals"
+        kind="animal"
+        image="/images/footage/animals/american-alligator.webp"
+        imageAlt="An alligator on a grassy bank in the Grassrivers"
+      />
       <TrailerStrip frames={trailerFrames("/animals")} />
       {groups.map((group) => (
         <CardGrid key={group.name} heading={groups.length > 1 ? group.name : "Featured"} count={group.list.length} dense>
