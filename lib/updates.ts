@@ -30,6 +30,36 @@ export type UpdateGroup = {
  */
 export const updateGroups: readonly UpdateGroup[] = [
   {
+    id: "december-23-site-upgrades",
+    title: "December 23",
+    entries: [
+      {
+        date: "2026-12-23",
+        title: "Full-viewport Leonida atlas",
+        href: "/map",
+        body: "The interactive map is now a full-viewport Leonida atlas, with category filters and key points.",
+      },
+      {
+        date: "2026-12-23",
+        title: "Showroom cars and armory guns",
+        href: "/vehicles",
+        body: "All 85 confirmed vehicles now use coastal showroom renders. All 65 weapons use cohesive armory photos on a card catalog, with full stats on each detail page.",
+      },
+      {
+        date: "2026-12-23",
+        title: "Photos on every catalog card",
+        href: "/locations",
+        body: "Locations, challenges, properties, and the other catalog hubs now show a photo on every card, including upgraded garage and interior shots. Blank cards are gone site-wide.",
+      },
+      {
+        date: "2026-12-23",
+        title: "Banners, homepage, and search data",
+        href: "/",
+        body: "Index pages now use scenic hero banners, homepage badges were cleaned up, and the old trailer strips are gone. Structured data for search was fixed as well.",
+      },
+    ],
+  },
+  {
     id: "december-23-christmas",
     title: "December 23",
     entries: [
