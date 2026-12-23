@@ -3,6 +3,12 @@ import type { VehicleImageMap } from "./types";
 const map: VehicleImageMap = {
   slug: "vapid-venomous-marshall",
   frames: [
+    {
+      src: "/images/showroom/vehicles/vapid-venomous-marshall.webp",
+      alt: "Vapid Venomous Marshall on a sunlit Vice City coastal road",
+      kind: "still",
+      credit: "Showroom still",
+    },
   {
     "src": "https://jvl6y4c9e8sa2y9z.public.blob.vercel-storage.com/site-stills/2026-12-05/marshall-front-oak-2560.webp",
     "alt": "Vapid Venomous Marshall head-on on a dirt track, red barn and oak behind",
