@@ -6,6 +6,12 @@ const map: VehicleImageMap = {
   slug: "nagasaki-hung-carbon-rs",
   frames: [
     {
+      src: "/images/showroom/vehicles/nagasaki-hung-carbon-rs.webp",
+      alt: "Nagasaki Hung Carbon RS on a sunlit Vice City coastal road",
+      kind: "still",
+      credit: "Showroom still",
+    },
+    {
       src: "/images/footage/vehicles/hung-carbon-rs-hanging-chain.webp",
       alt: "The Nagasaki Hung Carbon RS hanging from a chain in a tree east of Ambrosia",
       kind: "still",

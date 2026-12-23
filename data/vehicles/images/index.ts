@@ -179,5 +179,9 @@ export const vehicleImageMaps: Record<string, VehicleImageMap> = {
 export function framesFor(slug: string) {
   const map = vehicleImageMaps[slug];
   if (!map) return [];
-  return [...map.frames, ...map.trailerFrames];
+  const frames = [...map.frames, ...map.trailerFrames];
+  const showroom = `/images/showroom/vehicles/${slug}.webp`;
+  const primary = frames.find((frame) => frame.src === showroom);
+  if (!primary) return frames;
+  return [primary, ...frames.filter((frame) => frame.src !== showroom)];
 }
