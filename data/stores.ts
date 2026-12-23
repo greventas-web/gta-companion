@@ -226,7 +226,7 @@ export const stores: Store[] = [
     imageCaption: "Official Ultimate Edition still of the shop interior. Image: Rockstar Games.",
     hasPin: true,
     mapNote:
-      "The pin is a gtadb.org landmark for the shop in Crosstown. The editions stills of the customized car are not used on this page.",
+      "The pin is a gtadb.org landmark for the shop in Crosstown. The card uses the official Ultimate Edition still of the shop interior.",
     facts: [
       {
         label: "What Rockstar says",
