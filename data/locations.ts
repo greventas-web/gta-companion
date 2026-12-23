@@ -9,7 +9,7 @@ export const locations: Location[] = [
     type: "City",
     image: "/images/official/locations/vice-city.webp",
     description:
-      "The vibrant heart of Leonida, inspired by Miami and the main city in Grand Theft Auto VI. North of the east-west highway, a December 2026 count found 21 standout cars across Rockridge, Crosstown, Balsero, La Perle, Bayside, Stockyard and the Decor District. Some of those cars are not always spawned.",
+      "Leonida's neon-soaked east-coast metropolis in Vice-Dale County, inspired by Miami, spanning 21 districts and 600+ map pins with pastel Art Deco hotels, high-rise banking hubs, container docks, and rooftop bars. It holds the highest concentration of stunt jumps, vaults, and exotic car spawns in the game, plus 21 standout cars across Rockridge, Crosstown, Balsero, La Perle, Bayside, Stockyard and the Decor District, some of which are not always spawned.",
     firstAppearance: "Trailer 1",
     gallery: [],
     x: 84,
@@ -23,7 +23,7 @@ export const locations: Location[] = [
     type: "Island Chain",
     image: "/images/official/locations/leonida-keys.webp",
     description:
-      "A tropical island chain featuring beaches, marinas and crystal-clear waters. Official screenshot Leonida Keys 06 shows a green iguana. Leonida Keys 02 shows a billboard for Chip's Body Shop.",
+      "Southern island chain in Mariana County, inspired by the Florida Keys, connected by scenic causeways through Key Lento, Capri, Abismo Key, Bobcat Key and Belpoint, and the place where Jason lives and the story begins. Boatyards, fishing spots, Kenton's diving tours, the Spiderweb Coquette, the Seaspray Emerus, and the year-round Key Lento Christmas House on Sunset Drive are all here.",
     firstAppearance: "Trailer 2",
     gallery: [],
     x: 46,
@@ -37,7 +37,7 @@ export const locations: Location[] = [
     type: "Wetlands",
     image: "/images/official/locations/grassrivers.webp",
     description:
-      "The untamable jewel of Leonida's crown. Gators are the famous attraction.",
+      "Vast mangrove wetlands in Mariana County, inspired by the Florida Everglades, covering Watson Bay, Pelican Valley, and Cottonmouth Lake, with airboat waterways, alligators on the banks, and wildlife hunting. Guns Aplenty! in Watson Bay sells the exclusive Fincredible Laird 350 sniper.",
     firstAppearance: "Rockstar Website",
     gallery: [],
     x: 63,
@@ -51,7 +51,7 @@ export const locations: Location[] = [
     type: "Mountain",
     image: "/images/official/locations/mount-kalaga.webp",
     description:
-      "Up against the state's northern border, with prime hunting, fishing, and off-road trails.",
+      "Mount Kalaga National Park is Leonida's rugged northern highland in Lummox County, inspired by northern Florida wilderness, spanning Tallaloko, Millport, Moreau, Grayson, and Bonanza. Forest trails, rivers, cabin outposts, wildlife hunting, prime fishing, off-road trails, and Chapter 2 stranger encounters, including Bret Vogel's Veteran Hunted, are here.",
     firstAppearance: "Rockstar Website",
     gallery: [],
     x: 31,
@@ -65,7 +65,7 @@ export const locations: Location[] = [
     type: "Town",
     image: "/images/official/locations/port-gellhorn.webp",
     description:
-      "Leonida's forgotten coast: a once-popular vacation spot of cheap motels, shut-down attractions, and empty strip malls, now running on malt liquor, painkillers, and truck stop energy drinks. A late November 2026 count lists 31 standout vehicles in town and on Draper Island, Wild Hog Point and Gellhorn Raceway.",
+      "Gritty, sun-faded former vacation town on Leonida's west coast in Kelly County, inspired by Gulf Coast port towns, with old motels, a worn boardwalk, Gellhorn International Raceway and the Status RSX spawn, Draper Island, and Kingpin Bowling's illegal operation. A late November 2026 count lists 31 standout vehicles in town and on Draper Island, Wild Hog Point and Gellhorn Raceway.",
     firstAppearance: "Trailer 2",
     gallery: [],
     x: 69,
@@ -79,7 +79,7 @@ export const locations: Location[] = [
     type: "Town",
     image: "/images/official/locations/ambrosia.webp",
     description:
-      "In the heart of Leonida, where American industry and old-school values reign. The Allied Crystal sugar refinery provides the jobs; the local biker gang provides almost everything else.",
+      "Heartland farmland and heavy industry in Kelly County, inspired by inland industrial Florida and anchored by the Allied Crystal sugar refinery, which provides the jobs while the local biker gang provides almost everything else. Open highways, industrial yards, and rare spawns like the Pegassi Gold Rope Infernus and Nagasaki Hung Carbon RS sit in this biker territory.",
     firstAppearance: "Trailer 2",
     gallery: [],
     x: 53,

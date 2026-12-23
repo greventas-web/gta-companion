@@ -100,16 +100,18 @@ export const ammuNationNotes = [
   "Many branches also sell clothing and have a weapon locker; some sell fishing gear.",
 ];
 
-/** Totals from the in-game Progress menu (Map > Progress). */
+/** Catalogued totals as of December 23, 2026. 100% still asks for 200 base-model scans. */
 export const vehicleCounts = {
-  total: 557,
-  baseModels: 277,
-  standout: 280,
+  total: 599,
+  baseModels: 318,
+  standout: 281,
   neededFor100: 200,
   sources: [
     launchSources.powerpyxProgress,
     launchSources.powerpyxHundred,
     launchSources.gtaCulture,
+    { label: "GamingCy, GTA 6 cars", href: "https://gamingcy.com/blog/gta-6-cars" },
+    { label: "IGN, GTA 6 supercars", href: "https://www.ign.com/wikis/gta-6/Supercars" },
   ],
 } as const;
 

@@ -32,11 +32,11 @@ export const hiddenCarsGuide: LongGuide = {
   imageAlt: "An orange Imponte Phoenix parked outside an open garage with tyres stacked by the door",
   kind: "vehicle",
   intro: [
-    "The Progress menu counts 557 vehicles: 277 base models and 280 Standout vehicles, the named one-offs with their own paint and parts. You don't need them all. 100% only asks for 200 base-model scans with WAiNK, so the hidden cars are for your garage, not the checklist.",
+    "The catalogued total as of December 23, 2026 is 599 vehicles: 318 base models and 281 Standout vehicles, the named one-offs with their own paint and parts. You don't need them all. 100% only asks for 200 base-model scans with WAiNK, so the hidden cars are for your garage, not the checklist.",
     "This page collects the hidden cars that take a code, a puzzle or a specific job, in the order you can reach them. It stops at Chapter 3. The Charred Toros and the other easy steals are in our best cars to steal guide.",
   ],
   facts: [
-    { label: "Vehicles in the game", value: "557: 277 base, 280 Standout" },
+    { label: "Vehicles in the game", value: "599: 318 base, 281 Standout" },
     { label: "Garage codes", value: "092319, 2727, 360782, 92665, 1010" },
     { label: "Same codes every game?", value: "Yes" },
     { label: "No code", value: "Red Queen Dubsta, Penumbra FF" },

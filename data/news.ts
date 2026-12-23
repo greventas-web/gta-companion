@@ -23,6 +23,189 @@ const keyArtAlt =
 
 export const news: NewsArticle[] = [
   {
+    id: 39,
+    slug: "gta-vi-christmas-update-snow-key-lento-house",
+    title: "Is there a GTA 6 Christmas update? Snow files and the Key Lento Christmas House",
+    image: "/images/footage/locations/key-lento.webp",
+    imageAlt: "Key Lento Marina Club from the water, with a seaplane wing in the foreground",
+    summary:
+      "As of December 23, 2026, Rockstar Games has not announced a Christmas update, festive patch, or live snowfall for Grand Theft Auto VI on PS5 or Xbox Series X|S. Viral snow clips this week use real snow weather assets already in the files, enabled by a modder, while Leonida players can still visit the year-round Christmas House on Sunset Drive in Key Lento.",
+    date: "2026-12-23",
+    category: "Holiday",
+    paragraphs: [
+      "As of December 23, 2026, Rockstar Games has not announced a Christmas update, festive patch, or live snowfall for Grand Theft Auto VI on PS5 or Xbox Series X|S. GTA VI's latest patch remains Update 1.003.001 from December 8, 2026. Rockstar's official December holiday events are running in GTA Online, from December 17 to January 6, with Los Santos snow and a free Maibatsu MonstroCiti, and in Red Dead Online since December 1.",
+      "Snow is already in the GTA VI files. On December 5, a modder activated unused native snow weather in GTA VI, showing light flurries, snow-covered palm trees and rooftops, Jason's footprints, and tire tracks. Dataminers also found powder snow textures, ground deformation systems, and Christmas radio show references, widely believed to be built for future GTA 6 Online holiday events. The viral snow clips circulating this week use those assets. They are not a live Leonida weather patch.",
+      "You can visit the Key Lento Christmas House right now. It sits on Sunset Drive in central Key Lento, on the bay side, a short drive from Jason's house. The red-and-white stilt house stays decorated year-round with a rooftop sleigh and reindeer, lights up after sunset, features the Rudolph Tao holiday boat and a pettable Festive Poodle, and counts as one of the 35 WAiNK Curiosities for 100% completion.",
+      "Players are also watching December 25 because of an earlier radio change. Around US Thanksgiving, Leonida radio station WKTT began airing an unannounced holiday ad for Uncle Jack's Liquor without a title update, which showed that Rockstar can trigger seasonal radio content without a patch.",
+      "The step-by-step visit is on the Christmas House and snow guide. Unofficial fan note. Grand Theft Auto VI is by Rockstar Games. GTA Companion is not affiliated with Rockstar Games or Take-Two Interactive.",
+    ],
+    points: [
+      "No official GTA VI snow patch yet. Latest build: Update 1.003.001 on December 8, 2026.",
+      "GTA Online holiday events run December 17 to January 6, with Los Santos snow and a free Maibatsu MonstroCiti. Red Dead Online events have run since December 1.",
+      "On December 5 a modder turned on unused native snow weather already in the GTA VI files.",
+      "The Key Lento Christmas House on Sunset Drive is decorated year-round and counts as a WAiNK Curiosity.",
+    ],
+    sources: [
+      { label: "GTA Bites, GTA 6 Christmas update and snow", href: "https://www.gtabites.com/news/gta-6-christmas-update-snow" },
+      { label: "GTABoom, will GTA 6 get a Christmas update", href: "https://www.gtaboom.com/will-gta-6-get-a-christmas-update-heres-whats-in-leonida-right-now-9b5b" },
+    ],
+  },
+  {
+    id: 38,
+    slug: "justice-gta-vi-score-billboard-no-1",
+    title: "Justice's GTA VI Original Score debuts at No. 1 on Billboard Top Dance Albums",
+    image: "/images/official/news/the-album.webp",
+    imageAlt:
+      "Official album art: Jason and Lucia leaning on a vehicle, with palm trees and the Vice City skyline at sunset.",
+    summary:
+      "French electronic duo Justice (Gaspard Augé and Xavier de Rosnay) debuted at No. 1 on Billboard's Top Dance Albums chart, dated December 26, with Grand Theft Auto VI: Original Score, continuing GTA VI's run across the music charts.",
+    date: "2026-12-22",
+    category: "Music",
+    paragraphs: [
+      "French electronic duo Justice, Gaspard Augé and Xavier de Rosnay, debuted at No. 1 on Billboard's Top Dance Albums chart dated December 26 with Grand Theft Auto VI: Original Score. Billboard reported the chart on December 22, 2026.",
+      "The album earned 41,000 US equivalent album units in its December 11 to 17 tracking week, according to Luminate, plus three top-10 debuts on Hot Dance/Electronic Songs. Justice is credited as lead act across all 51 tracks, with guest appearances from The Weeknd, Djo, and Michael McDonald.",
+      "This is Justice's fourth No. 1 on Top Dance Albums. It makes them only the fifth act ever to top the chart in the 2000s, 2010s, and 2020s, joining Daft Punk, Lady Gaga, Madonna, and Pet Shop Boys.",
+      "The score chart follows Grand Theft Auto VI: The Album becoming the first video game soundtrack in history to top the Billboard 200.",
+      "Unofficial fan note. Grand Theft Auto VI is by Rockstar Games. GTA Companion is not affiliated with Rockstar Games, Take-Two Interactive, Billboard, Justice, or Luminate.",
+    ],
+    points: [
+      "41,000 US equivalent album units in the December 11 to 17 tracking week, per Luminate.",
+      "51 tracks, with Justice credited as lead act, featuring The Weeknd, Djo, and Michael McDonald.",
+      "Fourth No. 1 on Top Dance Albums for Justice, and a three-decade chart feat.",
+      "Follows The Album becoming the first video game soundtrack to top the Billboard 200.",
+    ],
+    sources: [
+      {
+        label: "Billboard, Justice GTA 6 score No. 1 on Top Dance Albums",
+        href: "https://www.billboard.com/music/chart-beat/justice-grand-theft-auto-6-score-number-1-top-dance-albums-1236411933/",
+      },
+      {
+        label: "Billboard, Justice GTA VI score with The Weeknd and Djo",
+        href: "https://www.billboard.com/music/music-news/justice-grand-theft-auto-vi-score-the-weeknd-djo-1236402521/",
+      },
+    ],
+  },
+  {
+    id: 37,
+    slug: "xbox-network-outage-gta-vi-offline-play",
+    title: "Dec 22 Xbox Network outage blocked digital GTA VI copies: how to set up offline play",
+    image: "/images/official/media/screenshots-places-vice-city-vice-city-22.webp",
+    imageAlt: "A Vice City gas station at dusk, with the skyline behind it. Image: Rockstar Games",
+    summary:
+      "A global Xbox Network sign-in and license-verification outage on Tuesday, December 22 temporarily prevented digital Xbox Series X|S owners from launching Grand Theft Auto VI, while physical disc owners and PlayStation 5 players were unaffected.",
+    date: "2026-12-22",
+    category: "Support",
+    paragraphs: [
+      "A global Xbox Network sign-in and license-verification outage on Tuesday, December 22, 2026 temporarily prevented digital Xbox Series X|S owners from launching Grand Theft Auto VI. Physical disc owners and PlayStation 5 players were unaffected.",
+      "The disruption originated in Xbox Network authentication and digital ownership checks. It was not a Rockstar server issue. Xbox Series X retail disc players, verified via optical disc, and all PS5 players continued playing Leonida Story Mode normally.",
+      "To prevent a holiday lockout, while you are online go to Settings, then General, then Personalization, then My home Xbox, and enable Make this my home Xbox. If Xbox Live hiccups during Christmas week, toggle Settings, then General, then Network settings, then Go offline, launch GTA VI Story Mode locally, then reconnect later to sync cloud saves and achievements.",
+      "Unofficial fan note. Grand Theft Auto VI is by Rockstar Games. GTA Companion is not affiliated with Rockstar Games, Take-Two Interactive, Microsoft, or Xbox.",
+    ],
+    points: [
+      "The December 22 outage was Xbox Network authentication, not Rockstar's backend.",
+      "Xbox Series X retail disc players and all PS5 players were unaffected.",
+      "Set Make this my home Xbox while online, then use Go offline if Xbox Live fails during Christmas week.",
+    ],
+    sources: [
+      {
+        label: "EsportPort, GTA 6 news December 23, 2026: Xbox outage and Justice score",
+        href: "https://esportport.com/gta-6-news-dec-23-2026-xbox-outage-justice-score-no-1-lucia-travis-scott-video/",
+      },
+    ],
+  },
+  {
+    id: 36,
+    slug: "rockstar-sideshow-gta-vi-sixth-scale-figures",
+    title: "Rockstar teams up with Sideshow for official GTA VI sixth-scale collectible figures",
+    image: "/images/official/media/screenshots-people-lucia-caminos-lucia-caminos-01.webp",
+    imageAlt: "Lucia Caminos. Image: Rockstar Games",
+    summary:
+      "Rockstar Games has partnered with high-end collectibles maker Sideshow for an officially licensed line of Grand Theft Auto VI sixth-scale figures, with an RSVP notification list now live.",
+    date: "2026-12-17",
+    category: "Collectibles",
+    paragraphs: [
+      "Rockstar Games has partnered with Sideshow for an officially licensed line of Grand Theft Auto VI sixth-scale figures. An RSVP notification list is live via Sideshow and the IGN Store for release alerts and pre-order windows.",
+      "The official character roster, pricing, and shipping dates are still under wraps. Jason Duval and Lucia Caminos figures are widely expected to headline the collection.",
+      "This is the first major official GTA VI character figure collaboration beyond Rockstar's own physical soundtrack editions and the Macca the Crocodile figurine.",
+      "Unofficial fan note. Grand Theft Auto VI is by Rockstar Games. GTA Companion is not affiliated with Rockstar Games, Take-Two Interactive, Sideshow, or IGN.",
+    ],
+    points: [
+      "RSVP list open now via Sideshow and the IGN Store.",
+      "Sixth-scale line: roster, pricing, and shipping dates are not published yet.",
+      "First major official GTA VI character figure collaboration beyond soundtrack editions and Macca the Crocodile.",
+    ],
+    sources: [
+      {
+        label: "IGN, Rockstar teams up with Sideshow for GTA 6 collectibles",
+        href: "https://www.ign.com/articles/rockstar-teams-up-with-sideshow-for-gta-6-collectibles-rsvp-list-now-open",
+      },
+      {
+        label: "GTABoom, Sideshow official GTA 6 sixth-scale figures",
+        href: "https://www.gtaboom.com/sideshow-is-making-official-gta-6-sixth-scale-figures-with-rockstar-games-dafe",
+      },
+    ],
+  },
+  {
+    id: 35,
+    slug: "gta-vi-game-awards-2026-eight-wins",
+    title: "GTA VI sweeps The Game Awards 2026 with 8 wins, most-crowned game in TGA history",
+    image: "/images/official/news/announcement.webp",
+    imageAlt: keyArtAlt,
+    summary:
+      "Grand Theft Auto VI dominated The Game Awards 2026, winning Game of the Year, Player's Voice, and six additional categories, bringing its lifetime TGA tally to 10 trophies, the most in the show's history.",
+    date: "2026-12-11",
+    category: "Awards",
+    paragraphs: [
+      "Grand Theft Auto VI dominated The Game Awards 2026, winning Game of the Year, Player's Voice, and six additional categories. Combined with its two prior Most Anticipated Game awards, GTA VI now holds 10 total Game Awards trophies, the most in the show's history.",
+      "The eight TGA 2026 wins are Game of the Year, Best Game Direction, Best Narrative, Best Score & Music, Best Audio Design, Best Action/Adventure Game, Player's Voice (100% fan-voted), and Best Performance for Manni L. Perez as Lucia Caminos.",
+      "NoPixel V for Grand Theft Auto Online also took home Best User Creation, a Rockstar-adjacent win on the same night.",
+      "This note follows the December 7 report that GTA VI had reached the final round of Players' Voice. Unofficial fan note. Grand Theft Auto VI is by Rockstar Games. GTA Companion is not affiliated with Rockstar Games, Take-Two Interactive, or The Game Awards.",
+    ],
+    points: [
+      "Game of the Year, Best Game Direction, Best Narrative, Best Score & Music.",
+      "Best Audio Design, Best Action/Adventure Game, Player's Voice, Best Performance (Manni L. Perez).",
+      "10 lifetime TGA trophies, including two prior Most Anticipated Game awards.",
+      "NoPixel V for Grand Theft Auto Online won Best User Creation.",
+    ],
+    sources: [
+      { label: "Eurogamer, The Game Awards 2026 GTA 6 award winners", href: "https://www.eurogamer.net/the-game-awards-2026-gta-6-award-winners" },
+      {
+        label: "VGC, The Game Awards 2026 complete list of winners",
+        href: "https://www.videogameschronicle.com/news/the-game-awards-2026-complete-list-of-winners-as-gta-6-wins-game-of-the-year-and-7-more-awards/",
+      },
+    ],
+  },
+  {
+    id: 34,
+    slug: "gta-6-online-summer-2027-report",
+    title: "Report: GTA 6 Online won't launch until Summer 2027 at the earliest",
+    image: "/images/official/media/screenshots-places-leonida-keys-leonida-keys-01.webp",
+    imageAlt: "Leonida Keys shoreline. Image: Rockstar Games",
+    summary:
+      "Unlike GTA V Online, which launched two weeks after story mode, and Red Dead Online, one month post-launch, Rockstar's next multiplayer mode is reportedly still at least six months away.",
+    date: "2026-12-09",
+    category: "Online",
+    paragraphs: [
+      "A Kotaku report corroborated by Eurogamer and GameSpot cites sources close to development saying GTA 6 Online will not arrive before Summer 2027, with a beta test period reportedly under consideration. That is a report, not a Rockstar announcement. Rockstar has still not given an official online date.",
+      "The same sources point to the scale and complexity of Leonida's open world, plus the single-player campaign giving players months of Story Mode content while multiplayer is polished. GTA V Online launched two weeks after story mode. Red Dead Online launched one month after launch.",
+      "Rockstar historically reserves snow and festive events for Online modes. A Summer 2027 multiplayer launch would point to Christmas 2027 as the first likely official snowfall in Leonida.",
+      "Unofficial fan note. Grand Theft Auto VI is by Rockstar Games. GTA Companion is not affiliated with Rockstar Games, Take-Two Interactive, Kotaku, Eurogamer, or GameSpot.",
+    ],
+    points: [
+      "Summer 2027 earliest target, according to sources cited by Kotaku, Eurogamer, and GameSpot.",
+      "A beta test period is reportedly under consideration.",
+      "Rockstar has not announced an official GTA 6 Online date.",
+      "If Online is the home of festive snow, Christmas 2027 is the first likely official Leonida snowfall.",
+    ],
+    sources: [
+      { label: "Eurogamer, GTA 6 Online Summer 2027", href: "https://www.eurogamer.net/gta-6-online-summer-2027" },
+      {
+        label: "GameSpot, GTA 6 Online might not be here for a while",
+        href: "https://www.gamespot.com/articles/gta-6-online-might-not-be-here-for-a-while-report-says/",
+      },
+    ],
+  },
+  {
     id: 33,
     slug: "gta-vi-iran-sales-ban",
     title: "Iran bans GTA VI sales in shops and online",

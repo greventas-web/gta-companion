@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 import JsonLd from "@/components/JsonLd";
 import PageShell from "@/components/PageShell";
@@ -80,11 +81,21 @@ export default function VehiclesPage() {
       <QuickFacts
         facts={[
           { label: "Vehicles in the game", value: `${vehicleCounts.total}` },
-          { label: "Base models", value: `${vehicleCounts.baseModels}` },
-          { label: "Standout vehicles", value: `${vehicleCounts.standout}` },
+          { label: "Base models", value: `${vehicleCounts.baseModels} across 20 classes` },
+          { label: "Standout vehicles", value: `${vehicleCounts.standout} across 25 sets` },
           { label: "On this list", value: `${confirmed.length}` },
         ]}
       />
+      <p className="mt-4 max-w-3xl text-base leading-7 text-zinc-300">
+        You cannot buy cars in GTA VI Story Mode. Steal or claim them, pay a registration fee from $1,400 to $100,000 to
+        make them yours, and store them in one of 8 purchasable garages priced from $5,000 to $50,000. Cars and bikes also
+        need fuel or electric charging. Catalogued total as of December 23, 2026: {vehicleCounts.total} vehicles,{" "}
+        {vehicleCounts.baseModels} base models and {vehicleCounts.standout} Standout Vehicles. Fastest car:{" "}
+        <Link href="/guides/fastest-car-andrew-nodes-thrax" className="font-semibold text-pink-300 underline decoration-pink-300/40 underline-offset-4">
+          Andrew Node&apos;s Thrax
+        </Link>
+        , Speed 9.2.
+      </p>
 
       <VehicleBrowser vehicles={cards} />
 

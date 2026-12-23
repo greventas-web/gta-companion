@@ -30,6 +30,36 @@ export type UpdateGroup = {
  */
 export const updateGroups: readonly UpdateGroup[] = [
   {
+    id: "december-23-christmas",
+    title: "December 23",
+    entries: [
+      {
+        date: "2026-12-23",
+        title: "Christmas House and snow status",
+        href: "/news/gta-vi-christmas-update-snow-key-lento-house",
+        body: "No official snow patch is live in Leonida. Unused snow weather is already in the files, and the year-round Christmas House on Sunset Drive in Key Lento is open now.",
+      },
+    ],
+  },
+  {
+    id: "december-22-score-and-xbox",
+    title: "December 22",
+    entries: [
+      {
+        date: "2026-12-22",
+        title: "Justice score hits Billboard",
+        href: "/news/justice-gta-vi-score-billboard-no-1",
+        body: "The 51-track Original Score by Justice debuted at No. 1 on Billboard Top Dance Albums with 41,000 US equivalent album units.",
+      },
+      {
+        date: "2026-12-22",
+        title: "Xbox outage and offline play",
+        href: "/news/xbox-network-outage-gta-vi-offline-play",
+        body: "A December 22 Xbox Network outage blocked digital GTA VI copies. Disc owners and PS5 players were unaffected, and Home Xbox plus Go offline keep Story Mode playable.",
+      },
+    ],
+  },
+  {
     id: "december-20-patch-notes",
     title: "December 20",
     entries: [
@@ -38,6 +68,18 @@ export const updateGroups: readonly UpdateGroup[] = [
         title: "Patch notes tracker",
         href: "/guides/patch-notes",
         body: "A patch notes and known-bugs page now lists the 8 December update, the 30 November fix patch, and the mission checks to run if a job will not finish.",
+      },
+    ],
+  },
+  {
+    id: "december-17-sideshow",
+    title: "December 17",
+    entries: [
+      {
+        date: "2026-12-17",
+        title: "Sideshow sixth-scale figures",
+        href: "/news/rockstar-sideshow-gta-vi-sixth-scale-figures",
+        body: "Rockstar partnered with Sideshow for official GTA VI sixth-scale figures. The RSVP list is live, and roster, pricing, and shipping dates are not published yet.",
       },
     ],
   },
@@ -102,9 +144,27 @@ export const updateGroups: readonly UpdateGroup[] = [
     ],
   },
   {
+    id: "december-11-game-awards",
+    title: "December 11",
+    entries: [
+      {
+        date: "2026-12-11",
+        title: "Game Awards eight-win sweep",
+        href: "/news/gta-vi-game-awards-2026-eight-wins",
+        body: "GTA VI won Game of the Year, Player's Voice, Best Performance for Manni L. Perez, and five more categories, reaching 10 lifetime Game Awards trophies.",
+      },
+    ],
+  },
+  {
     id: "december-9",
     title: "December 9",
     entries: [
+      {
+        date: "2026-12-09",
+        title: "Online Summer 2027 report",
+        href: "/news/gta-6-online-summer-2027-report",
+        body: "Sources cited by Kotaku, Eurogamer, and GameSpot say GTA 6 Online will not arrive before Summer 2027. Rockstar has not announced an official online date.",
+      },
       {
         date: "2026-12-09",
         title: "Collectible and activity pins",

@@ -15,7 +15,7 @@ import { quickGuideCards } from "@/src/data/launch/quick-guides";
 
 export const metadata = pageMetadata(
   'GTA 6 locations',
-  'Unofficial GTA 6 locations: Vice City, Leonida Keys, Grassrivers, Port Gellhorn, Ambrosia and Mount Kalaga, with pictures and map links.'
+  'Unofficial GTA 6 locations: Vice City, Leonida Keys, Grassrivers, Port Gellhorn, Ambrosia and Mount Kalaga, with real-world inspirations, landmarks, vaults, shops, and secrets.'
 );
 
 const items = locations;
