@@ -103,6 +103,8 @@ export type SimpleCardProps = {
   markLabel?: string;
   /** Fixed 16:10 frame so list cards share one shape. */
   frame?: boolean;
+  /** 16:9 photo header, used for larger property cards. */
+  aspect?: "video";
   /** Link cards: never fall back to official Rockstar art. Shows our own still or our designed card instead. */
   ownImagesOnly?: boolean;
 };
@@ -182,6 +184,7 @@ export default function SimpleCard({
   mark,
   markLabel,
   frame = false,
+  aspect,
   ownImagesOnly = false,
 }: SimpleCardProps) {
   void ownImagesOnly;
@@ -216,7 +219,7 @@ export default function SimpleCard({
       data-img-status={designed ? "designed" : "photo"}
       data-img-src={resolved.src || ""}
       className={`relative h-full w-full min-w-0 overflow-hidden rounded-[24px] border border-white/10 bg-[#08080A] shadow-[0_16px_40px_-28px_rgba(0,0,0,.8)] transition duration-300 group-hover:-translate-y-1 group-hover:border-pink-400/50 group-active:scale-[0.99] ${
-        logo ? "flex flex-col bg-[#07070c]" : weaponPhoto ? "aspect-video" : frame ? "aspect-[16/10] min-h-[8.75rem]" : "aspect-[16/10]"
+        logo ? "flex flex-col bg-[#07070c]" : weaponPhoto || aspect === "video" ? "aspect-video" : frame ? "aspect-[16/10] min-h-[8.75rem]" : "aspect-[16/10]"
       }`}
     >
       {logo && resolved.src ? (

@@ -65,6 +65,8 @@ export default function ChallengesPage() {
                 key={challenge.slug}
                 href={`/challenges/${challenge.slug}`}
                 title={challenge.name}
+                image={challenge.image}
+                imageAlt={challenge.imageAlt}
                 line={challenge.goal}
                 small
                 trackId={challengeTrackId(challenge.slug)}

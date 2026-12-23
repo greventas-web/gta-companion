@@ -60,23 +60,28 @@ export default function PropertiesPage() {
           <Link href="/guides/properties-and-garages" className="text-pink-200 underline decoration-white/20 underline-offset-4">properties and garages guide</Link>.
         </p>
       </details>
-      {groups.map((group) => (
-        <CardGrid key={group.name} heading={groups.length > 1 ? group.name : undefined} count={group.list.length} dense>
+      {groups.map((group) => {
+        const photoCards = group.name !== "Hideouts";
+        return (
+        <CardGrid key={group.name} heading={groups.length > 1 ? group.name : undefined} count={group.list.length} dense={!photoCards}>
           {group.list.map((item) => (
             <SimpleCard
               key={item.slug}
               href={`/properties/${item.slug}`}
               title={item.name}
               image={item.image}
+              imageAlt={item.imageAlt}
               eyebrow={item.type}
               line={item.area.toLowerCase().includes(item.region.toLowerCase()) ? item.area : `${item.area} · ${item.region}`}
               price={item.price}
               mapHref={staticMapHref("property", item.slug) ?? (item.map.kind === "area" ? `/map?pin=${encodeURIComponent(item.map.pinId)}` : undefined)}
-              small
+              small={!photoCards}
+              aspect={photoCards ? "video" : undefined}
             />
           ))}
         </CardGrid>
-      ))}
+        );
+      })}
       <FaqSection faqs={faqs} />
       <QuickGuideGrid guides={quickGuideCards(["buy-a-house", "fix-railing", "register-car", "garage-codes", "la-perle-garage", "feng-shui", "pet-snake", "jasons-stash", "skip-time", "just-a-scratch"])} />
     </PageShell>

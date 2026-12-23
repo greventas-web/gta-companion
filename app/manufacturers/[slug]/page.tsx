@@ -8,6 +8,7 @@ import SimpleCard from "@/components/simple/SimpleCard";
 import { manufacturers } from "@/data/manufacturers";
 import { vehicles } from "@/data/vehicles";
 import { manufacturerListImage, vehicleImages } from "@/lib/media/catalog";
+import { shotsFor } from "@/lib/vehicles/photos";
 import { staticMapHref } from "@/lib/map/catalog";
 import { detailMetadata } from "@/lib/pages";
 import { shortText } from "@/lib/simple/text";
@@ -67,7 +68,15 @@ export default async function ManufacturersDetailPage({ params }: Props) {
         {cars.length > 0 ? (
           <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
             {cars.map((vehicle) => (
-              <SimpleCard key={vehicle.slug} href={`/vehicles/${vehicle.slug}`} title={vehicle.name} image={vehicleImages(vehicle)[0]} eyebrow={vehicle.category} small />
+              <SimpleCard
+                key={vehicle.slug}
+                href={`/vehicles/${vehicle.slug}`}
+                title={vehicle.name}
+                image={vehicleImages(vehicle)[0]}
+                imageAlt={shotsFor(vehicle.slug)[0]?.alt ?? vehicle.imageAlt ?? vehicle.name}
+                eyebrow={vehicle.category}
+                small
+              />
             ))}
           </div>
         ) : null}
