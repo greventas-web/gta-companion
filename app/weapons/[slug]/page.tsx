@@ -50,6 +50,12 @@ export default async function WeaponPage({ params }: Props) {
         title={weapon.name}
         image={weapon.image}
         imageAlt={weapon.imageAlt}
+        heroAspect="video"
+        gallery={weapon.gallery.map((src) => ({
+          src,
+          alt: `${weapon.name} gameplay still`,
+          credit: src.startsWith("/images/official/") ? "Image: Rockstar Games" : undefined,
+        }))}
         mark={weaponMark(weapon.category, weapon.type)}
         markLabel={weapon.name}
         price={weapon.price}

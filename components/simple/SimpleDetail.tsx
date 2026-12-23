@@ -5,6 +5,7 @@ import AdSlot from "@/components/ads/AdSlot";
 import Breadcrumb from "@/components/Breadcrumb";
 import { mapPinHref } from "@/components/map/MapPinLink";
 import DesignedPlate from "@/components/media/DesignedPlate";
+import ShotGallery from "@/components/media/ShotGallery";
 import { cardArt, kindFromHref, resolveRealImage } from "@/lib/simple/cardImage";
 import type { CatalogMark } from "@/lib/simple/marks";
 import { isRadioLogoSrc } from "@/lib/simple/radio";
@@ -64,6 +65,10 @@ export type SimpleDetailProps = {
   ownImagesOnly?: boolean;
   /** Use a passed official Rockstar image and credit it. */
   allowOfficial?: boolean;
+  /** 16:9 hero so a landscape still is not cropped. */
+  heroAspect?: "video";
+  /** Extra stills shown under the facts, such as earlier gameplay frames. */
+  gallery?: readonly { src: string; alt: string; credit?: string }[];
   children?: React.ReactNode;
 };
 
@@ -102,6 +107,8 @@ export default function SimpleDetail({
   badge,
   compactVisual = false,
   ownImagesOnly = false,
+  heroAspect,
+  gallery,
 }: SimpleDetailProps) {
   const mapHref = mapLink ?? (mapPin ? mapPinHref(mapPin) : null);
   const text = shortText(summary, 2);
@@ -127,10 +134,68 @@ export default function SimpleDetail({
   const actionClass =
     "inline-flex min-h-11 items-center justify-center rounded-full px-5 py-2.5 text-sm font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-400 active:scale-[0.98]";
 
+  const titleBlock = (
+    <div className="flex flex-wrap items-end justify-between gap-3">
+      <div className="min-w-0">
+        {eyebrow ? (
+          <p className="text-[11px] font-black uppercase tracking-[0.22em] text-pink-200">{eyebrow}</p>
+        ) : null}
+        <div className="mt-2 flex flex-wrap items-center gap-3">
+          <h1 className="max-w-4xl break-words text-4xl font-black leading-[0.95] tracking-[-0.04em] text-white sm:text-6xl">
+            {title}
+          </h1>
+          {trackId ? <TrackButton id={trackId} label={title} labeled /> : null}
+        </div>
+        {price || badge ? (
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            {price ? <PriceChip price={price} /> : null}
+            {badge ? (
+              <span className="inline-flex items-center rounded-full border border-pink-300/30 bg-pink-500/15 px-3 py-1 text-sm font-black text-pink-100">
+                {badge}
+              </span>
+            ) : null}
+          </div>
+        ) : null}
+      </div>
+      {isArt && resolved.isArtwork ? <ArtworkTag /> : null}
+    </div>
+  );
+
   return (
     <section className="mx-auto max-w-[1400px]">
       <Breadcrumb items={crumbs} />
 
+      {heroAspect === "video" ? (
+        <>
+          <header
+            data-img-source={resolved.source}
+            data-mark={mark}
+            data-maker={markLabel || undefined}
+            className="relative mt-5 overflow-hidden rounded-[28px] border border-white/10 bg-[#08080A]"
+          >
+            <div className="relative aspect-video">
+              {backdrop ? (
+                <Image
+                  src={backdrop}
+                  alt={heroAlt}
+                  fill
+                  priority
+                  sizes="(max-width: 1400px) 100vw, 1400px"
+                  className="object-cover object-center"
+                />
+              ) : (
+                <DesignedPlate title={title} kind={kind} large />
+              )}
+            </div>
+            {credit ? (
+              <p className="px-5 py-3 text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-400 sm:px-8">
+                {credit}
+              </p>
+            ) : null}
+          </header>
+          <div className="mt-5">{titleBlock}</div>
+        </>
+      ) : (
       <header
         data-img-source={resolved.source}
         data-mark={mark}
@@ -165,30 +230,7 @@ export default function SimpleDetail({
             </div>
           ) : null}
 
-          <div className="flex flex-wrap items-end justify-between gap-3">
-            <div className="min-w-0">
-              {eyebrow ? (
-                <p className="text-[11px] font-black uppercase tracking-[0.22em] text-pink-200">{eyebrow}</p>
-              ) : null}
-              <div className="mt-2 flex flex-wrap items-center gap-3">
-                <h1 className="max-w-4xl break-words text-4xl font-black leading-[0.95] tracking-[-0.04em] text-white sm:text-6xl">
-                  {title}
-                </h1>
-                {trackId ? <TrackButton id={trackId} label={title} labeled /> : null}
-              </div>
-              {price || badge ? (
-                <div className="mt-4 flex flex-wrap items-center gap-2">
-                  {price ? <PriceChip price={price} /> : null}
-                  {badge ? (
-                    <span className="inline-flex items-center rounded-full border border-pink-300/30 bg-pink-500/15 px-3 py-1 text-sm font-black text-pink-100">
-                      {badge}
-                    </span>
-                  ) : null}
-                </div>
-              ) : null}
-            </div>
-            {isArt && resolved.isArtwork ? <ArtworkTag /> : null}
-          </div>
+          {titleBlock}
         </div>
         {credit ? (
           <p className="relative z-10 px-5 pb-3 text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-400 sm:px-8">
@@ -196,10 +238,13 @@ export default function SimpleDetail({
           </p>
         ) : null}
       </header>
+      )}
 
       {text ? <p className="mt-6 max-w-3xl text-lg font-medium leading-8 text-zinc-100 sm:text-xl">{text}</p> : null}
 
       {factList.length > 0 ? <QuickFacts wide className="mt-6" facts={factList} /> : null}
+
+      {gallery && gallery.length > 0 ? <ShotGallery shots={gallery} heading="More frames" /> : null}
 
       {barList.length > 0 ? (
         <div className="mt-6 grid gap-4 rounded-[20px] border border-white/10 bg-white/[0.03] p-5 sm:grid-cols-3">
