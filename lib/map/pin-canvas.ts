@@ -20,7 +20,7 @@ import * as L from "leaflet";
  *    screen cell so zoomed-out views stay readable and cheap.
  */
 
-export type PinGroup = "landmark" | "layer" | "core";
+export type PinGroup = "key" | "landmark" | "layer" | "core";
 
 export type CanvasPin = {
   id: string;
@@ -31,6 +31,8 @@ export type CanvasPin = {
   sprite: string;
   done: boolean;
   title: string;
+  /** Always-visible name under the pin. Used for Key Points. */
+  label?: string;
 };
 
 export type PinSprite = { canvas: HTMLCanvasElement | HTMLImageElement; size: number } | null;
@@ -48,14 +50,15 @@ type ClusterHit = { x: number; y: number; r: number; gx: number; gy: number };
 
 /** Overscan around the viewport, as a fraction of its size, on each side. */
 const PADDING = 0.4;
-/** Screen cell for grouping crowded bulk-layer pins. */
-const LAYER_CELL_PX = 46;
-/** Layer pins stop grouping once the map is at least this zoomed in. */
-const LAYER_CLUSTER_UNTIL_ZOOM = 4.25;
+/** Screen cell for grouping crowded pins. */
+const CLUSTER_CELL_PX = 52;
+/** Pins stop grouping once the map is at least this zoomed in. */
+const CLUSTER_UNTIL_ZOOM = 3.6;
 
-const CLUSTER_COLOR: Record<Exclude<PinGroup, "core">, string> = {
+const CLUSTER_COLOR: Record<Exclude<PinGroup, "key">, string> = {
   landmark: "#7c3aed",
   layer: "#c026d3",
+  core: "#db2777",
 };
 
 type Bucket = { sx: number; sy: number; n: number; first: number };
@@ -164,14 +167,12 @@ export function mountPinCanvas(map: LeafletMap, handlers: PinCanvasHandlers) {
     const yMax = (oy + margin) / k;
     const yMin = (oy - h - margin) / k;
 
-    const clusterLayer = paintZoom < LAYER_CLUSTER_UNTIL_ZOOM;
-    const clusterLandmarks = paintZoom < 0.25;
-    const layerCell = LAYER_CELL_PX;
-    const landmarkCell = 3200 * k;
-
-    const buckets: Map<number, Bucket>[] = [new Map(), new Map()]; // 0 landmark, 1 layer
-    const single: number[][] = [[], [], []]; // draw order lists: landmark, layer, core
+    const clustering = paintZoom < CLUSTER_UNTIL_ZOOM;
+    const buckets: Map<number, Bucket>[] = [new Map(), new Map(), new Map()]; // landmark, layer, core
+    const single: number[][] = [[], [], [], []]; // landmark, layer, core, key
     const stride = 100000;
+    const groupIndex = (group: PinGroup) =>
+      group === "landmark" ? 0 : group === "layer" ? 1 : group === "core" ? 2 : 3;
 
     for (let i = 0; i < pins.length; i += 1) {
       const x = xs[i];
@@ -180,18 +181,12 @@ export function mountPinCanvas(map: LeafletMap, handlers: PinCanvasHandlers) {
       const group = pins[i].group;
       const px = k * x + ox;
       const py = -k * y + oy;
-      if (group === "core") {
-        single[2].push(i);
+      if (group === "key" || !clustering) {
+        single[groupIndex(group)].push(i);
         continue;
       }
-      const clustered = group === "landmark" ? clusterLandmarks : clusterLayer;
-      if (!clustered) {
-        single[group === "landmark" ? 0 : 1].push(i);
-        continue;
-      }
-      const cell = group === "landmark" ? landmarkCell : layerCell;
-      const key = Math.floor(px / cell) * stride + Math.floor(py / cell);
-      const map2 = buckets[group === "landmark" ? 0 : 1];
+      const key = Math.floor(px / CLUSTER_CELL_PX) * stride + Math.floor(py / CLUSTER_CELL_PX);
+      const map2 = buckets[groupIndex(group)];
       const bucket = map2.get(key);
       if (bucket) {
         bucket.sx += px;
@@ -204,11 +199,11 @@ export function mountPinCanvas(map: LeafletMap, handlers: PinCanvasHandlers) {
 
     const nextScreen: Screen[] = [];
     const nextClusters: ClusterHit[] = [];
-    const bubbles: { cx: number; cy: number; n: number; group: Exclude<PinGroup, "core"> }[] = [];
+    const bubbles: { cx: number; cy: number; n: number; group: Exclude<PinGroup, "key"> }[] = [];
 
     // A bucket with a single pin is drawn as that pin; larger ones become a bubble.
     for (let index = 0; index < buckets.length; index += 1) {
-      const group = index === 0 ? "landmark" : "layer";
+      const group = index === 0 ? "landmark" : index === 1 ? "layer" : "core";
       for (const bucket of buckets[index].values()) {
         if (bucket.n === 1) single[index].push(bucket.first);
         else bubbles.push({ cx: bucket.sx / bucket.n, cy: bucket.sy / bucket.n, n: bucket.n, group });
@@ -233,6 +228,30 @@ export function mountPinCanvas(map: LeafletMap, handlers: PinCanvasHandlers) {
           title: pin.title,
           group: pin.group,
         });
+        if (pin.label) {
+          const text = pin.label;
+          ctx.font = "700 11px ui-sans-serif, system-ui, sans-serif";
+          const width = ctx.measureText(text).width;
+          const labelY = py + (sprite?.size ?? 28) / 2 + 11;
+          ctx.fillStyle = "rgba(8, 6, 16, 0.82)";
+          ctx.beginPath();
+          const left = px - width / 2 - 6;
+          const top = labelY - 9;
+          const boxW = width + 12;
+          const boxH = 16;
+          const radius = 8;
+          ctx.moveTo(left + radius, top);
+          ctx.arcTo(left + boxW, top, left + boxW, top + boxH, radius);
+          ctx.arcTo(left + boxW, top + boxH, left, top + boxH, radius);
+          ctx.arcTo(left, top + boxH, left, top, radius);
+          ctx.arcTo(left, top, left + boxW, top, radius);
+          ctx.closePath();
+          ctx.fill();
+          ctx.fillStyle = "#ffffff";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(text, px, labelY);
+        }
       }
     }
 
