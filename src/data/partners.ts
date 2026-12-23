@@ -56,6 +56,14 @@ export const partners: readonly Partner[] = [
     rel: ["noopener"],
   },
   {
+    name: "Leonida Fieldbook",
+    url: "https://leonidafieldbook.net",
+    description:
+      "An independent, free interactive GTA VI map and completion tracker with collectible, mission, and Gold Vehicle progress tracking.",
+    category: "Fan site",
+    rel: ["noopener"],
+  },
+  {
     name: "ZoneX",
     url: "https://www.youtube.com/@ZoneXbez",
     description: "GTA 6 videos from ZoneX on YouTube.",
