@@ -50,6 +50,8 @@ export default async function ChallengePage({ params }: Props) {
         ]}
         eyebrow={`${category?.name ?? ""} challenge`}
         title={challenge.name}
+        image={challenge.image}
+        imageAlt={challenge.imageAlt}
         summary={challenge.goal}
         facts={[
           { label: "Group", value: category?.name ?? "" },
@@ -64,6 +66,8 @@ export default async function ChallengePage({ params }: Props) {
         related={others.map((item) => ({
           href: `/challenges/${item.slug}`,
           title: item.name,
+          image: item.image,
+          imageAlt: item.imageAlt,
           trackId: challengeTrackId(item.slug),
           small: true,
         }))}
