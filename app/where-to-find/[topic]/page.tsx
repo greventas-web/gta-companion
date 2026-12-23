@@ -62,6 +62,7 @@ export default async function WhereToFindTopicPage({ params }: Props) {
   checkPins(topic);
 
   const places = wherePlaces(topic);
+  const heroImage = imageForPath(`/where-to-find/${topic.slug}`) ?? imageForPin(topic.mapPin);
   const groups = [...new Set(places.map((place) => place.group))];
   // Count of each chain ("Podium Sports – Southside" counts as Podium Sports), from the list itself.
   const chains = Object.entries(
@@ -100,7 +101,7 @@ export default async function WhereToFindTopicPage({ params }: Props) {
       />
       <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Where to find", href: "/where-to-find" }, { label: topic.label }]} />
       <div className="mt-6">
-        <SimpleHero title={topic.label} kind="store" image="/images/footage/places/uncle-jacks-liquor-bayside.webp" imageAlt="Uncle Jack's Liquor in Bayside" />
+        <SimpleHero title={topic.label} kind="store" image={heroImage.src} imageAlt={heroImage.alt} />
       </div>
       <UpdatedLine />
       <section className="mt-6 max-w-3xl">

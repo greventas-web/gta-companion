@@ -1,11 +1,14 @@
 /**
  * Photos of one exact place, keyed by its page path. Each is our own GTA 6
  * gameplay still or an official Rockstar image of that same place.
+ * Category cards on /where-to-find also use 16:9 location photos in
+ * /images/where-to-find when a unique still of that category is needed.
  * Fact check: /workspace/videos/stills-inventory.md (Batch 3)
  */
 type PlaceImage = { src: string; alt: string };
 
 const F = "/images/footage";
+const W = "/images/where-to-find";
 
 const chucks: PlaceImage = {
   src: `${F}/brands/ammu-nation.webp`,
@@ -76,17 +79,62 @@ const PLACE_IMAGES: Record<string, PlaceImage> = {
   "/properties": jasonsHouse,
   // Batch 4 (stills-inventory.md): hub and topic cards that link to these pages.
   "/where-to-find/pay-n-spray": paynsprayKeyLento,
-  "/where-to-find/garages": jasonsHouse,
-  "/where-to-find/melee-and-explosives": chucks,
+  "/where-to-find/garages": {
+    src: `${W}/garages.webp`,
+    alt: "A silver sports car raised on a lift in an open garage facing the ocean",
+  },
+  "/where-to-find/melee-and-explosives": {
+    src: `${W}/melee-and-explosives.webp`,
+    alt: "A baseball bat, crowbar, and machete on a crate in a dim storeroom of cases and duffel bags",
+  },
   // Batch 5: our own footage replaces the official stills here.
   "/where-to-find/jewelry-stores-and-pawn-shops": {
     src: "/images/footage/jewelry-stores-and-pawn-shops/joyeria-empenos.webp",
     alt: "The Joyería Empeños pawn shop sign on a strip mall next to Zeke's Gadgets",
   },
-  // Content batch 5: a real gas station screenshot (247 Gas pump, Services prompt).
   "/where-to-find/gas-stations": {
-    src: "/images/footage/guides/refuel-nozzle.webp",
-    alt: "A fuel nozzle at a gas pump",
+    src: `${W}/gas-stations.webp`,
+    alt: "A pastel gas station canopy with pumps at sunset, palm trees behind the lot",
+  },
+  "/where-to-find/fences": {
+    src: `${W}/fences.webp`,
+    alt: "Gold watches and jewelry in a glass pawn counter, with a Vice City street at dusk outside",
+  },
+  "/where-to-find/payday-loans": {
+    src: `${W}/payday-loans.webp`,
+    alt: "A peach stucco storefront with palm trees and an empty parking lot",
+  },
+  "/where-to-find/car-washes": {
+    src: `${W}/car-washes.webp`,
+    alt: "A red sports car covered in foam inside a neon-lit car wash at sunset",
+  },
+  "/where-to-find/gyms": {
+    src: `${W}/gyms.webp`,
+    alt: "An open-air gym with dumbbells and benches facing the ocean at sunset",
+  },
+  "/where-to-find/street-food": {
+    src: `${W}/street-food.webp`,
+    alt: "A cook grilling skewers beside a food truck on a crowded beach boardwalk at sunset",
+  },
+  "/where-to-find/liquor-stores": {
+    src: `${W}/liquor-stores.webp`,
+    alt: "A neon-lit liquor storefront at night, bottles lining the windows on a wet street",
+  },
+  "/where-to-find/fast-food": {
+    src: `${W}/fast-food.webp`,
+    alt: "A pastel drive-in diner by the water at sunset, a vintage car parked at the curb",
+  },
+  "/where-to-find/electronics-stores": {
+    src: `${W}/electronics-stores.webp`,
+    alt: "A bright electronics showroom with laptops, phones, and headphones on white tables",
+  },
+  "/where-to-find/footwear-stores": {
+    src: `${W}/footwear-stores.webp`,
+    alt: "A pastel shoe store with sneakers on lit shelves and a display bench",
+  },
+  "/where-to-find/cafes": {
+    src: `${W}/cafes.webp`,
+    alt: "A pastel cafe takeout window with coffee, a croissant, and outdoor tables on a palm-lined street",
   },
   "/where-to-find/hair-salons": {
     src: "/images/footage/hair-salons/pearl-house-hair-salon.webp",

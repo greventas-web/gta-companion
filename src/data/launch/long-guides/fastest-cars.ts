@@ -102,9 +102,9 @@ export const fastestCarsGuide: LongGuide = {
         "On paper the Schafter V12 is nothing special: Speed 6.0. In practice it got Lucia through Steal The Car For Raul, where you steal one and the wanted level swings between three and five stars on the way to Leonida Auto World. We got it there. Laura drove one in her game too, in a separate job where it was the car for a hostage chase. Nobody picks it for the rating, but it held up both times.",
       ],
       image: {
-        src: "/images/footage/vehicles/benefactor-schafter-v12.webp",
-        alt: "A dark Benefactor Schafter V12 four-door parked on a street",
-        caption: "The Schafter V12 we took for Raul. Rated 6.0, steady in a long chase.",
+        src: "/images/showroom/vehicles/benefactor-schafter-v12.webp",
+        alt: "A silver Benefactor Schafter V12 on a sunlit Vice City coastal road",
+        caption: "The Schafter V12. Rated 6.0, steady in a long chase.",
         width: 1280,
         height: 720,
       },
@@ -145,7 +145,7 @@ export const fastestCarsGuide: LongGuide = {
     },
   ],
   related: [
-    { href: "/vehicles", title: "All vehicles", image: "/images/footage/vehicles/imponte-phoenix.webp", imageAlt: "The red Imponte Phoenix in the Hamlet police impound", kind: "vehicle" },
+    { href: "/vehicles", title: "All vehicles", image: "/images/showroom/vehicles/imponte-phoenix.webp", imageAlt: "An Imponte Phoenix on a sunlit Vice City coastal road", kind: "vehicle" },
     { href: "/guides/hidden-cars#randy", title: "Randy's wish list", kind: "vehicle" },
     { href: "/guides/make-money-fast#chapter-3-cars-banks", title: "Sell cars to Randy", kind: "money" },
     { href: "/where-to-find/mod-shops", title: "Mod shops", kind: "vehicle" },
