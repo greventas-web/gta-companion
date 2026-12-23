@@ -1,6 +1,8 @@
 import SimpleCard, { CardGrid } from "@/components/simple/SimpleCard";
 import SimpleDetail from "@/components/simple/SimpleDetail";
+import { resolveRealImage } from "@/lib/simple/cardImage";
 import { imageForPath } from "@/lib/simple/placeImages";
+import { photoFirst } from "@/lib/simple/photoFirst";
 import { extraGroups, extraPages, type ExtraCategory, type ExtraEntry } from "@/src/data/launch/expansion";
 
 const LABEL: Record<ExtraCategory, string> = {
@@ -29,25 +31,39 @@ export function extraHref(category: ExtraCategory, entry: ExtraEntry) {
 export function ExtraGrids({ category, ownImagesOnly = false }: { category: ExtraCategory; ownImagesOnly?: boolean }) {
   return (
     <>
-      {extraGroups(category).map((group) => (
-        <CardGrid key={group.name} id={groupId(group.name)} heading={group.name} count={group.list.length} dense>
-          {group.list.map((entry) => (
-            <SimpleCard
-              key={entry.slug}
-              href={extraHref(category, entry)}
-              title={entry.name}
-              image={entry.image ?? imageForPath(extraHref(category, entry))?.src}
-              imageAlt={entry.imageAlt}
-              eyebrow={entry.meta}
-              price={entry.price}
-              mapPin={entry.pin}
-              kind={category === "stores" ? kindForStoreGroup(group.name) : undefined}
-              small
-              ownImagesOnly={ownImagesOnly}
-            />
-          ))}
-        </CardGrid>
-      ))}
+      {extraGroups(category).map((group) => {
+        // Location extras are the places catalog. Leave that order alone.
+        const list =
+          category === "locations"
+            ? group.list
+            : photoFirst(group.list, (entry) =>
+                Boolean(
+                  resolveRealImage({
+                    image: entry.image ?? imageForPath(extraHref(category, entry))?.src,
+                    title: entry.name,
+                  }).src
+                )
+              );
+        return (
+          <CardGrid key={group.name} id={groupId(group.name)} heading={group.name} count={list.length} dense>
+            {list.map((entry) => (
+              <SimpleCard
+                key={entry.slug}
+                href={extraHref(category, entry)}
+                title={entry.name}
+                image={entry.image ?? imageForPath(extraHref(category, entry))?.src}
+                imageAlt={entry.imageAlt}
+                eyebrow={entry.meta}
+                price={entry.price}
+                mapPin={entry.pin}
+                kind={category === "stores" ? kindForStoreGroup(group.name) : undefined}
+                small
+                ownImagesOnly={ownImagesOnly}
+              />
+            ))}
+          </CardGrid>
+        );
+      })}
     </>
   );
 }

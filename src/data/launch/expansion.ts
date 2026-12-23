@@ -183,7 +183,8 @@ const stores: ExtraEntry[] = [
     group: "Other shops",
     meta: "Port Gellhorn",
     pin: p("uncle-jacks-liquor"),
-   
+    image: "/images/footage/places/uncle-jacks-liquor-bayside.webp",
+    imageAlt: "The Uncle Jack's Liquor storefront, with the liquor store sign above the windows",
     summary: "A liquor store in Port Gellhorn.",
   },
   ...whereStores("clothing-stores", "Clothing stores", "Clothes"),
@@ -205,10 +206,10 @@ const characters: ExtraEntry[] = [
   { slug: "lori", name: "Lori", group: "Story characters", meta: "Leonida Keys", image: "/images/footage/characters/lori.webp", summary: "Brian Heder's third wife. She helps run his boat yard in the Keys and is known for her sangria.", links: [{ href: "/characters/brian-heder", label: "Brian Heder" }] },
   { slug: "kenton-rees", name: "Kenton Rees", group: "Story characters", meta: "Treasure diving", image: "/images/footage/characters/kenton-rees.webp", summary: "An old friend of Brian who runs a scuba boat business in Key Lento. He sends Jason on treasure dives.", links: [{ href: "/guides/make-money-fast#chapter-1", label: "Treasure diving for Kenton" }] },
   { slug: "moses-watkins", name: "Moses Watkins", group: "Story characters", meta: "Car fence · Port Gellhorn", image: "/images/footage/characters/moses-watkins.webp", imageAlt: "Moses Watkins in a garage, facing the camera, with stacked tires behind him", summary: "A Port Gellhorn car fence you meet in Chapter 2. He gives you the tools to steal mid-range cars and buys them.", links: [{ href: "/guides/make-money-fast#chapter-2", label: "Sell cars to Moses" }] },
-  { slug: "dunk-porter", name: "Dunk Porter", group: "Story characters", meta: "Fence", summary: "A Chapter 2 contact who buys drugs, jewelry and marked bills." },
-  { slug: "yasmani-cabrera", name: "Yasmani Cabrera", group: "Story characters", meta: "Fence · Jewelry", summary: "Your jewelry buyer from early Chapter 3. He sends tips on stores to rob.", links: [{ href: "/guides/make-money-fast#chapter-3-jewelry", label: "Rob jewelry stores" }] },
-  { slug: "randy-kozlov", name: "Randy Kozlov", group: "Story characters", meta: "Car fence · Vice City", summary: "A car fence in western Vice City from mid Chapter 3. He wants high-end cars and pays more for clean ones.", links: [{ href: "/guides/make-money-fast#chapter-3-cars-banks", label: "Randy's wish list" }] },
-  { slug: "wyman", name: "Wyman", group: "Ultimate Edition", meta: "Car collector", summary: "A car collector who asks you to find and restore abandoned classic cars. Ultimate Edition only.", links: [{ href: "/where-to-find/garages/paradise-garage", label: "Paradise Garage" }, { href: "/guides/hidden-cars#wyman", label: "Wyman car locations" }] },
+  { slug: "dunk-porter", name: "Dunk Porter", group: "Story characters", meta: "Fence", image: "/images/wiki/characters/dunk-porter.webp", imageAlt: "Dunk Porter in GTA VI", summary: "A Chapter 2 contact who buys drugs, jewelry and marked bills." },
+  { slug: "yasmani-cabrera", name: "Yasmani Cabrera", group: "Story characters", meta: "Fence · Jewelry", image: "/images/wiki/characters/yasmani-cabrera.webp", imageAlt: "Yasmani Cabrera in GTA VI", summary: "Your jewelry buyer from early Chapter 3. He sends tips on stores to rob.", links: [{ href: "/guides/make-money-fast#chapter-3-jewelry", label: "Rob jewelry stores" }] },
+  { slug: "randy-kozlov", name: "Randy Kozlov", group: "Story characters", meta: "Car fence · Vice City", image: "/images/wiki/characters/randy-kozlov.webp", imageAlt: "Randy Kozlov in GTA VI", summary: "A car fence in western Vice City from mid Chapter 3. He wants high-end cars and pays more for clean ones.", links: [{ href: "/guides/make-money-fast#chapter-3-cars-banks", label: "Randy's wish list" }] },
+  { slug: "wyman", name: "Wyman", group: "Ultimate Edition", meta: "Car collector", image: "/images/official/editions/ultimate_edition_wyman_car_collection_01.webp", imageAlt: "Wyman at Wyman's World Auto Salvage. Image: Rockstar Games", summary: "A car collector who asks you to find and restore abandoned classic cars. Ultimate Edition only.", links: [{ href: "/where-to-find/garages/paradise-garage", label: "Paradise Garage" }, { href: "/guides/hidden-cars#wyman", label: "Wyman car locations" }] },
 ];
 
 const chain = (name: string, kind: string, where: string): ExtraEntry => ({

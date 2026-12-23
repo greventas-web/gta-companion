@@ -221,9 +221,12 @@ export const stores: Store[] = [
     editionLabel: "Ultimate Edition only",
     summary:
       "Ultimate Edition mod shop in Crosstown, Vice City, for interiors, rims, and donk styling.",
+    image: "/images/official/places/rideout-customs.webp",
+    imageAlt: "The Rideout Customs storefront, with the shop name on the sign above the closed bay door",
+    imageCaption: "Rideout Customs exterior from An Extended Look. Image: Rockstar Games.",
     hasPin: true,
     mapNote:
-      "The pin is a gtadb.org landmark for the shop in Crosstown. The still in the editions set is a customized car, not the shop, so it is not used on this page.",
+      "The pin is a gtadb.org landmark for the shop in Crosstown. The editions stills of the customized car are not used on this page.",
     facts: [
       {
         label: "What Rockstar says",
@@ -274,9 +277,12 @@ export const stores: Store[] = [
     editionLabel: "Ultimate Edition only",
     summary:
       "Ultimate Edition mod shop in Lake Leonida for off-road work and hand-painted automotive art. A street pin has not been published.",
+    image: "/images/official/editions/ultimate_edition_one_eyed_willie_03.webp",
+    imageAlt: "Inside One-Eyed Willie's, with a green off-road truck on the shop floor and mechanics working on it",
+    imageCaption: "Official Ultimate Edition still of the shop interior. Image: Rockstar Games.",
     hasPin: false,
     mapNote:
-      "gtadb.org has a landmark id for the shop and no coordinates in the November 17, 2026 dump, so this page does not pretend the lake marker is the shop door. The editions still is an off-road vehicle, not the building, so it is not used here.",
+      "gtadb.org has a landmark id for the shop and no coordinates in the November 17, 2026 dump, so this page does not pretend the lake marker is the shop door.",
     mapLink: {
       href: "/map?pin=confirmed:lake-leonida",
       title: "Lake Leonida on the map",
@@ -397,9 +403,12 @@ export const stores: Store[] = [
     editionLabel: "Not an edition bonus",
     summary:
       "Vice City flea market named on Rockstar's Only in Leonida page, known there for bootleg brands.",
+    image: "/images/wiki/places/tisha-wocka-flea-market.webp",
+    imageAlt: "The Tisha-Wocka flea market from above, with the yellow Flea Market building and rows of stalls",
+    imageCaption: "In-game still of the flea market. Image: Rockstar Games, via GTA Wiki.",
     hasPin: true,
     mapNote:
-      "The name is official. gtadb.org tagged its landmark demolished in the November 17, 2026 dump, so the mapped building may have changed. There is no official still of the market in this image set.",
+      "The name is official. gtadb.org tagged its landmark demolished in the November 17, 2026 dump, so the mapped building may have changed.",
     facts: [
       {
         label: "What Rockstar says",

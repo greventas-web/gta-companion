@@ -34,7 +34,7 @@ export type PropertyRecord = {
   links: readonly PropertyLink[];
   sources: readonly CitedSource[];
   map: PropertyMapLink;
-  /** Real in-game still of this property, from our own footage. */
+  /** Real in-game still of this property. */
   image?: string;
   imageAlt?: string;
 };
@@ -129,6 +129,8 @@ export const properties: PropertyRecord[] = [
     edition: "Vintage Vice City Pack",
     howToGet:
       "It comes with the Vintage Vice City Pack. Rockstar Support says that pack is included with purchases before November 20, 2026. The pack is not limited to the Ultimate Edition.",
+    image: "/images/wiki/places/shore-court.webp",
+    imageAlt: "The Shore Court garage exterior, with a closed roll-up door in a white alley building",
     summary:
       "Personal garage near Ocean Beach in the Vintage Vice City Pack, with a weapon locker and a place to leave stolen goods.",
     description:
@@ -159,6 +161,8 @@ export const properties: PropertyRecord[] = [
     area: "Watson Bay",
     edition: "Ultimate Edition",
     howToGet: "Included with the Ultimate Edition.",
+    image: "/images/official/editions/ultimate_edition_vapid_buggy_04.webp",
+    imageAlt: "The Paradise Garage in Watson Bay, with the Dominator Buggy parked outside the open bay. Image: Rockstar Games",
     summary:
       "Ultimate Edition garage in Watson Bay, with a weapon locker and a place to leave stolen goods. The Dominator Buggy is stored here.",
     description:
@@ -229,6 +233,8 @@ properties.push(
     area: "Port Gellhorn",
     edition: "Not an edition bonus",
     howToGet: "Moses gives it to you in Chapter 2, after the mission Daily Driver.",
+    image: "/images/wiki/places/port-gellhorn-station-garage.webp",
+    imageAlt: "The Port Gellhorn Station Garage shed, with a brown roll-up door and a Repair and Salvage sign behind it",
     summary: "A garage for one vehicle in Port Gellhorn, north of Moses' shop and west of Delights. Moses gives it to you in Chapter 2.",
     description: "Port Gellhorn Station Garage comes with the story. It holds one vehicle.",
     features: ["Holds 1 vehicle.", "Comes with the story, so it does not count for Little Boxes."],

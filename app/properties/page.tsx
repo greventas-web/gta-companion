@@ -8,6 +8,7 @@ import TrailerStrip from "@/components/media/TrailerStrip";
 import { properties } from "@/data/properties";
 import { trailerFrames } from "@/lib/media/trailerCatalog";
 import { pageMetadata } from "@/lib/launch";
+import { photoFirst } from "@/lib/simple/photoFirst";
 import { staticMapHref } from "@/lib/map/catalog";
 import { itemListJsonLd } from "@/lib/seo";
 import { QuickGuideGrid } from "@/components/guides/QuickGuidePage";
@@ -33,7 +34,13 @@ const groupDefs: { name: string; match: (type: string) => boolean }[] = [
   { name: "Hideouts", match: (type) => type === "Hideout" },
 ];
 const groups = groupDefs
-  .map((group) => ({ name: group.name, list: items.filter((item) => group.match(item.type)) }))
+  .map((group) => ({
+    name: group.name,
+    list: photoFirst(
+      items.filter((item) => group.match(item.type)),
+      (item) => Boolean(item.image)
+    ),
+  }))
   .filter((group) => group.list.length > 0);
 
 export default function PropertiesPage() {
