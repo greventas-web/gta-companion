@@ -108,3 +108,10 @@ export function pinMarkerSvg(id: MapCategoryId, done: boolean, size: number): st
   const ring = done ? "#f4f4f5" : "#ffffff";
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="${size}" height="${size}"><circle cx="20" cy="20" r="16" fill="${color}" stroke="${ring}" stroke-width="3"/><g transform="translate(20 20) scale(0.92) translate(-12 -12)" color="#160818">${CATEGORY_GLYPH[id]}</g></svg>`;
 }
+
+/** Larger neon pin for the opening Key Points. Original artwork for this site. */
+export function keyPointMarkerSvg(done: boolean, size: number): string {
+  const fill = done ? "#a1a1aa" : "#f472b6";
+  const ring = done ? "#f4f4f5" : "#ffffff";
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="${size}" height="${size}"><circle cx="20" cy="20" r="17" fill="${fill}" stroke="${ring}" stroke-width="3"/><path fill="#160818" d="M20 8.4 22.4 15h6.8l-5.5 4.1 2.1 6.6L20 21.8l-5.8 3.9 2.1-6.6L10.8 15h6.8z"/></svg>`;
+}

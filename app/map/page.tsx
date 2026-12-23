@@ -71,19 +71,18 @@ export default function MapPage() {
             <article className="rounded-[20px] border border-white/10 bg-white/[0.03] p-5">
               <h3 className="text-[11px] font-black uppercase tracking-[0.16em] text-pink-200">Pins</h3>
               <p className="mt-2 text-sm leading-6 text-zinc-200">
-                The map uses the community-made Leonida tiles from gtadb.org, with our own pins on top. Pins from our own gameplay are confirmed
-                in game. The stunt, collectible, vehicle, activity and shop layers use positions published by community maps, converted to this
-                map, and can be a few metres off. Each pin names its source, and anything we can&apos;t place yet stays off the map rather than
-                going in as a guess. Most layers start switched off, so turn on the ones you want.
+                The map opens on Key Points only: the main regions and a few landmarks, each with a name. Tap Layers to add Hidden Cars,
+                Safes, Collectibles, Shops and the rest, one category at a time. Crowded pins group into a numbered badge until you zoom in.
+                Tiles come from gtadb.org. Layer positions come from community maps and can be a few metres off. Anything we can&apos;t place
+                yet stays off the map rather than going in as a guess.
               </p>
             </article>
             <article className="rounded-[20px] border border-white/10 bg-white/[0.03] p-5">
               <h3 className="text-[11px] font-black uppercase tracking-[0.16em] text-pink-200">Checklist</h3>
               <p className="mt-2 text-sm leading-6 text-zinc-200">
-                Open <strong>Layers</strong> to search by name, turn a category on or off, or keep just one. Show all and Hide all cover the
-                whole list. Choosing a result zooms to that pin and opens its card. Mark found saves on this device, with no account and no
-                limit. Each category counts its pins and how many you have marked. Hide found takes those off the map, and until then they
-                stay on the map in grey. The{" "}
+                Search a place, safe or car and the map pans to that pin and opens its card. Key Points Only puts the opening view back.
+                Show All turns every layer on, and Clear hides the pins. Mark found saves on this device, with no account and no
+                limit. Hide found takes those off the map, and until then they stay on the map in grey. The{" "}
                 <Link href="/checklist" className="text-pink-200 underline underline-offset-2">100% checklist</Link> is a separate list of the completion tasks.
               </p>
             </article>

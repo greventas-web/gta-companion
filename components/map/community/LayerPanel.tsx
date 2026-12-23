@@ -1,17 +1,14 @@
 "use client";
 
 import type { ReactNode, RefObject } from "react";
-import Link from "next/link";
 import { CategoryMark } from "@/components/map/community/category-icons";
 import { LandmarkMark } from "@/components/map/community/landmark-icons";
 import {
-  LANDMARK_FILTERS,
   MAP_CATEGORIES,
   MAP_GROUPS,
   type LandmarkFilterId,
   type MapCategoryId,
 } from "@/lib/map/model";
-import { LAYER_DEFS } from "@/lib/map/layers-core";
 
 type Totals = { found: number; total: number };
 
@@ -26,11 +23,6 @@ type Props = {
   open: boolean;
   onClose: () => void;
   asideRef: RefObject<HTMLElement | null>;
-  found: number;
-  total: number;
-  pct: number;
-  hideFound: boolean;
-  onToggleHideFound: () => void;
   search: string;
   onSearch: (value: string) => void;
   hits: SearchHit[];
@@ -38,29 +30,24 @@ type Props = {
   layersLoading: boolean;
   enabled: (id: MapCategoryId) => boolean;
   onToggle: (id: MapCategoryId) => void;
-  onOnly: (id: MapCategoryId) => void;
-  onSetGroup: (ids: MapCategoryId[], on: boolean) => void;
   onShowAll: () => void;
-  onHideAll: () => void;
-  landmarkTotals: Record<LandmarkFilterId, Totals>;
-  landmarkOn: (id: LandmarkFilterId) => boolean;
-  onToggleLandmark: (id: LandmarkFilterId) => void;
-  onOnlyLandmark: (id: LandmarkFilterId) => void;
+  onKeyPointsOnly: () => void;
+  onClear: () => void;
+  keyPointsOn: boolean;
+  onToggleKeyPoints: () => void;
+  keyPointCount: number;
+  landmarksOn: boolean;
+  onToggleLandmarks: () => void;
+  landmarkCount: number;
   landmarksReady: boolean;
   children?: ReactNode;
 };
 
-function Count({ found, total, loading }: { found: number; total: number; loading: boolean }) {
-  if (loading) return <span className="w-8 shrink-0 text-right text-[11px] text-zinc-500">…</span>;
-  const done = total > 0 && found === total;
+function Count({ total, loading }: { total: number; loading: boolean }) {
+  if (loading) return <span className="w-10 shrink-0 text-right text-[11px] text-zinc-500">…</span>;
   return (
-    <span className="flex w-14 shrink-0 flex-col items-end leading-none">
-      <span className={`rounded-full px-1.5 py-0.5 text-[11px] font-semibold tabular-nums ${done ? "bg-emerald-400/15 text-emerald-200" : "bg-white/10 text-zinc-100"}`}>
-        {total.toLocaleString("en-US")}
-      </span>
-      <span className={`mt-1 text-[10px] tabular-nums ${found > 0 ? "text-pink-200" : "text-zinc-500"}`}>
-        {found.toLocaleString("en-US")} found
-      </span>
+    <span className="w-10 shrink-0 text-right text-[11px] font-semibold tabular-nums text-zinc-300">
+      {total.toLocaleString("en-US")}
     </span>
   );
 }
@@ -70,11 +57,6 @@ export default function LayerPanel(props: Props) {
     open,
     onClose,
     asideRef,
-    found,
-    total,
-    pct,
-    hideFound,
-    onToggleHideFound,
     search,
     onSearch,
     hits,
@@ -82,14 +64,15 @@ export default function LayerPanel(props: Props) {
     layersLoading,
     enabled,
     onToggle,
-    onOnly,
-    onSetGroup,
     onShowAll,
-    onHideAll,
-    landmarkTotals,
-    landmarkOn,
-    onToggleLandmark,
-    onOnlyLandmark,
+    onKeyPointsOnly,
+    onClear,
+    keyPointsOn,
+    onToggleKeyPoints,
+    keyPointCount,
+    landmarksOn,
+    onToggleLandmarks,
+    landmarkCount,
     landmarksReady,
     children,
   } = props;
@@ -100,7 +83,7 @@ export default function LayerPanel(props: Props) {
         <button
           type="button"
           aria-label="Close layers"
-          className="fixed inset-x-0 bottom-0 top-[6.75rem] z-[1040] bg-black/55 sm:top-28 md:hidden"
+          className="fixed inset-0 z-[1040] bg-black/55 md:hidden"
           onClick={onClose}
         />
       ) : null}
@@ -108,15 +91,14 @@ export default function LayerPanel(props: Props) {
         ref={asideRef}
         id="map-layers"
         aria-label="Map layers"
-        className={`${open ? "flex" : "hidden"} fixed bottom-0 left-0 top-[6.75rem] z-[1050] w-[min(92vw,23rem)] flex-col overflow-hidden border-r border-pink-400/25 bg-[#0c0714]/97 text-white shadow-2xl sm:top-28 md:absolute md:inset-y-3 md:left-3 md:top-3 md:z-[450] md:w-[360px] md:rounded-3xl md:border`}
+        className={`${open ? "flex" : "hidden"} fixed inset-x-0 bottom-0 z-[1200] max-h-[78dvh] flex-col overflow-hidden rounded-t-[28px] border border-pink-400/25 bg-[#0c0714]/98 text-white shadow-2xl md:absolute md:inset-y-3 md:left-3 md:right-auto md:top-3 md:z-[1100] md:max-h-none md:w-[340px] md:rounded-3xl`}
       >
+        <div className="mx-auto mt-2 h-1.5 w-12 rounded-full bg-white/20 md:hidden" aria-hidden />
         <div className="shrink-0 space-y-3 border-b border-white/10 p-3">
           <div className="flex items-start justify-between gap-2">
             <div>
-              <p className="text-[11px] font-black uppercase tracking-[0.18em] text-pink-200">Leonida</p>
-              <p className="mt-1 text-sm font-semibold tabular-nums text-white">
-                {found.toLocaleString("en-US")} of {total.toLocaleString("en-US")} found
-              </p>
+              <p className="text-[11px] font-black uppercase tracking-[0.18em] text-pink-200">GTA Companion</p>
+              <p className="mt-1 text-base font-semibold text-white">Leonida map</p>
             </div>
             <button
               type="button"
@@ -124,44 +106,33 @@ export default function LayerPanel(props: Props) {
               aria-label="Hide layers"
               className="rounded-full border border-white/15 px-3 py-1.5 text-xs font-semibold text-zinc-100"
             >
-              Hide
+              Close
             </button>
           </div>
-          <div
-            className="h-1.5 overflow-hidden rounded-full bg-white/10"
-            role="progressbar"
-            aria-valuenow={pct}
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-label={`${found} of ${total} pins in the layers that are on, marked found`}
-          >
-            <div className="h-full rounded-full bg-gradient-to-r from-pink-500 to-violet-500" style={{ width: `${pct}%` }} />
-          </div>
-          <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              aria-pressed={hideFound}
-              onClick={onToggleHideFound}
-              className={`rounded-full px-3 py-1.5 text-xs font-semibold ${hideFound ? "bg-pink-500 text-white" : "border border-white/20 text-zinc-100"}`}
-            >
-              Hide found
-            </button>
-            <button type="button" onClick={onShowAll} className="rounded-full border border-white/15 px-3 py-1.5 text-xs font-semibold text-zinc-100">
-              Show all
-            </button>
-            <button type="button" onClick={onHideAll} className="rounded-full border border-white/15 px-3 py-1.5 text-xs font-semibold text-zinc-100">
-              Hide all
-            </button>
-          </div>
-          <label className="relative block">
-            <span className="sr-only">Search the map</span>
+          <label className="relative hidden md:block">
+            <span className="sr-only">Search locations, safes, cars</span>
             <input
               value={search}
               onChange={(event) => onSearch(event.target.value)}
-              placeholder="Search pins"
+              placeholder="Search locations, safes, cars..."
               className="w-full rounded-2xl border border-white/10 bg-black/50 px-3 py-2.5 text-sm outline-none ring-pink-400/40 placeholder:text-zinc-500 focus:ring-2"
             />
           </label>
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={onKeyPointsOnly}
+              className="rounded-full bg-pink-500 px-3 py-1.5 text-xs font-semibold text-white"
+            >
+              Key Points Only
+            </button>
+            <button type="button" onClick={onShowAll} className="rounded-full border border-white/15 px-3 py-1.5 text-xs font-semibold text-zinc-100">
+              Show All
+            </button>
+            <button type="button" onClick={onClear} className="rounded-full border border-white/15 px-3 py-1.5 text-xs font-semibold text-zinc-100">
+              Clear
+            </button>
+          </div>
         </div>
         <div className="min-h-0 flex-1 space-y-4 overflow-y-auto p-3 pb-8">
           {search.trim() ? (
@@ -178,57 +149,44 @@ export default function LayerPanel(props: Props) {
             </ul>
           ) : null}
 
+          <section>
+            <h2 className="mb-1 px-1 text-[11px] font-black uppercase tracking-[0.18em] text-pink-200">Start here</h2>
+            <button
+              type="button"
+              onClick={onToggleKeyPoints}
+              aria-pressed={keyPointsOn}
+              className={`flex w-full items-center gap-2 rounded-xl px-2 py-2 text-left ${keyPointsOn ? "bg-pink-500/15" : "hover:bg-white/5"}`}
+            >
+              <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-pink-400 text-[10px] font-black text-[#160818]">★</span>
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-sm text-zinc-100">Key Points</span>
+                <span className="block truncate text-[10px] text-zinc-500">Major regions and landmarks</span>
+              </span>
+              <Count total={keyPointCount} loading={false} />
+            </button>
+          </section>
+
           {MAP_GROUPS.map((group) => {
             const items = MAP_CATEGORIES.filter((item) => item.group === group.id);
             if (items.length === 0) return null;
-            const on = items.filter((item) => enabled(item.id)).length;
             return (
               <section key={group.id}>
-                <div className="mb-1 flex items-center justify-between gap-2 px-1">
-                  <h2 className="text-[11px] font-black uppercase tracking-[0.18em] text-pink-200">{group.label}</h2>
-                  <button
-                    type="button"
-                    onClick={() => onSetGroup(items.map((item) => item.id), on < items.length)}
-                    className="rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-pink-100 hover:bg-white/10"
-                  >
-                    {on < items.length ? "All on" : "All off"}
-                  </button>
-                </div>
+                <h2 className="mb-1 px-1 text-[11px] font-black uppercase tracking-[0.18em] text-pink-200">{group.label}</h2>
                 <ul className="space-y-0.5">
                   {items.map((item) => {
                     const row = totals[item.id];
-                    const guideHref = LAYER_DEFS.find((layer) => layer.id === item.id)?.href;
+                    const on = enabled(item.id);
                     return (
-                      <li key={item.id} className="flex items-center gap-1 rounded-xl py-0.5">
-                        <label className="flex min-w-0 flex-1 items-center gap-2 px-1">
-                          <input
-                            type="checkbox"
-                            checked={enabled(item.id)}
-                            onChange={() => onToggle(item.id)}
-                            className="h-4 w-4 accent-pink-400"
-                          />
-                          <CategoryMark id={item.id} />
-                          <span className="min-w-0">
-                            <span className="block truncate text-sm text-zinc-100">{item.label}</span>
-                            <span className="block truncate text-[10px] text-zinc-500">{item.blurb}</span>
-                          </span>
-                        </label>
-                        {guideHref ? (
-                          <Link
-                            href={guideHref}
-                            className="shrink-0 rounded-full px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-pink-200 hover:bg-white/10"
-                          >
-                            Guide
-                          </Link>
-                        ) : null}
-                        <Count found={row.found} total={row.total} loading={Boolean(item.layer) && layersLoading} />
+                      <li key={item.id}>
                         <button
                           type="button"
-                          onClick={() => onOnly(item.id)}
-                          className="shrink-0 rounded-full px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-pink-200 hover:bg-white/10"
-                          aria-label={`Only ${item.label}`}
+                          onClick={() => onToggle(item.id)}
+                          aria-pressed={on}
+                          className={`flex w-full items-center gap-2 rounded-xl px-2 py-1.5 text-left ${on ? "bg-white/10" : "hover:bg-white/5"}`}
                         >
-                          Only
+                          <CategoryMark id={item.id} />
+                          <span className="min-w-0 flex-1 truncate text-sm text-zinc-100">{item.label}</span>
+                          <Count total={row.total} loading={Boolean(item.layer) && layersLoading} />
                         </button>
                       </li>
                     );
@@ -240,37 +198,22 @@ export default function LayerPanel(props: Props) {
 
           <section>
             <h2 className="mb-1 px-1 text-[11px] font-black uppercase tracking-[0.18em] text-pink-200">Landmarks</h2>
-            <ul className="space-y-0.5">
-              {LANDMARK_FILTERS.map((item) => {
-                const row = landmarkTotals[item.id];
-                return (
-                  <li key={item.id} className="flex items-center gap-1 rounded-xl py-0.5">
-                    <label className="flex min-w-0 flex-1 items-center gap-2 px-1">
-                      <input
-                        type="checkbox"
-                        checked={landmarkOn(item.id)}
-                        onChange={() => onToggleLandmark(item.id)}
-                        className="h-4 w-4 accent-pink-400"
-                      />
-                      <LandmarkMark id={item.id} />
-                      <span className="min-w-0 truncate text-sm text-zinc-100">{item.label}</span>
-                    </label>
-                    <Count found={row.found} total={row.total} loading={!landmarksReady} />
-                    <button
-                      type="button"
-                      onClick={() => onOnlyLandmark(item.id)}
-                      className="shrink-0 rounded-full px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-pink-200 hover:bg-white/10"
-                      aria-label={`Only ${item.label}`}
-                    >
-                      Only
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
+            <button
+              type="button"
+              onClick={onToggleLandmarks}
+              aria-pressed={landmarksOn}
+              className={`flex w-full items-center gap-2 rounded-xl px-2 py-2 text-left ${landmarksOn ? "bg-white/10" : "hover:bg-white/5"}`}
+            >
+              <LandmarkMark id="landmark" />
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-sm text-zinc-100">All landmarks</span>
+                <span className="block truncate text-[10px] text-zinc-500">Hotels, shops, and named places</span>
+              </span>
+              <Count total={landmarkCount} loading={!landmarksReady} />
+            </button>
             <p className="mt-1 px-1 text-[11px] leading-4 text-zinc-500">
               {landmarksReady
-                ? "Icons for each gtadb.org landmark. They group only when zoomed all the way out. CC BY 4.0."
+                ? "Landmark icons stay grouped until you zoom in. CC BY 4.0."
                 : "Loading landmarks…"}
             </p>
           </section>
@@ -280,3 +223,5 @@ export default function LayerPanel(props: Props) {
     </>
   );
 }
+
+export type { LandmarkFilterId };
