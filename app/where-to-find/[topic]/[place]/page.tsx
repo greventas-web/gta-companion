@@ -5,7 +5,7 @@ import PageShell from "@/components/PageShell";
 import SimpleDetail from "@/components/simple/SimpleDetail";
 import { pageMetadata } from "@/lib/launch";
 import { imageForPin } from "@/lib/simple/pinImage";
-import { imageForPath } from "@/lib/simple/placeImages";
+import { imageForWherePlace } from "@/lib/simple/placeImages";
 import { findWherePlace, whereToFindTopics, wherePlaces } from "@/src/data/launch/where-to-find";
 import { fenceSection } from "@/src/data/launch/fence-guide";
 import { isThinPath, THIN_ROBOTS } from "@/lib/thin-content";
@@ -43,18 +43,19 @@ export default async function WherePlacePage({ params }: Props) {
   const entry = findWherePlace(topicSlug, placeSlug);
   if (!entry) notFound();
   const { topic, place } = entry;
-  const image = imageForPath(`/where-to-find/${topic.slug}/${place.slug}`) ?? imageForPin(place.pin);
+  const image = imageForWherePlace(topic.slug, place.slug, imageForPin(place.pin));
   const guide = topic.slug === "fences" ? fenceSection(place.slug) : undefined;
 
   const others = wherePlaces(topic)
     .filter((other) => other.slug !== place.slug)
     .slice(0, 6)
     .map((other) => {
-      const otherImage = imageForPath(`/where-to-find/${topic.slug}/${other.slug}`) ?? imageForPin(other.pin);
+      const otherImage = imageForWherePlace(topic.slug, other.slug, imageForPin(other.pin));
       return {
         href: `/where-to-find/${topic.slug}/${other.slug}`,
         title: other.name,
-        image: otherImage.src,
+        image: otherImage?.src,
+        imageAlt: otherImage?.alt,
         eyebrow: other.area,
         price: other.price,
         small: true,
@@ -71,8 +72,8 @@ export default async function WherePlacePage({ params }: Props) {
         ]}
         eyebrow={place.group}
         title={place.name}
-        image={image.src}
-        imageAlt={image.alt}
+        image={image?.src}
+        imageAlt={image?.alt}
         price={place.price}
         summary={[place.area ? `In ${place.area}.` : null, place.note].filter(Boolean).join(" ") || undefined}
         facts={[{ label: topic.slug === "fences" ? "Opens" : "Type", value: place.tag ?? "" }]}

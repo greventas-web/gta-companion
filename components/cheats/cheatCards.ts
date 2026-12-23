@@ -1,6 +1,7 @@
 import { vehicles } from "@/data/vehicles";
 import { weapons } from "@/data/weapons";
 import type { SimpleCardProps } from "@/components/simple/SimpleCard";
+import { shotsFor } from "@/lib/vehicles/photos";
 import type { Cheat } from "@/src/data/launch/cheat-list";
 import { arrowCode, cheatSlug } from "@/src/data/launch/cheats";
 
@@ -10,7 +11,8 @@ export function cheatImage(cheat: Cheat): { src?: string; alt?: string } {
   if (link.startsWith("/vehicles/")) {
     const slug = link.slice("/vehicles/".length);
     const vehicle = vehicles.find((item) => item.slug === slug);
-    return { src: vehicle?.image, alt: vehicle?.name };
+    const shot = shotsFor(slug)[0];
+    return { src: shot?.src ?? vehicle?.image, alt: shot?.alt ?? vehicle?.name };
   }
   if (link.startsWith("/weapons/")) {
     const slug = link.slice("/weapons/".length);

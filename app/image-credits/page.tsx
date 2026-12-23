@@ -34,7 +34,7 @@ export default function ImageCreditsPage() {
           from other fan sites.
         </p>
         <p>
-          Some character, store, and property cards use in-game stills collected by GTA Wiki. Those files are community
+          Some character and store cards use in-game stills collected by GTA Wiki. Those files are community
           captures of Rockstar Games footage. Copyright remains with Rockstar Games. Wiki text is CC BY-NC-SA.
         </p>
         <p>

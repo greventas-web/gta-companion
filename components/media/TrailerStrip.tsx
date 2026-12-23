@@ -29,9 +29,11 @@ export default function TrailerStrip({
               loading="lazy"
               className="h-auto w-full"
             />
-            <figcaption className="px-3 py-2 text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-400">
-              {CREDIT}
-            </figcaption>
+            {frame.src.startsWith("/images/official/") || frame.src.startsWith("http") ? (
+              <figcaption className="px-3 py-2 text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-400">
+                {CREDIT}
+              </figcaption>
+            ) : null}
           </figure>
         ))}
       </div>

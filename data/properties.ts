@@ -34,7 +34,7 @@ export type PropertyRecord = {
   links: readonly PropertyLink[];
   sources: readonly CitedSource[];
   map: PropertyMapLink;
-  /** Real in-game still of this property. */
+  /** Real in-game still of this property, from our own footage. */
   image?: string;
   imageAlt?: string;
 };
@@ -65,6 +65,57 @@ const gamesradarTrophies = {
 } as const satisfies CitedSource;
 
 const garageSources = [powerpyxGarages, gamespotGarages, gamesradarTrophies] as const;
+
+const GARAGE_PHOTOS: Record<string, { image: string; imageAlt: string }> = {
+  "mitchell-auto-center": {
+    image: "/images/properties/garages/mitchell-auto-center.webp",
+    imageAlt: "Mitchell Auto Center, a cinder-block garage with dusty cars parked on the gravel lot and inside the open bay",
+  },
+  "persistence-road-garage": {
+    image: "/images/properties/garages/persistence-road-garage.webp",
+    imageAlt: "Persistence Road Garage, a suburban two-car garage with a sedan and an SUV parked on the floor at sunset",
+  },
+  "7th-avenue-garage": {
+    image: "/images/properties/garages/7th-avenue-garage.webp",
+    imageAlt: "7th Avenue Garage, a concrete parking deck with two cars parked on the floor and planes in the sunset sky",
+  },
+  "store-n-bolt": {
+    image: "/images/properties/garages/store-n-bolt.webp",
+    imageAlt: "Store N Bolt, a row of storage garages with a classic coupe parked on the floor of the open bay",
+  },
+  "wyatt-motors": {
+    image: "/images/properties/garages/wyatt-motors.webp",
+    imageAlt: "Wyatt Motors, an open workshop with a pink classic car and a dark sports car parked on the floor",
+  },
+  "vela-rota-drive-garage": {
+    image: "/images/properties/garages/vela-rota-drive-garage.webp",
+    imageAlt: "Vela Rota Drive Garage, a white coastal garage with a red convertible parked on the floor facing the ocean",
+  },
+  "bonita-court-garage": {
+    image: "/images/properties/garages/bonita-court-garage.webp",
+    imageAlt: "Bonita Court Garage, a modern waterfront garage with two sports cars parked on the polished floor at sunset",
+  },
+  "atlantic-court-garage": {
+    image: "/images/properties/garages/atlantic-court-garage.webp",
+    imageAlt: "Atlantic Court Garage, a neon-lit beach garage with three sports cars parked on the floor at sunset",
+  },
+  "shore-court": {
+    image: "/images/properties/garages/shore-court.webp",
+    imageAlt: "Shore Court, a residential garage with a bronze sports car parked on the floor beside pastel apartments at dusk",
+  },
+  "paradise-garage": {
+    image: "/images/properties/garages/paradise-garage.webp",
+    imageAlt: "Paradise Garage, a waterfront bay with a red muscle car and a motorcycle parked on the floor beside the marina",
+  },
+  "port-gellhorn-station-garage": {
+    image: "/images/properties/garages/port-gellhorn-station-garage.webp",
+    imageAlt: "Port Gellhorn Station Garage, a brick warehouse bay with a jeep and a sedan parked on the floor at sunset",
+  },
+};
+
+function garagePhoto(slug: string) {
+  return GARAGE_PHOTOS[slug] ?? {};
+}
 
 /** One of the 8 garages for sale (content batch 3). */
 function saleGarage(
@@ -100,6 +151,7 @@ function saleGarage(
       label: pinLabel,
       note: "The garage has no exact pin yet, so this opens the area.",
     },
+    ...garagePhoto(slug),
   };
 }
 
@@ -123,14 +175,13 @@ export const properties: PropertyRecord[] = [
   {
     slug: "shore-court",
     name: "Shore Court",
+    ...garagePhoto("shore-court"),
     type: "Garage",
     region: "Vice City",
     area: "Ocean Beach",
     edition: "Vintage Vice City Pack",
     howToGet:
       "It comes with the Vintage Vice City Pack. Rockstar Support says that pack is included with purchases before November 20, 2026. The pack is not limited to the Ultimate Edition.",
-    image: "/images/wiki/places/shore-court.webp",
-    imageAlt: "The Shore Court garage exterior, with a closed roll-up door in a white alley building",
     summary:
       "Personal garage near Ocean Beach in the Vintage Vice City Pack, with a weapon locker and a place to leave stolen goods.",
     description:
@@ -156,13 +207,12 @@ export const properties: PropertyRecord[] = [
   {
     slug: "paradise-garage",
     name: "Paradise Garage",
+    ...garagePhoto("paradise-garage"),
     type: "Garage",
     region: "Watson Bay",
     area: "Watson Bay",
     edition: "Ultimate Edition",
     howToGet: "Included with the Ultimate Edition.",
-    image: "/images/official/editions/ultimate_edition_vapid_buggy_04.webp",
-    imageAlt: "The Paradise Garage in Watson Bay, with the Dominator Buggy parked outside the open bay. Image: Rockstar Games",
     summary:
       "Ultimate Edition garage in Watson Bay, with a weapon locker and a place to leave stolen goods. The Dominator Buggy is stored here.",
     description:
@@ -228,13 +278,12 @@ properties.push(
   {
     slug: "port-gellhorn-station-garage",
     name: "Port Gellhorn Station Garage",
+    ...garagePhoto("port-gellhorn-station-garage"),
     type: "Story garage",
     region: "Kelly County",
     area: "Port Gellhorn",
     edition: "Not an edition bonus",
     howToGet: "Moses gives it to you in Chapter 2, after the mission Daily Driver.",
-    image: "/images/wiki/places/port-gellhorn-station-garage.webp",
-    imageAlt: "The Port Gellhorn Station Garage shed, with a brown roll-up door and a Repair and Salvage sign behind it",
     summary: "A garage for one vehicle in Port Gellhorn, north of Moses' shop and west of Delights. Moses gives it to you in Chapter 2.",
     description: "Port Gellhorn Station Garage comes with the story. It holds one vehicle.",
     features: ["Holds 1 vehicle.", "Comes with the story, so it does not count for Little Boxes."],

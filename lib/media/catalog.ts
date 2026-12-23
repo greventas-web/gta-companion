@@ -1,5 +1,6 @@
 import { Manufacturer } from "@/types/manufacturer";
 import { Vehicle } from "@/types/vehicle";
+import { shotsFor } from "@/lib/vehicles/photos";
 
 /**
  * Shared gradient files and the copied "official image not published" jpeg.
@@ -99,9 +100,10 @@ export function manufacturerPortrait(
 
 /** Real vehicle photographs, never the shared placeholder card. */
 export function vehicleImages(
-  vehicle: Pick<Vehicle, "image" | "gallery">
+  vehicle: Pick<Vehicle, "slug" | "image" | "gallery">
 ) {
-  const images = [vehicle.image, ...(vehicle.gallery ?? [])].filter(
+  const showroom = vehicle.slug ? shotsFor(vehicle.slug)[0]?.src : undefined;
+  const images = [showroom, vehicle.image, ...(vehicle.gallery ?? [])].filter(
     (src) => src && !isPlaceholderSrc(src)
   );
 
