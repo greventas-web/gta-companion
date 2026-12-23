@@ -33,6 +33,7 @@ const groups = [
       { title: "Radio", href: "/radio" },
       { title: "News", href: "/news" },
       { title: "About", href: "/about" },
+      { title: "Partners", href: "/partners" },
     ],
   },
   {
@@ -110,7 +111,7 @@ export default function MegaMenu() {
           }
           setOpen((value) => !value);
         }}
-        className="flex items-center gap-2 rounded-full px-2 text-[15px] font-semibold text-zinc-300 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-400"
+        className="flex items-center gap-2 whitespace-nowrap rounded-full px-2 text-[15px] font-semibold text-zinc-300 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-400"
       >
         Explore
         <ChevronDown

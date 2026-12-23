@@ -25,7 +25,7 @@ export default function NavLink({
     <Link
       href={href}
       aria-current={active ? "page" : undefined}
-      className="group relative flex h-20 items-center rounded-full px-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-400 xl:px-3"
+      className="group relative flex h-20 items-center whitespace-nowrap rounded-full px-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-400 xl:px-3"
     >
       <span
         className={`relative z-10 text-[15px] font-semibold tracking-[-0.02em] transition-colors duration-300 ${

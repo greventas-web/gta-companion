@@ -119,7 +119,7 @@ export default function Navbar() {
 
           </div>
 
-          <nav className="hidden min-w-0 items-center lg:flex">
+          <nav className="hidden shrink-0 items-center lg:flex">
 
             <NavLink href="/">Home</NavLink>
 
@@ -136,6 +136,7 @@ export default function Navbar() {
 
             <div className="hidden min-[1440px]:contents">
               <NavLink href="/updates">Updates</NavLink>
+              <NavLink href="/partners">Partners</NavLink>
             </div>
 
             <MegaMenu />
@@ -326,6 +327,7 @@ export default function Navbar() {
                 { title: "Checklist", href: "/checklist" },
                 { title: "Cheats", href: "/cheats" },
                 { title: "Updates", href: "/updates" },
+                { title: "Partners", href: "/partners" },
                 { title: "About", href: "/about" },
                 ...exploreLinks,
               ]
