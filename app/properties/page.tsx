@@ -45,7 +45,7 @@ export default function PropertiesPage() {
         )}
       />
       <JsonLd data={faqPageJsonLd(faqs)} />
-      <SimpleHero title="Properties" kind="property" image="/images/footage/properties/jasons-place.webp" imageAlt="Jason's place" />
+      <SimpleHero title="Properties" kind="property" image="/images/official/media/screenshots-places-vice-city-vice-city-27.webp" imageAlt="Vice City skyline at dusk from above the canals. Image: Rockstar Games" credit="Image: Rockstar Games" />
       <UpdatedLine />
       <p className="mt-6 max-w-3xl text-lg font-semibold leading-8 text-zinc-100">
         You can&apos;t buy a house. Safehouses come with the story, and the eight garages are what you can buy.

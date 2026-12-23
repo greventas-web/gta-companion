@@ -214,8 +214,8 @@ const PLACE_IMAGES: Record<string, PlaceImage> = {
     alt: "An overhead sign for 82 East toward Watson Bay and Hamlet",
   },
   "/manufacturers/karin": {
-    src: `${F}/manufacturers/karin.webp`,
-    alt: "The rear of a white Karin pickup, with KARIN stamped on the tailgate",
+    src: "/images/showroom/vehicles/moses-sultan.webp",
+    alt: "A Karin Sultan on a sunlit Vice City coastal road",
   },
   "/where-to-find/mod-shops/whisler-motorsport": {
     src: `${F}/mod-shops/whisler-motorsport.webp`,

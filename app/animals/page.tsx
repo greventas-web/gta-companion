@@ -32,7 +32,7 @@ export default function AnimalsPage() {
           [...items.map((item) => ({ name: item.name, url: `/animals/${item.slug}` })), ...extras.animals.map((entry) => ({ name: entry.name, url: extraHref("animals", entry) }))]
         )}
       />
-      <SimpleHero title="Animals" kind="animal" image="/images/official/frames/wildcat.webp" imageAlt="A wildcat. Image: Rockstar Games" credit="Image: Rockstar Games" />
+      <SimpleHero title="Animals" kind="animal" image="/images/official/media/screenshots-places-grassrivers-grassrivers-04.webp" imageAlt="Grassrivers wetlands with an alligator in the water. Image: Rockstar Games" credit="Image: Rockstar Games" />
       {groups.map((group) => (
         <CardGrid key={group.name} heading={groups.length > 1 ? group.name : "Featured"} count={group.list.length} dense>
           {group.list.map((item) => (

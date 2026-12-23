@@ -30,7 +30,7 @@ export default function BusinessesPage() {
           [...items.map((item) => ({ name: item.name, url: `/businesses/${item.slug}` })), ...extras.businesses.map((entry) => ({ name: entry.name, url: extraHref("businesses", entry) }))]
         )}
       />
-      <SimpleHero title="Businesses" kind="business" image="/images/footage/businesses/the-rusty-anchor.webp" imageAlt="The Rusty Anchor" />
+      <SimpleHero title="Businesses" kind="business" image="/images/official/media/screenshots-places-port-gellhorn-port-gellhorn-01.webp" imageAlt="The Starlet Motel in Port Gellhorn at dusk. Image: Rockstar Games" credit="Image: Rockstar Games" />
       {groups.map((group) => (
         <CardGrid key={group.name} heading={groups.length > 1 ? group.name : "Featured"} count={group.list.length} dense>
           {group.list.map((item) => (

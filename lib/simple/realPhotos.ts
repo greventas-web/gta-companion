@@ -26,8 +26,8 @@ const VEHICLES = [
   "/images/official/vehicles/vapid-dominator-buggy-01-2560.webp",
   "/images/official/vehicles/dinka-enduro-01-2560.webp",
   "/images/official/vehicles/vapid-stanier-1955-01-2560.webp",
-  "/images/footage/vehicles/benefactor-schafter-v12.webp",
-  "/images/footage/manufacturers/bravado-bison-1800.webp",
+  "/images/showroom/vehicles/benefactor-schafter-v12.webp",
+  "/images/showroom/vehicles/bravado-buffalo.webp",
 ];
 
 const PEOPLE = [

@@ -35,8 +35,8 @@ export default function CharactersPage() {
       <SimpleHero
         title="Characters"
         kind="character"
-        image="/images/official/media/artwork-jason-and-lucia-01-jason-and-lucia-01-landscape.webp"
-        imageAlt="Jason and Lucia on a Vice City street at sunset. Image: Rockstar Games"
+        image="/images/official/media/screenshots-places-vice-city-vice-city-15.webp"
+        imageAlt="Vice City marina and skyline in daylight. Image: Rockstar Games"
         credit="Image: Rockstar Games"
       />
       {groups.map((group) => (

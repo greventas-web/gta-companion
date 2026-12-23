@@ -428,14 +428,15 @@ export function SimpleHero({
 }) {
   const resolvedHero = image ? resolveRealImage({ image, title }) : cardArt(title, kind);
   const photo = resolvedHero.src ? { src: resolvedHero.src } : null;
-  const framed = Boolean(photo && aspect === "16/10");
+  const framed = Boolean(photo);
+  const frameClass = aspect === "16/10" ? "aspect-[16/10]" : "aspect-[16/9]";
   return (
     <header
-      className={`relative overflow-hidden rounded-[28px] border border-white/5 bg-[#08080A] ${framed ? "aspect-[16/10]" : ""}`}
+      className={`relative overflow-hidden rounded-[28px] border border-white/5 bg-[#08080A] ${framed ? frameClass : ""}`}
     >
       {photo ? (
         <>
-          <Image src={photo.src} alt={imageAlt || title} fill priority sizes="100vw" className="object-cover object-[center_18%]" />
+          <Image src={photo.src} alt={imageAlt || title} fill priority sizes="100vw" className="object-cover object-center" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#07020f] via-[#07020f]/55 to-transparent" />
         </>
       ) : (

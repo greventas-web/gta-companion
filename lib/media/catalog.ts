@@ -54,28 +54,28 @@ const officialMakerPhoto: Record<string, { src: string; alt: string }> = {
     alt: "Shitzu Squalo",
   },
   imponte: {
-    src: "/images/footage/vehicles/imponte-phoenix.webp",
-    alt: "Imponte '77 Phoenix",
+    src: "/images/showroom/vehicles/imponte-phoenix.webp",
+    alt: "Imponte Phoenix on a sunlit Vice City coastal road",
   },
   bravado: {
-    src: "/images/footage/manufacturers/bravado-bison-1800.webp",
-    alt: "Bravado Bison 1800",
+    src: "/images/showroom/vehicles/bravado-buffalo.webp",
+    alt: "Bravado Buffalo on a sunlit Vice City coastal road",
   },
   declasse: {
-    src: "/images/footage/manufacturers/declasse-86-rancher.webp",
-    alt: "Declasse '86 Rancher",
+    src: "/images/showroom/vehicles/mud-crusher-rancher.webp",
+    alt: "A Declasse Rancher on a sunlit Vice City coastal road",
   },
   benefactor: {
-    src: "/images/footage/vehicles/benefactor-schafter-v12.webp",
-    alt: "Benefactor Schafter V12",
+    src: "/images/showroom/vehicles/benefactor-schafter-v12.webp",
+    alt: "Benefactor Schafter V12 on a sunlit Vice City coastal road",
   },
   gallivanter: {
     src: "/images/footage/manufacturers/gallivanter-baller-st-d.webp",
     alt: "Gallivanter Baller ST-D",
   },
   karin: {
-    src: "/images/footage/manufacturers/karin.webp",
-    alt: "The rear of a white Karin pickup, with KARIN stamped on the tailgate",
+    src: "/images/showroom/vehicles/moses-sultan.webp",
+    alt: "A Karin Sultan on a sunlit Vice City coastal road",
   },
   crest: {
     src: "/images/official/vehicles/crest-kayak.webp",

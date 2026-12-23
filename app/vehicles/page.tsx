@@ -52,7 +52,7 @@ export default function VehiclesPage() {
         )}
       />
       <header className="relative overflow-hidden rounded-[28px] border border-white/10 bg-[#08080A]">
-        <div className="relative aspect-[16/9] min-h-[220px] sm:aspect-[21/9]">
+        <div className="relative aspect-[16/9] min-h-[220px]">
           {banner ? (
             <Image
               src={banner.src}
@@ -60,7 +60,7 @@ export default function VehiclesPage() {
               fill
               priority
               sizes="(max-width: 1400px) 100vw, 1400px"
-              className="object-cover object-[center_60%]"
+              className="object-cover object-center"
             />
           ) : null}
           <div className="absolute inset-0 bg-gradient-to-t from-[#07020f] via-[#07020f]/55 to-transparent" />

@@ -4,7 +4,6 @@ import SimpleCard, { CardGrid, SimpleHero } from "@/components/simple/SimpleCard
 import { ExtraGrids, extraHref } from "@/components/simple/Extras";
 import { extras } from "@/src/data/launch/expansion";
 import { activities } from "@/data/activities";
-import { trailerFrames } from "@/lib/media/trailerCatalog";
 import { pageMetadata } from "@/lib/launch";
 import { withThinRobots } from "@/lib/thin-content";
 import { staticMapHref } from "@/lib/map/catalog";
@@ -18,8 +17,6 @@ export const metadata = withThinRobots(pageMetadata(
 ));
 
 const items = activities;
-const stills = trailerFrames("/activities");
-const heroStill = stills[0];
 const groupNames = [...new Set(activities.map((item) => item.category))];
 const groups = groupNames
   .map((name) => ({ name, list: items.filter((item) => item.category === name) }))
@@ -38,9 +35,9 @@ export default function ActivitiesPage() {
       <SimpleHero
         title="Activities"
         kind="activity"
-        image={heroStill?.src}
-        imageAlt={heroStill?.alt}
-        credit={heroStill ? "Image: Rockstar Games" : undefined}
+        image="/images/official/frames/parachuting.webp"
+        imageAlt="A parachute over Vice City in daylight. Image: Rockstar Games"
+        credit="Image: Rockstar Games"
       />
       {groups.map((group) => (
         <CardGrid key={group.name} heading={groups.length > 1 ? group.name : "Featured"} count={group.list.length} dense>

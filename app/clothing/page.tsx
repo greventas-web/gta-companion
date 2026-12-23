@@ -31,7 +31,7 @@ export default function ClothingPage() {
           [...items.map((item) => ({ name: item.name, url: `/clothing/${item.slug}` })), ...extras.clothing.map((entry) => ({ name: entry.name, url: extraHref("clothing", entry) }))]
         )}
       />
-      <SimpleHero title="Clothing" kind="clothing" image="/images/footage/guides/big-shots-outfit.webp" imageAlt="An outfit from our gameplay" />
+      <SimpleHero title="Clothing" kind="clothing" image="/images/official/media/screenshots-places-vice-city-vice-city-26.webp" imageAlt="A Vice City hotel pool from above. Image: Rockstar Games" credit="Image: Rockstar Games" />
       {groups.map((group) => (
         <CardGrid key={group.name} heading={groups.length > 1 ? group.name : "Editions and looks"} count={group.list.length} dense>
           {group.list.map((item) => (
