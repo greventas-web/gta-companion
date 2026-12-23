@@ -3,9 +3,7 @@ import PageShell from "@/components/PageShell";
 import SimpleCard, { CardGrid, SimpleHero } from "@/components/simple/SimpleCard";
 import { ExtraGrids, extraHref } from "@/components/simple/Extras";
 import { extras } from "@/src/data/launch/expansion";
-import TrailerStrip from "@/components/media/TrailerStrip";
 import { animals } from "@/data/animals";
-import { trailerFrames } from "@/lib/media/trailerCatalog";
 import { pageMetadata } from "@/lib/launch";
 import { withThinRobots } from "@/lib/thin-content";
 import { staticMapHref } from "@/lib/map/catalog";
@@ -35,7 +33,6 @@ export default function AnimalsPage() {
         )}
       />
       <SimpleHero title="Animals" kind="animal" image="/images/official/frames/wildcat.webp" imageAlt="A wildcat. Image: Rockstar Games" credit="Image: Rockstar Games" />
-      <TrailerStrip frames={trailerFrames("/animals")} />
       {groups.map((group) => (
         <CardGrid key={group.name} heading={groups.length > 1 ? group.name : "Featured"} count={group.list.length} dense>
           {group.list.map((item) => (

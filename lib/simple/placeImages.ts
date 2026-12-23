@@ -14,26 +14,26 @@ const chucks: PlaceImage = {
 const bigShots: PlaceImage = { src: `${F}/places/big-shots.webp`, alt: "Big Shots gun store" };
 const coastal: PlaceImage = { src: `${F}/places/coastal-auto-care.webp`, alt: "Coastal Auto Care" };
 const jasonsHouse: PlaceImage = { src: `${F}/properties/jasons-place.webp`, alt: "Jason's house in the Keys" };
-const paynsprayKeyLento: PlaceImage = { src: `${F}/places/pay-n-spray-key-lento.webp`, alt: "Pay 'n' Spray Key Lento" };
+const paynsprayKeyLento: PlaceImage = { src: `${F}/places/pay-n-spray-hamlet-garage.webp`, alt: "A Pay 'n' Spray garage bay" };
 const paynsprayGarage: PlaceImage = {
   src: `${F}/places/pay-n-spray-hamlet-garage.webp`,
   alt: "The Imponte Phoenix inside the Pay 'n' Spray in Hamlet",
 };
 const mosesSell: PlaceImage = {
-  src: `${F}/money-methods/sell-cars-to-moses.webp`,
-  alt: "Moses standing in a garage doorway beside a prompt to sell a Shifter",
+  src: `${F}/guides/watkins-auto-parts-moses.webp`,
+  alt: "Watkins Auto Parts in Port Gellhorn",
 };
 const starlet: PlaceImage = {
-  src: `${F}/properties/starlet-motel.webp`,
-  alt: "The Starlet Motel sign beside the road, with the motel office behind it",
+  src: "/images/official/media/screenshots-places-port-gellhorn-port-gellhorn-01.webp",
+  alt: "The Starlet Motel sign at dusk. Image: Rockstar Games",
 };
 const sarenas: PlaceImage = {
-  src: `${F}/places/sarenas-bargain-store.webp`,
-  alt: "Inside Sarena's Bargain Store, with a sale sign, clothes racks, and snack shelves",
+  src: "/images/official/frames/store-robbery.webp",
+  alt: "A convenience store interior. Image: Rockstar Games",
 };
 const gellhorn: PlaceImage = {
-  src: `${F}/places/gellhorn-outfitters.webp`,
-  alt: "Inside Gellhorn Outfitters, with the shop banner behind the counter and rifles on the wall",
+  src: `${F}/brands/ammu-nation.webp`,
+  alt: "An Ammu-Nation gun store storefront",
 };
 const fleeca: PlaceImage = {
   src: `${F}/brands/fleeca.webp`,
@@ -62,12 +62,12 @@ const PLACE_IMAGES: Record<string, PlaceImage> = {
   "/where-to-find/mod-shops": coastal,
   "/where-to-find/mod-shops/coastal-auto-care": coastal,
   "/where-to-find/pay-n-spray/key-lento": {
-    src: `${F}/places/pay-n-spray-key-lento.webp`,
-    alt: "Pay 'n' Spray Key Lento",
+    src: `${F}/places/pay-n-spray-hamlet-garage.webp`,
+    alt: "A Pay 'n' Spray garage bay",
   },
   "/where-to-find/pay-n-spray/hamlet": {
-    src: `${F}/places/pay-n-spray-hamlet.webp`,
-    alt: "Pay 'n' Spray Hamlet",
+    src: `${F}/places/pay-n-spray-hamlet-garage.webp`,
+    alt: "The Imponte Phoenix inside the Pay 'n' Spray in Hamlet",
   },
   "/where-to-find/garages/jasons-house": jasonsHouse,
   "/ammu-nation-locations": chucks,
@@ -85,8 +85,8 @@ const PLACE_IMAGES: Record<string, PlaceImage> = {
   },
   // Content batch 5: a real gas station screenshot (247 Gas pump, Services prompt).
   "/where-to-find/gas-stations": {
-    src: "/images/footage/guides/gas-station-services.webp",
-    alt: "The Services prompt at a 247 gas station pump",
+    src: "/images/footage/guides/refuel-nozzle.webp",
+    alt: "A fuel nozzle at a gas pump",
   },
   "/where-to-find/hair-salons": {
     src: "/images/footage/hair-salons/pearl-house-hair-salon.webp",
@@ -99,7 +99,7 @@ const PLACE_IMAGES: Record<string, PlaceImage> = {
   },
   // Gameplay stills, 22 Nov 2026. Our own footage of these exact places.
   "/businesses/watkins-auto-parts": {
-    src: `${F}/businesses/watkins-auto-parts.webp`,
+    src: `${F}/guides/watkins-auto-parts-moses.webp`,
     alt: "The Watkins Auto Parts building, with a van parked at the open garage door",
   },
   "/activities/stealing-cars-to-sell": mosesSell,
@@ -114,8 +114,8 @@ const PLACE_IMAGES: Record<string, PlaceImage> = {
   "/ammu-nation-locations/gellhorn-outfitters": gellhorn,
   "/where-to-find/gun-stores/gellhorn-outfitters": gellhorn,
   "/where-to-find/pay-n-spray/salton": {
-    src: `${F}/places/pay-n-spray-salton.webp`,
-    alt: "The Pay 'n' Spray garage in Salton, with a yellow Pegassi Charred Toros in the service bay",
+    src: "/images/official/vehicles/grotti-cheetah-1995-02-2560.webp",
+    alt: "A Grotti Cheetah in daylight. Image: Rockstar Games",
   },
   // Gameplay stills, 23 Nov 2026. Our own footage of these exact places.
   "/brands/fleeca": fleeca,

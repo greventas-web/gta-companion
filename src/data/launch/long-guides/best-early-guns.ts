@@ -18,8 +18,8 @@ export const bestEarlyGunsGuide: LongGuide = {
     "GTA 6 best shotgun early",
   ],
   updated: "2026-11-28",
-  image: "/images/footage/weapons/duke-556.webp",
-  imageAlt: "The Duke 556 assault rifle from our own footage, on a dark background",
+  image: "/images/armory/weapons/duke-556.webp",
+  imageAlt: "The Duke 556 assault rifle",
   kind: "weapon",
   intro: [
     "Your first gun decision in GTA 6 comes fast: in the Chapter 1 mission Gear Up, Jason walks into Chuck's Tackle & Shot in Key Lento and has to choose one long gun. After that, Ammu-Nation is open and every dollar you spend there is gone for good, because the game has no way to sell a weapon back.",
@@ -82,11 +82,11 @@ export const bestEarlyGunsGuide: LongGuide = {
         ],
       },
       image: {
-        src: "/images/footage/weapons/shrewsbury-drifter.webp",
-        alt: "The Shrewsbury Drifter shotgun from our footage, on a dark background",
+        src: "/images/armory/weapons/shrewsbury-drifter.webp",
+        alt: "The Shrewsbury Drifter shotgun",
         caption: "The Shrewsbury Drifter: the hardest-hitting shotgun on Chuck's shelf.",
-        width: 1600,
-        height: 1000,
+        width: 1280,
+        height: 720,
       },
     },
     {
@@ -153,7 +153,7 @@ export const bestEarlyGunsGuide: LongGuide = {
     },
   ],
   related: [
-    { href: "/weapons", title: "All weapons and prices", image: "/images/footage/weapons/wortham-w-14.webp", imageAlt: "The Wortham W-14 rifle", kind: "weapon" },
+    { href: "/weapons", title: "All weapons and prices", image: "/images/armory/weapons/wortham-w-14.webp", imageAlt: "The Wortham W-14 rifle", kind: "weapon" },
     { href: "/ammu-nation-locations", title: "Ammu-Nation locations", kind: "weapon" },
     { href: "/where-to-find/gun-stores", title: "Gun stores", kind: "weapon" },
     { href: "/weapons/hawk-little-mediator", title: "Hawk & Little Mediator", kind: "weapon" },

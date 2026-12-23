@@ -100,11 +100,11 @@ export const storyWalkthroughGuide: LongGuide = {
         "Coffee Break is the one to notice. It starts at the motel right after Breakfast Run, you buy Lucia a $2 coffee, and at the end you hold Right on the D-pad to open the partner menu. From then on you can switch between Jason and Lucia with that menu and R1 or RB, and the bank limit goes up. Thrillbillies opens the Mud Club dirt races.",
       ],
       image: {
-        src: "/images/footage/properties/starlet-motel-sign.webp",
-        alt: "The Starlet Motel sign on a Port Gellhorn roadside",
-        caption: "The Starlet Motel, home base for most of Chapter 2.",
-        width: 900,
-        height: 506,
+        src: "/images/official/media/screenshots-places-port-gellhorn-port-gellhorn-01.webp",
+        alt: "The Starlet Motel sign at dusk. Image: Rockstar Games",
+        caption: "The Starlet Motel, home base for most of Chapter 2. Image: Rockstar Games",
+        width: 1600,
+        height: 900,
       },
     },
     {

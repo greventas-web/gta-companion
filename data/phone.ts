@@ -52,7 +52,7 @@ export const phoneItems: PhoneItem[] = [
   {
     slug: "ryde-me",
     name: "Ryde Me",
-    image: "/images/footage/phone/ryde-me.webp",
+    image: "/images/footage/phone/phone-home.webp",
     group: "App",
     kind: "Ride-share app",
     origin: "Interview",
@@ -147,7 +147,7 @@ export const phoneItems: PhoneItem[] = [
   {
     slug: "fitness-app",
     name: "Fitness app",
-    image: "/images/footage/phone/fitness-app.webp",
+    image: "/images/official/frames/gym-workout.webp",
     group: "App",
     kind: "Fitness app",
     origin: "Interview",

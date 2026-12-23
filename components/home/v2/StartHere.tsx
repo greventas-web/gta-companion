@@ -16,8 +16,8 @@ export const START_HERE: { href: string; title: string; line: string; image: str
   { href: "/guides/controls-and-settings#radio", title: "Radio stations", line: "Every station, DJ and host", image: "/images/footage/radio/vice-city-fm.webp", imageAlt: "Vice City FM", kind: "radio" },
   { href: "/guides/easter-eggs#aliens", title: "Alien base", line: "Location, keypad and rewards", image: "/images/official/locations/mount-kalaga-2560.webp", imageAlt: "Mount Kalaga. Image: Rockstar Games", kind: "location" },
   { href: "/guides/hidden-cars#randy", title: "Randy's list", line: "All 20 wish-list cars", image: "/images/footage/manufacturers/gallivanter-baller-st-d.webp", imageAlt: "A Gallivanter Baller ST-D, one of the cars on Randy's list", kind: "vehicle" },
-  { href: "/guides/safe-codes#garages", title: "Garage codes", line: "Every hidden garage and its car", image: "/images/footage/places/pay-n-spray-hamlet.webp", imageAlt: "A car parked outside a garage in Hamlet", kind: "garage" },
-  { href: "/guides/safe-codes", title: "Safe codes", line: "Kingpin Bowling and the hideouts", image: "/images/footage/properties/starlet-motel.webp", imageAlt: "The Starlet Motel", kind: "money" },
+  { href: "/guides/safe-codes#garages", title: "Garage codes", line: "Every hidden garage and its car", image: "/images/footage/places/pay-n-spray-hamlet-garage.webp", imageAlt: "A car parked outside a garage in Hamlet", kind: "garage" },
+  { href: "/guides/safe-codes", title: "Safe codes", line: "Kingpin Bowling and the hideouts", image: "/images/official/media/screenshots-places-port-gellhorn-port-gellhorn-01.webp", imageAlt: "The Starlet Motel", kind: "money" },
   { href: "/where-to-find/street-food", title: "Street food", line: "Vendor locations", image: "/images/footage/cafes/key-lento-candy.webp", imageAlt: "Key Lento Candy, an ice cream and chocolate shop", kind: "store" },
   { href: "/missions", title: "Missions", line: "Story list, spoiler-safe", image: "/images/official/media/screenshots-people-lucia-caminos-lucia-caminos-03.webp", imageAlt: "Lucia Caminos. Image: Rockstar Games", kind: "mission" },
 ];

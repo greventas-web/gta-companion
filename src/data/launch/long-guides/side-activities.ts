@@ -84,11 +84,11 @@ export const sideActivitiesGuide: LongGuide = {
         "Bret only buys animals in good or pristine condition. Use the rifle he recommends for that species and put one shot in the head or heart. Every extra shot drops the quality. Smaller animals go in your vehicle and then to his place, Killtelligence Provisions. Big animals can't be carried, so take a photo and Bret collects them. Bret's job list is 15 Target Decks, and finishing them ends with Bret's Rebel.",
       ],
       image: {
-        src: "/images/footage/animals/american-alligator.webp",
-        alt: "An American alligator lying on a grassy bank by the water",
-        caption: "An alligator on a bank in the Grassrivers.",
-        width: 680,
-        height: 425,
+        src: "/images/official/animals/american-alligator.webp",
+        alt: "Hunters with alligators on an airboat. Image: Rockstar Games",
+        caption: "Alligators in the Grassrivers. Image: Rockstar Games",
+        width: 1600,
+        height: 900,
       },
     },
     {

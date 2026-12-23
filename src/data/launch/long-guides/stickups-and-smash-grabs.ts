@@ -109,7 +109,7 @@ export const stickupsGuide: LongGuide = {
   related: [
     { href: "/guides/heists-and-robberies", title: "Heists and robberies", line: "Jewelry, banks, and the wider map", image: "/images/footage/jewelry-stores-and-pawn-shops/joyeria-empenos.webp", imageAlt: "A jewelry and pawn shop, from our gameplay", kind: "money" },
     { href: "/guides/clearing-hideouts", title: "Hideouts", line: "The yellow icons", image: "/images/official/media/screenshots-places-vice-city-vice-city-27.webp", imageAlt: "Vice City. Image: Rockstar Games", kind: "money" },
-    { href: "/guides/safe-codes", title: "Safe codes", line: "Why a video code fails", image: "/images/footage/properties/starlet-motel.webp", imageAlt: "The Starlet Motel", kind: "money" },
+    { href: "/guides/safe-codes", title: "Safe codes", line: "Why a video code fails", image: "/images/official/media/screenshots-places-port-gellhorn-port-gellhorn-01.webp", imageAlt: "The Starlet Motel", kind: "money" },
     { href: "/guides/selling-to-fences", title: "Fences", line: "Who buys the jewelry", image: "/images/official/media/screenshots-people-brian-heder-brian-heder-04.webp", imageAlt: "Brian Heder. Image: Rockstar Games", kind: "money" },
     { href: "/wanted-system", title: "Wanted system", line: "Cameras and descriptions", image: "/images/official/media/screenshots-places-vice-city-vice-city-08.webp", imageAlt: "Vice City in daylight. Image: Rockstar Games", kind: "activity" },
   ],

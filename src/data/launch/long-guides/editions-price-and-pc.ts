@@ -174,7 +174,7 @@ export const editionsPriceAndPcGuide: LongGuide = {
   ],
   related: [
     { href: "/guides/since-launch", title: "Since launch", image: "/images/footage/locations/hamlet.webp", imageAlt: "The Hamlet Police Department building behind a chain-link fence, with a red car in front", kind: "guide" },
-    { href: "/guides/properties-and-garages", title: "Garages and safehouses", image: "/images/footage/properties/starlet-motel-sign.webp", imageAlt: "The Starlet Motel sign", kind: "property" },
+    { href: "/guides/properties-and-garages", title: "Garages and safehouses", image: "/images/official/media/screenshots-places-port-gellhorn-port-gellhorn-01.webp", imageAlt: "The Starlet Motel sign", kind: "property" },
     { href: "/guides/controls-and-settings", title: "Controls and settings", kind: "guide" },
     { href: "/guides/best-early-guns", title: "Best early guns", image: "/images/footage/brands/ammu-nation.webp", imageAlt: "Chuck's Tackle & Shot with its Ammu-Nation counter", kind: "weapon" },
     { href: "/guides/beginners-guide", title: "Beginner's guide", image: "/images/footage/locations/key-lento.webp", imageAlt: "Key Lento waterfront", kind: "guide" },

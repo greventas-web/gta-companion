@@ -16,8 +16,8 @@ export const bestLoadoutEarlyGameGuide: LongGuide = {
     "GTA 6 Fairview FF-SR",
   ],
   updated: "2026-12-23",
-  image: "/images/footage/weapons/duke-556.webp",
-  imageAlt: "The Duke 556 assault rifle from our own footage, on a dark background",
+  image: "/images/armory/weapons/duke-556.webp",
+  imageAlt: "The Duke 556 assault rifle",
   kind: "weapon",
   intro: [
     "Buy the Duke 556 for $1,450 and Body Armor at Ammu-Nation immediately. The Duke 556 outperforms early pistols and SMGs at every mid-range angle. It is a Colt M4A1-style 5.56x45mm rifle with a 30-round magazine and full-auto fire.",

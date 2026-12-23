@@ -2,9 +2,7 @@ import type { Metadata } from "next";
 
 import JsonLd from "@/components/JsonLd";
 import PageShell from "@/components/PageShell";
-import TrailerStrip from "@/components/media/TrailerStrip";
 import MissionCard from "@/components/simple/MissionCard";
-import { trailerFrames } from "@/lib/media/trailerCatalog";
 import { CardGrid, SimpleHero, TrackProgress } from "@/components/simple/SimpleCard";
 import { launchMetadata } from "@/lib/launch";
 import { itemListJsonLd } from "@/lib/seo";
@@ -41,7 +39,6 @@ export default function MissionsPage() {
       <SimpleHero title="Missions" kind="mission" image="/images/official/media/artwork-jason-and-lucia-01-jason-and-lucia-01-landscape.webp" imageAlt="Jason and Lucia on a Vice City street at sunset. Image: Rockstar Games" credit="Image: Rockstar Games">
         <TrackProgress ids={storyChapters.flatMap((chapter) => chapter.missions.map((mission) => `mission:${mission.slug}`))} />
       </SimpleHero>
-      <TrailerStrip frames={trailerFrames("/missions")} />
 
       {storyChapters.map((chapter) => (
         <CardGrid

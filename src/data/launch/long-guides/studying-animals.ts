@@ -116,7 +116,7 @@ export const studyingAnimalsGuide: LongGuide = {
     { href: "/guides/100-percent-completion", title: "100% completion", line: "Where the 100 of 255 sits", image: "/images/official/frames/flamingo.webp", imageAlt: "A flamingo. Image: Rockstar Games", kind: "collectible" },
     { href: "/guides/fishing", title: "Fishing", line: "The mission that gives binoculars", image: "/images/official/media/screenshots-people-jason-duval-jason-duval-03.webp", imageAlt: "Jason with a fishing rod. Image: Rockstar Games", kind: "activity" },
     { href: "/guides/character-skills", title: "Focus", line: "What a pet actually refills", image: "/images/official/frames/gym-workout.webp", imageAlt: "A gym workout. Image: Rockstar Games", kind: "guide" },
-    { href: "/animals", title: "Animal catalog", line: "Species pages on this site", image: "/images/footage/animals/american-alligator.webp", imageAlt: "An American alligator, from our gameplay", kind: "animal" },
+    { href: "/animals", title: "Animal catalog", line: "Species pages on this site", image: "/images/official/animals/american-alligator.webp", imageAlt: "Hunters with alligators on an airboat. Image: Rockstar Games", kind: "animal" },
   ],
   replaces: [],
   sources: [

@@ -111,9 +111,9 @@ const FACTS: Partial<Record<MapCategoryId, PinFact>> = {
     how: "A safehouse or garage you can use as a base. The properties guide lists the ones we have confirmed.",
   },
   properties: {
-    photo: "/images/footage/properties/starlet-motel.webp",
-    alt: "The Starlet Motel, from our gameplay",
-    rockstar: false,
+    photo: "/images/official/media/screenshots-places-port-gellhorn-port-gellhorn-01.webp",
+    alt: "The Starlet Motel sign at dusk. Image: Rockstar Games",
+    rockstar: true,
   },
   animals: {
     photo: "/images/official/frames/wildcat.webp",

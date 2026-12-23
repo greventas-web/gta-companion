@@ -3,9 +3,7 @@ import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import PageShell from "@/components/PageShell";
 import SimpleCard, { CardGrid, SimpleHero } from "@/components/simple/SimpleCard";
-import TrailerStrip from "@/components/media/TrailerStrip";
 import WeaponStatsTable, { type WeaponStatRow } from "@/components/weapons/WeaponStatsTable";
-import { trailerFrames } from "@/lib/media/trailerCatalog";
 import { weapons } from "@/data/weapons";
 import { topUniqueWeaponVariants, uniqueWeaponNotes } from "@/src/data/weapons/unique-variants";
 import { makerLabel, weaponMark } from "@/lib/simple/marks";
@@ -76,7 +74,6 @@ export default function WeaponsPage() {
         )}
       />
       <SimpleHero title="Weapons" kind="weapon" image="/images/official/weapons/girardi-es9.webp" imageAlt="A Girardi pistol. Image: Rockstar Games" credit="Image: Rockstar Games" />
-      <TrailerStrip frames={trailerFrames("/weapons")} />
 
       <WeaponStatsTable rows={statRows} />
 

@@ -115,7 +115,7 @@ export const huntingWithBretGuide: LongGuide = {
   related: [
     { href: "/guides/studying-animals", title: "Studying animals", line: "The log hunting does not fill", image: "/images/official/frames/wildcat.webp", imageAlt: "Hunters with a downed alligator on an airboat. Image: Rockstar Games", kind: "animal" },
     { href: "/guides/fishing", title: "Fishing", line: "Catch-and-release, not a sale", image: "/images/official/media/screenshots-people-jason-duval-jason-duval-03.webp", imageAlt: "Jason with a fishing rod. Image: Rockstar Games", kind: "activity" },
-    { href: "/guides/make-money-fast", title: "Make money", line: "Cash before Bret texts", image: "/images/footage/money-methods/sell-cars-to-moses.webp", imageAlt: "A car ready to sell, from our gameplay", kind: "money" },
+    { href: "/guides/make-money-fast", title: "Make money", line: "Cash before Bret texts", image: "/images/footage/guides/watkins-auto-parts-moses.webp", imageAlt: "A car ready to sell, from our gameplay", kind: "money" },
     { href: "/guides/100-percent-completion", title: "100% completion", line: "Why the decks are all-or-nothing", image: "/images/official/frames/flamingo.webp", imageAlt: "A flamingo. Image: Rockstar Games", kind: "collectible" },
     { href: "/guides/map-regions", title: "Map regions", line: "Lummox County and Mount Kalaga", image: "/images/official/locations/mount-kalaga-2560.webp", imageAlt: "Mount Kalaga. Image: Rockstar Games", kind: "location" },
   ],

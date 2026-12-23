@@ -5,8 +5,6 @@ import MapLoader, { MapLoading } from "@/components/map/community/MapLoader";
 import { getCorePins } from "@/lib/map/catalog";
 import SupportCta from "@/components/support/SupportCta";
 import WhereToFindLinks from "@/components/where-to-find/WhereToFindLinks";
-import TrailerStrip from "@/components/media/TrailerStrip";
-import { trailerFrames } from "@/lib/media/trailerCatalog";
 import { SITE } from "@/lib/site";
 
 const title = "GTA 6 Map: Confirmed Leonida Locations";
@@ -62,8 +60,6 @@ export default function MapPage() {
         </div>
       </section>
       <div className="mx-auto w-full max-w-[1700px] px-3 pb-10 pt-10 sm:px-6">
-
-        <TrailerStrip frames={trailerFrames("/map")} heading="Leonida" />
 
         <section className="mt-10">
           <h2 className="text-2xl font-black tracking-[-0.02em] text-white sm:text-3xl">How to use this map</h2>

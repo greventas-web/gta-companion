@@ -117,7 +117,7 @@ export const poolGolfMeditationGuide: LongGuide = {
     { href: "/guides/100-percent-completion", title: "100% completion", line: "The partial totals", image: "/images/official/frames/flamingo.webp", imageAlt: "A flamingo. Image: Rockstar Games", kind: "collectible" },
     { href: "/guides/jason-and-lucia", title: "Relationship", line: "Shared activities and texts", image: "/images/official/characters/jason-duval.webp", imageAlt: "Jason Duval. Image: Rockstar Games", kind: "character" },
     { href: "/guides/fishing", title: "Fishing", line: "Another Focus refill", image: "/images/official/media/screenshots-people-jason-duval-jason-duval-03.webp", imageAlt: "Jason with a fishing rod. Image: Rockstar Games", kind: "activity" },
-    { href: "/guides/permanent-stat-upgrades", title: "Permanent Focus", line: "The bunker, not a yoga mat", image: "/images/footage/phone/fitness-app.webp", imageAlt: "The Fitness app", kind: "guide" },
+    { href: "/guides/permanent-stat-upgrades", title: "Permanent Focus", line: "The bunker, not a yoga mat", image: "/images/official/frames/gym-workout.webp", imageAlt: "The Fitness app", kind: "guide" },
   ],
   replaces: [],
   sources: [

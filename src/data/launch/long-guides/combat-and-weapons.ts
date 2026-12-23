@@ -18,8 +18,8 @@ export const combatAndWeaponsGuide: LongGuide = {
     "GTA 6 rocket launcher",
   ],
   updated: "2026-11-28",
-  image: "/images/footage/guides/take-cover.webp",
-  imageAlt: "Jason crouched in cover behind a wall during a gunfight",
+  image: "/images/official/frames/store-robbery.webp",
+  imageAlt: "A store robbery. Image: Rockstar Games",
   kind: "weapon",
   intro: [
     "Gunfights in GTA 6 are slower and heavier than in GTA 5. Health doesn't refill all the way on its own, enemies flank, and running into the open gets you killed quickly. Most of the tools that help are in your loadout: Zombix, cover, Focus and the right gun.",

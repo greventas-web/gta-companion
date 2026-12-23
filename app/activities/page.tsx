@@ -3,7 +3,6 @@ import PageShell from "@/components/PageShell";
 import SimpleCard, { CardGrid, SimpleHero } from "@/components/simple/SimpleCard";
 import { ExtraGrids, extraHref } from "@/components/simple/Extras";
 import { extras } from "@/src/data/launch/expansion";
-import TrailerStrip from "@/components/media/TrailerStrip";
 import { activities } from "@/data/activities";
 import { trailerFrames } from "@/lib/media/trailerCatalog";
 import { pageMetadata } from "@/lib/launch";
@@ -43,7 +42,6 @@ export default function ActivitiesPage() {
         imageAlt={heroStill?.alt}
         credit={heroStill ? "Image: Rockstar Games" : undefined}
       />
-      <TrailerStrip frames={stills.slice(1)} />
       {groups.map((group) => (
         <CardGrid key={group.name} heading={groups.length > 1 ? group.name : "Featured"} count={group.list.length} dense>
           {group.list.map((item) => (

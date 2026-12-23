@@ -77,15 +77,8 @@ export const fastestCarsGuide: LongGuide = {
       id: "carbonizzare",
       heading: "Grotti Carbonizzare",
       paragraphs: [
-        "Jason's red Carbonizzare is a lot of car to look at, but its stock Speed rating is a middling 6.3, the same as the Vapid Dominator GT. One list puts its Acceleration at 7.1, so it gets going quicker than it tops out. It is also one of the 20 cars on Randy's wish list. We drove ours across Vice Beach to a construction site, which is where the picture below comes from; on that drive it was a pleasure to look at, but nothing in the numbers says it will outrun a supercar.",
+        "Jason's red Carbonizzare is a lot of car to look at, but its stock Speed rating is a middling 6.3, the same as the Vapid Dominator GT. One list puts its Acceleration at 7.1, so it gets going quicker than it tops out. It is also one of the 20 cars on Randy's wish list. We drove ours across Vice Beach to a construction site; on that drive it was a pleasure to look at, but nothing in the numbers says it will outrun a supercar.",
       ],
-      image: {
-        src: "/images/footage/vehicles/grotti-carbonizzare.webp",
-        alt: "Jason's red Grotti Carbonizzare from the rear, parked on a dusty construction site",
-        caption: "Jason's Carbonizzare. Stock Speed 6.3, so looks over pace.",
-        width: 800,
-        height: 500,
-      },
     },
     {
       id: "toros",

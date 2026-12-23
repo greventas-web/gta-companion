@@ -49,7 +49,7 @@ export const hubs = {
   shootingRanges: { href: "/shooting-ranges", title: "Shooting ranges", image: `${O}/frames/shooting-range.webp`, imageAlt: "A shooting range course. Image: Rockstar Games", line: "12 courses, 42 golds", kind: "range" },
   challenges: { href: "/challenges", title: "Challenges", image: `${O}/frames/gym-workout.webp`, imageAlt: "A gym workout. Image: Rockstar Games", line: `All ${challenges.length} challenges`, kind: "trophy" },
   properties: { href: "/properties", title: "Garages", image: `${F}/properties/jasons-place.webp`, imageAlt: "Jason's place", line: `${properties.length} garages and hideouts`, kind: "garage" },
-  fences: { href: "/where-to-find/fences", title: "Fences", image: `${F}/money-methods/sell-cars-to-moses.webp`, imageAlt: "A car ready to sell, from our gameplay", line: "Where to sell stolen goods", kind: "money" },
+  fences: { href: "/where-to-find/fences", title: "Fences", image: `${F}/guides/watkins-auto-parts-moses.webp`, imageAlt: "Watkins Auto Parts in Port Gellhorn", line: "Where to sell stolen goods", kind: "money" },
   radio: { href: "/radio", title: "Radio", image: `${O}/news/radio-stations.webp`, imageAlt: "GTA 6 radio stations. Image: Rockstar Games", line: `${stationPages.length} stations`, kind: "radio" },
   trophies: { href: "/trophies", title: "Trophies", image: `${O}/frames/parachuting.webp`, imageAlt: "A parachute over Vice City in daylight. Image: Rockstar Games", line: "Tick off every trophy", kind: "trophy" },
   locations: { href: "/locations", title: "Locations", image: `${O}/locations/ambrosia-2560.webp`, imageAlt: "Ambrosia. Image: Rockstar Games", line: `${locations.length + extras.locations.length} in the game`, kind: "location" },
