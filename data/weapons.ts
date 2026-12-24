@@ -18,6 +18,7 @@ import { isLegacyWeaponCutout } from "@/lib/weapons/gallery";
 import { legacyWeaponStills } from "@/src/data/weapons/legacy-stills";
 import { fillSources } from "@/src/data/launch/fill-sources";
 import { gtaPlaybookWeapons, shopNotes } from "@/src/data/weapons/shop-notes";
+import { applyWeaponExpansion } from "@/src/data/weapons/expansion-batch1";
 
 const PRICE_SOURCES = [fillSources.gameChecklistsWeapons, fillSources.clutchbaseWeapons];
 
@@ -372,7 +373,7 @@ function applyIngame(weapon: Weapon, entry: IngameEntry): Weapon {
 }
 
 /** Pre-launch weapons, updated from our gameplay, plus new in-game finds. */
-export const weapons: Weapon[] = [
+const assembledWeapons: Weapon[] = [
   ...catalogWeapons.map((weapon) => {
     const entry = ingameBySlug.get(weapon.slug);
     return entry ? applyIngame(weapon, entry) : weapon;
@@ -398,6 +399,9 @@ export const weapons: Weapon[] = [
       )
     ),
 ];
+
+/** Batch 1 adds 33 confirmed weapons and upgrades any stub that shares a slug. */
+export const weapons: Weapon[] = applyWeaponExpansion(assembledWeapons);
 
 export const confirmedWeapons = weapons.filter(
   (weapon) => weapon.status === "Confirmed"

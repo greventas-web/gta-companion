@@ -31,6 +31,7 @@ import { vehicleDepth } from "./depth";
 import { featuredVehicles } from "./featured";
 import { fillConfirmed, vehicleFill } from "./fill";
 import { standoutVehicles } from "./standouts";
+import { applyVehicleExpansion } from "./expansion-batch1";
 
 const priorSlugs = new Set(
   [
@@ -246,7 +247,7 @@ const filledVehicles: Vehicle[] = baseVehicles.map((vehicle) => {
   };
 });
 
-export const vehicles: Vehicle[] = [...filledVehicles, ...featuredVehicles].map((vehicle) => {
+const deepenedVehicles: Vehicle[] = [...filledVehicles, ...featuredVehicles].map((vehicle) => {
   const depth = vehicleDepth[vehicle.slug];
   if (!depth) return vehicle;
   return {
@@ -257,6 +258,9 @@ export const vehicles: Vehicle[] = [...filledVehicles, ...featuredVehicles].map(
     faqs: depth.faqs ?? vehicle.faqs,
   };
 });
+
+/** Batch 1 adds 50 confirmed cars and upgrades any hidden stub that shares a slug. */
+export const vehicles: Vehicle[] = applyVehicleExpansion(deepenedVehicles);
 
 export const confirmedVehicles = vehicles.filter(
   (vehicle) => vehicle.status === "Confirmed"

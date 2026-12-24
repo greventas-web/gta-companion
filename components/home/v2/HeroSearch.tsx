@@ -5,9 +5,11 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 
+import { confirmedVehicles } from "@/data/vehicles";
+import { weapons } from "@/data/weapons";
 import type { SearchItem } from "@/lib/search/types";
 
-const PLACEHOLDER = "Search 599 vehicles, 65 weapons, safe codes, map pins...";
+const PLACEHOLDER = `Search ${confirmedVehicles.length} vehicles, ${weapons.length} weapons, safe codes, map pins...`;
 
 function haystack(item: SearchItem) {
   return `${item.title} ${item.category} ${item.description ?? ""} ${item.href}`.toLowerCase();

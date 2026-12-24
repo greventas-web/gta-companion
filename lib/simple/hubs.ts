@@ -13,7 +13,8 @@ import { cheatList } from "@/src/data/launch/cheat-list";
 import { challenges } from "@/src/data/launch/challenges";
 import { stationPages } from "@/lib/simple/radio";
 import { extras } from "@/src/data/launch/expansion";
-import { ammuNationStores, vehicleCounts } from "@/src/data/launch/launch-facts";
+import { confirmedVehicles } from "@/data/vehicles";
+import { ammuNationStores } from "@/src/data/launch/launch-facts";
 
 export type Hub = {
   href: string;
@@ -40,7 +41,7 @@ export const hubs = {
   map: { href: "/map", title: "Map", image: `${O}/locations/vice-city-2560.webp`, imageAlt: "The Vice City sign. Image: Rockstar Games", line: "Find anything in Leonida", kind: "location" },
   missions: { href: "/missions", title: "Missions", image: `${O}/media/screenshots-people-jason-duval-jason-duval-01.webp`, imageAlt: "Jason Duval. Image: Rockstar Games", line: "Tick off every story mission", kind: "mission" },
   weapons: { href: "/weapons", title: "Weapons", image: "/images/armory/weapons/hawk-little-morgan.webp", imageAlt: "Hawk & Little Morgan engraved revolver", line: `${weapons.length} in the game`, kind: "weapon" },
-  vehicles: { href: "/vehicles", title: "Vehicles", image: `${O}/vehicles/grotti-cheetah-1995-01-2560.webp`, imageAlt: "A Grotti Cheetah. Image: Rockstar Games", line: `${vehicleCounts.total} in the game`, kind: "vehicle" },
+  vehicles: { href: "/vehicles", title: "Vehicles", image: `${O}/vehicles/grotti-cheetah-1995-01-2560.webp`, imageAlt: "A Grotti Cheetah. Image: Rockstar Games", line: `${confirmedVehicles.length} in the catalog`, kind: "vehicle" },
   cheats: { href: "/cheats", title: "Cheats", image: `${O}/media/artwork-jason-and-lucia-02-jason-and-lucia-02-landscape.webp`, imageAlt: "Jason and Lucia on a Vice City dock. Image: Rockstar Games", line: `${cheatList.length} cheats and codes`, kind: "cheat" },
   collectibles: { href: "/collectibles", title: "Collectibles", image: `${O}/media/screenshots-places-leonida-keys-leonida-keys-01.webp`, imageAlt: "The Leonida Keys in daylight. Image: Rockstar Games", line: "Cards, flamingos, stunts", kind: "collectible" },
   money: { href: "/guides/make-money-fast", title: "Make money", image: `${F}/money-methods/kenton-treasure-diving.webp`, imageAlt: "A diver opening a chest on the sea floor", line: "Fastest cash by chapter", kind: "money" },

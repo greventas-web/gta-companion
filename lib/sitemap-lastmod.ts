@@ -13,7 +13,7 @@ import { longGuides } from "@/src/data/launch/long-guides";
  */
 
 const SECTION_FILES: Record<string, string[]> = {
-  vehicles: ["data/vehicles/index.ts", "data/vehicles/fill.ts", "app/vehicles/page.tsx", "app/vehicles/[id]/page.tsx"],
+  vehicles: ["data/vehicles/index.ts", "data/vehicles/fill.ts", "data/vehicles/expansion-batch1.ts", "app/vehicles/page.tsx", "app/vehicles/[id]/page.tsx"],
   characters: ["data/characters.ts", "app/characters/page.tsx", "app/characters/[slug]/page.tsx"],
   locations: ["data/locations.ts", "src/data/launch/expansion.ts", "app/locations/page.tsx", "app/locations/[slug]/page.tsx"],
   businesses: ["data/businesses.ts", "src/data/launch/expansion.ts", "app/businesses/page.tsx", "app/businesses/[slug]/page.tsx"],
@@ -21,7 +21,7 @@ const SECTION_FILES: Record<string, string[]> = {
   clothing: ["data/clothing.ts", "app/clothing/page.tsx", "app/clothing/[slug]/page.tsx"],
   brands: ["data/brands.ts", "src/data/launch/expansion.ts", "app/brands/page.tsx", "app/brands/[slug]/page.tsx"],
   manufacturers: ["data/manufacturers.ts", "app/manufacturers/page.tsx", "app/manufacturers/[slug]/page.tsx"],
-  weapons: ["data/weapons.ts", "src/data/weapons/launch-weapons.ts", "app/weapons/page.tsx", "app/weapons/[slug]/page.tsx"],
+  weapons: ["data/weapons.ts", "src/data/weapons/launch-weapons.ts", "src/data/weapons/expansion-batch1.ts", "app/weapons/page.tsx", "app/weapons/[slug]/page.tsx"],
   animals: ["data/animals.ts", "app/animals/page.tsx", "app/animals/[slug]/page.tsx"],
   activities: ["data/activities.ts", "app/activities/page.tsx", "app/activities/[slug]/page.tsx"],
   news: ["data/news.ts", "app/news/page.tsx", "app/news/[slug]/page.tsx"],

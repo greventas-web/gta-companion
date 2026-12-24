@@ -3,10 +3,12 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { FEATURED_ALT, FEATURED_IMAGE } from "./heroMedia";
+import { confirmedVehicles } from "@/data/vehicles";
+import { weapons } from "@/data/weapons";
 
 const STATS = [
-  { href: "/vehicles", label: "599 Vehicles", hint: "Full catalog", icon: Car },
-  { href: "/weapons", label: "65 Weapons", hint: "Guns and prices", icon: Crosshair },
+  { href: "/vehicles", label: `${confirmedVehicles.length} Vehicles`, hint: "Full catalog", icon: Car },
+  { href: "/weapons", label: `${weapons.length} Weapons`, hint: "Guns and prices", icon: Crosshair },
   { href: "/map", label: "Interactive Map", hint: "Pins across Leonida", icon: MapPin },
   { href: "/guides", label: "Guides & Codes", hint: "Safes, money, 100%", icon: BookOpen },
 ] as const;

@@ -15,13 +15,14 @@ const ORDER = [
   "LMG",
   "Launcher",
   "Explosives",
+  "Throwable",
   "Melee",
 ];
 
 function plural(category: string) {
   if (category === "SMG") return "SMGs";
   if (category === "LMG") return "LMGs";
-  if (category === "Explosives" || category === "Melee") return category;
+  if (category === "Explosives" || category === "Melee" || category === "Throwable") return category;
   return `${category}s`;
 }
 

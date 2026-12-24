@@ -14,12 +14,12 @@ import { ROCKSTAR_CREDIT, shotsFor } from "@/lib/vehicles/photos";
 import { quickGuideCards } from "@/src/data/launch/quick-guides";
 import { vehicleCounts } from "@/src/data/launch/launch-facts";
 
+const confirmed = vehicles.filter((vehicle) => vehicle.status === "Confirmed");
+
 export const metadata = pageMetadata(
   "GTA 6 Cars List",
-  `Unofficial GTA 6 cars list: ${vehicleCounts.total} vehicles in the game (${vehicleCounts.baseModels} base models and ${vehicleCounts.standout} Standout vehicles), with pictures and where to get them.`,
+  `Unofficial GTA 6 cars list: ${confirmed.length} vehicles on this site, with pictures, classes, and checked stats. The in-game Progress menu counts ${vehicleCounts.total} vehicles (${vehicleCounts.baseModels} base models and ${vehicleCounts.standout} Standout vehicles).`,
 );
-
-const confirmed = vehicles.filter((vehicle) => vehicle.status === "Confirmed");
 
 const cards: BrowserVehicle[] = confirmed.map((vehicle) => {
   const shot = shotsFor(vehicle.slug)[0];

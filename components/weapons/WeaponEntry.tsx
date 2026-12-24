@@ -19,7 +19,7 @@ function pillsFor(weapon: Weapon): SpecPill[] {
   const ammo = weapon.caliber || weapon.ammunition;
   return [
     specPill("Category", weapon.category, true),
-    specPill("Manufacturer", maker || weapon.manufacturer, true),
+    specPill("Manufacturer", maker || weapon.manufacturer),
     specPill("Type", weapon.type),
     specPill("Price", weapon.price),
     specPill("Ammo", ammo),
@@ -34,7 +34,7 @@ function barsFor(weapon: Weapon): StatMeter[] {
     { label: "Accuracy", value: weapon.stats?.accuracy },
     { label: "Handling", value: weapon.stats?.handling },
     { label: "Range", value: weapon.stats?.range },
-  ];
+  ].filter((bar) => typeof bar.value === "number");
 }
 
 function similar(weapon: Weapon) {
@@ -95,7 +95,7 @@ export default function WeaponEntry({ weapon }: { weapon: Weapon }) {
       <StatsPanel
         pills={pillsFor(weapon)}
         bars={barsFor(weapon)}
-        footnote="Damage, accuracy, handling, and range are the in-game stat-card bars, out of 10. TBA means that bar is still being logged."
+        footnote="Damage, accuracy, handling, and range are the in-game stat-card bars, out of 10."
       />
 
       {weapon.description ? (
