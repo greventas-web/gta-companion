@@ -1,6 +1,7 @@
 import Image from "next/image";
 
 import AdSlot from "@/components/ads/AdSlot";
+import DetailHeroScrim from "@/components/shared/DetailHeroScrim";
 import Breadcrumb from "@/components/Breadcrumb";
 import { faqPageJsonLd } from "@/components/intent/FaqSection";
 import JsonLd from "@/components/JsonLd";
@@ -48,10 +49,10 @@ export default function QuickGuidePage({ guide }: { guide: QuickGuide }) {
       <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Guides", href: "/guides" }, { label: guide.heading }]} />
       <header className="relative mt-5 aspect-[16/9] min-h-[220px] overflow-hidden rounded-[28px] border border-white/10 bg-[#08080A]">
         <Image src={photo} alt={guide.imageAlt || guide.heading} fill priority sizes="(max-width: 1600px) 100vw, 1600px" className="object-cover object-center" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#07020f] via-[#07020f]/60 to-[#07020f]/20" />
+        <DetailHeroScrim />
         <div className="relative z-20 flex h-full min-h-[220px] flex-col justify-end gap-3 p-5 sm:p-8">
-          <p className="text-[11px] font-black uppercase tracking-[0.22em] text-pink-200">Quick answer</p>
-          <h1 className="max-w-4xl break-words text-4xl font-black leading-[0.95] tracking-[-0.04em] text-white sm:text-6xl">{guide.heading}</h1>
+          <p className="text-[11px] font-black uppercase tracking-[0.22em] text-pink-200 drop-shadow-[0_2px_8px_rgba(0,0,0,.85)]">Quick answer</p>
+          <h1 className="max-w-4xl break-words text-4xl font-black leading-[0.95] tracking-[-0.04em] text-white drop-shadow-[0_2px_12px_rgba(0,0,0,.9)] sm:text-6xl">{guide.heading}</h1>
           {guide.price ? <PriceChip price={guide.price} className="w-fit" /> : null}
         </div>
       </header>

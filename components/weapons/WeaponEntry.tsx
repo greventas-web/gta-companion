@@ -6,39 +6,42 @@ import Breadcrumb from "@/components/Breadcrumb";
 import ShotGallery from "@/components/media/ShotGallery";
 import ViewOnMap from "@/components/map/ViewOnMap";
 import DesignedPlate from "@/components/media/DesignedPlate";
+import DetailHeroScrim from "@/components/shared/DetailHeroScrim";
+import StatBar from "@/components/shared/StatBar";
 import { weapons } from "@/data/weapons";
 import { makerLabel } from "@/lib/simple/marks";
 import { weaponArticle } from "@/lib/weapons/depth";
+import { freshWeaponGallery } from "@/lib/weapons/gallery";
 import type { Weapon } from "@/types/weapon";
 
-function statText(value: number | undefined) {
-  return typeof value === "number" ? `${value} / 10` : undefined;
-}
+type SpecRow =
+  | { kind: "text"; label: string; value: string }
+  | { kind: "stat"; label: string; value?: number };
 
-function row(label: string, value: string | undefined, always = false) {
+function textRow(label: string, value: string | undefined, always = false): SpecRow | null {
   const shown = value?.trim();
   if (!shown && !always) return null;
-  return { label, value: shown || "Unknown" };
+  return { kind: "text", label, value: shown || "Unknown" };
 }
 
-function rowsFor(weapon: Weapon) {
+function rowsFor(weapon: Weapon): SpecRow[] {
   const maker = makerLabel(weapon.manufacturer) || "Unknown";
   const ammo = weapon.caliber || weapon.ammunition;
   return [
-    row("Class", weapon.category, true),
-    row("Type", weapon.type),
-    row("Manufacturer", maker, true),
-    row("Damage", statText(weapon.stats?.damage), true),
-    row("Fire rate", undefined, true),
-    row("Accuracy", statText(weapon.stats?.accuracy), true),
-    row("Handling", statText(weapon.stats?.handling), true),
-    row("Range", statText(weapon.stats?.range), true),
-    row("Capacity", weapon.magazine ? `${weapon.magazine} rounds` : undefined, true),
-    row("Caliber / ammo", ammo, true),
-    row("Firing mode", weapon.fireMode, true),
-    row("Price", weapon.price, true),
-    row("Notes", weapon.howToGet, true),
-  ].filter((item): item is { label: string; value: string } => Boolean(item));
+    textRow("Class", weapon.category, true),
+    textRow("Type", weapon.type),
+    textRow("Manufacturer", maker, true),
+    { kind: "stat", label: "Damage", value: weapon.stats?.damage },
+    { kind: "stat", label: "Fire rate" },
+    { kind: "stat", label: "Accuracy", value: weapon.stats?.accuracy },
+    { kind: "stat", label: "Handling", value: weapon.stats?.handling },
+    { kind: "stat", label: "Range", value: weapon.stats?.range },
+    textRow("Capacity", weapon.magazine ? `${weapon.magazine} rounds` : undefined, true),
+    textRow("Caliber / ammo", ammo, true),
+    textRow("Firing mode", weapon.fireMode, true),
+    textRow("Price", weapon.price, true),
+    textRow("Notes", weapon.howToGet, true),
+  ].filter((item): item is SpecRow => Boolean(item));
 }
 
 function similar(weapon: Weapon) {
@@ -54,13 +57,11 @@ export default function WeaponEntry({ weapon }: { weapon: Weapon }) {
   const article = weaponArticle(weapon);
   const maker = makerLabel(weapon.manufacturer);
   const related = similar(weapon);
-  const gallery = weapon.gallery
-    .filter((src) => src && src !== weapon.image)
-    .map((src) => ({
-      src,
-      alt: `${weapon.name} gameplay still`,
-      credit: src.startsWith("/images/official/") ? "Image: Rockstar Games" : undefined,
-    }));
+  const gallery = freshWeaponGallery(weapon.gallery, weapon.image).map((src) => ({
+    src,
+    alt: `${weapon.name} gameplay still`,
+    credit: src.startsWith("/images/official/") ? "Image: Rockstar Games" : undefined,
+  }));
 
   return (
     <article className="mx-auto max-w-[1400px]">
@@ -80,12 +81,12 @@ export default function WeaponEntry({ weapon }: { weapon: Weapon }) {
           ) : (
             <DesignedPlate title={weapon.name} kind="weapon" large />
           )}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#07020f] via-[#07020f]/55 to-[#07020f]/10" />
+          <DetailHeroScrim />
           <div className="absolute inset-x-0 bottom-0 p-5 sm:p-8">
-            <p className="text-[11px] font-black uppercase tracking-[0.22em] text-pink-200">
+            <p className="text-[11px] font-black uppercase tracking-[0.22em] text-pink-200 drop-shadow-[0_2px_8px_rgba(0,0,0,.85)]">
               {[weapon.category, weapon.type].filter(Boolean).join(" · ")}
             </p>
-            <h1 className="mt-2 max-w-4xl text-4xl font-black leading-[0.95] tracking-[-0.04em] text-white sm:text-6xl">
+            <h1 className="mt-2 max-w-4xl text-4xl font-black leading-[0.95] tracking-[-0.04em] text-white drop-shadow-[0_2px_12px_rgba(0,0,0,.9)] sm:text-6xl">
               {weapon.name}
             </h1>
             {maker ? <p className="mt-3 text-sm font-bold text-zinc-200">{maker}</p> : null}
@@ -112,7 +113,9 @@ export default function WeaponEntry({ weapon }: { weapon: Weapon }) {
                   <th className="w-[46%] bg-white/[0.03] px-4 py-3 text-xs font-bold uppercase tracking-[0.14em] text-zinc-400 sm:w-[34%]">
                     {item.label}
                   </th>
-                  <td className="px-4 py-3 font-semibold text-white">{item.value}</td>
+                  <td className="px-4 py-3 font-semibold text-white">
+                    {item.kind === "stat" ? <StatBar label={item.label} value={item.value} /> : item.value}
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -176,16 +179,16 @@ export default function WeaponEntry({ weapon }: { weapon: Weapon }) {
               <li key={item.slug}>
                 <Link
                   href={`/weapons/${item.slug}`}
-                  className="block overflow-hidden rounded-[20px] border border-white/10 bg-[#08080A] transition hover:border-pink-400/40"
+                  className="group block overflow-hidden rounded-[20px] border border-white/10 bg-[#08080A] transition hover:-translate-y-0.5 hover:border-pink-400/40"
                 >
                   <div className="relative aspect-video">
                     {item.image ? (
                       <Image
-                        src={item.image}
+                        src={item.image.startsWith("/images/armory/weapons/") ? item.image : `/images/armory/weapons/${item.slug}.webp`}
                         alt={item.imageAlt || item.name}
                         fill
                         sizes="(max-width: 640px) 100vw, 320px"
-                        className="object-cover"
+                        className="object-cover object-center transition duration-500 group-hover:scale-105"
                       />
                     ) : (
                       <DesignedPlate title={item.name} kind="weapon" />
