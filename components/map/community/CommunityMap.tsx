@@ -63,16 +63,17 @@ const gameCrs = L.extend({}, L.CRS.Simple, {
   transformation: new L.Transformation(1 / 32, 512, -1 / 32, 512),
 }) as L.CRS;
 
-/** Marker size on the canvas. Hand-placed pins are larger than bulk-layer pins. */
-const CORE_PIN_PX = 26;
-const LAYER_PIN_PX = 20;
+/** Marker size on the canvas. Tap-friendly on a phone without covering the island. */
+const CORE_PIN_PX = 34;
+const LAYER_PIN_PX = 32;
+const KEY_PIN_PX = 36;
 
 function spriteSource(key: string, done: boolean) {
   if (key.startsWith("lm:")) {
     return { svg: landmarkIconSvg(key.slice(3) as LandmarkIconId, done), size: LANDMARK_MARKER_PX };
   }
   if (key === "key") {
-    return { svg: keyPointMarkerSvg(done, CORE_PIN_PX), size: CORE_PIN_PX };
+    return { svg: keyPointMarkerSvg(done, KEY_PIN_PX), size: KEY_PIN_PX };
   }
   if (key.startsWith("core:")) {
     return { svg: pinMarkerSvg(key.slice(5) as MapCategoryId, done, CORE_PIN_PX), size: CORE_PIN_PX };
@@ -360,7 +361,7 @@ export default function CommunityMap({
         paddingTopLeft: L.point(desktop ? 360 : 20, desktop ? 28 : 72),
         paddingBottomRight: L.point(56, desktop ? 48 : 120),
         animate: false,
-        maxZoom: 3.4,
+        maxZoom: 3.8,
       });
       if (map.getZoom() < 0.25) map.setZoom(0.25, { animate: false });
     };
@@ -498,6 +499,12 @@ export default function CommunityMap({
   useEffect(() => {
     pinCanvas.current?.set(canvasPins);
   }, [canvasPins, ready]);
+
+  useEffect(() => {
+    const id =
+      selected?.kind === "companion" ? selected.pin.id : selected?.kind === "landmark" ? selected.landmark.id : null;
+    pinCanvas.current?.setSelected(id);
+  }, [ready, selected]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -649,7 +656,7 @@ export default function CommunityMap({
         paddingTopLeft: L.point(desktop && sheetOpen ? 360 : 20, desktop ? 28 : 72),
         paddingBottomRight: L.point(56, desktop ? 48 : 120),
       animate: true,
-      maxZoom: 3.4,
+      maxZoom: 3.8,
     });
   }
 
@@ -1063,7 +1070,7 @@ export default function CommunityMap({
       </div>
       {selected && !suggesting ? (
         <div className="pointer-events-none absolute inset-x-3 bottom-3 z-[1120] md:inset-x-auto md:bottom-auto md:right-16 md:top-16 md:w-[22rem]">
-          <div className="pointer-events-auto max-h-[42vh] overflow-y-auto md:max-h-[calc(100%-8rem)]">
+          <div className="pointer-events-auto max-h-[56vh] overflow-y-auto md:max-h-[calc(100%-8rem)]">
             <AtlasPopup
               selection={selected}
               done={
@@ -1140,7 +1147,7 @@ export default function CommunityMap({
         .companion-map .leaflet-control-attribution a { color: #d8b4fe; }
         @media (max-width: 767px) {
           .companion-map.has-pin-card .leaflet-bottom.leaflet-right {
-            margin-bottom: min(42vh, 18rem);
+            margin-bottom: min(56vh, 22rem);
           }
         }
       `}</style>
