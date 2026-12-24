@@ -19,6 +19,7 @@ import * as L from "leaflet";
  *    pins in view plus an overscan margin;
  *  - pins stay as category icons unless they overlap on screen. Overlapping
  *    pins of the same icon collapse into that icon plus a tiny count pill.
+ *    The opening island view keeps starter pins large enough to read.
  */
 
 export type PinGroup = "landmark" | "layer" | "core";
@@ -53,19 +54,8 @@ type ClusterHit = { x: number; y: number; r: number; gx: number; gy: number };
 
 /** Overscan around the viewport, as a fraction of its size, on each side. */
 const PADDING = 0.4;
-/** Cluster only when badges heavily overlap, as a fraction of drawn pin size. */
-const OVERLAP_RATIO = 0.45;
-/**
- * Opening island views stay unclustered so category icons are visible.
- * Clustering only starts if the view is zoomed out past that opening frame.
- */
-const CLUSTER_UNTIL_ZOOM = 0.2;
-
-function pinDrawScale(zoom: number) {
-  if (zoom >= 3) return 1;
-  if (zoom <= 0.8) return 0.7;
-  return 0.7 + ((zoom - 0.8) / 2.2) * 0.3;
-}
+/** Cluster only when badges sit on top of each other, not merely nearby. */
+const OVERLAP_RATIO = 0.55;
 
 type Bucket = {
   sx: number;
@@ -139,12 +129,12 @@ export function mountPinCanvas(map: LeafletMap, handlers: PinCanvasHandlers) {
 
   function drawCountPill(ctx: CanvasRenderingContext2D, cx: number, cy: number, n: number, size: number) {
     const label = n > 99 ? "99+" : String(n);
-    ctx.font = "700 9px ui-sans-serif, system-ui, sans-serif";
+    ctx.font = "700 8px ui-sans-serif, system-ui, sans-serif";
     const tw = ctx.measureText(label).width;
-    const pillW = Math.max(14, tw + 7);
-    const pillH = 13;
-    const px = cx + size / 2 - 5;
-    const py = cy - size / 2 + 5;
+    const pillW = Math.max(12, tw + 6);
+    const pillH = 11;
+    const px = cx + size / 2 - 2;
+    const py = cy - size / 2 + 2;
     ctx.beginPath();
     const radius = 6.5;
     ctx.moveTo(px - pillW / 2 + radius, py - pillH / 2);
@@ -208,9 +198,7 @@ export function mountPinCanvas(map: LeafletMap, handlers: PinCanvasHandlers) {
     const yMax = (oy + margin) / k;
     const yMin = (oy - h - margin) / k;
 
-    const clustering = paintZoom < CLUSTER_UNTIL_ZOOM;
-    const drawScale = pinDrawScale(paintZoom);
-    const overlapPx = Math.max(14, 32 * drawScale * OVERLAP_RATIO);
+    const overlapPx = Math.max(16, 34 * OVERLAP_RATIO);
     const groups = new Map<string, { i: number; px: number; py: number }[]>();
     const singles: number[] = [];
 
@@ -221,7 +209,7 @@ export function mountPinCanvas(map: LeafletMap, handlers: PinCanvasHandlers) {
       const pin = pins[i];
       const px = k * x + ox;
       const py = -k * y + oy;
-      if (!clustering || pin.cluster === false) {
+      if (pin.cluster === false) {
         singles.push(i);
         continue;
       }
@@ -283,7 +271,7 @@ export function mountPinCanvas(map: LeafletMap, handlers: PinCanvasHandlers) {
       const py = -k * ys[i] + oy;
       const selected = pin.id === selectedId;
       if (sprite) {
-        const drawSize = (selected ? sprite.size + 4 : sprite.size) * drawScale;
+        const drawSize = selected ? sprite.size + 4 : sprite.size;
         const half = drawSize / 2;
         if (selected) {
           ctx.beginPath();
@@ -297,7 +285,7 @@ export function mountPinCanvas(map: LeafletMap, handlers: PinCanvasHandlers) {
       nextScreen.push({
         x: px + originX,
         y: py + originY,
-        r: Math.max(18, ((sprite?.size ?? 32) * drawScale) / 2 + 4),
+        r: Math.max(18, (sprite?.size ?? 32) / 2 + 4),
         id: pin.id,
         title: pin.title,
         group: pin.group,
@@ -310,7 +298,7 @@ export function mountPinCanvas(map: LeafletMap, handlers: PinCanvasHandlers) {
         const tw = ctx.measureText(text).width;
         const pillW = tw + 12;
         const pillH = 18;
-        const gap = ((sprite?.size ?? 32) * drawScale) / 2 + 6;
+        const gap = (sprite?.size ?? 32) / 2 + 6;
         const candidates = [
           { x: px + gap, y: py - pillH / 2 },
           { x: px - gap - pillW, y: py - pillH / 2 },
@@ -355,7 +343,7 @@ export function mountPinCanvas(map: LeafletMap, handlers: PinCanvasHandlers) {
       const cx = cluster.sx / cluster.n;
       const cy = cluster.sy / cluster.n;
       const sprite = handlers.spriteFor(cluster.sprite, cluster.done);
-      const drawSize = (sprite?.size ?? 32) * drawScale;
+      const drawSize = sprite?.size ?? 32;
       if (sprite) {
         ctx.drawImage(sprite.canvas, cx - drawSize / 2, cy - drawSize / 2, drawSize, drawSize);
       } else {
