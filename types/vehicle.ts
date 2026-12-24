@@ -90,6 +90,9 @@ export interface Vehicle {
 
   standoutSet?: string;
 
+  /** Rare, hidden, or otherwise hard-to-find catalog flag. */
+  rareOrHidden?: boolean;
+
   era?: string;
 
   security?: string;

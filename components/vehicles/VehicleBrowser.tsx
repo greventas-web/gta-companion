@@ -19,6 +19,7 @@ export type BrowserVehicle = {
   acceleration?: number;
   price?: string;
   standout: boolean;
+  rare: boolean;
   needsPhoto: boolean;
 };
 
@@ -68,6 +69,7 @@ export default function VehicleBrowser({ vehicles }: { vehicles: BrowserVehicle[
   const [maker, setMaker] = useState("All");
   const [photo, setPhoto] = useState<"all" | "photo" | "needed">("all");
   const [standout, setStandout] = useState(false);
+  const [rare, setRare] = useState(false);
   const [sort, setSort] = useState<SortId>("name");
 
   const categories = useMemo(
@@ -85,10 +87,11 @@ export default function VehicleBrowser({ vehicles }: { vehicles: BrowserVehicle[
       .filter((item) => (category === "All" ? true : item.category === category))
       .filter((item) => (maker === "All" ? true : item.manufacturer === maker))
       .filter((item) => (standout ? item.standout : true))
+      .filter((item) => (rare ? item.rare : true))
       .filter((item) => (photo === "photo" ? !item.needsPhoto : photo === "needed" ? item.needsPhoto : true))
       .filter((item) => (q ? `${item.name} ${item.manufacturer} ${item.category}`.toLowerCase().includes(q) : true))
       .sort((a, b) => compare(sort, a, b));
-  }, [vehicles, query, category, maker, photo, standout, sort]);
+  }, [vehicles, query, category, maker, photo, standout, rare, sort]);
 
   return (
     <div className="mt-8">
@@ -166,6 +169,13 @@ export default function VehicleBrowser({ vehicles }: { vehicles: BrowserVehicle[
         >
           Standouts
         </button>
+        <button
+          type="button"
+          onClick={() => setRare((value) => !value)}
+          className={`${chip} ${rare ? "border-pink-300/50 bg-pink-500/20 text-white" : "border-white/10 text-zinc-200"}`}
+        >
+          Rare / Hidden
+        </button>
         <p className="ml-auto self-center text-sm font-semibold text-zinc-400">
           {shown.length} of {vehicles.length}
         </p>
@@ -185,11 +195,25 @@ export default function VehicleBrowser({ vehicles }: { vehicles: BrowserVehicle[
                     alt={item.imageAlt || item.name}
                     fill
                     sizes="(max-width: 640px) 50vw, (max-width: 1280px) 33vw, 320px"
-                    className="object-cover transition duration-500 group-hover:scale-105"
+                    className="object-cover object-center transition duration-500 group-hover:scale-105"
                   />
                 ) : (
                   <Silhouette mark={item.mark} />
                 )}
+                {item.standout || item.rare ? (
+                  <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
+                    {item.standout ? (
+                      <span className="rounded-full border border-pink-200/40 bg-black/55 px-2 py-0.5 text-[10px] font-black uppercase tracking-[0.14em] text-pink-100">
+                        Standout
+                      </span>
+                    ) : null}
+                    {item.rare ? (
+                      <span className="rounded-full border border-amber-200/40 bg-black/55 px-2 py-0.5 text-[10px] font-black uppercase tracking-[0.14em] text-amber-100">
+                        Rare
+                      </span>
+                    ) : null}
+                  </div>
+                ) : null}
               </div>
               <div className="p-4">
                 <p className="line-clamp-2 text-base font-black leading-tight text-white">{item.name}</p>
