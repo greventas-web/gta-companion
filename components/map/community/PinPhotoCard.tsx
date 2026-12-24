@@ -3,7 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useId, useState } from "react";
-import { CATEGORY_COLOR, MAP_CATEGORIES, type CompanionPin, type PinPhoto } from "@/lib/map/model";
+import { CategoryMark } from "@/components/map/community/category-icons";
+import { MAP_CATEGORIES, type CompanionPin, type PinPhoto } from "@/lib/map/model";
 import { mapPinHref } from "@/components/map/MapPinLink";
 
 type Props = {
@@ -86,11 +87,7 @@ function Card({
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
             <p className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-violet-100">
-              <span
-                className="h-2 w-2 shrink-0 rounded-full"
-                style={{ backgroundColor: CATEGORY_COLOR[pin.category] }}
-                aria-hidden
-              />
+              <CategoryMark id={pin.category} />
               {category?.label ?? "Place"}
             </p>
             <h2 id={titleId} className="mt-1.5 text-base font-semibold leading-5">

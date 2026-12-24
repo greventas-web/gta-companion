@@ -4,12 +4,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useId, useState } from "react";
 import DesignedPlate from "@/components/media/DesignedPlate";
+import { CategoryMark } from "@/components/map/community/category-icons";
 import { LandmarkMark, landmarkLabel, landmarkTrackId, type LandmarkIconId } from "@/components/map/community/landmark-icons";
 import { mapPinHref } from "@/components/map/MapPinLink";
 import { pinFact } from "@/lib/map/pin-facts";
 import { LAYER_DEFS } from "@/lib/map/layers-core";
 import {
-  CATEGORY_COLOR,
   landmarkTitle,
   MAP_CATEGORIES,
   type CompanionPin,
@@ -87,7 +87,7 @@ export default function AtlasPopup({
       className="overflow-hidden rounded-2xl border border-pink-400/30 bg-[#120816] text-white shadow-2xl"
       aria-labelledby={titleId}
     >
-      <div className="relative h-36 w-full">
+      <div className="relative h-28 w-full md:h-36">
         {photo ? (
           <Image src={photo} alt={photoAlt} fill sizes="340px" className="object-cover" />
         ) : (
@@ -99,11 +99,7 @@ export default function AtlasPopup({
           <div className="min-w-0">
             <p className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-violet-100">
               {companion ? (
-                <span
-                  className="h-2 w-2 shrink-0 rounded-full"
-                  style={{ backgroundColor: CATEGORY_COLOR[companion.category] }}
-                  aria-hidden
-                />
+                <CategoryMark id={companion.category} />
               ) : (
                 <LandmarkMark id={selection.kind === "landmark" ? selection.icon : "place"} />
               )}
@@ -116,6 +112,14 @@ export default function AtlasPopup({
               {region ? `${region} · ` : ""}
               {formatCoord(x, y)}
             </p>
+            {href ? (
+              <Link
+                href={href}
+                className="mt-2 inline-flex rounded-full bg-gradient-to-r from-pink-500 to-violet-600 px-3 py-1.5 text-xs font-semibold text-white"
+              >
+                Open page
+              </Link>
+            ) : null}
           </div>
           <button type="button" onClick={onClose} className="shrink-0 px-1 py-1 text-xs text-zinc-400">
             Close
@@ -152,14 +156,6 @@ export default function AtlasPopup({
             {copied ? "Copied" : "Copy link"}
           </button>
         </div>
-        {href ? (
-          <Link
-            href={href}
-            className="mt-3 inline-flex rounded-full bg-gradient-to-r from-pink-500 to-violet-600 px-3 py-1.5 text-xs font-semibold text-white"
-          >
-            Open page
-          </Link>
-        ) : null}
         {companion?.sourceLabel ? (
           <p className="mt-2 text-[10px] uppercase tracking-[0.14em] text-zinc-500">{companion.sourceLabel}</p>
         ) : null}
