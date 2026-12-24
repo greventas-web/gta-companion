@@ -6,6 +6,7 @@ import Breadcrumb from "@/components/Breadcrumb";
 import { mapPinHref } from "@/components/map/MapPinLink";
 import DesignedPlate from "@/components/media/DesignedPlate";
 import ShotGallery from "@/components/media/ShotGallery";
+import DetailHeroScrim from "@/components/shared/DetailHeroScrim";
 import { cardArt, kindFromHref, resolveRealImage } from "@/lib/simple/cardImage";
 import type { CatalogMark } from "@/lib/simple/marks";
 import { isRadioLogoSrc } from "@/lib/simple/radio";
@@ -141,7 +142,7 @@ export default function SimpleDetail({
           <p className="text-[11px] font-black uppercase tracking-[0.22em] text-pink-200">{eyebrow}</p>
         ) : null}
         <div className="mt-2 flex flex-wrap items-center gap-3">
-          <h1 className="max-w-4xl break-words text-4xl font-black leading-[0.95] tracking-[-0.04em] text-white sm:text-6xl">
+          <h1 className="max-w-4xl break-words text-4xl font-black leading-[0.95] tracking-[-0.04em] text-white drop-shadow-[0_2px_12px_rgba(0,0,0,.9)] sm:text-6xl">
             {title}
           </h1>
           {trackId ? <TrackButton id={trackId} label={title} labeled /> : null}
@@ -210,13 +211,12 @@ export default function SimpleDetail({
             fill
             priority
             sizes="(max-width: 1400px) 100vw, 1400px"
-            className={`object-cover object-top ${visual || logo ? "opacity-45" : ""}`}
+            className="object-cover object-top"
           />
           ) : (
             <DesignedPlate title={title} kind={kind} large />
           )}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#07020f] via-[#07020f]/75 to-[#07020f]/20" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#07020f]/80 via-transparent to-transparent" />
+          <DetailHeroScrim />
         </div>
 
         <div className={`relative z-10 flex min-h-[300px] flex-col justify-end gap-4 p-5 sm:min-h-[380px] sm:p-8 ${compactVisual ? "lg:min-h-[340px]" : "lg:min-h-[440px]"}`}>

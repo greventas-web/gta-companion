@@ -14,6 +14,7 @@ import {
   PRICE_CHECKED,
   type LaunchWeapon,
 } from "@/src/data/weapons/launch-weapons";
+import { isLegacyWeaponCutout } from "@/lib/weapons/gallery";
 import { legacyWeaponStills } from "@/src/data/weapons/legacy-stills";
 import { fillSources } from "@/src/data/launch/fill-sources";
 import { gtaPlaybookWeapons, shopNotes } from "@/src/data/weapons/shop-notes";
@@ -292,7 +293,7 @@ function galleryFor(weapon: LaunchWeapon, primary: string, base?: Weapon) {
   const seen = new Set<string>([primary]);
   const gallery: string[] = [];
   for (const src of [...(legacyWeaponStills[weapon.slug] ?? []), ...(base?.gallery ?? [])]) {
-    if (!src || seen.has(src)) continue;
+    if (!src || seen.has(src) || isLegacyWeaponCutout(src)) continue;
     seen.add(src);
     gallery.push(src);
   }

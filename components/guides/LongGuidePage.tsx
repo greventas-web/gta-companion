@@ -2,7 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import GuideItemCards from "@/components/guides/GuideItemCards";
 import GuideGallery, { creditForSrc } from "@/components/media/GuideGallery";
+import DetailHeroScrim from "@/components/shared/DetailHeroScrim";
 import { assignCards } from "@/lib/media/assignCards.mjs";
 import AdSlot from "@/components/ads/AdSlot";
 import Breadcrumb from "@/components/Breadcrumb";
@@ -14,6 +16,7 @@ import Fold from "@/components/simple/Fold";
 import SimpleCard, { CardGrid, QuickFacts } from "@/components/simple/SimpleCard";
 import SupportCta from "@/components/support/SupportCta";
 import { SITE } from "@/lib/site";
+import { cardsForGuideSection, cardsForGuideText } from "@/lib/guides/itemCards";
 import type { LongGuide, LongGuideSection, LongGuideTimelineItem } from "@/src/data/launch/long-guides/types";
 
 function formatDate(iso: string) {
@@ -109,6 +112,7 @@ function breadcrumbJsonLd(guide: LongGuide) {
 function Section({ section }: { section: LongGuideSection }) {
   const [lead, ...rest] = section.paragraphs;
   const fold = rest.length >= 2;
+  const cards = cardsForGuideSection(section);
   return (
     <section id={section.id} className="mt-12 max-w-3xl scroll-mt-28">
       <h2 className="border-l-2 border-pink-400 pl-4 text-2xl font-black tracking-[-0.02em] text-white sm:text-3xl">{section.heading}</h2>
@@ -203,6 +207,7 @@ function Section({ section }: { section: LongGuideSection }) {
           ]}
         />
       ) : null}
+      <GuideItemCards items={cards} />
     </section>
   );
 }
@@ -222,10 +227,10 @@ export default function LongGuidePage({ guide, children }: { guide: LongGuide; c
       <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Guides", href: "/guides" }, { label: guide.heading }]} />
       <header className="relative mt-5 aspect-[16/9] min-h-[220px] overflow-hidden rounded-[28px] border border-white/10 bg-[#08080A]">
         <Image src={guide.image} alt={guide.imageAlt} fill priority sizes="(max-width: 1600px) 100vw, 1600px" className="object-cover object-center" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#07020f] via-[#07020f]/55 to-[#07020f]/15" />
+        <DetailHeroScrim />
         <div className="relative z-20 flex h-full min-h-[220px] flex-col justify-end gap-3 p-5 sm:p-8">
-          <p className="text-[11px] font-black uppercase tracking-[0.22em] text-pink-200">Guide</p>
-          <h1 className="max-w-4xl break-words text-4xl font-black leading-[0.95] tracking-[-0.04em] text-white sm:text-6xl">{guide.heading}</h1>
+          <p className="text-[11px] font-black uppercase tracking-[0.22em] text-pink-200 drop-shadow-[0_2px_8px_rgba(0,0,0,.85)]">Guide</p>
+          <h1 className="max-w-4xl break-words text-4xl font-black leading-[0.95] tracking-[-0.04em] text-white drop-shadow-[0_2px_12px_rgba(0,0,0,.9)] sm:text-6xl">{guide.heading}</h1>
         </div>
       </header>
 
@@ -269,6 +274,10 @@ export default function LongGuidePage({ guide, children }: { guide: LongGuide; c
       </section>
 
       {guide.facts ? <QuickFacts wide facts={guide.facts} /> : null}
+
+      <div className="max-w-3xl">
+        <GuideItemCards items={cardsForGuideText([...guide.intro, ...(guide.facts ?? []).map((fact) => `${fact.label} ${fact.value}`)].join("\n"))} />
+      </div>
 
       {guide.timeline && guide.timeline.length > 0 ? <TimelineCards items={guide.timeline} /> : null}
 
