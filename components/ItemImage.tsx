@@ -1,5 +1,6 @@
 import Image, { type ImageProps } from "next/image";
 
+import { landscapeFitClass } from "@/lib/images/fit";
 import { isPlaceholderSrc } from "@/lib/media/catalog";
 import { resolveCardImage } from "@/lib/simple/cardImage";
 
@@ -40,7 +41,7 @@ export default function ItemImage({ src, alt, name, kind, fill, className, sizes
       priority={priority}
       data-img-source={resolved.source}
       data-art-key={resolved.source === "art" ? resolved.artKey : undefined}
-      className={className || "object-cover"}
+      className={landscapeFitClass(resolved.src, className?.replace(/\bobject-(?:cover|contain)\b/g, "").replace(/\bobject-center\b/g, "").trim())}
     />
   );
 }

@@ -4,6 +4,7 @@ import Link from "next/link";
 import Breadcrumb from "@/components/Breadcrumb";
 import ViewOnMap from "@/components/map/ViewOnMap";
 import { isNameCard } from "@/components/ItemImage";
+import { landscapeFitClass } from "@/lib/images/fit";
 import { IMAGE_CREDIT } from "@/lib/site";
 
 import { Business } from "@/types/business";
@@ -51,7 +52,7 @@ export default function BusinessDetailsPage({
                 fill
                 priority
                 sizes="(max-width: 480px) 80vw, (max-width: 1280px) 100vw, 60vw"
-                className="object-cover"
+                className={landscapeFitClass(business.image)}
               />
               {isNameCard(business.image) ? null : (
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/40 to-transparent" />
@@ -78,7 +79,7 @@ export default function BusinessDetailsPage({
                       alt={shot.alt}
                       fill
                       sizes="(max-width: 480px) 80vw, (max-width: 1280px) 100vw, 60vw"
-                      className="object-cover"
+                      className={landscapeFitClass(shot.src)}
                     />
                   </div>
                   <figcaption className="space-y-1 px-5 py-4 text-sm leading-6 text-zinc-400">
@@ -199,7 +200,7 @@ export default function BusinessDetailsPage({
               className="group rounded-[30px] border border-white/10 bg-gradient-to-b from-zinc-900 to-black p-7 transition-all duration-500 hover:-translate-y-2 hover:border-pink-500/40 hover:shadow-[0_35px_100px_rgba(236,72,153,.18)]"
             >
 
-              <div className="relative aspect-[16/10] overflow-hidden rounded-2xl">
+              <div className="relative aspect-video overflow-hidden rounded-2xl">
 
                 <Image
                   src={related.image}
@@ -209,7 +210,7 @@ export default function BusinessDetailsPage({
                       : related.imageAlt || related.name
                   }
                   fill
-                  className="object-cover"
+                  className={landscapeFitClass(related.image)}
                 />
 
                 <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent" />

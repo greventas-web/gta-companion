@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { landscapeFitClass } from "@/lib/images/fit";
 import type { GuideItemCard } from "@/lib/guides/itemCards";
 
 export default function GuideItemCards({ items }: { items: readonly GuideItemCard[] }) {
@@ -20,7 +21,7 @@ export default function GuideItemCards({ items }: { items: readonly GuideItemCar
                 alt={item.imageAlt}
                 fill
                 sizes="(max-width: 640px) 50vw, 240px"
-                className="object-cover object-center transition duration-500 group-hover:scale-105"
+                className={landscapeFitClass(item.image)}
               />
             </div>
             <div className="p-3">

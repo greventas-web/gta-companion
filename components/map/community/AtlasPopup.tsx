@@ -7,6 +7,7 @@ import DesignedPlate from "@/components/media/DesignedPlate";
 import { CategoryMark } from "@/components/map/community/category-icons";
 import { LandmarkMark, landmarkLabel, landmarkTrackId, type LandmarkIconId } from "@/components/map/community/landmark-icons";
 import { mapPinHref } from "@/components/map/MapPinLink";
+import { landscapeFitClass } from "@/lib/images/fit";
 import { pinFact } from "@/lib/map/pin-facts";
 import { LAYER_DEFS } from "@/lib/map/layers-core";
 import {
@@ -87,9 +88,9 @@ export default function AtlasPopup({
       className="overflow-hidden rounded-2xl border border-pink-400/30 bg-[#120816] text-white shadow-2xl"
       aria-labelledby={titleId}
     >
-      <div className="relative h-28 w-full md:h-36">
+      <div className="relative aspect-video w-full">
         {photo ? (
-          <Image src={photo} alt={photoAlt} fill sizes="340px" className="object-cover" />
+          <Image src={photo} alt={photoAlt} fill sizes="340px" className={landscapeFitClass(photo)} />
         ) : (
           <DesignedPlate title={title} kind="location" />
         )}

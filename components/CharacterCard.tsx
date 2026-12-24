@@ -28,7 +28,7 @@ export default function CharacterCard({
 
         {/* IMAGE */}
 
-        <div className="relative h-[320px] overflow-hidden">
+        <div className="relative aspect-video overflow-hidden bg-[#08080A]">
 
           <Image
             src={character.image}

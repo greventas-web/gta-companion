@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 
 import GuideItemCards from "@/components/guides/GuideItemCards";
 import GuideGallery, { creditForSrc } from "@/components/media/GuideGallery";
-import DetailHeroScrim from "@/components/shared/DetailHeroScrim";
+import { landscapeFitClass } from "@/lib/images/fit";
 import { assignCards } from "@/lib/media/assignCards.mjs";
 import AdSlot from "@/components/ads/AdSlot";
 import Breadcrumb from "@/components/Breadcrumb";
@@ -67,8 +67,8 @@ function TimelineCards({ items }: { items: LongGuideTimelineItem[] }) {
         {items.map((item) => (
           <li key={item.version} className="flex h-full flex-col overflow-hidden rounded-[24px] border border-white/10 bg-white/[0.03]">
             {item.image ? (
-              <div className="relative aspect-[16/10] bg-black">
-                <Image src={item.image.src} alt={item.image.alt} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
+              <div className="relative aspect-video bg-black">
+                <Image src={item.image.src} alt={item.image.alt} fill sizes="(min-width: 768px) 33vw, 100vw" className={landscapeFitClass(item.image.src)} />
               </div>
             ) : null}
             <div className="flex flex-1 flex-col p-5">
@@ -225,12 +225,13 @@ export default function LongGuidePage({ guide, children }: { guide: LongGuide; c
       <JsonLd data={faqPageJsonLd(faqs)} />
       <JsonLd data={breadcrumbJsonLd(guide)} />
       <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Guides", href: "/guides" }, { label: guide.heading }]} />
-      <header className="relative mt-5 aspect-[16/9] min-h-[220px] overflow-hidden rounded-[28px] border border-white/10 bg-[#08080A]">
-        <Image src={guide.image} alt={guide.imageAlt} fill priority sizes="(max-width: 1600px) 100vw, 1600px" className="object-cover object-center" />
-        <DetailHeroScrim />
-        <div className="relative z-20 flex h-full min-h-[220px] flex-col justify-end gap-3 p-5 sm:p-8">
-          <p className="text-[11px] font-black uppercase tracking-[0.22em] text-pink-200 drop-shadow-[0_2px_8px_rgba(0,0,0,.85)]">Guide</p>
-          <h1 className="max-w-4xl break-words text-4xl font-black leading-[0.95] tracking-[-0.04em] text-white drop-shadow-[0_2px_12px_rgba(0,0,0,.9)] sm:text-6xl">{guide.heading}</h1>
+      <header className="relative mt-5 overflow-hidden rounded-[28px] border border-white/10 bg-[#08080A]">
+        <div className="relative aspect-[16/9]">
+          <Image src={guide.image} alt={guide.imageAlt} fill priority sizes="(max-width: 1600px) 100vw, 1600px" className={landscapeFitClass(guide.image)} />
+        </div>
+        <div className="flex flex-col justify-end gap-2 p-4 sm:gap-3 sm:p-8">
+          <p className="text-[11px] font-black uppercase tracking-[0.22em] text-pink-200">Guide</p>
+          <h1 className="max-w-4xl break-words text-3xl font-black leading-[0.95] tracking-[-0.04em] text-white sm:text-5xl lg:text-6xl">{guide.heading}</h1>
         </div>
       </header>
 

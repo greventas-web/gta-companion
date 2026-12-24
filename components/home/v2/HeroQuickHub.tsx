@@ -5,6 +5,7 @@ import Link from "next/link";
 import { FEATURED_ALT, FEATURED_IMAGE } from "./heroMedia";
 import { confirmedVehicles } from "@/data/vehicles";
 import { weapons } from "@/data/weapons";
+import { landscapeFitClass } from "@/lib/images/fit";
 
 const STATS = [
   { href: "/vehicles", label: `${confirmedVehicles.length} Vehicles`, hint: "Full catalog", icon: Car },
@@ -41,13 +42,13 @@ export default function HeroQuickHub() {
         href="/guides/fastest-car-andrew-nodes-thrax"
         className="group mt-3 flex items-center gap-3 overflow-hidden rounded-xl border border-white/10 bg-black/30 p-2 transition hover:border-violet-400/50 hover:shadow-[0_0_28px_rgba(139,92,246,.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-300"
       >
-        <span className="relative h-[72px] w-[108px] shrink-0 overflow-hidden rounded-lg">
+        <span className="relative aspect-video w-[128px] shrink-0 overflow-hidden rounded-lg">
           <Image
             src={FEATURED_IMAGE}
             alt={FEATURED_ALT}
             fill
-            sizes="108px"
-            className="object-cover transition duration-500 group-hover:scale-105"
+            sizes="128px"
+            className={landscapeFitClass(FEATURED_IMAGE)}
           />
         </span>
         <span className="min-w-0 pr-1">

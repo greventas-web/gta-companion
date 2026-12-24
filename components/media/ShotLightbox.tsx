@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { landscapeFitClass } from "@/lib/images/fit";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
@@ -124,7 +125,7 @@ export function ShotLightbox({
 export function PhotoThumb({
   shot,
   shots,
-  className = "relative aspect-[16/10] w-full",
+  className = "relative aspect-video w-full",
 }: {
   shot: GalleryShot;
   shots?: readonly GalleryShot[];
@@ -146,7 +147,7 @@ export function PhotoThumb({
         }}
         aria-label={`Open photos: ${shot.alt}`}
       >
-        <Image src={shot.src} alt={shot.alt} fill sizes="(max-width: 640px) 100vw, 480px" className="object-cover" loading="lazy" />
+        <Image src={shot.src} alt={shot.alt} fill sizes="(max-width: 640px) 100vw, 480px" className={landscapeFitClass(shot.src)} loading="lazy" />
       </button>
       {open ? <ShotLightbox shots={gallery} index={index} onClose={() => setOpen(false)} onIndex={setIndex} /> : null}
     </>

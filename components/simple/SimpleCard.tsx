@@ -32,6 +32,7 @@ import Link from "next/link";
 
 import { mapPinHref } from "@/components/map/MapPinLink";
 import DesignedPlate from "@/components/media/DesignedPlate";
+import { landscapeFitClass, shouldContainInLandscape } from "@/lib/images/fit";
 import { cardArt, kindFromHref, resolveRealImage } from "@/lib/simple/cardImage";
 import type { CatalogMark } from "@/lib/simple/marks";
 import { imageForPath } from "@/lib/simple/placeImages";
@@ -101,9 +102,9 @@ export type SimpleCardProps = {
   mark?: CatalogMark;
   /** Maker name drawn large on the line-drawing. */
   markLabel?: string;
-  /** Fixed 16:10 frame so list cards share one shape. */
+  /** Compact title treatment for dense list cards. */
   frame?: boolean;
-  /** 16:9 photo header, used for larger property cards. */
+  /** 16:9 photo header. Cards default to 16:9 so landscape stills stay fully in frame. */
   aspect?: "video";
   /** Link cards: never fall back to official Rockstar art. Shows our own still or our designed card instead. */
   ownImagesOnly?: boolean;
@@ -162,9 +163,9 @@ function chipLine(chips?: readonly Chip[]) {
 }
 
 /**
- * The one card style used across the site. Same look as the homepage Browse
- * cards: full-bleed official photo, dark gradient, pink icon, big bold title
- * at the bottom left and a short pink meta line.
+ * The one card style used across the site. The photo sits in a 16:9 frame so
+ * cars, weapons, and garage stills stay fully visible, with the title and meta
+ * underneath.
  */
 export default function SimpleCard({
   href,
@@ -188,6 +189,7 @@ export default function SimpleCard({
   ownImagesOnly = false,
 }: SimpleCardProps) {
   void ownImagesOnly;
+  void aspect;
   const kind = kindProp ?? kindFromHref(href);
   const shortLine = oneLine(line);
   const place = href ? imageForPath(href.split("#")[0]) : undefined;
@@ -205,8 +207,8 @@ export default function SimpleCard({
   const mapHref = mapLink ?? (mapPin ? mapPinHref(mapPin) : null);
   const logo = isRadioLogoSrc(resolved.src);
   const logoAlt = imageAlt || title;
-  const clearStill = !logo && !isArt && Boolean(real.src) && kind === "phone";
   const weaponPhoto = kind === "weapon" && Boolean(real.src) && !studioPlate;
+  const containPhoto = shouldContainInLandscape(resolved.src);
 
   const body = (
     <article
@@ -218,8 +220,8 @@ export default function SimpleCard({
       data-card="1"
       data-img-status={designed ? "designed" : "photo"}
       data-img-src={resolved.src || ""}
-      className={`relative h-full w-full min-w-0 overflow-hidden rounded-[24px] border border-white/10 bg-[#08080A] shadow-[0_16px_40px_-28px_rgba(0,0,0,.8)] transition duration-300 group-hover:-translate-y-1 group-hover:border-pink-400/50 group-active:scale-[0.99] ${
-        logo ? "flex flex-col bg-[#07070c]" : weaponPhoto || aspect === "video" ? "aspect-video" : frame ? "aspect-[16/10] min-h-[8.75rem]" : "aspect-[16/10]"
+      className={`relative flex h-full w-full min-w-0 flex-col overflow-hidden rounded-[24px] border border-white/10 bg-[#08080A] shadow-[0_16px_40px_-28px_rgba(0,0,0,.8)] transition duration-300 group-hover:-translate-y-1 group-hover:border-pink-400/50 group-active:scale-[0.99] ${
+        logo ? "bg-[#07070c]" : ""
       }`}
     >
       {logo && resolved.src ? (
@@ -227,42 +229,39 @@ export default function SimpleCard({
           <RadioLogo src={resolved.src} alt={logoAlt} compact={small} />
         </div>
       ) : resolved.src ? (
-        <div className={studioPlate ? "absolute inset-x-0 top-0 h-[74%]" : "absolute inset-0"}>
+        <div className={`relative aspect-video w-full shrink-0 ${studioPlate || containPhoto || weaponPhoto ? "bg-[#08080A]" : ""}`}>
           <Image
             src={resolved.src}
             alt={isArt ? `Artwork: ${title}` : imageAlt || place?.alt || title}
             fill
             sizes={small ? "(max-width: 640px) 50vw, 300px" : "(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 400px"}
-            className={`transition duration-500 ${studioPlate ? "object-contain object-[0%_bottom] sm:object-[22%_bottom]" : weaponPhoto ? "object-cover object-center" : "object-cover group-hover:scale-105"}`}
+            className={
+              studioPlate
+                ? "object-contain object-center"
+                : landscapeFitClass(resolved.src)
+            }
           />
+          {price ? (
+            <PriceChip price={price} className="absolute right-3 top-3 z-[2] max-w-[58%] text-xs leading-tight backdrop-blur" />
+          ) : null}
+          {resolved.isArtwork && !price ? <ArtworkTag className="absolute right-3 top-3 z-[2]" /> : null}
+          {tag && !trackId ? (
+            <span className="absolute left-4 top-4 z-[2] max-w-[calc(100%-2rem)] truncate rounded-full border border-pink-500/30 bg-black/60 px-3 py-1 text-[10px] font-black uppercase tracking-[0.2em] text-pink-300 backdrop-blur">
+              {tag}
+            </span>
+          ) : null}
         </div>
       ) : (
-        <DesignedPlate title={title} kind={kind} />
+        <div className="relative aspect-video w-full shrink-0">
+          <DesignedPlate title={title} kind={kind} />
+        </div>
       )}
-      {logo ? null : studioPlate ? (
-        <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#07070b] via-[#07070b]/75 to-transparent" />
-      ) : (
-        clearStill ? (
-          <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#07070b] via-[#07070b]/80 to-transparent" />
-        ) : (
-        <div className={`absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#07020f] to-transparent ${weaponPhoto ? "h-1/3 via-[#07020f]/55" : "h-2/5 via-[#07020f]/75"}`} />
-        )
-      )}
-      {price ? (
-        <PriceChip price={price} className="absolute right-3 top-3 z-[2] max-w-[58%] text-xs leading-tight backdrop-blur" />
-      ) : null}
-      {resolved.isArtwork && !price ? <ArtworkTag className="absolute right-3 top-3 z-[2]" /> : null}
-      {tag && !trackId ? (
-        <span className="absolute left-4 top-4 z-[2] max-w-[calc(100%-2rem)] truncate rounded-full border border-pink-500/30 bg-black/60 px-3 py-1 text-[10px] font-black uppercase tracking-[0.2em] text-pink-300 backdrop-blur">
-          {tag}
-        </span>
-      ) : null}
       <div className={logo
-        ? `relative z-20 flex flex-col bg-[#07070c] ${small ? "px-4 pb-4 pt-2" : "px-5 pb-4 pt-2"}`
-        : `absolute inset-0 z-20 flex flex-col justify-end ${frame || small ? "p-4" : "p-5"} ${trackId ? "pt-14" : price || tag ? "pt-12" : ""}`}>
+        ? `relative z-20 flex flex-1 flex-col bg-[#07070c] ${small ? "px-4 pb-4 pt-2" : "px-5 pb-4 pt-2"}`
+        : `relative z-20 flex flex-1 flex-col ${frame || small ? "p-4" : "p-5"} ${mapHref ? "pb-12" : ""}`}>
         {frame || logo ? null : <KindIcon kind={kind} small={small} />}
         <h3
-          className={`w-full min-w-0 shrink-0 break-words font-black tracking-[-0.03em] text-white drop-shadow-[0_2px_8px_rgba(0,0,0,.85)] ${
+          className={`w-full min-w-0 shrink-0 break-words font-black tracking-[-0.03em] text-white ${
             frame ? "line-clamp-2 min-h-[2.5em] text-[13px] leading-[1.25] sm:text-sm" : small ? "text-lg leading-tight sm:text-xl" : "text-2xl leading-none"
           }`}
         >
@@ -433,31 +432,34 @@ export function SimpleHero({
   const photo = resolvedHero.src ? { src: resolvedHero.src } : null;
   const framed = Boolean(photo);
   const frameClass = aspect === "16/10" ? "aspect-[16/10]" : "aspect-[16/9]";
+  const titleBlock = (
+    <div>
+      {credit ? (
+        <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-200">{credit}</p>
+      ) : null}
+      <h1 className="break-words text-3xl font-black leading-none tracking-[-0.03em] text-white sm:text-5xl">{title}</h1>
+    </div>
+  );
   return (
-    <header
-      className={`relative overflow-hidden rounded-[28px] border border-white/5 bg-[#08080A] ${framed ? frameClass : ""}`}
-    >
+    <header className="relative overflow-hidden rounded-[28px] border border-white/5 bg-[#08080A]">
       {photo ? (
-        <>
-          <Image src={photo.src} alt={imageAlt || title} fill priority sizes="100vw" className="object-cover object-center" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#07020f] via-[#07020f]/55 to-transparent" />
-        </>
+        <div className={`relative ${frameClass}`}>
+          <Image src={photo.src} alt={imageAlt || title} fill priority sizes="100vw" className={landscapeFitClass(photo.src)} />
+        </div>
       ) : (
         <DesignedPlate title={title} kind={kind} large />
       )}
-      <div
-        className={`z-20 flex flex-wrap items-end justify-between gap-3 p-6 sm:p-8 ${
-          framed ? "absolute inset-0" : "relative min-h-[220px] sm:min-h-[320px]"
-        }`}
-      >
-        <div>
-          {credit ? (
-            <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-200">{credit}</p>
-          ) : null}
-          <h1 className="break-words text-3xl font-black leading-none tracking-[-0.03em] text-white sm:text-5xl">{title}</h1>
+      {framed ? (
+        <div className="z-20 flex flex-wrap items-end justify-between gap-3 p-5 sm:p-8">
+          {titleBlock}
+          {children}
         </div>
-        {children}
-      </div>
+      ) : (
+        <div className="relative z-20 flex min-h-[220px] flex-wrap items-end justify-between gap-3 p-6 sm:min-h-[320px] sm:p-8">
+          {titleBlock}
+          {children}
+        </div>
+      )}
     </header>
   );
 }

@@ -43,7 +43,7 @@ export default function PostCard({ post, signedIn, onVote }: Props) {
           <Link href={`/community/p/${post.id}`} className="mt-3 block">
             {/* Served from the checked image route, not the optimizer. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={post.imageUrl} alt="" className="max-h-56 w-full rounded-2xl border border-white/10 object-cover" onError={() => setFailed(true)} />
+            <img src={post.imageUrl} alt="" className="max-h-56 w-full rounded-2xl border border-white/10 bg-[#08080A] object-contain" onError={() => setFailed(true)} />
           </Link>
         ) : null}
         <Link href={`/community/p/${post.id}`} className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-zinc-400 hover:text-white">

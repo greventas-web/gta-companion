@@ -4,6 +4,7 @@ import Link from "next/link";
 
 import { BlankSurface } from "@/components/simple/SimpleCard";
 import PageContainer from "@/components/shared/PageContainer";
+import { landscapeFitClass } from "@/lib/images/fit";
 import { resolveCardImage } from "@/lib/simple/cardImage";
 import { pageMetadata } from "@/lib/launch";
 import { withThinRobots } from "@/lib/thin-content";
@@ -150,28 +151,22 @@ function PartnerCard({ partner }: { partner: Partner }) {
     <article
       data-img-source={resolved.source}
       data-art-key={isArt ? resolved.artKey : undefined}
-      className="relative h-full min-h-[184px] overflow-hidden rounded-[24px] border border-white/5 bg-[#08080A] transition duration-300 group-hover:-translate-y-1 group-hover:border-pink-500/40 sm:min-h-[200px]"
+      className="relative flex h-full flex-col overflow-hidden rounded-[24px] border border-white/5 bg-[#08080A] transition duration-300 group-hover:-translate-y-1 group-hover:border-pink-500/40"
     >
-      {resolved.src ? (
-        <Image
-          src={resolved.src}
-          alt={isArt ? `${partner.name} artwork` : partner.name}
-          fill
-          sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 400px"
-          className="object-cover transition duration-500 group-hover:scale-105"
-        />
-      ) : (
-        <BlankSurface />
-      )}
-      <div
-        className={`absolute inset-0 transition-all duration-500 ${
-          isArt ? "bg-black/25 group-hover:bg-black/10" : "bg-black/55 group-hover:bg-black/35"
-        }`}
-      />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#040404] via-black/30 to-transparent" />
-      <div className="absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-transparent opacity-40 transition-opacity duration-500 group-hover:opacity-70" />
-      <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-pink-500/20 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-      <div className="relative z-20 flex h-full flex-col justify-end p-5">
+      <div className="relative aspect-video w-full">
+        {resolved.src ? (
+          <Image
+            src={resolved.src}
+            alt={isArt ? `${partner.name} artwork` : partner.name}
+            fill
+            sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 400px"
+            className={landscapeFitClass(resolved.src)}
+          />
+        ) : (
+          <BlankSurface />
+        )}
+      </div>
+      <div className="flex flex-1 flex-col p-5">
         <Newspaper size={22} className="mb-3 text-pink-400" aria-hidden />
         <h3 className="break-words text-2xl font-black leading-none tracking-[-0.03em] text-white">
           {partner.name}

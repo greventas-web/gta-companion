@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import { landscapeFitClass } from "@/lib/images/fit";
 import { IMAGE_CREDIT } from "@/lib/site";
 import { officialMedia } from "@/src/data/media/gallery";
 
@@ -83,7 +84,7 @@ function GalleryBlock({
                       alt={item.title}
                       fill
                       sizes="(max-width: 480px) 80vw, (max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      className="object-cover transition duration-500 group-hover:scale-105"
+                      className={landscapeFitClass(item.src)}
                     />
                   </div>
                   <p className="px-4 py-3 text-sm font-semibold text-zinc-300">
