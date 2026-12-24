@@ -6,7 +6,7 @@ import type { LayerId } from "@/lib/map/layers-core";
  * Each glyph is a 24×24 SVG fragment using currentColor.
  */
 const stroke =
-  'fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"';
+  'fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"';
 
 const LAYER_GLYPH: Record<LayerId, string> = {
   "stunt-jumps": `<path ${stroke} d="M3 19h18M3 19 15 9.6V19"/><path ${stroke} d="M17.5 8.4c1.2-2.4 2.6-3.6 4-3.9"/>`,
@@ -104,7 +104,7 @@ function pinBadgeSvg(glyph: string, color: string, done: boolean, size: number, 
   const fill = done ? PIN_FILL_DONE : PIN_FILL;
   const ink = done ? "#e4e4e7" : "#ffffff";
   const glow = selected ? `<circle cx="24" cy="24" r="21.2" fill="none" stroke="${rim}" stroke-width="2.2" opacity="0.95"/>` : "";
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="${size}" height="${size}" aria-hidden="true"><defs><filter id="pinShadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="1.4" stdDeviation="1.35" flood-color="#000" flood-opacity="0.55"/></filter></defs>${glow}<circle cx="24" cy="24" r="17.4" fill="${fill}" stroke="${rim}" stroke-width="2.5" filter="url(#pinShadow)"/><circle cx="24" cy="24" r="14.4" fill="none" stroke="${rim}" stroke-opacity="0.28" stroke-width="1"/><g transform="translate(24 24) scale(0.78) translate(-12 -12)" color="${ink}">${glyph}</g></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="${size}" height="${size}" aria-hidden="true"><defs><filter id="pinShadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="1.4" stdDeviation="1.35" flood-color="#000" flood-opacity="0.55"/></filter></defs>${glow}<circle cx="24" cy="24" r="18.2" fill="${fill}" stroke="${rim}" stroke-width="2.8" filter="url(#pinShadow)"/><g transform="translate(24 24) scale(0.92) translate(-12 -12)" color="${ink}">${glyph}</g></svg>`;
 }
 
 /** Screen-space marker markup. Grey and faded in CSS when the pin is done. */

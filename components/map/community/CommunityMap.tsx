@@ -503,7 +503,12 @@ export default function CommunityMap({
         done,
         title: done ? `${pin.title} · done` : pin.title,
         label: keyPoint,
-        cluster: !keyPoint,
+        // Opening starter pins stay individual icons. Denser layers cluster when they overlap.
+        cluster:
+          !keyPoint &&
+          pin.category !== "gun-stores" &&
+          pin.category !== "standouts" &&
+          pin.category !== "banks",
       });
     }
     return out;

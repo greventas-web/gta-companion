@@ -16,7 +16,7 @@ export const MAP_GROUPS = [
 export type MapGroupId = (typeof MAP_GROUPS)[number]["id"];
 
 export const LAYER_DEFS = [
-  { id: "stunt-jumps", label: "Stunt jumps", entityType: "activity", group: "activities", item: "Stunt jump", blurb: "Ramps and gaps to jump", href: "/collectibles/stunt-jumps", defaultOn: true, color: "#d4f542" },
+  { id: "stunt-jumps", label: "Stunt jumps", entityType: "activity", group: "activities", item: "Stunt jump", blurb: "Ramps and gaps to jump", href: "/collectibles/stunt-jumps", defaultOn: false, color: "#d4f542" },
   { id: "under-bridges", label: "Under the bridges", entityType: "activity", group: "activities", item: "Under the bridge", blurb: "Bridges to fly or drive under", href: "/collectibles/under-the-bridges", defaultOn: false, color: "#d4f542" },
   { id: "knife-flights", label: "Knife flights", entityType: "activity", group: "activities", item: "Knife flight", blurb: "Tight gaps between towers", href: "/collectibles/knife-flights", defaultOn: false, color: "#d4f542" },
   { id: "base-jumps", label: "Base jumps", entityType: "activity", group: "activities", item: "Base jump", blurb: "Jump-off points for a parachute", href: "/collectibles/base-jumps", defaultOn: false, color: "#d4f542" },
@@ -31,7 +31,7 @@ export const LAYER_DEFS = [
   { id: "watches", label: "Luxury watches", entityType: "collectible", group: "collectibles", item: "Luxury watch", blurb: "Watches to find", href: "/collectibles/luxury-watches", defaultOn: false, color: "#d4f542" },
   { id: "treasures", label: "Kenton treasures", entityType: "collectible", group: "collectibles", item: "Kenton treasure", blurb: "Treasure sites for Captain Kenton", href: "/collectibles", defaultOn: false, color: "#d4f542" },
   { id: "underwater", label: "Underwater finds", entityType: "collectible", group: "collectibles", item: "Underwater find", blurb: "Things to dive for", href: "/collectibles/burg-underwater-labs", defaultOn: false, color: "#d4f542" },
-  { id: "safes", label: "Safes", entityType: "collectible", group: "loot", item: "Safe", blurb: "Safes to crack", href: "/collectibles", defaultOn: true, color: "#f5c542" },
+  { id: "safes", label: "Safes", entityType: "collectible", group: "loot", item: "Safe", blurb: "Safes to crack", href: "/collectibles", defaultOn: false, color: "#f5c542" },
   { id: "gang-ops", label: "Gang operations", entityType: "location", group: "loot", item: "Gang operation", blurb: "Illegal operations and compounds", href: "/collectibles/gang-operations", defaultOn: false, color: "#fb7185" },
   { id: "standouts", label: "Standout vehicles", entityType: "vehicle", group: "vehicles", item: "Standout vehicle", blurb: "One-off vehicles", href: "/vehicles", defaultOn: true, color: "#22d3ee" },
   { id: "car-meets", label: "Car meets", entityType: "vehicle", group: "vehicles", item: "Car meet", blurb: "Meets and street races", href: "/vehicles", defaultOn: false, color: "#22d3ee" },
