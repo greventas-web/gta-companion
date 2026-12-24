@@ -18,8 +18,8 @@ export const bestEarlyGunsGuide: LongGuide = {
     "GTA 6 best shotgun early",
   ],
   updated: "2026-11-28",
-  image: "/images/armory/weapons/duke-556.webp",
-  imageAlt: "The Duke 556 assault rifle",
+  image: "/images/armory/weapons/hawk-little-morgan.webp",
+  imageAlt: "Hawk & Little Morgan engraved revolver",
   kind: "weapon",
   intro: [
     "Your first gun decision in GTA 6 comes fast: in the Chapter 1 mission Gear Up, Jason walks into Chuck's Tackle & Shot in Key Lento and has to choose one long gun. After that, Ammu-Nation is open and every dollar you spend there is gone for good, because the game has no way to sell a weapon back.",

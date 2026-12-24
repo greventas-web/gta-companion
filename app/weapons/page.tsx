@@ -15,7 +15,7 @@ export const metadata = pageMetadata(
 );
 
 export default function WeaponsPage() {
-  const banner = weapons.find((weapon) => weapon.slug === "duke-556") ?? weapons[0];
+  const banner = weapons.find((weapon) => weapon.slug === "hawk-little-morgan") ?? weapons[0];
 
   return (
     <PageShell>

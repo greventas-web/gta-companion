@@ -36,7 +36,7 @@ const categories = [
     title: "Weapons",
     count: "25+",
     href: "/weapons",
-    image: "/images/official/categories/weapons.webp",
+    image: "/images/armory/weapons/hawk-little-morgan.webp",
   },
   {
     title: "Animals",

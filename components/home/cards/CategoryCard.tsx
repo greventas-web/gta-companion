@@ -25,7 +25,7 @@ const images: Record<string, string> = {
   Characters: "/images/official/categories/characters.webp",
   Locations: "/images/official/categories/locations.webp",
   Businesses: "/images/official/categories/businesses.webp",
-  Weapons: "/images/official/categories/weapons.webp",
+  Weapons: "/images/armory/weapons/hawk-little-morgan.webp",
   Animals: "/images/official/categories/animals.webp",
   Activities: "/images/official/categories/activities.webp",
   Brands: "/images/official/categories/brands.webp",

@@ -10,54 +10,50 @@ import ViewOnMap from "@/components/map/ViewOnMap";
 import { mapPinHref } from "@/components/map/MapPinLink";
 import Silhouette from "@/components/simple/Silhouette";
 import DetailHeroScrim from "@/components/shared/DetailHeroScrim";
-import StatBar from "@/components/shared/StatBar";
+import StatsPanel, { specPill, type SpecPill, type StatMeter } from "@/components/shared/StatsPanel";
 import { vehicles } from "@/data/vehicles";
 import { makerLabel, vehicleMark } from "@/lib/simple/marks";
 import { shotsFor, type VehicleShot } from "@/lib/vehicles/photos";
 import type { Vehicle } from "@/types/vehicle";
 
-type SpecRow =
-  | { kind: "text"; label: string; value: string }
-  | { kind: "stat"; label: string; value?: number };
-
-function textRow(label: string, value: string | undefined, always = false): SpecRow | null {
-  const shown = value?.trim();
-  if (!shown && !always) return null;
-  return { kind: "text", label, value: shown || "Unknown" };
-}
-
-function statRow(label: string, value: number | undefined, always = false): SpecRow | null {
-  if (typeof value !== "number" && !always) return null;
-  return { kind: "stat", label, value };
-}
-
-function rowsFor(vehicle: Vehicle): SpecRow[] {
-  const maker = makerLabel(vehicle.manufacturer) || "Unknown";
+function pillsFor(vehicle: Vehicle): SpecPill[] {
+  const maker = makerLabel(vehicle.manufacturer);
   return [
-    textRow("Class", vehicle.category, true),
-    textRow("Manufacturer", maker, true),
-    textRow("Standout set", vehicle.standoutSet),
-    textRow("Era", vehicle.era),
-    textRow("Top speed", vehicle.topSpeed, true),
-    statRow("Speed", vehicle.stats?.speed, true),
-    statRow("Acceleration", vehicle.stats?.acceleration, true),
-    statRow("Asphalt handling", vehicle.stats?.handling, Boolean(vehicle.stats?.handling)),
-    statRow("Off-road handling", vehicle.stats?.offRoadHandling, Boolean(vehicle.stats?.offRoadHandling)),
-    statRow("Strength", vehicle.stats?.strength, Boolean(vehicle.stats?.strength)),
-    textRow("Road rating", vehicle.roadRating),
-    textRow("Off-road rating", vehicle.offRoadRating),
-    textRow("Price", vehicle.price, true),
-    textRow("Sell value", vehicle.sellValue, true),
-    textRow("Register cost", vehicle.registerCost, true),
-    textRow("Seats", vehicle.seats ? String(vehicle.seats) : undefined, true),
-    textRow("Storage", vehicle.storage ? String(vehicle.storage) : undefined),
-    textRow("Drivetrain", vehicle.drivetrain, true),
-    textRow("Gears", vehicle.gears),
-    textRow("Mass", vehicle.mass),
-    textRow("Security", vehicle.security),
-    textRow("Tracker", vehicle.tracker),
-    textRow("Real-life likeness", vehicle.realLifeBasis),
-  ].filter((item): item is SpecRow => Boolean(item));
+    specPill("Class", vehicle.category, true),
+    specPill("Manufacturer", maker || vehicle.manufacturer, true),
+    specPill("Standout set", vehicle.standoutSet),
+    specPill("Era", vehicle.era),
+    specPill("Top speed", vehicle.topSpeed),
+    specPill("Price", vehicle.price),
+    specPill("Sell value", vehicle.sellValue),
+    specPill("Register cost", vehicle.registerCost),
+    specPill("Seats", vehicle.seats),
+    specPill("Storage", vehicle.storage),
+    specPill("Drivetrain", vehicle.drivetrain),
+    specPill("Gears", vehicle.gears),
+    specPill("Mass", vehicle.mass || vehicle.weight),
+    specPill("Road rating", vehicle.roadRating),
+    specPill("Off-road rating", vehicle.offRoadRating),
+    specPill("Security", vehicle.security),
+    specPill("Tracker", vehicle.tracker),
+    specPill("Real-life likeness", vehicle.realLifeBasis),
+  ].filter((item): item is SpecPill => Boolean(item));
+}
+
+function barsFor(vehicle: Vehicle): StatMeter[] {
+  const stats = vehicle.stats;
+  const bars: StatMeter[] = [
+    { label: "Speed", value: stats?.speed },
+    { label: "Acceleration", value: stats?.acceleration },
+    { label: "Handling", value: stats?.handling },
+  ];
+  if (typeof stats?.offRoadHandling === "number") {
+    bars.push({ label: "Off-road handling", value: stats.offRoadHandling });
+  }
+  if (typeof stats?.strength === "number") {
+    bars.push({ label: "Strength", value: stats.strength });
+  }
+  return bars;
 }
 
 function similar(vehicle: Vehicle) {
@@ -146,7 +142,13 @@ export default function VehicleEntry({ vehicle }: { vehicle: Vehicle }) {
         </p>
       </header>
 
-      <p className="mt-6 max-w-3xl text-lg font-medium leading-8 text-zinc-100">{lead}</p>
+      <StatsPanel
+        pills={pillsFor(vehicle)}
+        bars={barsFor(vehicle)}
+        footnote="Bars are the in-game stat card, out of 10. TBA means that bar is still being logged."
+      />
+
+      <p className="mt-8 max-w-3xl text-lg font-medium leading-8 text-zinc-100">{lead}</p>
       {more.map((paragraph) => (
         <p key={paragraph.slice(0, 48)} className="mt-4 max-w-3xl text-base leading-8 text-zinc-200">
           {paragraph}
@@ -179,26 +181,6 @@ export default function VehicleEntry({ vehicle }: { vehicle: Vehicle }) {
           </figure>
         </section>
       ) : null}
-
-      <section className="mt-10">
-        <h2 className="text-xs font-black uppercase tracking-[0.18em] text-pink-200">Stats</h2>
-        <div className="mt-4 overflow-hidden rounded-[24px] border border-white/10">
-          <table className="w-full text-left text-sm">
-            <tbody>
-              {rowsFor(vehicle).map((item) => (
-                <tr key={item.label} className="border-t border-white/10 first:border-t-0">
-                  <th className="w-[46%] bg-white/[0.03] px-4 py-3 text-xs font-bold uppercase tracking-[0.14em] text-zinc-400 sm:w-[34%]">
-                    {item.label}
-                  </th>
-                  <td className="px-4 py-3 font-semibold text-white">
-                    {item.kind === "stat" ? <StatBar label={item.label} value={item.value} /> : item.value}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
 
       <section className="mt-10">
         <h2 className="text-xs font-black uppercase tracking-[0.18em] text-pink-200">Locations</h2>
