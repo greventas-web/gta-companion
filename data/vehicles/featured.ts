@@ -34,6 +34,8 @@ const marshall = withShots({
   seats: 4,
   storage: 6,
   drivetrain: "All-wheel drive",
+  gears: "4",
+  mass: "5,000 kg",
   realLifeBasis: "Reported likeness: fourth-generation Ford Super Duty",
   roadRating: "344",
   offRoadRating: "600",
@@ -42,7 +44,7 @@ const marshall = withShots({
   stats: { speed: 3.3, acceleration: 4.1, handling: 2.7, offRoadHandling: 7.1, strength: 3 },
   relatedVehicles: ["vapid-ganado", "vapid-dominator-buggy"],
   paragraphs: [
-    "The Vapid Venomous Marshall is a one-off monster truck in the Mudder standout set, and the custom version of the Vapid Marshall. It is an off-road truck with four seats and space to store six items. Published stat cards put it in the current 2020s era and list all-wheel drive. Those same cards agree on the driving bars, each out of 10: speed 3.3, acceleration 4.1, asphalt handling 2.7, off-road handling 7.1 and strength 3.0. They also agree on a road rating of 344 and an off-road rating of 600. The driving numbers match the ordinary Marshall, so the standout is the finish and the parts, not a quicker truck. Write-ups that name a real-world likeness point at a fourth-generation Ford Super Duty. That is a comparison, not a badge printed in the game.",
+    "The Vapid Venomous Marshall is a one-off monster truck in the Mudder standout set, and the custom version of the Vapid Marshall. It is an off-road truck with four seats and space to store six items. Published stat cards put it in the current 2020s era and list all-wheel drive, four gears and a mass of 5,000 kg. Those same cards agree on the driving bars, each out of 10: speed 3.3, acceleration 4.1, asphalt handling 2.7, off-road handling 7.1 and strength 3.0. They also agree on a road rating of 344 and an off-road rating of 600. The driving numbers match the ordinary Marshall, so the standout is the finish and the parts, not a quicker truck. Write-ups that name a real-world likeness point at a fourth-generation Ford Super Duty. That is a comparison, not a badge printed in the game.",
     "Our footage finds the truck inside a red barn in the Mount Kalaga countryside. The road in passes a Mount Kalaga National Forest sign, and the barn sits in a farmyard. Next to an ordinary sedan the Marshall towers over it, which is the clearest way to judge the size. Map write-ups call the spot Mount Kalaga National Park. They do not agree on the county. Some place the barn in Lummox County, around Moreau, a short walk north of a shack associated with Bret. Others describe Hamlet, or a second truck at a car show on the south side of Boone Speedway. This page keeps the filmed spot as the red barn in Mount Kalaga National Park and does not assign a county the footage does not show. If the barn is empty, the speedway is the other reported place to check. We have not filmed that second spot.",
     "The barn truck is locked, and a slim jim does not open it. You need the key cloner from the Chapter 3 mission Clonin' Keys, Makin' GS. Until that mission you can look at the truck and not drive it. Two people are reported inside the barn. Clone the key, deal with them, and drive the truck out. Lose any wanted level before you try to keep it.",
     "Registration is disputed, so this page does not print a fee as fact. Several vehicle cards list a cost to register of $32,150 and a stolen sell value of $15,150, and they mark the truck as something you can register. Comments on those same cards say it cannot be registered and cannot be stored in a garage. Another registration write-up says the Marshall's tracker type and fee have not been confirmed, and that the scan card on your phone is the number to trust. Scan the truck in your own game. If a register prompt appears, that card is the price. If the game refuses to register it or garage it, the comments are the report that matches your save.",
@@ -173,10 +175,19 @@ const kamacho = withShots({
   gallery: [],
   updated: "December 8, 2026",
   standoutSet: "All-Terrain",
+  era: "2010s",
+  seats: 4,
+  storage: 6,
+  drivetrain: "All-wheel drive",
+  gears: "6",
+  mass: "3,000 kg",
+  roadRating: "489",
+  offRoadRating: "727",
   security: "Deactivated",
   tracker: "None",
   registerCost: "$6,700",
   sellValue: "$17,105",
+  stats: { speed: 5, acceleration: 6.2, handling: 3.3, offRoadHandling: 7.2, strength: 5.4 },
   relatedVehicles: ["vapid-venomous-marshall", "vapid-dominator-buggy"],
   short: { id: "USYJ_hAntyI", title: "GTA 6: Where to Find the Gunrunner Kamacho (Balsero, Safe Code 9256)" },
   mapPins: [
@@ -188,7 +199,8 @@ const kamacho = withShots({
     "We played this one ourselves, so the steps below are what happened on our run. Inside the warehouse there are armed guards spread across the floor. Clear them before you start looting, because they will shoot while you grab things. One of the things worth grabbing is a GRX 556 assault rifle in a hard case. You can take it with you. Game Rant's illegal-operations list names the same rifle and the same truck as key valuables at this warehouse, and it lists a Crowex Octane 'Midas' watch there too.",
     "A laptop in the warehouse gives the safe code, and it reads 9256. Type it on the keypad and the safe opens with cash inside. The payout is cash, and it is worth stopping for before you take the truck. The code is also on our safe codes page next to the other hideouts we have checked.",
     "The Kamacho is parked in the back garage. The scan card for it reads access unlocked, security deactivated and tracker none. That means no cloned key and no tracker to shake off. The card lists $6,700 to register and a sell value of $17,105. Register it if you want a rugged truck in your garage. Sell it if you only came for cash, because the sell value is much higher than the fee.",
-    "To leave, just drive it out of the garage. We left with a wanted level after the shooting, so expect police on the road. Our run followed the road away from the warehouse and over a bridge. The card shows no speed or handling bars in our footage, so this page does not print any. If you want a number, check the in-game panel on your own copy.",
+    "Published cards list the driving bars, each out of 10: speed 5, acceleration 6.2, asphalt handling 3.3, off-road handling 7.2 and strength 5.4. Those bars are the in-game panel, not a timed mile. The same cards list 4 seats, all-wheel drive, storage for 6, 6 gears, mass 3,000 kg and the 2010s era, with a road rating of 489 and an off-road rating of 727.",
+    "To leave, just drive it out of the garage. We left with a wanted level after the shooting, so expect police on the road. Our run followed the road away from the warehouse and over a bridge.",
   ],
   locations: [
     {
@@ -224,6 +236,10 @@ const kamacho = withShots({
       answer: "It costs $6,700 to register and the sell value is $17,105.",
     },
     {
+      question: "How fast is the Gunrunner Kamacho?",
+      answer: "The card reads speed 5 and acceleration 6.2 out of 10, with off-road handling 7.2. That is the in-game bar, not a measured mile-per-hour figure.",
+    },
+    {
       question: "What else is in the Leonida Carrier warehouse?",
       answer:
         "A GRX 556 assault rifle in a hard case, a laptop with the safe code and a safe with cash. Game Rant's list also names a Crowex Octane 'Midas' watch there. We did not film it on this run.",
@@ -248,10 +264,18 @@ const hungCarbon = withShots({
   status: "Confirmed",
   gallery: [],
   updated: "December 8, 2026",
+  era: "2010s",
+  seats: 2,
+  drivetrain: "Rear-wheel drive",
+  gears: "6",
+  mass: "265 kg",
+  roadRating: "750",
+  offRoadRating: "120",
   security: "Deactivated",
   tracker: "None",
   registerCost: "$2,600",
   sellValue: "$2,640",
+  stats: { speed: 6.7, acceleration: 7.7, handling: 7.6, offRoadHandling: 2.3, strength: 4 },
   relatedVehicles: ["nagasaki-carbon-rs", "dinka-enduro"],
   short: { id: "VGG4Bpvjaf4", title: "GTA 6: Where to Find the Hung Carbon RS (East of Ambrosia)" },
   mapPins: [
@@ -265,7 +289,7 @@ const hungCarbon = withShots({
     "We found it on our own run, so this is what we saw. The tree is a big one with a wide, dark canopy, and it stands in open grass. From the approach you can see the bike hanging against the trunk, with one wheel and the fairing showing under the branches. A WAiNK prompt appears when you point your phone at it, and the scan tags the bike.",
     "Two chains hold the bike up, so you need two clean shots. We aimed up at the chain links and fired. A notice popped up saying a livery was now available for purchase at Vice Vinyl, which is the livery shop in Stockyard on the map. After the second chain went, the bike fell and landed on its side beside the trunk, next to some scrap metal and a shopping cart. Walk up to it and get on.",
     "The scan card is short and friendly. Access is unlocked, security is deactivated and the tracker is none, so there is no key to find and nothing chasing you. The cost to register is $2,600 and the sell value is $2,640, only $40 more than the registration fee. In practice that means registering is the better idea if you want the bike, because selling it earns almost nothing. The livery you unlock is the real prize here.",
-    "This page does not print speed or handling numbers, because our footage never showed a stat panel for the bike and we do not guess. The standard Nagasaki Carbon RS has its own page. We have not compared the two cards, so do not assume they share stats.",
+    "Published cards list the driving bars, each out of 10: speed 6.7, acceleration 7.7, asphalt handling 7.6, off-road handling 2.3 and strength 4. Those bars are the in-game panel, not a timed mile. The same cards list 2 seats, rear-wheel drive, 6 gears, mass 265 kg and the 2010s era, with a road rating of 750 and an off-road rating of 120. The standard Nagasaki Carbon RS has its own page.",
   ],
   locations: [
     {
@@ -303,6 +327,10 @@ const hungCarbon = withShots({
     {
       question: "Does the Hung Carbon RS have a tracker?",
       answer: "No. The card lists the tracker as none, security as deactivated and access as unlocked.",
+    },
+    {
+      question: "How fast is the Hung Carbon RS?",
+      answer: "The card reads speed 6.7 and acceleration 7.7 out of 10, with asphalt handling 7.6. That is the in-game bar, not a measured mile-per-hour figure.",
     },
   ],
   sources: [{ label: "Our own GTA 6 gameplay (Short)", href: "https://youtube.com/shorts/VGG4Bpvjaf4" }],
