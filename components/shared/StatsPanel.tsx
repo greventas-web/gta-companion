@@ -63,7 +63,7 @@ export default function StatsPanel({
         </div>
       ) : null}
 
-      {footnote ? <p className="mt-4 text-sm leading-6 text-zinc-400">{footnote}</p> : null}
+      {footnote && bars.length > 0 ? <p className="mt-4 text-sm leading-6 text-zinc-400">{footnote}</p> : null}
     </section>
   );
 }

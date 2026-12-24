@@ -2,6 +2,8 @@ import { Car, MapPin, Newspaper } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
+import { confirmedVehicles } from "@/data/vehicles";
+import { weapons } from "@/data/weapons";
 import HeroQuickHub from "./HeroQuickHub";
 import HeroSearch from "./HeroSearch";
 import { HERO_ALT, HERO_IMAGE } from "./heroMedia";
@@ -40,7 +42,7 @@ export default function HomeHero() {
                 <span className="absolute inline-flex h-full w-full rounded-full bg-pink-400 opacity-75 motion-safe:animate-ping" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-pink-400" />
               </span>
-              Leonida database · Updated Dec 23, 2026
+              Leonida database · Updated Dec 24, 2026
             </span>
 
             <h1 className="mt-4 font-black leading-[0.9] tracking-[-0.045em] text-white drop-shadow-[0_8px_28px_rgba(0,0,0,.65)]">
@@ -48,7 +50,7 @@ export default function HomeHero() {
             </h1>
 
             <p className="mt-3 max-w-xl text-base font-semibold leading-snug text-white/90 sm:text-lg">
-              The unofficial Leonida database: map pins, 599 vehicles, 65 weapons, and checked guides.
+              The unofficial Leonida database: map pins, {confirmedVehicles.length} vehicles, {weapons.length} weapons, and checked guides.
             </p>
 
             <HeroSearch />
@@ -79,7 +81,7 @@ export default function HomeHero() {
                 className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-white/25 bg-white/10 px-5 py-2.5 text-sm font-black text-white transition hover:border-pink-300/60 hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-200 sm:w-auto"
               >
                 <Car size={16} aria-hidden />
-                Browse 599 Vehicles
+                Browse {confirmedVehicles.length} Vehicles
               </Link>
               <Link
                 href="/news"

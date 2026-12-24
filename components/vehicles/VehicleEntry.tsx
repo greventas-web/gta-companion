@@ -46,14 +46,10 @@ function barsFor(vehicle: Vehicle): StatMeter[] {
     { label: "Speed", value: stats?.speed },
     { label: "Acceleration", value: stats?.acceleration },
     { label: "Handling", value: stats?.handling },
+    { label: "Off-road handling", value: stats?.offRoadHandling },
+    { label: "Strength", value: stats?.strength },
   ];
-  if (typeof stats?.offRoadHandling === "number") {
-    bars.push({ label: "Off-road handling", value: stats.offRoadHandling });
-  }
-  if (typeof stats?.strength === "number") {
-    bars.push({ label: "Strength", value: stats.strength });
-  }
-  return bars;
+  return bars.filter((bar) => typeof bar.value === "number");
 }
 
 function similar(vehicle: Vehicle) {
@@ -145,7 +141,7 @@ export default function VehicleEntry({ vehicle }: { vehicle: Vehicle }) {
       <StatsPanel
         pills={pillsFor(vehicle)}
         bars={barsFor(vehicle)}
-        footnote="Bars are the in-game stat card, out of 10. TBA means that bar is still being logged."
+        footnote="Bars are the in-game stat card, out of 10."
       />
 
       <p className="mt-8 max-w-3xl text-lg font-medium leading-8 text-zinc-100">{lead}</p>

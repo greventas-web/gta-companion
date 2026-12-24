@@ -50,6 +50,7 @@ export function weaponMark(category: string, type?: string): WeaponMark {
     case "Melee":
       return "melee";
     case "Explosives":
+    case "Throwable":
       return "throwable";
     default:
       return "rifle";
@@ -82,6 +83,7 @@ export function vehicleMark(category: string, slug: string): VehicleMark {
   switch (category) {
     case "Sports":
     case "Super":
+    case "Coupe":
       return "sports";
     case "Muscle":
       return "muscle";

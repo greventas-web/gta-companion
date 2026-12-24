@@ -11,7 +11,7 @@ import { quickGuideCards } from "@/src/data/launch/quick-guides";
 
 export const metadata = pageMetadata(
   "GTA 6 Weapons List: All Guns and Prices",
-  "Every GTA 6 gun with a picture, maker, and Ammu-Nation price. Open a weapon card for damage, accuracy, range, ammo, and the rest of the stats. Unofficial fan site.",
+  `Every GTA 6 weapon on this site: ${weapons.length} guns, melee tools, and throwables with pictures. Open a card for the stats that are on the page. Unofficial fan site.`,
 );
 
 export default function WeaponsPage() {

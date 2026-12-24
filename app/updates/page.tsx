@@ -9,7 +9,7 @@ import { SOCIAL_PROFILES, UNOFFICIAL_DISCLAIMER } from "@/lib/site";
 import { comingSoon, formatUpdateDate, updateGroups, type SiteUpdate } from "@/lib/updates";
 
 const description =
-  "GTA 6 news through December 23, 2026, plus what has shipped on GTA Companion: holiday coverage, The Game Awards, car guides, and the Leonida map. Unofficial fan site. Not affiliated with Rockstar Games or Take-Two.";
+  "GTA 6 news through December 24, 2026, plus what has shipped on GTA Companion: catalog expansion, holiday coverage, The Game Awards, car guides, and the Leonida map. Unofficial fan site. Not affiliated with Rockstar Games or Take-Two.";
 
 const base = pageMetadata("Updates", description);
 
@@ -55,7 +55,7 @@ export default function UpdatesPage() {
         credit="Image: Rockstar Games"
       />
       <p className="mt-6 max-w-3xl text-lg font-semibold leading-8 text-zinc-100">
-        GTA VI news from December 9 to 23, 2026, then the bigger changes on this site, newest first.
+        GTA VI news from December 9 to 24, 2026, then the bigger changes on this site, newest first.
       </p>
       <p className="mt-3 max-w-3xl text-sm leading-6 text-zinc-400">{UNOFFICIAL_DISCLAIMER}</p>
 

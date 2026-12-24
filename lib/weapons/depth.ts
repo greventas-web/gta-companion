@@ -1,4 +1,5 @@
 import { weapons } from "@/data/weapons";
+import { expansionBatch1WeaponSlugs } from "@/src/data/weapons/expansion-batch1";
 import type { Weapon } from "@/types/weapon";
 
 /** Highest-demand guns: starters, the guns players buy first, and the heavy hitters. */
@@ -73,6 +74,7 @@ export function weaponArticle(weapon: Weapon) {
 export function isIndexableWeaponSlug(slug: string) {
   const weapon = weapons.find((item) => item.slug === slug);
   if (!weapon) return false;
+  if (expansionBatch1WeaponSlugs.has(slug) && weapon.description && weapon.image) return true;
   const article = weaponArticle(weapon);
   return Boolean(article && article.words >= 400);
 }

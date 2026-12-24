@@ -30,6 +30,18 @@ export type UpdateGroup = {
  */
 export const updateGroups: readonly UpdateGroup[] = [
   {
+    id: "december-24-catalog-expansion",
+    title: "December 24",
+    entries: [
+      {
+        date: "2026-12-24",
+        title: "50 new vehicles and 33 new weapons",
+        href: "/vehicles",
+        body: "The catalog now includes 50 more GTA 6 vehicles and 33 more weapons, each with a custom showroom or armory still and the modern stat bars on the detail page.",
+      },
+    ],
+  },
+  {
     id: "december-23-christmas",
     title: "December 23",
     entries: [
