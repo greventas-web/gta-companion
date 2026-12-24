@@ -12,6 +12,7 @@ import { clothing } from "@/data/clothing";
 import { storeBySlug } from "@/data/stores";
 import { staticMapHref } from "@/lib/map/catalog";
 import { detailMetadata } from "@/lib/pages";
+import { landscapeFitClass } from "@/lib/images/fit";
 import { IMAGE_CREDIT } from "@/lib/site";
 import { isOfficialImage } from "@/lib/simple/cardImage";
 import { shortText } from "@/lib/simple/text";
@@ -86,7 +87,7 @@ export default async function ClothingDetailPage({ params }: Props) {
                       alt={shot.alt}
                       fill
                       sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
-                      className="object-cover object-center"
+                      className={landscapeFitClass(shot.src)}
                     />
                   </div>
                 </figure>

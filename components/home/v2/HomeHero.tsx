@@ -80,45 +80,27 @@ function HeroCopy() {
 export default function HomeHero() {
   return (
     <section className="mx-auto max-w-[1600px] px-4 pt-24 sm:px-10 sm:pt-28 lg:px-14">
-      <div className="relative isolate overflow-hidden rounded-[24px] border border-white/10 sm:rounded-[32px]">
-        {/* Keep the 16:9 still fully visible. Overlay copy only when the frame is wide enough. */}
-        <div className="relative aspect-video lg:hidden">
-          <Image
-            src={HERO_IMAGE}
-            alt={HERO_ALT}
-            fill
-            preload
-            sizes="(max-width: 1024px) 100vw, 1600px"
-            className="object-cover object-center"
-          />
-        </div>
-
-        <div className="relative hidden aspect-video lg:block">
+      <div className="relative isolate overflow-hidden rounded-[24px] border border-white/10 bg-[#07070c] sm:rounded-[32px]">
+        {/* Keep the 16:9 still fully visible on every breakpoint. Copy sits under the photo. */}
+        <div className="relative aspect-video">
           <Image
             src={HERO_IMAGE}
             alt={HERO_ALT}
             fill
             preload
             sizes="(max-width: 1600px) 100vw, 1600px"
-            className="object-cover object-[58%_center]"
+            className="object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#06060b]/92 via-[#06060b]/50 to-[#06060b]/15" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#07070c] via-[#07070c]/35 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#07070c] to-transparent" />
-          <div className="relative z-10 grid h-full gap-8 p-10 lg:grid-cols-12 lg:items-stretch">
-            <div className="relative z-20 flex flex-col justify-center lg:col-span-7">
-              <HeroCopy />
-            </div>
-            <div className="lg:col-span-5">
-              <HeroQuickHub />
-            </div>
-          </div>
         </div>
 
-        <div className="bg-[#07070c] p-4 sm:p-7 lg:hidden">
-          <HeroCopy />
-          <div className="mt-5">
-            <HeroQuickHub />
+        <div className="bg-[#07070c] p-4 sm:p-7 lg:p-10">
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-stretch">
+            <div className="lg:col-span-7">
+              <HeroCopy />
+            </div>
+            <div className="mt-5 lg:col-span-5 lg:mt-0">
+              <HeroQuickHub />
+            </div>
           </div>
         </div>
       </div>

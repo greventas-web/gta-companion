@@ -1,6 +1,8 @@
 import Image from "@/components/SafeImage";
 import Link from "next/link";
 
+import { landscapeFitClass } from "@/lib/images/fit";
+
 type Props = {
   title: string;
   category: string;
@@ -23,14 +25,15 @@ export default function SearchResultCard({
     >
       <div className="flex items-center gap-3 p-3 sm:gap-5 sm:p-4">
 
-        <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-2xl border border-white/10 bg-zinc-900 sm:h-20 sm:w-20">
+        <div className="relative aspect-video w-24 shrink-0 overflow-hidden rounded-2xl border border-white/10 bg-[#08080A] sm:w-32">
 
           {image ? (
             <Image
               src={image}
               alt={title}
               fill
-              className="object-cover transition duration-500 group-hover:scale-110"
+              sizes="128px"
+              className={landscapeFitClass(image)}
             />
           ) : (
             <div className="flex h-full items-center justify-center text-xs font-black uppercase tracking-[0.12em] text-pink-200">

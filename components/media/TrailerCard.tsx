@@ -1,6 +1,8 @@
 import { Play } from "lucide-react";
 import Image from "next/image";
 
+import { landscapeFitClass } from "@/lib/images/fit";
+
 type Props = {
   title: string;
   youtubeId: string;
@@ -24,7 +26,7 @@ export default function TrailerCard({ title, youtubeId, releaseDate, thumbnail }
           alt={title}
           fill
           sizes="(max-width: 1024px) 100vw, 50vw"
-          className="object-cover transition duration-500 group-hover:scale-105"
+          className={landscapeFitClass(thumbnail, "transition duration-500 group-hover:scale-105")}
         />
         <div className="absolute inset-0 bg-black/30 transition-all duration-500 group-hover:bg-black/15" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#040404] via-black/20 to-transparent" />

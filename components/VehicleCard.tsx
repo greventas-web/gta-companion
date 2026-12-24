@@ -9,6 +9,7 @@ import FavoriteButton from "@/components/FavoriteButton";
 import ManufacturerMark from "@/components/manufacturers/ManufacturerMark";
 
 import { manufacturerByName } from "@/data/manufacturers";
+import { landscapeFitClass } from "@/lib/images/fit";
 import { vehicleImages } from "@/lib/media/catalog";
 
 import { Vehicle } from "@/types/vehicle";
@@ -43,7 +44,7 @@ export default function VehicleCard({
             alt={vehicle.imageAlt || vehicle.name}
             fill
             sizes="(max-width: 480px) 80vw, (max-width: 768px) 100vw, 480px"
-            className="object-cover object-center"
+            className={landscapeFitClass(photo)}
           />
           <RepresentativeMark show={vehicle.imageRepresentative} />
 

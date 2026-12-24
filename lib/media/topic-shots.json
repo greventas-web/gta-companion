@@ -55,10 +55,10 @@
       "fit": "matched"
     },
     "waink-locations": {
-      "src": "/images/official/media/artwork-jason-and-lucia-02-jason-and-lucia-02-phone-a.webp",
-      "alt": "Jason and Lucia with a phone. Image: Rockstar Games",
+      "src": "/images/official/media/artwork-jason-and-lucia-02-jason-and-lucia-02-landscape.webp",
+      "alt": "Jason and Lucia on a Vice City dock. Image: Rockstar Games",
       "credit": "Image: Rockstar Games",
-      "fit": "closest"
+      "fit": "matched"
     },
     "magazines-books-comics": {
       "src": "/images/official/editions/ultimate_edition_vice_city_style_01.webp",

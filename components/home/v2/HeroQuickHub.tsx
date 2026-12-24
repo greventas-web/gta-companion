@@ -5,6 +5,7 @@ import Link from "next/link";
 import { FEATURED_ALT, FEATURED_IMAGE } from "./heroMedia";
 import { confirmedVehicles } from "@/data/vehicles";
 import { weapons } from "@/data/weapons";
+import { landscapeFitClass } from "@/lib/images/fit";
 
 const STATS = [
   { href: "/vehicles", label: `${confirmedVehicles.length} Vehicles`, hint: "Full catalog", icon: Car },
@@ -47,7 +48,7 @@ export default function HeroQuickHub() {
             alt={FEATURED_ALT}
             fill
             sizes="128px"
-            className="object-cover object-center"
+            className={landscapeFitClass(FEATURED_IMAGE)}
           />
         </span>
         <span className="min-w-0 pr-1">

@@ -50,7 +50,7 @@ export default function CatalogArticle({
 
       <div className="mt-10 grid gap-10 xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
         <div className="overflow-hidden rounded-[32px] border border-white/10 bg-[#0B0B0D]">
-          <div className="relative aspect-[4/3] overflow-hidden">
+          <div className="relative aspect-video overflow-hidden bg-[#08080A]">
             {showPhoto ? (
               <ItemImage
                 src={image}

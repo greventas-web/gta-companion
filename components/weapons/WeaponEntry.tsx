@@ -150,7 +150,11 @@ export default function WeaponEntry({ weapon }: { weapon: Weapon }) {
         <section className="mt-10">
           <h2 className="text-xs font-black uppercase tracking-[0.18em] text-pink-200">Similar weapons</h2>
           <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {related.map((item) => (
+            {related.map((item) => {
+              const similarSrc = item.image?.startsWith("/images/armory/weapons/")
+                ? item.image
+                : `/images/armory/weapons/${item.slug}.webp`;
+              return (
               <li key={item.slug}>
                 <Link
                   href={`/weapons/${item.slug}`}
@@ -159,11 +163,11 @@ export default function WeaponEntry({ weapon }: { weapon: Weapon }) {
                   <div className="relative aspect-video">
                     {item.image ? (
                       <Image
-                        src={item.image.startsWith("/images/armory/weapons/") ? item.image : `/images/armory/weapons/${item.slug}.webp`}
+                        src={similarSrc}
                         alt={item.imageAlt || item.name}
                         fill
                         sizes="(max-width: 640px) 100vw, 320px"
-                        className="object-cover object-center"
+                        className={landscapeFitClass(similarSrc)}
                       />
                     ) : (
                       <DesignedPlate title={item.name} kind="weapon" />
@@ -173,7 +177,8 @@ export default function WeaponEntry({ weapon }: { weapon: Weapon }) {
                   <p className="px-4 pb-4 text-sm font-semibold text-pink-200">{item.category}</p>
                 </Link>
               </li>
-            ))}
+              );
+            })}
           </ul>
         </section>
       ) : null}

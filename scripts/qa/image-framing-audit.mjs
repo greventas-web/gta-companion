@@ -43,10 +43,43 @@ const routes = [
   "/animals/feral-cat",
   "/vehicles/nagasaki-hung-carbon-rs",
   "/vehicles/canis-gunrunner-kamacho",
+  "/vehicles/andrew-nodes-thrax",
+  "/vehicles/honeycomb-emerus",
+  "/vehicles/bloodbath-phoenix",
+  "/vehicles/grotti-carbonizzare",
+  "/weapons/girardi-es9",
+  "/characters",
+  "/characters/jason-duval",
+  "/activities/basketball",
+  "/phone",
+  "/phone/banking-app",
+  "/brands",
+  "/news/gta-vi-launch-trailer",
+  "/map?pin=vehicle:canis-gunrunner-kamacho:spawn",
+  "/collectibles",
+  "/collectibles/waink-locations",
+  "/where-to-find",
+  "/where-to-find/garages",
+  "/clothing",
+  "/clothing/vice-city-style",
+  "/radio",
+  "/stores",
+  "/businesses",
+  "/locations",
+  "/challenges",
+  "/trophies",
+  "/media",
+  "/guides/photo-studio",
+  "/manufacturers/grotti",
+  "/app",
+  "/girlypop",
+  "/gta-6-apps",
+  "/community",
 ];
 
 function fileSafe(route) {
-  return (route === "/" ? "home" : route.replace(/^\//, "").replaceAll("/", "__")) + ".png";
+  const clean = route.replace(/^\//, "").replaceAll("/", "__").replaceAll("?", "_").replaceAll(":", "-").replaceAll("=", "-");
+  return (route === "/" ? "home" : clean) + ".png";
 }
 
 async function waitForImages(page) {
@@ -189,9 +222,11 @@ async function main() {
       const url = `${base}${route}`;
       let status = 0;
       try {
-        const response = await page.goto(url, { waitUntil: "domcontentloaded", timeout: 60000 });
+        const response = await page.goto(url, { waitUntil: "domcontentloaded", timeout: 120000 });
         status = response?.status() ?? 0;
         await page.waitForTimeout(350);
+        const notNow = page.getByRole("button", { name: /not now/i });
+        if (await notNow.count()) await notNow.click({ timeout: 1000 }).catch(() => {});
         await scrollPage(page);
         await waitForImages(page);
       } catch (error) {
@@ -200,7 +235,7 @@ async function main() {
         continue;
       }
 
-      if (route === "/map") {
+      if (route === "/map" || route.startsWith("/map?")) {
         await openMapPhoto(page);
         await waitForImages(page);
       }
@@ -216,6 +251,25 @@ async function main() {
           fullPage: false,
         });
         await page.evaluate(() => window.scrollTo(0, 0));
+      }
+
+      if (route === "/") {
+        try {
+          const notNow = page.getByRole("button", { name: /not now/i });
+          if (await notNow.count()) await notNow.click({ timeout: 1000 }).catch(() => {});
+          await page.getByRole("button", { name: /open search/i }).click({ timeout: 3000 });
+          await page.getByRole("searchbox", { name: /search gta companion/i }).fill("cheetah");
+          await page.waitForTimeout(500);
+          await waitForImages(page);
+          const searchInfo = await inspectImages(page);
+          info.imageCount += searchInfo.imageCount;
+          info.issues.push(...searchInfo.issues);
+          info.overflowX = info.overflowX || searchInfo.overflowX;
+          await page.screenshot({ path: path.join(dir, "home__search.png"), fullPage: false });
+          await page.keyboard.press("Escape").catch(() => {});
+        } catch {
+          // Search overlay is optional for the crop scan; listing pages still cover catalog cards.
+        }
       }
 
       report.pages.push({

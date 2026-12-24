@@ -2,6 +2,8 @@ import { ReactNode } from "react";
 import Image from "next/image";
 import { Sparkles } from "lucide-react";
 
+import { landscapeFitClass } from "@/lib/images/fit";
+
 type Props = {
   badge: string;
   title: string;
@@ -29,7 +31,7 @@ export default function PageHero({
           fill
           priority
           sizes="(max-width: 1600px) 100vw, 1600px"
-          className="object-cover object-center"
+          className={landscapeFitClass(src)}
         />
       </div>
 

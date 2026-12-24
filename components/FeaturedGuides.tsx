@@ -26,7 +26,7 @@ export default function FeaturedGuides() {
           >
             <Card className="h-full overflow-hidden p-0 transition-all duration-300 hover:-translate-y-2 hover:border-pink-500 hover:shadow-xl hover:shadow-pink-500/10">
 
-              <div className="relative h-52">
+              <div className="relative aspect-video bg-[#08080A]">
 
                 <ItemImage
                   src={guide.image}

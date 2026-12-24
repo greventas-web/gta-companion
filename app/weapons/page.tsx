@@ -5,6 +5,7 @@ import PageShell from "@/components/PageShell";
 import WeaponCatalog from "@/components/weapons/WeaponCatalog";
 import { QuickGuideGrid } from "@/components/guides/QuickGuidePage";
 import { weapons } from "@/data/weapons";
+import { landscapeFitClass } from "@/lib/images/fit";
 import { pageMetadata } from "@/lib/launch";
 import { itemListJsonLd } from "@/lib/seo";
 import { quickGuideCards } from "@/src/data/launch/quick-guides";
@@ -36,7 +37,7 @@ export default function WeaponsPage() {
             fill
             priority
             sizes="(max-width: 1400px) 100vw, 1400px"
-            className="object-cover object-center"
+            className={landscapeFitClass(WEAPONS_COVER)}
           />
         </div>
         <div className="p-5 sm:p-8">

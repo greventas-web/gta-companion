@@ -10,6 +10,7 @@ import { vehicles } from "@/data/vehicles";
 import { pageMetadata } from "@/lib/launch";
 import { makerLabel, vehicleMark } from "@/lib/simple/marks";
 import { itemListJsonLd } from "@/lib/seo";
+import { landscapeFitClass } from "@/lib/images/fit";
 import { ROCKSTAR_CREDIT, shotsFor } from "@/lib/vehicles/photos";
 import { quickGuideCards } from "@/src/data/launch/quick-guides";
 import { vehicleCounts } from "@/src/data/launch/launch-facts";
@@ -61,7 +62,7 @@ export default function VehiclesPage() {
               fill
               priority
               sizes="(max-width: 1400px) 100vw, 1400px"
-              className="object-cover object-center"
+              className={landscapeFitClass(banner.src)}
             />
           ) : null}
         </div>
