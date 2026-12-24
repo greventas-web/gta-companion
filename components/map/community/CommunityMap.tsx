@@ -64,9 +64,9 @@ const gameCrs = L.extend({}, L.CRS.Simple, {
 }) as L.CRS;
 
 /** Marker size on the canvas. Tap-friendly on a phone without covering the island. */
-const CORE_PIN_PX = 34;
-const LAYER_PIN_PX = 32;
-const KEY_PIN_PX = 36;
+const CORE_PIN_PX = 36;
+const LAYER_PIN_PX = 34;
+const KEY_PIN_PX = 38;
 
 function spriteSource(key: string, done: boolean) {
   if (key.startsWith("lm:")) {
@@ -490,7 +490,12 @@ export default function CommunityMap({
         done,
         title: done ? `${pin.title} · done` : pin.title,
         label: keyPoint,
-        cluster: !keyPoint,
+        // Opening starter pins stay individual icons. Denser layers cluster when they overlap.
+        cluster:
+          !keyPoint &&
+          pin.category !== "gun-stores" &&
+          pin.category !== "standouts" &&
+          pin.category !== "banks",
       });
     }
     return out;
