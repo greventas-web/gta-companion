@@ -61,10 +61,9 @@ const OVERLAP_RATIO = 0.45;
  */
 const CLUSTER_UNTIL_ZOOM = 0.2;
 
-function pinDrawScale(zoom: number) {
-  if (zoom >= 3) return 1;
-  if (zoom <= 0.8) return 0.7;
-  return 0.7 + ((zoom - 0.8) / 2.2) * 0.3;
+function pinDrawScale() {
+  // Keep category badges at tap size on the opening island view.
+  return 1;
 }
 
 type Bucket = {
@@ -209,7 +208,7 @@ export function mountPinCanvas(map: LeafletMap, handlers: PinCanvasHandlers) {
     const yMin = (oy - h - margin) / k;
 
     const clustering = paintZoom < CLUSTER_UNTIL_ZOOM;
-    const drawScale = pinDrawScale(paintZoom);
+    const drawScale = pinDrawScale();
     const overlapPx = Math.max(14, 32 * drawScale * OVERLAP_RATIO);
     const groups = new Map<string, { i: number; px: number; py: number }[]>();
     const singles: number[] = [];

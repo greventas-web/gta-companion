@@ -170,10 +170,10 @@ export default function AtlasSidebar(props: AtlasSidebarProps) {
         ref={asideRef}
         id="map-layers"
         aria-label="Map filters"
-        className={`atlas-sidebar ${open ? "flex" : "hidden"} fixed inset-x-0 bottom-0 z-[1200] max-h-[82dvh] flex-col overflow-hidden rounded-t-[28px] border border-pink-400/25 text-white shadow-2xl md:absolute md:inset-y-0 md:left-0 md:right-auto md:z-[1100] md:max-h-none md:w-[332px] md:rounded-none md:border-y-0 md:border-l-0`}
+        className={`atlas-sidebar ${open ? "flex" : "hidden"} fixed inset-x-0 bottom-0 z-[1200] max-h-[82dvh] flex-col overflow-hidden rounded-t-[28px] border border-pink-400/25 text-white shadow-2xl md:absolute md:inset-y-0 md:left-0 md:right-auto md:z-[1100] md:max-h-none md:w-[340px] md:rounded-none md:border-y-0 md:border-l-0`}
       >
         <div className="mx-auto mt-2 h-1.5 w-12 rounded-full bg-white/20 md:hidden" aria-hidden />
-        <div className="shrink-0 space-y-3 border-b border-white/10 p-3">
+        <div className="shrink-0 space-y-3 border-b border-white/10 px-4 py-3">
           <div className="flex items-start justify-between gap-2">
             <div>
               <p className="text-[11px] font-black uppercase tracking-[0.18em] text-pink-200">GTA Companion</p>
@@ -226,7 +226,7 @@ export default function AtlasSidebar(props: AtlasSidebarProps) {
           </div>
         </div>
 
-        <div className="min-h-0 flex-1 space-y-3 overflow-y-auto p-3 pb-8">
+        <div className="min-h-0 flex-1 space-y-3 overflow-y-auto px-4 py-3 pb-8">
           {tab === "keypoints" ? (
             <section>
               <div className="mb-2 flex items-center justify-between">

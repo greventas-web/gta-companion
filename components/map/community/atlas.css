@@ -11,10 +11,11 @@ body:has(.map-atlas-page) footer {
 
 .map-atlas-page {
   --map-header: 5.25rem;
+  width: 100%;
   height: 100dvh;
   padding-top: var(--map-header);
   overflow: hidden;
-  background: #07060c;
+  background: #2c66a5;
 }
 
 @media (min-width: 640px) {
@@ -24,7 +25,14 @@ body:has(.map-atlas-page) footer {
 }
 
 .map-atlas-page .companion-map {
+  width: 100%;
   height: 100%;
+}
+
+.companion-map .leaflet-container {
+  width: 100%;
+  height: 100%;
+  background: #2c66a5;
 }
 
 .companion-map.is-night .companion-tiles {
@@ -33,6 +41,15 @@ body:has(.map-atlas-page) footer {
 
 .companion-map .atlas-sidebar {
   background: linear-gradient(180deg, rgba(12, 7, 20, 0.98), rgba(8, 6, 16, 0.98));
+  box-sizing: border-box;
+}
+
+@media (min-width: 768px) {
+  .companion-map .atlas-sidebar {
+    left: 0;
+    padding-left: 6px;
+    overflow-x: hidden;
+  }
 }
 
 .companion-map .atlas-switch {
