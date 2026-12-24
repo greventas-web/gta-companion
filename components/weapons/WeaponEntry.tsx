@@ -7,41 +7,34 @@ import ShotGallery from "@/components/media/ShotGallery";
 import ViewOnMap from "@/components/map/ViewOnMap";
 import DesignedPlate from "@/components/media/DesignedPlate";
 import DetailHeroScrim from "@/components/shared/DetailHeroScrim";
-import StatBar from "@/components/shared/StatBar";
+import StatsPanel, { specPill, type SpecPill, type StatMeter } from "@/components/shared/StatsPanel";
 import { weapons } from "@/data/weapons";
 import { makerLabel } from "@/lib/simple/marks";
 import { weaponArticle } from "@/lib/weapons/depth";
 import { freshWeaponGallery } from "@/lib/weapons/gallery";
 import type { Weapon } from "@/types/weapon";
 
-type SpecRow =
-  | { kind: "text"; label: string; value: string }
-  | { kind: "stat"; label: string; value?: number };
-
-function textRow(label: string, value: string | undefined, always = false): SpecRow | null {
-  const shown = value?.trim();
-  if (!shown && !always) return null;
-  return { kind: "text", label, value: shown || "Unknown" };
-}
-
-function rowsFor(weapon: Weapon): SpecRow[] {
-  const maker = makerLabel(weapon.manufacturer) || "Unknown";
+function pillsFor(weapon: Weapon): SpecPill[] {
+  const maker = makerLabel(weapon.manufacturer);
   const ammo = weapon.caliber || weapon.ammunition;
   return [
-    textRow("Class", weapon.category, true),
-    textRow("Type", weapon.type),
-    textRow("Manufacturer", maker, true),
-    { kind: "stat", label: "Damage", value: weapon.stats?.damage },
-    { kind: "stat", label: "Fire rate" },
-    { kind: "stat", label: "Accuracy", value: weapon.stats?.accuracy },
-    { kind: "stat", label: "Handling", value: weapon.stats?.handling },
-    { kind: "stat", label: "Range", value: weapon.stats?.range },
-    textRow("Capacity", weapon.magazine ? `${weapon.magazine} rounds` : undefined, true),
-    textRow("Caliber / ammo", ammo, true),
-    textRow("Firing mode", weapon.fireMode, true),
-    textRow("Price", weapon.price, true),
-    textRow("Notes", weapon.howToGet, true),
-  ].filter((item): item is SpecRow => Boolean(item));
+    specPill("Category", weapon.category, true),
+    specPill("Manufacturer", maker || weapon.manufacturer, true),
+    specPill("Type", weapon.type),
+    specPill("Price", weapon.price),
+    specPill("Ammo", ammo),
+    specPill("Mag size", weapon.magazine ? `${weapon.magazine} rounds` : undefined),
+    specPill("Fire mode", weapon.fireMode),
+  ].filter((item): item is SpecPill => Boolean(item));
+}
+
+function barsFor(weapon: Weapon): StatMeter[] {
+  return [
+    { label: "Damage", value: weapon.stats?.damage },
+    { label: "Accuracy", value: weapon.stats?.accuracy },
+    { label: "Handling", value: weapon.stats?.handling },
+    { label: "Range", value: weapon.stats?.range },
+  ];
 }
 
 function similar(weapon: Weapon) {
@@ -99,32 +92,15 @@ export default function WeaponEntry({ weapon }: { weapon: Weapon }) {
         </div>
       </header>
 
-      {weapon.description ? (
-        <p className="mt-6 max-w-3xl text-lg font-medium leading-8 text-zinc-100">{weapon.description}</p>
-      ) : null}
+      <StatsPanel
+        pills={pillsFor(weapon)}
+        bars={barsFor(weapon)}
+        footnote="Damage, accuracy, handling, and range are the in-game stat-card bars, out of 10. TBA means that bar is still being logged."
+      />
 
-      <section className="mt-10">
-        <h2 className="text-xs font-black uppercase tracking-[0.18em] text-pink-200">Stats</h2>
-        <div className="mt-4 overflow-hidden rounded-[24px] border border-white/10">
-          <table className="w-full text-left text-sm">
-            <tbody>
-              {rowsFor(weapon).map((item) => (
-                <tr key={item.label} className="border-t border-white/10 first:border-t-0">
-                  <th className="w-[46%] bg-white/[0.03] px-4 py-3 text-xs font-bold uppercase tracking-[0.14em] text-zinc-400 sm:w-[34%]">
-                    {item.label}
-                  </th>
-                  <td className="px-4 py-3 font-semibold text-white">
-                    {item.kind === "stat" ? <StatBar label={item.label} value={item.value} /> : item.value}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p className="mt-3 text-sm text-zinc-400">
-          Damage, accuracy, handling, and range are the in-game stat-card bars, out of 10.
-        </p>
-      </section>
+      {weapon.description ? (
+        <p className="mt-8 max-w-3xl text-lg font-medium leading-8 text-zinc-100">{weapon.description}</p>
+      ) : null}
 
       {weapon.howToGet ? (
         <section className="mt-10">
