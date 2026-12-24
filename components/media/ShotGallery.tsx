@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import { landscapeFitClass } from "@/lib/images/fit";
 import type { VehicleShot } from "@/lib/vehicles/photos";
 
 export default function ShotGallery({
@@ -36,7 +37,7 @@ export default function ShotGallery({
                   alt={shot.alt}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 640px"
-                  className="object-cover"
+                  className={landscapeFitClass(shot.src)}
                 />
               </div>
             )}

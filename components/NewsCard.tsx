@@ -27,7 +27,7 @@ export default function NewsCard({
         <div className="absolute -left-20 bottom-0 h-60 w-60 rounded-full bg-violet-500/10 opacity-0 blur-[140px] transition duration-500 group-hover:opacity-100" />
 
         {article.image ? (
-        <div className="relative aspect-[16/10] overflow-hidden">
+        <div className="relative aspect-video overflow-hidden">
 
           <Image
             src={article.image}

@@ -28,7 +28,7 @@ export default function GuideCard({
 
         <div className="absolute -left-20 bottom-0 h-60 w-60 rounded-full bg-violet-500/10 opacity-0 blur-[140px] transition duration-500 group-hover:opacity-100" />
 
-        <div className="relative aspect-[16/10] overflow-hidden">
+        <div className="relative aspect-video overflow-hidden">
 
           <ItemImage
             src={guide.image}

@@ -80,13 +80,13 @@ export default async function ClothingDetailPage({ params }: Props) {
             <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
               {gallery.map((shot) => (
                 <figure key={shot.src} className="overflow-hidden rounded-2xl border border-white/10 bg-black">
-                  <div className="relative aspect-[16/10]">
+                  <div className="relative aspect-video">
                     <Image
                       src={shot.src}
                       alt={shot.alt}
                       fill
                       sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
-                      className="object-cover"
+                      className="object-cover object-center"
                     />
                   </div>
                 </figure>

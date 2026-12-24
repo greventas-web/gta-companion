@@ -26,7 +26,7 @@ export default function BusinessCard({
 
         {/* Image */}
 
-        <div className="relative aspect-[16/10] overflow-hidden">
+        <div className="relative aspect-video overflow-hidden">
           <Image
             src={business.image}
             alt={

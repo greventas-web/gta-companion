@@ -9,10 +9,10 @@ import ShotGallery from "@/components/media/ShotGallery";
 import ViewOnMap from "@/components/map/ViewOnMap";
 import { mapPinHref } from "@/components/map/MapPinLink";
 import Silhouette from "@/components/simple/Silhouette";
-import DetailHeroScrim from "@/components/shared/DetailHeroScrim";
 import StatsPanel, { specPill, type SpecPill, type StatMeter } from "@/components/shared/StatsPanel";
 import { vehicles } from "@/data/vehicles";
 import { makerLabel, vehicleMark } from "@/lib/simple/marks";
+import { landscapeFitClass } from "@/lib/images/fit";
 import { shotsFor, type VehicleShot } from "@/lib/vehicles/photos";
 import type { Vehicle } from "@/types/vehicle";
 
@@ -98,7 +98,7 @@ export default function VehicleEntry({ vehicle }: { vehicle: Vehicle }) {
       <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Vehicles", href: "/vehicles" }, { label: vehicle.name }]} />
 
       <header className="relative mt-5 overflow-hidden rounded-[28px] border border-white/10 bg-[#08080A]">
-        <div className={portrait ? "relative w-full" : "relative aspect-video min-h-[240px] w-full sm:min-h-[380px]"}>
+        <div className={portrait ? "relative w-full" : "relative aspect-video w-full"}>
           {hero && portrait ? (
             <Image
               src={hero.src}
@@ -116,21 +116,20 @@ export default function VehicleEntry({ vehicle }: { vehicle: Vehicle }) {
               fill
               priority
               sizes="(max-width: 1400px) 100vw, 1400px"
-              className="object-cover object-center"
+              className={landscapeFitClass(hero.src)}
             />
           ) : (
             <Silhouette mark={mark} label={vehicle.name} />
           )}
-          <DetailHeroScrim />
-          <div className="absolute inset-x-0 bottom-0 p-5 sm:p-8">
-            <p className="text-[11px] font-black uppercase tracking-[0.22em] text-pink-200 drop-shadow-[0_2px_8px_rgba(0,0,0,.85)]">
-              {[vehicle.category, vehicle.standoutSet].filter(Boolean).join(" · ")}
-            </p>
-            <h1 className="mt-2 max-w-4xl text-4xl font-black leading-[0.95] tracking-[-0.04em] text-white drop-shadow-[0_2px_12px_rgba(0,0,0,.9)] sm:text-6xl">
-              {vehicle.name}
-            </h1>
-            {maker ? <p className="mt-3 text-sm font-bold text-zinc-200">{maker}</p> : null}
-          </div>
+        </div>
+        <div className="p-5 sm:p-8">
+          <p className="text-[11px] font-black uppercase tracking-[0.22em] text-pink-200">
+            {[vehicle.category, vehicle.standoutSet].filter(Boolean).join(" · ")}
+          </p>
+          <h1 className="mt-2 max-w-4xl text-3xl font-black leading-[0.95] tracking-[-0.04em] text-white sm:text-5xl lg:text-6xl">
+            {vehicle.name}
+          </h1>
+          {maker ? <p className="mt-3 text-sm font-bold text-zinc-200">{maker}</p> : null}
         </div>
         <p className="px-5 py-3 text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-400 sm:px-8">
           {hero?.credit ?? (hero ? "Gameplay still" : "Needs a photo-mode shot")}
@@ -290,7 +289,7 @@ function Similar({ vehicles: items }: { vehicles: Vehicle[] }) {
               >
                 <div className="relative aspect-video">
                   {shot ? (
-                    <Image src={shot.src} alt={shot.alt} fill sizes="(max-width: 640px) 100vw, 320px" className="object-cover object-center transition duration-500 group-hover:scale-105" />
+                    <Image src={shot.src} alt={shot.alt} fill sizes="(max-width: 640px) 100vw, 320px" className={landscapeFitClass(shot.src)} />
                   ) : (
                     <Silhouette mark={vehicleMark(item.category, item.slug)} />
                   )}

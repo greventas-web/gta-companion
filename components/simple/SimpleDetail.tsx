@@ -7,6 +7,7 @@ import { mapPinHref } from "@/components/map/MapPinLink";
 import DesignedPlate from "@/components/media/DesignedPlate";
 import ShotGallery from "@/components/media/ShotGallery";
 import DetailHeroScrim from "@/components/shared/DetailHeroScrim";
+import { landscapeFitClass } from "@/lib/images/fit";
 import { cardArt, kindFromHref, resolveRealImage } from "@/lib/simple/cardImage";
 import type { CatalogMark } from "@/lib/simple/marks";
 import { isRadioLogoSrc } from "@/lib/simple/radio";
@@ -131,6 +132,7 @@ export default function SimpleDetail({
       ? visualCredit
       : "";
   const heroAlt = visual || logo ? "" : isArt ? `Artwork: ${title}` : imageAlt || title;
+  const framedPhoto = Boolean(backdrop) && !logo && !visual;
 
   const actionClass =
     "inline-flex min-h-11 items-center justify-center rounded-full px-5 py-2.5 text-sm font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-400 active:scale-[0.98]";
@@ -142,7 +144,7 @@ export default function SimpleDetail({
           <p className="text-[11px] font-black uppercase tracking-[0.22em] text-pink-200">{eyebrow}</p>
         ) : null}
         <div className="mt-2 flex flex-wrap items-center gap-3">
-          <h1 className="max-w-4xl break-words text-4xl font-black leading-[0.95] tracking-[-0.04em] text-white drop-shadow-[0_2px_12px_rgba(0,0,0,.9)] sm:text-6xl">
+          <h1 className="max-w-4xl break-words text-3xl font-black leading-[0.95] tracking-[-0.04em] text-white drop-shadow-[0_2px_12px_rgba(0,0,0,.9)] sm:text-5xl lg:text-6xl">
             {title}
           </h1>
           {trackId ? <TrackButton id={trackId} label={title} labeled /> : null}
@@ -166,36 +168,36 @@ export default function SimpleDetail({
     <section className="mx-auto max-w-[1400px]">
       <Breadcrumb items={crumbs} />
 
-      {heroAspect === "video" ? (
-        <>
-          <header
-            data-img-source={resolved.source}
-            data-mark={mark}
-            data-maker={markLabel || undefined}
-            className="relative mt-5 overflow-hidden rounded-[28px] border border-white/10 bg-[#08080A]"
-          >
-            <div className="relative aspect-video">
-              {backdrop ? (
-                <Image
-                  src={backdrop}
-                  alt={heroAlt}
-                  fill
-                  priority
-                  sizes="(max-width: 1400px) 100vw, 1400px"
-                  className="object-cover object-center"
-                />
-              ) : (
-                <DesignedPlate title={title} kind={kind} large />
-              )}
-            </div>
-            {credit ? (
-              <p className="px-5 py-3 text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-400 sm:px-8">
-                {credit}
-              </p>
-            ) : null}
-          </header>
-          <div className="mt-5">{titleBlock}</div>
-        </>
+      {framedPhoto || heroAspect === "video" ? (
+        <header
+          data-img-source={resolved.source}
+          data-mark={mark}
+          data-maker={markLabel || undefined}
+          className="relative mt-5 overflow-hidden rounded-[28px] border border-white/10 bg-[#08080A]"
+        >
+          <div className="relative aspect-video">
+            {backdrop ? (
+              <Image
+                src={backdrop}
+                alt={heroAlt}
+                fill
+                priority
+                sizes="(max-width: 1400px) 100vw, 1400px"
+                className={landscapeFitClass(backdrop)}
+              />
+            ) : (
+              <DesignedPlate title={title} kind={kind} large />
+            )}
+          </div>
+          <div className="flex flex-col justify-end gap-3 p-4 sm:p-8">
+            {titleBlock}
+          </div>
+          {credit ? (
+            <p className="px-5 py-3 text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-400 sm:px-8">
+              {credit}
+            </p>
+          ) : null}
+        </header>
       ) : (
       <header
         data-img-source={resolved.source}
@@ -211,7 +213,7 @@ export default function SimpleDetail({
             fill
             priority
             sizes="(max-width: 1400px) 100vw, 1400px"
-            className="object-cover object-top"
+            className={landscapeFitClass(backdrop)}
           />
           ) : (
             <DesignedPlate title={title} kind={kind} large />

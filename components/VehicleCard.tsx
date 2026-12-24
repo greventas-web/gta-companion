@@ -36,14 +36,14 @@ export default function VehicleCard({
 
         <div className="absolute -left-20 bottom-0 h-60 w-60 rounded-full bg-violet-500/10 opacity-0 blur-[140px] transition duration-500 group-hover:opacity-100" />
 
-        <div className="relative aspect-[16/10] overflow-hidden">
+        <div className="relative aspect-video overflow-hidden">
 
           <Image
             src={photo}
             alt={vehicle.imageAlt || vehicle.name}
             fill
             sizes="(max-width: 480px) 80vw, (max-width: 768px) 100vw, 480px"
-            className="object-cover transition duration-700 group-hover:scale-110"
+            className="object-cover object-center"
           />
           <RepresentativeMark show={vehicle.imageRepresentative} />
 

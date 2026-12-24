@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useId, useState } from "react";
 import { CategoryMark } from "@/components/map/community/category-icons";
 import { MAP_CATEGORIES, type CompanionPin, type PinPhoto } from "@/lib/map/model";
+import { landscapeFitClass } from "@/lib/images/fit";
 import { mapPinHref } from "@/components/map/MapPinLink";
 
 type Props = {
@@ -79,7 +80,7 @@ function Card({
           height={photo.height}
           loading="lazy"
           sizes="(max-width: 767px) 92vw, 308px"
-          className="h-36 w-full object-cover"
+          className={`aspect-video h-auto w-full ${landscapeFitClass(photo.src)}`}
         />
         <figcaption className="sr-only">{photo.alt}</figcaption>
       </figure>

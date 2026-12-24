@@ -53,7 +53,7 @@ export default function VehiclesPage() {
         )}
       />
       <header className="relative overflow-hidden rounded-[28px] border border-white/10 bg-[#08080A]">
-        <div className="relative aspect-[16/9] min-h-[220px]">
+        <div className="relative aspect-[16/9]">
           {banner ? (
             <Image
               src={banner.src}
@@ -64,13 +64,12 @@ export default function VehiclesPage() {
               className="object-cover object-center"
             />
           ) : null}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#07020f] via-[#07020f]/55 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 p-5 sm:p-8">
-            <h1 className="text-4xl font-black tracking-[-0.04em] text-white sm:text-6xl">Vehicles</h1>
-            <p className="mt-2 max-w-xl text-sm font-semibold text-zinc-200">
-              Filter by class and maker, and sort by the stats we have actually checked.
-            </p>
-          </div>
+        </div>
+        <div className="p-5 sm:p-8">
+          <h1 className="text-3xl font-black tracking-[-0.04em] text-white sm:text-5xl lg:text-6xl">Vehicles</h1>
+          <p className="mt-2 max-w-xl text-sm font-semibold text-zinc-200">
+            Filter by class and maker, and sort by the stats we have actually checked.
+          </p>
         </div>
         <p className="px-5 py-3 text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-400 sm:px-8">{ROCKSTAR_CREDIT}</p>
       </header>

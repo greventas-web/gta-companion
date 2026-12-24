@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 
 import Silhouette from "@/components/simple/Silhouette";
+import { landscapeFitClass } from "@/lib/images/fit";
 import type { VehicleMark } from "@/lib/simple/marks";
 
 export type BrowserVehicle = {
@@ -195,7 +196,7 @@ export default function VehicleBrowser({ vehicles }: { vehicles: BrowserVehicle[
                     alt={item.imageAlt || item.name}
                     fill
                     sizes="(max-width: 640px) 50vw, (max-width: 1280px) 33vw, 320px"
-                    className="object-cover object-center transition duration-500 group-hover:scale-105"
+                    className={landscapeFitClass(item.image)}
                   />
                 ) : (
                   <Silhouette mark={item.mark} />

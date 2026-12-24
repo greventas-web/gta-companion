@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 
 import Image from "next/image";
 import { PhotoThumb, type GalleryShot } from "@/components/media/ShotLightbox";
+import { landscapeFitClass } from "@/lib/images/fit";
 import { fallbackPhoto } from "@/lib/images/siteFallbacks";
 import { mapPinHref } from "@/components/map/MapPinLink";
 import { TrackButton, TrackProgress } from "@/components/simple/Track";
@@ -88,11 +89,11 @@ export default function AnchorList({
               data-img-src={entry.shot?.src || fallbackPhoto(entry.name, "activity").src}
               className="scroll-mt-28 overflow-hidden rounded-[22px] border border-white/10 bg-[#0c0c10] shadow-[0_18px_40px_-30px_rgba(0,0,0,.85)]"
             >
-              <div className="relative aspect-[16/10] bg-[#08080A]">
+              <div className="relative aspect-video bg-[#08080A]">
                 {entry.shot ? (
                   <PhotoThumb shot={entry.shot} className="absolute inset-0 block h-full w-full" />
                 ) : (
-                  <Image src={fallbackPhoto(entry.name, "activity").src} alt={entry.name} fill sizes="(max-width: 640px) 100vw, 320px" className="object-cover" />
+                  <Image src={fallbackPhoto(entry.name, "activity").src} alt={entry.name} fill sizes="(max-width: 640px) 100vw, 320px" className={landscapeFitClass(fallbackPhoto(entry.name, "activity").src)} />
                 )}
               </div>
               <div className="px-4 py-4">

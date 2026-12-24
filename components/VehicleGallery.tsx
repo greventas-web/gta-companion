@@ -5,6 +5,7 @@ import Image from "@/components/SafeImage";
 import BrandedNameCard from "@/components/BrandedNameCard";
 import RepresentativeMark from "@/components/RepresentativeMark";
 import { isPlaceholderSrc } from "@/lib/media/catalog";
+import { landscapeFitClass } from "@/lib/images/fit";
 import { IMAGE_CREDIT } from "@/lib/site";
 
 type Props = {
@@ -24,7 +25,7 @@ export default function VehicleGallery({
 
   if (!selected) {
     return (
-      <div className="aspect-[16/10] overflow-hidden rounded-3xl border border-white/10">
+      <div className="aspect-video overflow-hidden rounded-3xl border border-white/10">
         <BrandedNameCard name={alt} />
       </div>
     );
@@ -33,14 +34,14 @@ export default function VehicleGallery({
   return (
     <div>
 
-      <div className="relative aspect-[16/10] overflow-hidden rounded-3xl border border-zinc-800 bg-zinc-900">
+      <div className="relative aspect-video overflow-hidden rounded-3xl border border-zinc-800 bg-zinc-900">
 
         <Image
           src={selected}
           alt={alt}
           fill
           sizes="(max-width: 480px) 80vw, (max-width: 1024px) 100vw, 60vw"
-          className="object-cover"
+          className={landscapeFitClass(selected)}
           priority
         />
         <RepresentativeMark show={representative} />
@@ -71,7 +72,7 @@ export default function VehicleGallery({
                 alt={alt}
                 fill
                 sizes="160px"
-                className="object-cover"
+                className={landscapeFitClass(image)}
               />
 
             </button>

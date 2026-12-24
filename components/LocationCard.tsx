@@ -25,7 +25,7 @@ export default function LocationCard({
 
         {/* Image */}
 
-        <div className="relative aspect-[16/10] overflow-hidden">
+        <div className="relative aspect-video overflow-hidden">
           <Image
             src={location.image}
             alt={location.name}

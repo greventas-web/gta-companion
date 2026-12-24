@@ -6,9 +6,9 @@ import Breadcrumb from "@/components/Breadcrumb";
 import ShotGallery from "@/components/media/ShotGallery";
 import ViewOnMap from "@/components/map/ViewOnMap";
 import DesignedPlate from "@/components/media/DesignedPlate";
-import DetailHeroScrim from "@/components/shared/DetailHeroScrim";
 import StatsPanel, { specPill, type SpecPill, type StatMeter } from "@/components/shared/StatsPanel";
 import { weapons } from "@/data/weapons";
+import { landscapeFitClass } from "@/lib/images/fit";
 import { makerLabel } from "@/lib/simple/marks";
 import { weaponArticle } from "@/lib/weapons/depth";
 import { freshWeaponGallery } from "@/lib/weapons/gallery";
@@ -61,7 +61,7 @@ export default function WeaponEntry({ weapon }: { weapon: Weapon }) {
       <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Weapons", href: "/weapons" }, { label: weapon.name }]} />
 
       <header className="relative mt-5 overflow-hidden rounded-[28px] border border-white/10 bg-[#08080A]">
-        <div className="relative aspect-video min-h-[240px] w-full sm:min-h-[380px]">
+        <div className="relative aspect-video w-full">
           {weapon.image ? (
             <Image
               src={weapon.image}
@@ -69,26 +69,25 @@ export default function WeaponEntry({ weapon }: { weapon: Weapon }) {
               fill
               priority
               sizes="(max-width: 1400px) 100vw, 1400px"
-              className="object-cover object-center"
+              className={landscapeFitClass(weapon.image)}
             />
           ) : (
             <DesignedPlate title={weapon.name} kind="weapon" large />
           )}
-          <DetailHeroScrim />
-          <div className="absolute inset-x-0 bottom-0 p-5 sm:p-8">
-            <p className="text-[11px] font-black uppercase tracking-[0.22em] text-pink-200 drop-shadow-[0_2px_8px_rgba(0,0,0,.85)]">
-              {[weapon.category, weapon.type].filter(Boolean).join(" · ")}
+        </div>
+        <div className="p-5 sm:p-8">
+          <p className="text-[11px] font-black uppercase tracking-[0.22em] text-pink-200">
+            {[weapon.category, weapon.type].filter(Boolean).join(" · ")}
+          </p>
+          <h1 className="mt-2 max-w-4xl text-3xl font-black leading-[0.95] tracking-[-0.04em] text-white sm:text-5xl lg:text-6xl">
+            {weapon.name}
+          </h1>
+          {maker ? <p className="mt-3 text-sm font-bold text-zinc-200">{maker}</p> : null}
+          {weapon.price ? (
+            <p className="mt-3 inline-flex items-center rounded-full border border-emerald-400/30 bg-emerald-500/15 px-3 py-1 text-sm font-black text-emerald-200">
+              {weapon.price}
             </p>
-            <h1 className="mt-2 max-w-4xl text-4xl font-black leading-[0.95] tracking-[-0.04em] text-white drop-shadow-[0_2px_12px_rgba(0,0,0,.9)] sm:text-6xl">
-              {weapon.name}
-            </h1>
-            {maker ? <p className="mt-3 text-sm font-bold text-zinc-200">{maker}</p> : null}
-            {weapon.price ? (
-              <p className="mt-3 inline-flex items-center rounded-full border border-emerald-400/30 bg-emerald-500/15 px-3 py-1 text-sm font-black text-emerald-200">
-                {weapon.price}
-              </p>
-            ) : null}
-          </div>
+          ) : null}
         </div>
       </header>
 
@@ -164,7 +163,7 @@ export default function WeaponEntry({ weapon }: { weapon: Weapon }) {
                         alt={item.imageAlt || item.name}
                         fill
                         sizes="(max-width: 640px) 100vw, 320px"
-                        className="object-cover object-center transition duration-500 group-hover:scale-105"
+                        className="object-cover object-center"
                       />
                     ) : (
                       <DesignedPlate title={item.name} kind="weapon" />

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import DesignedPlate from "@/components/media/DesignedPlate";
+import { landscapeFitClass } from "@/lib/images/fit";
 import { makerLabel } from "@/lib/simple/marks";
 import type { Weapon } from "@/types/weapon";
 
@@ -77,7 +78,7 @@ export default function WeaponCatalog({ weapons }: { weapons: Weapon[] }) {
                           alt={weapon.imageAlt || weapon.name}
                           fill
                           sizes="(max-width: 640px) 50vw, (max-width: 1280px) 33vw, 320px"
-                          className="object-cover object-center transition duration-500 group-hover:scale-105"
+                          className={landscapeFitClass(weapon.image)}
                         />
                       ) : (
                         <DesignedPlate title={weapon.name} kind="weapon" />

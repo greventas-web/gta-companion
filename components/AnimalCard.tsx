@@ -27,7 +27,7 @@ export default function AnimalCard({
 
         {/* Image */}
 
-        <div className="relative aspect-[16/10] overflow-hidden">
+        <div className="relative aspect-video overflow-hidden">
           <ItemImage
             src={animal.image}
             alt={animal.imageAlt || animal.name}

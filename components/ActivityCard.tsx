@@ -19,7 +19,7 @@ export default function ActivityCard({
           className="block"
         >
 
-        <div className="relative aspect-[16/10] overflow-hidden">
+        <div className="relative aspect-video overflow-hidden">
 
           <ItemImage
             src={activity.image}
