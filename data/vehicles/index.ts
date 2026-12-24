@@ -32,6 +32,7 @@ import { featuredVehicles } from "./featured";
 import { fillConfirmed, vehicleFill } from "./fill";
 import { standoutVehicles } from "./standouts";
 import { applyVehicleExpansion } from "./expansion-batch1";
+import { applyVehicleExpansionBatch2 } from "./expansion-batch2";
 
 const priorSlugs = new Set(
   [
@@ -260,7 +261,10 @@ const deepenedVehicles: Vehicle[] = [...filledVehicles, ...featuredVehicles].map
 });
 
 /** Batch 1 adds 50 confirmed cars and upgrades any hidden stub that shares a slug. */
-export const vehicles: Vehicle[] = applyVehicleExpansion(deepenedVehicles);
+const batch1Vehicles: Vehicle[] = applyVehicleExpansion(deepenedVehicles);
+
+/** Batch 2 adds 96 confirmed cars, including Buckingham Swift, without duplicating slugs. */
+export const vehicles: Vehicle[] = applyVehicleExpansionBatch2(batch1Vehicles);
 
 export const confirmedVehicles = vehicles.filter(
   (vehicle) => vehicle.status === "Confirmed"

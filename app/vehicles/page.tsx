@@ -35,6 +35,7 @@ const cards: BrowserVehicle[] = confirmed.map((vehicle) => {
     acceleration: vehicle.stats?.acceleration,
     price: vehicle.price,
     standout: Boolean(vehicle.standoutSet) || vehicle.category === "Standout",
+    rare: Boolean(vehicle.rareOrHidden),
     needsPhoto: !shot,
   };
 });

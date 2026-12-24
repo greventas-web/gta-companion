@@ -35,6 +35,12 @@ export const updateGroups: readonly UpdateGroup[] = [
     entries: [
       {
         date: "2026-12-24",
+        title: "96 more confirmed vehicles",
+        href: "/vehicles",
+        body: "The vehicle list now includes 96 more confirmed GTA 6 vehicles, including 68 rare, hidden, and Standout cars, bringing the database to 231 vehicles.",
+      },
+      {
+        date: "2026-12-24",
         title: "50 new vehicles and 33 new weapons",
         href: "/vehicles",
         body: "The catalog now includes 50 more GTA 6 vehicles and 33 more weapons, each with a custom showroom or armory still and the modern stat bars on the detail page.",

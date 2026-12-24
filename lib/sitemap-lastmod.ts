@@ -13,7 +13,7 @@ import { longGuides } from "@/src/data/launch/long-guides";
  */
 
 const SECTION_FILES: Record<string, string[]> = {
-  vehicles: ["data/vehicles/index.ts", "data/vehicles/fill.ts", "data/vehicles/expansion-batch1.ts", "app/vehicles/page.tsx", "app/vehicles/[id]/page.tsx"],
+  vehicles: ["data/vehicles/index.ts", "data/vehicles/fill.ts", "data/vehicles/expansion-batch1.ts", "data/vehicles/expansion-batch2.ts", "app/vehicles/page.tsx", "app/vehicles/[id]/page.tsx"],
   characters: ["data/characters.ts", "app/characters/page.tsx", "app/characters/[slug]/page.tsx"],
   locations: ["data/locations.ts", "src/data/launch/expansion.ts", "app/locations/page.tsx", "app/locations/[slug]/page.tsx"],
   businesses: ["data/businesses.ts", "src/data/launch/expansion.ts", "app/businesses/page.tsx", "app/businesses/[slug]/page.tsx"],

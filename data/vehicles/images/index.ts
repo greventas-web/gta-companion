@@ -86,6 +86,7 @@ import vapid_venomous_marshall from "./vapid-venomous-marshall";
 import western_zombie_bobber from "./western-zombie-bobber";
 import yesteryear_boomazoom from "./yesteryear-boomazoom";
 import { expansionBatch1ImageMaps } from "./expansion-batch1";
+import { expansionBatch2ImageMaps } from "./expansion-batch2";
 
 /** Keyed by vehicle slug. Add a file and a line here when a new car is added. */
 export const vehicleImageMaps: Record<string, VehicleImageMap> = {
@@ -176,6 +177,7 @@ export const vehicleImageMaps: Record<string, VehicleImageMap> = {
   [western_zombie_bobber.slug]: western_zombie_bobber,
   [yesteryear_boomazoom.slug]: yesteryear_boomazoom,
   ...expansionBatch1ImageMaps,
+  ...expansionBatch2ImageMaps,
 };
 
 export function framesFor(slug: string) {
