@@ -16,8 +16,9 @@ import * as L from "leaflet";
  *    transform the tiles get on `zoomanim`, so the pins scale and move in
  *    step with the map during the animation, and on `zoom` for pinch zoom;
  *  - it repaints once on `moveend` (after a pan or zoom settles), for the
- *    pins in view plus an overscan margin, and clusters crowded pins by
- *    screen cell so zoomed-out views stay readable and cheap.
+ *    pins in view plus an overscan margin;
+ *  - pins stay as category icons unless they overlap on screen. Overlapping
+ *    pins of the same icon collapse into that icon plus a tiny count pill.
  */
 
 export type PinGroup = "landmark" | "layer" | "core";
@@ -33,7 +34,7 @@ export type CanvasPin = {
   title: string;
   /** Draw the title beside the pin. Used for the opening Key Points. */
   label?: boolean;
-  /** When false, the pin stays drawn even if neighbours cluster. */
+  /** When false, the pin stays drawn even if neighbours overlap. */
   cluster?: boolean;
 };
 
@@ -52,18 +53,28 @@ type ClusterHit = { x: number; y: number; r: number; gx: number; gy: number };
 
 /** Overscan around the viewport, as a fraction of its size, on each side. */
 const PADDING = 0.4;
-/** Screen cell for grouping crowded pins. */
-const CLUSTER_CELL_PX = 34;
-/** Pins stop grouping once the map is at least this zoomed in. */
-const CLUSTER_UNTIL_ZOOM = 2.7;
+/** Cluster only when badges heavily overlap, as a fraction of drawn pin size. */
+const OVERLAP_RATIO = 0.45;
+/**
+ * Opening island views stay unclustered so category icons are visible.
+ * Clustering only starts if the view is zoomed out past that opening frame.
+ */
+const CLUSTER_UNTIL_ZOOM = 0.2;
 
-const CLUSTER_COLOR: Record<PinGroup, string> = {
-  landmark: "#7c3aed",
-  layer: "#c026d3",
-  core: "#db2777",
+function pinDrawScale(zoom: number) {
+  if (zoom >= 3) return 1;
+  if (zoom <= 0.8) return 0.7;
+  return 0.7 + ((zoom - 0.8) / 2.2) * 0.3;
+}
+
+type Bucket = {
+  sx: number;
+  sy: number;
+  n: number;
+  first: number;
+  sprite: string;
+  done: boolean;
 };
-
-type Bucket = { sx: number; sy: number; n: number; first: number };
 
 export function mountPinCanvas(map: LeafletMap, handlers: PinCanvasHandlers) {
   const pane = map.createPane("pinCanvas");
@@ -93,6 +104,7 @@ export function mountPinCanvas(map: LeafletMap, handlers: PinCanvasHandlers) {
   let frame = 0;
   let hoverFrame = 0;
   let lastMouse: { x: number; y: number } | null = null;
+  let selectedId: string | null = null;
 
   // State of the last paint, used to place the zoom transform.
   let paintZoom = 0;
@@ -123,6 +135,33 @@ export function mountPinCanvas(map: LeafletMap, handlers: PinCanvasHandlers) {
 
   function onZoom() {
     updateTransform(map.getCenter(), map.getZoom());
+  }
+
+  function drawCountPill(ctx: CanvasRenderingContext2D, cx: number, cy: number, n: number, size: number) {
+    const label = n > 99 ? "99+" : String(n);
+    ctx.font = "700 9px ui-sans-serif, system-ui, sans-serif";
+    const tw = ctx.measureText(label).width;
+    const pillW = Math.max(14, tw + 7);
+    const pillH = 13;
+    const px = cx + size / 2 - 5;
+    const py = cy - size / 2 + 5;
+    ctx.beginPath();
+    const radius = 6.5;
+    ctx.moveTo(px - pillW / 2 + radius, py - pillH / 2);
+    ctx.arcTo(px + pillW / 2, py - pillH / 2, px + pillW / 2, py + pillH / 2, radius);
+    ctx.arcTo(px + pillW / 2, py + pillH / 2, px - pillW / 2, py + pillH / 2, radius);
+    ctx.arcTo(px - pillW / 2, py + pillH / 2, px - pillW / 2, py - pillH / 2, radius);
+    ctx.arcTo(px - pillW / 2, py - pillH / 2, px + pillW / 2, py - pillH / 2, radius);
+    ctx.closePath();
+    ctx.fillStyle = "#0b0712";
+    ctx.fill();
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+    ctx.fillStyle = "#ffffff";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(label, px, py + 0.4);
   }
 
   function paint() {
@@ -163,55 +202,60 @@ export function mountPinCanvas(map: LeafletMap, handlers: PinCanvasHandlers) {
     const pixelOrigin = map.getPixelOrigin();
     const ox = 512 * Math.pow(2, paintZoom) - pixelOrigin.x - min.x;
     const oy = 512 * Math.pow(2, paintZoom) - pixelOrigin.y - min.y;
-    const margin = 30;
+    const margin = 36;
     const xMin = (-margin - ox) / k;
     const xMax = (w + margin - ox) / k;
     const yMax = (oy + margin) / k;
     const yMin = (oy - h - margin) / k;
 
     const clustering = paintZoom < CLUSTER_UNTIL_ZOOM;
-    const cell = CLUSTER_CELL_PX;
-
-    const buckets: Map<number, Bucket>[] = [new Map(), new Map(), new Map()]; // landmark, layer, core
-    const single: number[][] = [[], [], []]; // draw order lists: landmark, layer, core
-    const stride = 100000;
-    const groupIndex = (group: PinGroup) => (group === "landmark" ? 0 : group === "layer" ? 1 : 2);
+    const drawScale = pinDrawScale(paintZoom);
+    const overlapPx = Math.max(14, 32 * drawScale * OVERLAP_RATIO);
+    const groups = new Map<string, { i: number; px: number; py: number }[]>();
+    const singles: number[] = [];
 
     for (let i = 0; i < pins.length; i += 1) {
       const x = xs[i];
       const y = ys[i];
       if (x < xMin || x > xMax || y < yMin || y > yMax) continue;
       const pin = pins[i];
-      const group = pin.group;
       const px = k * x + ox;
       const py = -k * y + oy;
-      const index = groupIndex(group);
       if (!clustering || pin.cluster === false) {
-        single[index].push(i);
+        singles.push(i);
         continue;
       }
-      const key = Math.floor(px / cell) * stride + Math.floor(py / cell);
-      const map2 = buckets[index];
-      const bucket = map2.get(key);
-      if (bucket) {
-        bucket.sx += px;
-        bucket.sy += py;
-        bucket.n += 1;
-      } else {
-        map2.set(key, { sx: px, sy: py, n: 1, first: i });
-      }
+      const key = `${pin.sprite}:${pin.done ? 1 : 0}`;
+      const list = groups.get(key);
+      if (list) list.push({ i, px, py });
+      else groups.set(key, [{ i, px, py }]);
     }
 
     const nextScreen: Screen[] = [];
     const nextClusters: ClusterHit[] = [];
-    const bubbles: { cx: number; cy: number; n: number; group: PinGroup }[] = [];
+    const clusters: Bucket[] = [];
 
-    // A bucket with a single pin is drawn as that pin; larger ones become a bubble.
-    for (let index = 0; index < buckets.length; index += 1) {
-      const group = index === 0 ? "landmark" : index === 1 ? "layer" : "core";
-      for (const bucket of buckets[index].values()) {
-        if (bucket.n === 1) single[index].push(bucket.first);
-        else bubbles.push({ cx: bucket.sx / bucket.n, cy: bucket.sy / bucket.n, n: bucket.n, group });
+    for (const items of groups.values()) {
+      const used = new Uint8Array(items.length);
+      for (let a = 0; a < items.length; a += 1) {
+        if (used[a]) continue;
+        used[a] = 1;
+        let sx = items[a].px;
+        let sy = items[a].py;
+        let n = 1;
+        for (let b = a + 1; b < items.length; b += 1) {
+          if (used[b]) continue;
+          if (Math.hypot(items[b].px - items[a].px, items[b].py - items[a].py) > overlapPx) continue;
+          used[b] = 1;
+          sx += items[b].px;
+          sy += items[b].py;
+          n += 1;
+        }
+        if (n === 1) singles.push(items[a].i);
+        else {
+          const pin = pins[items[a].i];
+          clusters.push({ sx, sy, n, first: items[a].i, sprite: pin.sprite, done: pin.done });
+        }
       }
     }
 
@@ -225,94 +269,111 @@ export function mountPinCanvas(map: LeafletMap, handlers: PinCanvasHandlers) {
           box.y + box.h > other.y
       );
 
-    for (const order of single) {
-      for (const i of order) {
-        const pin = pins[i];
-        const sprite = handlers.spriteFor(pin.sprite, pin.done);
-        const px = k * xs[i] + ox;
-        const py = -k * ys[i] + oy;
-        if (sprite) {
-          const half = sprite.size / 2;
-          ctx.drawImage(sprite.canvas, px - half, py - half, sprite.size, sprite.size);
+    const drawOrder = singles.slice().sort((a, b) => {
+      const pinA = pins[a];
+      const pinB = pins[b];
+      const rank = (pin: CanvasPin) => (pin.group === "landmark" ? 0 : pin.group === "layer" ? 1 : 2);
+      return rank(pinA) - rank(pinB);
+    });
+
+    for (const i of drawOrder) {
+      const pin = pins[i];
+      const sprite = handlers.spriteFor(pin.sprite, pin.done);
+      const px = k * xs[i] + ox;
+      const py = -k * ys[i] + oy;
+      const selected = pin.id === selectedId;
+      if (sprite) {
+        const drawSize = (selected ? sprite.size + 4 : sprite.size) * drawScale;
+        const half = drawSize / 2;
+        if (selected) {
+          ctx.beginPath();
+          ctx.arc(px, py, half + 3, 0, Math.PI * 2);
+          ctx.strokeStyle = "rgba(255,255,255,0.95)";
+          ctx.lineWidth = 2.4;
+          ctx.stroke();
         }
-        nextScreen.push({
-          x: px + originX,
-          y: py + originY,
-          r: (sprite?.size ?? 22) / 2 + 2,
-          id: pin.id,
-          title: pin.title,
-          group: pin.group,
-        });
-        if (pin.label) {
-          const text = pin.title.length > 22 ? `${pin.title.slice(0, 20)}…` : pin.title;
-          ctx.font = "700 11px ui-sans-serif, system-ui, sans-serif";
-          ctx.textAlign = "left";
-          ctx.textBaseline = "middle";
-          const tw = ctx.measureText(text).width;
-          const pillW = tw + 12;
-          const pillH = 18;
-          const gap = (sprite?.size ?? 22) / 2 + 6;
-          const candidates = [
-            { x: px + gap, y: py - pillH / 2 },
-            { x: px - gap - pillW, y: py - pillH / 2 },
-            { x: px - pillW / 2, y: py - gap - pillH },
-            { x: px - pillW / 2, y: py + gap },
-          ];
-          const visPadX = (w * PADDING) / (1 + PADDING * 2);
-          const visPadY = (h * PADDING) / (1 + PADDING * 2);
-          const visRight = w - visPadX;
-          const visBottom = h - visPadY;
-          const placed = candidates.find((candidate) => {
-            const box = { ...candidate, w: pillW, h: pillH };
-            if (box.x < visPadX + 4 || box.y < visPadY + 4 || box.x + box.w > visRight - 4 || box.y + box.h > visBottom - 4) {
-              return false;
-            }
-            return !overlaps(box);
-          });
-          if (placed) {
-            labelBoxes.push({ x: placed.x, y: placed.y, w: pillW, h: pillH });
-            const lx = placed.x;
-            const ly = placed.y + pillH / 2;
-            ctx.fillStyle = "rgba(12, 7, 20, 0.88)";
-            ctx.beginPath();
-            const radius = 9;
-            ctx.moveTo(lx + radius, ly - pillH / 2);
-            ctx.arcTo(lx + pillW, ly - pillH / 2, lx + pillW, ly + pillH / 2, radius);
-            ctx.arcTo(lx + pillW, ly + pillH / 2, lx, ly + pillH / 2, radius);
-            ctx.arcTo(lx, ly + pillH / 2, lx, ly - pillH / 2, radius);
-            ctx.arcTo(lx, ly - pillH / 2, lx + pillW, ly - pillH / 2, radius);
-            ctx.closePath();
-            ctx.fill();
-            ctx.strokeStyle = "rgba(244, 114, 182, 0.55)";
-            ctx.lineWidth = 1;
-            ctx.stroke();
-            ctx.fillStyle = "#ffffff";
-            ctx.fillText(text, lx + 6, ly + 0.5);
+        ctx.drawImage(sprite.canvas, px - half, py - half, drawSize, drawSize);
+      }
+      nextScreen.push({
+        x: px + originX,
+        y: py + originY,
+        r: Math.max(18, ((sprite?.size ?? 32) * drawScale) / 2 + 4),
+        id: pin.id,
+        title: pin.title,
+        group: pin.group,
+      });
+      if (pin.label) {
+        const text = pin.title.length > 22 ? `${pin.title.slice(0, 20)}…` : pin.title;
+        ctx.font = "700 11px ui-sans-serif, system-ui, sans-serif";
+        ctx.textAlign = "left";
+        ctx.textBaseline = "middle";
+        const tw = ctx.measureText(text).width;
+        const pillW = tw + 12;
+        const pillH = 18;
+        const gap = ((sprite?.size ?? 32) * drawScale) / 2 + 6;
+        const candidates = [
+          { x: px + gap, y: py - pillH / 2 },
+          { x: px - gap - pillW, y: py - pillH / 2 },
+          { x: px - pillW / 2, y: py - gap - pillH },
+          { x: px - pillW / 2, y: py + gap },
+        ];
+        const visPadX = (w * PADDING) / (1 + PADDING * 2);
+        const visPadY = (h * PADDING) / (1 + PADDING * 2);
+        const visRight = w - visPadX;
+        const visBottom = h - visPadY;
+        const placed = candidates.find((candidate) => {
+          const box = { ...candidate, w: pillW, h: pillH };
+          if (box.x < visPadX + 4 || box.y < visPadY + 4 || box.x + box.w > visRight - 4 || box.y + box.h > visBottom - 4) {
+            return false;
           }
+          return !overlaps(box);
+        });
+        if (placed) {
+          labelBoxes.push({ x: placed.x, y: placed.y, w: pillW, h: pillH });
+          const lx = placed.x;
+          const ly = placed.y + pillH / 2;
+          ctx.fillStyle = "rgba(12, 7, 20, 0.88)";
+          ctx.beginPath();
+          const radius = 9;
+          ctx.moveTo(lx + radius, ly - pillH / 2);
+          ctx.arcTo(lx + pillW, ly - pillH / 2, lx + pillW, ly + pillH / 2, radius);
+          ctx.arcTo(lx + pillW, ly + pillH / 2, lx, ly + pillH / 2, radius);
+          ctx.arcTo(lx, ly + pillH / 2, lx, ly - pillH / 2, radius);
+          ctx.arcTo(lx, ly - pillH / 2, lx + pillW, ly - pillH / 2, radius);
+          ctx.closePath();
+          ctx.fill();
+          ctx.strokeStyle = "rgba(244, 114, 182, 0.55)";
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          ctx.fillStyle = "#ffffff";
+          ctx.fillText(text, lx + 6, ly + 0.5);
         }
       }
     }
 
-    ctx.font = "700 12px ui-sans-serif, system-ui, sans-serif";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.lineWidth = 2;
-    ctx.strokeStyle = "#ffffff";
-    for (const bubble of bubbles) {
-      const radius = Math.min(16, 8 + Math.log2(bubble.n) * 1.4);
-      ctx.beginPath();
-      ctx.arc(bubble.cx, bubble.cy, radius, 0, Math.PI * 2);
-      ctx.fillStyle = CLUSTER_COLOR[bubble.group];
-      ctx.fill();
-      ctx.stroke();
-      ctx.fillStyle = "#ffffff";
-      ctx.fillText(bubble.n > 99 ? "99+" : String(bubble.n), bubble.cx, bubble.cy + 0.5);
+    for (const cluster of clusters) {
+      const cx = cluster.sx / cluster.n;
+      const cy = cluster.sy / cluster.n;
+      const sprite = handlers.spriteFor(cluster.sprite, cluster.done);
+      const drawSize = (sprite?.size ?? 32) * drawScale;
+      if (sprite) {
+        ctx.drawImage(sprite.canvas, cx - drawSize / 2, cy - drawSize / 2, drawSize, drawSize);
+      } else {
+        ctx.beginPath();
+        ctx.arc(cx, cy, 14, 0, Math.PI * 2);
+        ctx.fillStyle = "#0b0712";
+        ctx.fill();
+        ctx.strokeStyle = "#f472b6";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+      drawCountPill(ctx, cx, cy, cluster.n, drawSize);
       nextClusters.push({
-        x: bubble.cx + originX,
-        y: bubble.cy + originY,
-        r: radius + 2,
-        gx: (bubble.cx - ox) / k,
-        gy: (oy - bubble.cy) / k,
+        x: cx + originX,
+        y: cy + originY,
+        r: drawSize / 2 + 6,
+        gx: (cx - ox) / k,
+        gy: (oy - cy) / k,
       });
     }
 
@@ -408,6 +469,10 @@ export function mountPinCanvas(map: LeafletMap, handlers: PinCanvasHandlers) {
         xs[i] = next[i].x;
         ys[i] = next[i].y;
       }
+      schedule();
+    },
+    setSelected(id: string | null) {
+      selectedId = id;
       schedule();
     },
     repaint: schedule,

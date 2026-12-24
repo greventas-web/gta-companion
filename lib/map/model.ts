@@ -197,17 +197,17 @@ export type LandmarkFilterId = (typeof LANDMARK_FILTERS)[number]["id"];
 
 export const CATEGORY_COLOR: Record<MapCategoryId, string> = {
   ...(Object.fromEntries(LAYER_DEFS.map((item) => [item.id, item.color])) as Record<LayerId, string>),
-  locations: "#c084fc",
-  businesses: "#e879f9",
-  stores: "#f0abfc",
-  weapons: "#fb7185",
-  activities: "#22d3ee",
-  vehicles: "#fbbf24",
-  collectibles: "#a3e635",
-  missions: "#fb923c",
-  safehouses: "#818cf8",
-  properties: "#a78bfa",
-  animals: "#34d399",
+  locations: "#f472b6",
+  businesses: "#34d399",
+  stores: "#2dd4bf",
+  weapons: "#ff4d3a",
+  activities: "#fb7185",
+  vehicles: "#22d3ee",
+  collectibles: "#d4f542",
+  missions: "#f472b6",
+  safehouses: "#a78bfa",
+  properties: "#34d399",
+  animals: "#fb7185",
   characters: "#f472b6",
 };
 

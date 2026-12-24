@@ -287,7 +287,12 @@ export default function AtlasSidebar(props: AtlasSidebarProps) {
               <section>
                 <div className="flex items-center gap-1 rounded-xl px-1 py-1">
                   <EyeButton on={keyPointsOn} label="Toggle key points" onClick={onToggleKeyPoints} />
-                  <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-pink-400 text-[10px] font-black text-[#160818]">★</span>
+                  <span
+                    className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#0b0712] text-[11px] font-black text-white"
+                    style={{ boxShadow: "0 0 0 1.5px #f472b6, 0 2px 6px rgba(0,0,0,0.45)" }}
+                  >
+                    ★
+                  </span>
                   <span className="min-w-0 flex-1 truncate text-sm">Key Points</span>
                   <span className="text-[11px] tabular-nums text-zinc-400">{keyPoints.length}</span>
                 </div>
