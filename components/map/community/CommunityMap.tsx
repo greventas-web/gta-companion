@@ -26,7 +26,6 @@ import {
   LANDMARK_FILTERS,
   landmarkTitle,
   MAP_CATEGORIES,
-  MAP_ISLAND_BOUNDS,
   MAP_OCEAN,
   MAP_POSTER_EAST,
   MAP_TILE_LAYER_BOUNDS,
@@ -64,9 +63,43 @@ const gameCrs = L.extend({}, L.CRS.Simple, {
 }) as L.CRS;
 
 /** Marker size on the canvas. Tap-friendly on a phone without covering the island. */
-const CORE_PIN_PX = 34;
-const LAYER_PIN_PX = 32;
-const KEY_PIN_PX = 36;
+const CORE_PIN_PX = 36;
+const LAYER_PIN_PX = 34;
+const KEY_PIN_PX = 38;
+
+/**
+ * Land frame used on first load. Tight enough that Leonida fills most of the
+ * viewport, while still keeping the Keys, Kalaga, Gellhorn and Ocean Beach in view.
+ */
+const MAP_LAND_FRAME = {
+  south: -7900,
+  west: -7600,
+  north: 7600,
+  east: 3200,
+} as const;
+
+/** Frame Leonida so the landmass fills about 85% of the map, without clipping coasts. */
+function frameLeonida(map: LeafletMap, sidebarOpen: boolean, animate: boolean) {
+  const size = map.getSize();
+  if (size.x < 40 || size.y < 40) return;
+  const desktop = size.x >= 768;
+  const left = desktop && sidebarOpen ? 352 : 18;
+  const right = desktop ? 62 : 18;
+  const top = desktop ? 36 : 78;
+  const bottom = desktop ? 40 : 36;
+  const landH = MAP_LAND_FRAME.north - MAP_LAND_FRAME.south;
+  const landW = MAP_LAND_FRAME.east - MAP_LAND_FRAME.west;
+  const targetH = size.y * (desktop ? 0.82 : 0.8);
+  const targetW = (size.x - left - right) * (desktop ? 0.94 : 0.88);
+  const zoomH = Math.log2((targetH * 32) / landH);
+  const zoomW = Math.log2((targetW * 32) / landW);
+  const zoom = Math.min(Math.max(Math.min(zoomH, zoomW), 0.35), map.getMaxZoom(), 3.2);
+  const centerLat = (MAP_LAND_FRAME.south + MAP_LAND_FRAME.north) / 2;
+  const centerLng = (MAP_LAND_FRAME.west + MAP_LAND_FRAME.east) / 2;
+  const projected = map.project([centerLat, centerLng], zoom);
+  const shifted = projected.subtract(L.point((left - right) / 2, (top - bottom) / 2));
+  map.setView(map.unproject(shifted, zoom), zoom, { animate });
+}
 
 function spriteSource(key: string, done: boolean) {
   if (key.startsWith("lm:")) {
@@ -104,7 +137,6 @@ export default function CommunityMap({
 }: Props) {
   const frameRef = useRef<HTMLDivElement>(null);
   const shellRef = useRef<HTMLDivElement>(null);
-  const curatedRef = useRef(curated);
   const asideRef = useRef<HTMLElement>(null);
   const sheetOpenRef = useRef(true);
   const focusRef = useRef({ pin: focusPin, entity: focusEntity, slug: focusSlug });
@@ -129,9 +161,8 @@ export default function CommunityMap({
   const [approved, setApproved] = useState<CompanionPin[]>([]);
   const [layerPins, setLayerPins] = useState<CompanionPin[]>([]);
   const [landmarksReady, setLandmarksReady] = useState(false);
-  const [enabled, setEnabled] = useState<MapCategoryId[]>(() =>
-    MAP_CATEGORIES.filter((item) => item.defaultOn).map((item) => item.id)
-  );
+  // Open on the curated Key Points set so the island stays readable.
+  const [enabled, setEnabled] = useState<MapCategoryId[]>([]);
   const [keyPointsOn, setKeyPointsOn] = useState(true);
   const [landmarkTypes, setLandmarkTypes] = useState<LandmarkFilterId[]>([]);
   const [sidebarTab, setSidebarTab] = useState<"all" | "keypoints" | "tracked">("all");
@@ -219,7 +250,6 @@ export default function CommunityMap({
   }, [nearMe, pro]);
 
   useEffect(() => {
-    curatedRef.current = curated;
     landmarksRef.current = landmarks;
     landmarkTypesRef.current = landmarkTypes;
     focusRef.current = { pin: focusPin, entity: focusEntity, slug: focusSlug };
@@ -341,29 +371,9 @@ export default function CommunityMap({
         interactive: false,
       }
     ).addTo(map);
-    // Fit every companion pin, not the extra ocean around the island. The wider
-    // frame was zoomed out onto the flat low-zoom water, which read as a pale map.
     const framePins = () => {
-      const size = map.getSize();
-      if (size.x < 40 || size.y < 40) return;
-      const desktop = size.x >= 768;
-      const points = curatedRef.current
-        .filter((pin) => isKeyPointId(pin.id))
-        .map((pin) => L.latLng(pin.y, pin.x));
-      const bounds =
-        points.length > 0
-          ? L.latLngBounds(points).pad(0.12)
-          : L.latLngBounds(
-              [MAP_ISLAND_BOUNDS.south, MAP_ISLAND_BOUNDS.west],
-              [MAP_ISLAND_BOUNDS.north, MAP_ISLAND_BOUNDS.east]
-            );
-      map.fitBounds(bounds, {
-        paddingTopLeft: L.point(desktop ? 360 : 20, desktop ? 28 : 72),
-        paddingBottomRight: L.point(56, desktop ? 48 : 120),
-        animate: false,
-        maxZoom: 3.8,
-      });
-      if (map.getZoom() < 0.25) map.setZoom(0.25, { animate: false });
+      const desktop = map.getSize().x >= 768;
+      frameLeonida(map, desktop && sheetOpenRef.current, false);
     };
     framePins();
     requestAnimationFrame(() => {
@@ -640,24 +650,8 @@ export default function CommunityMap({
   function resetView() {
     const map = mapRef.current;
     if (!map) return;
-    const size = map.getSize();
-    const desktop = size.x >= 768;
-    const points = curated
-      .filter((pin) => isKeyPointId(pin.id))
-      .map((pin) => L.latLng(pin.y, pin.x));
-    const bounds =
-      points.length > 0
-        ? L.latLngBounds(points).pad(0.12)
-        : L.latLngBounds(
-            [MAP_ISLAND_BOUNDS.south, MAP_ISLAND_BOUNDS.west],
-            [MAP_ISLAND_BOUNDS.north, MAP_ISLAND_BOUNDS.east]
-          );
-    map.fitBounds(bounds, {
-        paddingTopLeft: L.point(desktop && sheetOpen ? 360 : 20, desktop ? 28 : 72),
-        paddingBottomRight: L.point(56, desktop ? 48 : 120),
-      animate: true,
-      maxZoom: 3.8,
-    });
+    const desktop = map.getSize().x >= 768;
+    frameLeonida(map, desktop && sheetOpen, true);
   }
 
   function markCategory(id: MapCategoryId, found: boolean) {
@@ -789,7 +783,7 @@ export default function CommunityMap({
 
       <div
         className={`pointer-events-none absolute top-3 z-[1100] flex items-start gap-2 ${
-          sheetOpen ? "left-3 right-[4.25rem] md:left-[344px] md:right-16" : "left-3 right-[4.25rem] md:left-14 md:right-16"
+          sheetOpen ? "left-3 right-[4.25rem] md:left-[352px] md:right-16" : "left-3 right-[4.25rem] md:left-14 md:right-16"
         }`}
       >
         <label className="pointer-events-auto relative min-w-0 flex-1 md:max-w-md">
@@ -816,7 +810,7 @@ export default function CommunityMap({
       {searchOpen && search.trim() ? (
         <div
           className={`absolute top-[4.25rem] z-[1110] max-h-[40vh] overflow-y-auto rounded-2xl border border-white/10 bg-[#120816]/97 p-2 shadow-2xl ${
-            sheetOpen ? "left-3 right-[4.25rem] md:left-[344px] md:right-auto md:w-[28rem]" : "left-3 right-[4.25rem] md:left-14 md:right-auto md:w-[28rem]"
+            sheetOpen ? "left-3 right-[4.25rem] md:left-[352px] md:right-auto md:w-[28rem]" : "left-3 right-[4.25rem] md:left-14 md:right-auto md:w-[28rem]"
           }`}
         >
           {results.map((result) => (
@@ -1102,7 +1096,7 @@ export default function CommunityMap({
         .companion-map .leaflet-container {
           height: 100%;
           width: 100%;
-          background: #143e66;
+          background: #2c66a5;
           font: inherit;
         }
         .companion-map .leaflet-tile-pane,
