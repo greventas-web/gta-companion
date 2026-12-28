@@ -25,6 +25,7 @@ const SECTION_FILES: Record<string, string[]> = {
   animals: ["data/animals.ts", "app/animals/page.tsx", "app/animals/[slug]/page.tsx"],
   activities: ["data/activities.ts", "app/activities/page.tsx", "app/activities/[slug]/page.tsx"],
   news: ["data/news.ts", "app/news/page.tsx", "app/news/[slug]/page.tsx"],
+  "patch-notes": ["app/patch-notes/page.tsx", "src/data/patch-notes.ts"],
   phone: ["data/phone.ts", "app/phone/page.tsx", "app/phone/[slug]/page.tsx"],
   properties: ["data/properties.ts", "app/properties/page.tsx", "app/properties/[slug]/page.tsx"],
   guides: ["src/data/launch/quick-guides.ts", "components/guides/LongGuidePage.tsx", "app/guides/page.tsx", "app/guides/[slug]/page.tsx"],

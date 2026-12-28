@@ -21,13 +21,13 @@ export const patchNotesGuide: LongGuide = {
     "GTA 6 Power Play bug",
     "GTA 6 Cartel Heist bug",
   ],
-  updated: "2026-12-20",
+  updated: "2026-12-28",
   image: "/images/official/media/screenshots-places-vice-city-vice-city-08.webp",
   imageAlt: "Vice City at night, with the Ferris wheel and skyline. Image: Rockstar Games",
   kind: "guide",
   intro: [
     "The latest GTA 6 update is 1.003.001, released on 8 December 2026. Xbox Series X|S shows the same build as 1.0.3.1. It is a fix patch with no new content: about 600 MB on PS5 and about 1.8 GB on Xbox.",
-    "This page is the short tracker. It lists what that update unblocked, the bugs it closed, the bigger 30 November patch that came before it, and the next build people are calling 1.004, which still has no date. Versions, sizes and fix lists below are rewritten from [GTA Playbook's patch-notes page](https://gtaplaybook.com/gta6/answers/patch-notes/), last checked on 20 December 2026. Longer sales and launch context stays on the [since-launch guide](/guides/since-launch).",
+    "This page is the known-bugs companion. The full title-update list, newest first, is on the [patch notes tracker](/patch-notes). As of 28 December 2026 the latest build is still 1.003.001. Longer sales and launch context stays on the [since-launch guide](/guides/since-launch).",
   ],
   facts: [
     { label: "Latest update", value: "1.003.001, 8 December 2026" },
@@ -125,7 +125,7 @@ export const patchNotesGuide: LongGuide = {
       id: "next",
       heading: "What comes after 1.003.001",
       paragraphs: [
-        "The next expected update is 1.004. As of 20 December 2026 it has no date. Until it ships, 1.003.001 remains the latest build on PS5, and 1.0.3.1 remains the Xbox label for that same patch.",
+        "As of 28 December 2026 Rockstar has not shipped a fourth title update. 1.003.001 remains the latest build on PS5, and 1.0.3.1 remains the Xbox label for that same patch. The version list lives on the [patch notes tracker](/patch-notes).",
       ],
       unconfirmed: "Rockstar has not given a date or notes for 1.004. Treat any calendar rumour as unofficial until a support post lands.",
     },

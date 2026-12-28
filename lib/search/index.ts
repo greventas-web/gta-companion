@@ -183,6 +183,16 @@ export const searchIndex: SearchItem[] = [
   },
 
   {
+    id: 80205,
+    title: "GTA 6 patch notes",
+    href: "/patch-notes",
+    category: "Guide" as const,
+    image: "/images/official/media/screenshots-places-leonida-keys-leonida-keys-02.webp",
+    description:
+      "Every GTA 6 title update since launch, with PS5 and Xbox versions, sizes, and the key fixes.",
+  },
+
+  {
     id: 80204,
     title: "GTA 6 Ammu-Nation locations",
     href: "/ammu-nation-locations",

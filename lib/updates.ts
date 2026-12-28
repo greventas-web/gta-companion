@@ -30,9 +30,33 @@ export type UpdateGroup = {
  */
 export const updateGroups: readonly UpdateGroup[] = [
   {
+    id: "december-28-weekly",
+    title: "December 28",
+    entries: [
+      {
+        date: "2026-12-28",
+        title: "This week in GTA 6",
+        href: "/news/gta-vi-this-week-december-28",
+        body: "The weekly roundup covers the hidden vignette setting, Nexus Mods' PC Modathon teaser, Take-Two's SixM filings, and the fact that the December 8 patch is still the latest.",
+      },
+      {
+        date: "2026-12-28",
+        title: "Patch notes tracker page",
+        href: "/patch-notes",
+        body: "A dedicated tracker now lists every GTA 6 title update since launch, newest first, with PS5 and Xbox versions, download sizes, and the key fixes.",
+      },
+    ],
+  },
+  {
     id: "december-24-catalog-expansion",
     title: "December 24",
     entries: [
+      {
+        date: "2026-12-24",
+        title: "Catalog, stats, map, and photos",
+        href: "/vehicles",
+        body: "December 24 shipped modern stat bars, verified stat backfill, about 146 new vehicles and 33 weapons, a full-screen Leonida map with larger category icons, a brighter weapons cover, and catalog photos kept fully in frame.",
+      },
       {
         date: "2026-12-24",
         title: "96 more confirmed vehicles",
@@ -108,7 +132,7 @@ export const updateGroups: readonly UpdateGroup[] = [
       {
         date: "2026-12-20",
         title: "Patch notes tracker",
-        href: "/guides/patch-notes",
+        href: "/patch-notes",
         body: "A patch notes and known-bugs page now lists the 8 December update, the 30 November fix patch, and the mission checks to run if a job will not finish.",
       },
     ],

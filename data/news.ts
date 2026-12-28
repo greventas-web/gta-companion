@@ -23,6 +23,86 @@ const keyArtAlt =
 
 export const news: NewsArticle[] = [
   {
+    id: 40,
+    slug: "gta-vi-this-week-december-28",
+    title: "This week in GTA 6: hidden vignette setting, Nexus Modathon, no new patch",
+    image: "/images/official/media/screenshots-places-leonida-keys-leonida-keys-02.webp",
+    imageAlt: "A sunny Leonida Keys street with a scooter, a bus, and an iguana. Image: Rockstar Games",
+    summary:
+      "Week of December 21–28, 2026: still no fourth GTA 6 patch, a hidden Reduce Vignetting setting in the files, Nexus Mods teasing a Modathon for an official PC version Rockstar has not announced, Take-Two's SixM trademark filings, and the VODKA fan port coming down.",
+    date: "2026-12-28",
+    category: "News",
+    paragraphs: [
+      "No new GTA 6 title update landed this week. As of December 28, 2026, Rockstar Support still ends with the December 8 notes. Consoles show that build as 1.003.001 on PS5 and 1.0.3.1 on Xbox Series X|S. Open Patch notes from this article for every title update since launch.",
+      "On December 26, dataminer Tex2 posted that a recent patch added a Reduce Vignetting option. The in-file description says it softens camera vignetting. The setting is hidden from the menu. Tex2 said Rockstar can switch it on from its servers. VICE and Dexerto both reported the find. Rockstar has not announced the option, and it does not turn the dark edges off today.",
+      "Nexus Mods posted on December 27 that a GTA 6 Modathon is coming for the official PC release. The platform already opened a GTA 6 hub on December 16 and said Vortex support is planned once that PC version exists. Nexus itself says there is no PC date. Rockstar has not announced a PC version, a window, or system requirements.",
+      "Take-Two filed to trademark SixM in the UK on December 21 and in the US on December 23. Inven Global and Notebookcheck read the applications as covering multiplayer mod software, dedicated servers, and user-created content. Neither filing names Grand Theft Auto VI, FiveM, or Rockstar. Treat any FiveM-successor reading as speculation.",
+      "On December 22, GitHub processed a Take-Two DMCA notice against VODKA, an unofficial PC port built around leaked console files, and a network of 2,441 repositories. On December 24 the developer said the project was discontinued. Those ports are not a Rockstar PC release. PC is still unannounced.",
+      "On December 21, VICE reported that Tex2 rejected a GTA 6 Online datamine that claimed crossplay, Shark Cards, and gold bars. Tex2 said the cross-network strings are Xbox development-kit references and that the leaked files do not confirm those features. Rockstar still has not announced an online mode.",
+      "Snow clips kept circulating over Christmas. Mashable's December 21 piece matches what this site already reported: retail copies do not snow, and the viral footage comes from unfinished snow assets enabled by mods. Rockstar has not announced a holiday weather patch. A December 27 garage how-to from TheGamer covers existing storage, not a new title update, so it is not treated as news here.",
+      "Unofficial fan note. Grand Theft Auto VI is by Rockstar Games. GTA Companion is not affiliated with Rockstar Games, Take-Two Interactive, Nexus Mods, or the outlets named above.",
+    ],
+    points: [
+      "Latest patch is still 1.003.001 on PS5 and 1.0.3.1 on Xbox, from December 8. No fourth update as of December 28.",
+      "A hidden Reduce Vignetting setting is in the files. It is not in the menu, and Rockstar has not announced it.",
+      "Nexus Mods teased a Modathon and planned Vortex support for an official PC version. Rockstar has not announced PC.",
+      "Take-Two filed SixM trademarks on December 21 (UK) and December 23 (US). The filings name no game.",
+      "Take-Two's December 22 DMCA notice took VODKA off GitHub. The developer discontinued the unofficial port on December 24.",
+      "A GTA 6 Online crossplay and Shark Card datamine was disputed on December 21. Online still has no Rockstar date.",
+      "Christmas snow clips are mods. Retail Leonida still has no official snowfall.",
+    ],
+    sources: [
+      {
+        label: "Rockstar Support, Title Update 930.087.001 notes (last updated December 8, 2026)",
+        href: "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s",
+      },
+      {
+        label: "VICE, hidden Reduce Vignetting option (December 26, 2026)",
+        href: "https://www.vice.com/en/article/rockstar-quietly-adds-gta-6-vignette-option-but-theres-a-catch/",
+      },
+      {
+        label: "Dexerto, hidden Reduce Vignetting setting (December 26, 2026)",
+        href: "https://www.dexerto.com/gta/gta-6-patch-add-long-requested-vignette-setting-but-its-hidden-from-players-3439303/",
+      },
+      {
+        label: "Nexus Mods, Next Stop, Vice City (December 16, 2026)",
+        href: "https://www.nexusmods.com/gta6/news/15696",
+      },
+      {
+        label: "GTA BOOM, Nexus Mods Modathon teaser (December 27, 2026)",
+        href: "https://www.gtaboom.com/nexus-mods-teases-a-gta-6-modathon-for-a-pc-version-rockstar-hasnt-announced-11ec",
+      },
+      {
+        label: "Inven Global, Take-Two SixM trademark filings (December 25, 2026)",
+        href: "https://www.invenglobal.com/articles/30481/dedicated-video-game-servers-take-twos-sixm-trademark-filings-cover-modding-and-server-hosting",
+      },
+      {
+        label: "Notebookcheck, Take-Two SixM trademark (December 25, 2026)",
+        href: "https://www.notebookcheck.net/Take-Two-files-SixM-trademark-as-GTA-6-Online-PC-mod-with-same-name-releases.1488529.0.html",
+      },
+      {
+        label: "GitHub, Take-Two DMCA notice (December 22, 2026)",
+        href: "https://github.com/github/dmca/blob/master/2026/12/2026-12-22-take-two.md",
+      },
+      {
+        label: "Inven Global, VODKA removed from GitHub (December 22, 2026)",
+        href: "https://www.invenglobal.com/articles/30359/vodkas-unofficial-gta-vi-pc-port-disappears-from-github-after-take-two-dmca-notice",
+      },
+      {
+        label: "VideoCardz, VODKA discontinued (December 24, 2026)",
+        href: "https://videocardz.com/newz/vodka-one-of-the-largest-unofficial-gta-vi-pc-projects-discontinued-following-take-two-takedown",
+      },
+      {
+        label: "VICE, GTA 6 Online leak disputed (December 21, 2026)",
+        href: "https://www.vice.com/en/article/gta-6-online-leaks-debunked-rockstar-insider/",
+      },
+      {
+        label: "Mashable, GTA 6 has snow, but there's a catch (December 21, 2026)",
+        href: "https://me.mashable.com/games/79428/gta-6-has-snow-but-theres-a-catch",
+      },
+    ],
+  },
+  {
     id: 39,
     slug: "gta-vi-christmas-update-snow-key-lento-house",
     title: "Is there a GTA 6 Christmas update? Snow files and the Key Lento Christmas House",
