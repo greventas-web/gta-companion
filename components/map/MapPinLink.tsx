@@ -5,9 +5,12 @@ type Props = {
   className?: string;
 };
 
-export function mapPinHref(mapPinId?: string) {
+export function mapPinHref(mapPinId?: string, category?: string) {
   if (!mapPinId) return null;
-  return `/map?pin=${encodeURIComponent(mapPinId)}`;
+  const params = new URLSearchParams();
+  if (category) params.set("category", category);
+  params.set("pin", mapPinId);
+  return `/map?${params.toString()}`;
 }
 
 export default function MapPinLink({ mapPinId, className = "" }: Props) {
@@ -19,7 +22,7 @@ export default function MapPinLink({ mapPinId, className = "" }: Props) {
       href={href}
       className={`inline-flex rounded-full border border-violet-400/40 bg-violet-500/15 px-5 py-2.5 text-sm font-semibold text-violet-100 transition hover:bg-violet-500/25 ${className}`}
     >
-      View on map
+      View exact spot on Map
     </Link>
   );
 }

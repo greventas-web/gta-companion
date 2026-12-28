@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 import JsonLd from "@/components/JsonLd";
 import PageShell from "@/components/PageShell";
@@ -45,6 +46,14 @@ export default function WeaponsPage() {
           <p className="mt-2 max-w-xl text-sm font-semibold text-zinc-200">
             Photo cards grouped by class. Open a gun for the full stat card.
           </p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <Link href="/weapons/tier-list" className="inline-flex min-h-11 items-center rounded-full bg-gradient-to-r from-pink-500 to-violet-600 px-5 text-sm font-bold text-white">
+              Weapon tier list
+            </Link>
+            <Link href="/compare?type=weapons" className="inline-flex min-h-11 items-center rounded-full border border-white/15 px-5 text-sm font-bold text-white">
+              Compare weapons
+            </Link>
+          </div>
         </div>
       </header>
 

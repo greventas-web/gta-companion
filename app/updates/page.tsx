@@ -9,7 +9,7 @@ import { SOCIAL_PROFILES, UNOFFICIAL_DISCLAIMER } from "@/lib/site";
 import { comingSoon, formatUpdateDate, updateGroups, type SiteUpdate } from "@/lib/updates";
 
 const description =
-  "GTA 6 news through December 28, 2026, plus what has shipped on GTA Companion: the patch notes tracker, catalog expansion, holiday coverage, The Game Awards, car guides, and the Leonida map. Unofficial fan site. Not affiliated with Rockstar Games or Take-Two.";
+  "GTA 6 news through December 28, 2026, plus what has shipped on GTA Companion: newly indexed catalog pages, the Weapon Tier List, the Compare tool, the patch notes tracker, and the Leonida map. Unofficial fan site. Not affiliated with Rockstar Games or Take-Two.";
 
 const base = pageMetadata("Updates", description);
 

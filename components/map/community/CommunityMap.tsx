@@ -216,7 +216,9 @@ export default function CommunityMap({
       ? catalog.filter((pin) => pin.id === focusPin)
       : focusEntity && focusSlug
         ? catalog.filter((pin) => pin.entityType === focusEntity && pin.entitySlug === focusSlug)
-        : [];
+        : focusSlug
+          ? catalog.filter((pin) => pin.entitySlug === focusSlug || pin.id === focusSlug)
+          : [];
     if (matches.length === 0) return null;
     return { kind: "companion", pin: matches[0] };
   }, [catalog, focusEntity, focusPin, focusSlug, landmarks]);
@@ -563,7 +565,9 @@ export default function CommunityMap({
       ? catalog.filter((pin) => pin.id === focusPin)
       : focusEntity && focusSlug
         ? catalog.filter((pin) => pin.entityType === focusEntity && pin.entitySlug === focusSlug)
-        : [];
+        : focusSlug
+          ? catalog.filter((pin) => pin.entitySlug === focusSlug || pin.id === focusSlug)
+          : [];
     if (matches.length === 0) return;
     if (matches.length === 1) {
       focusMap(

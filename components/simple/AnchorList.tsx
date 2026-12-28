@@ -121,7 +121,7 @@ export default function AnchorList({
               ) : null}
               {href ? (
                 <Link href={href} className="mt-3 inline-flex min-h-11 items-center rounded-full border border-pink-300/40 bg-pink-500/15 px-4 text-sm font-bold text-pink-100 transition hover:bg-pink-500/25 active:scale-[0.98]">
-                  See on map
+                  View exact spot on Map
                 </Link>
               ) : null}
               </div>
@@ -145,7 +145,7 @@ export function UpdatedLine({ updated = "2026-12-23" }: { updated?: string }) {
 export function NotConfirmed({ children }: { children: ReactNode }) {
   return (
     <aside role="note" className="mt-5 max-w-3xl rounded-2xl border border-amber-300/30 bg-amber-400/10 px-5 py-4">
-      <p className="text-[11px] font-black uppercase tracking-[0.18em] text-amber-200">Not confirmed yet</p>
+      <p className="text-[11px] font-black uppercase tracking-[0.18em] text-amber-200">Still being checked</p>
       <p className="mt-2 text-base leading-7 text-amber-50">{children}</p>
     </aside>
   );

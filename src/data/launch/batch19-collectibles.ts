@@ -319,7 +319,7 @@ export const batch19CollectibleGuides: CollectibleGuide[] = [
         ],
       },
       {
-        heading: "Not confirmed yet: 3 slots left (only one guide lists these so far)",
+        heading: "Still being checked: 3 slots left (only one guide lists these so far)",
         itemPages: false,
         items: [
           {

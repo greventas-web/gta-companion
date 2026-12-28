@@ -4,7 +4,9 @@ import Link from "next/link";
 import AdSlot from "@/components/ads/AdSlot";
 import Breadcrumb from "@/components/Breadcrumb";
 import ShotGallery from "@/components/media/ShotGallery";
+import ExactMapButton from "@/components/map/ExactMapButton";
 import ViewOnMap from "@/components/map/ViewOnMap";
+import { staticMapHref } from "@/lib/map/catalog";
 import DesignedPlate from "@/components/media/DesignedPlate";
 import StatsPanel, { specPill, type SpecPill, type StatMeter } from "@/components/shared/StatsPanel";
 import { weapons } from "@/data/weapons";
@@ -88,6 +90,20 @@ export default function WeaponEntry({ weapon }: { weapon: Weapon }) {
               {weapon.price}
             </p>
           ) : null}
+          <div className="mt-4 flex flex-wrap gap-2">
+            <Link
+              href={`/compare?type=weapons&a=${weapon.slug}`}
+              className="inline-flex min-h-11 items-center rounded-full border border-white/15 bg-white/[0.05] px-5 text-sm font-bold text-zinc-100 transition hover:border-pink-400/40"
+            >
+              Compare
+            </Link>
+            <Link
+              href="/weapons/tier-list"
+              className="inline-flex min-h-11 items-center rounded-full border border-white/15 px-5 text-sm font-bold text-zinc-100 transition hover:border-pink-400/40"
+            >
+              Tier list
+            </Link>
+          </div>
         </div>
       </header>
 
@@ -124,6 +140,9 @@ export default function WeaponEntry({ weapon }: { weapon: Weapon }) {
       ) : null}
 
       <ViewOnMap entityType="weapon" entitySlug={weapon.slug} />
+      {staticMapHref("weapon", weapon.slug) ? null : (
+        <ExactMapButton href={(weapon.getLinks ?? []).find((link) => link.href.includes("/map?pin="))?.href} />
+      )}
 
       {article ? (
         <section className="mt-10 max-w-3xl">

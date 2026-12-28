@@ -9,6 +9,7 @@ const groups = [
     title: "Database",
     links: [
       { title: "Vehicles", href: "/vehicles" },
+      { title: "Compare", href: "/compare" },
       { title: "Characters", href: "/characters" },
       { title: "Locations", href: "/locations" },
       { title: "Stores", href: "/stores" },
@@ -21,6 +22,7 @@ const groups = [
       { title: "Map", href: "/map" },
       { title: "Checklist", href: "/checklist" },
       { title: "Weapons", href: "/weapons" },
+      { title: "Weapon tier list", href: "/weapons/tier-list" },
       { title: "Clothing", href: "/clothing" },
       { title: "Collectibles", href: "/collectibles" },
       { title: "Shooting ranges", href: "/shooting-ranges" },

@@ -6,6 +6,7 @@ import Breadcrumb from "@/components/Breadcrumb";
 import FaqSection, { faqPageJsonLd, RelatedLinks } from "@/components/intent/FaqSection";
 import JsonLd from "@/components/JsonLd";
 import { mapPinHref } from "@/components/map/MapPinLink";
+import { exactMapHrefForPin } from "@/lib/map/exact";
 import PageShell from "@/components/PageShell";
 import AnchorList, { UpdatedLine } from "@/components/simple/AnchorList";
 import SimpleCard, { CardGrid, QuickFacts, SimpleHero } from "@/components/simple/SimpleCard";
@@ -111,6 +112,22 @@ export default async function CollectibleGuidePage({ params }: Props) {
       <p className="mt-4 max-w-3xl text-lg font-semibold leading-8 text-zinc-100">{guide.intro}</p>
 
       <QuickFacts facts={guide.quick} />
+      {(() => {
+        const itemPin = (guide.groups ?? []).flatMap((group) => group.items).find((item) => item.pin)?.pin;
+        const layerPin = layer ? getLayerPins().find((pin) => pin.category === layer.id) : undefined;
+        const href = exactMapHrefForPin(itemPin) ?? (layerPin ? exactMapHrefForPin(layerPin.id) : null) ?? exactMapHrefForPin(guide.mapLinks[0]?.pin);
+        if (!href && !layer) return null;
+        return (
+        <p className="mt-5">
+          <Link
+            href={href ?? `/map?category=${layer?.id}`}
+            className="inline-flex min-h-11 items-center rounded-full border border-violet-400/40 bg-violet-500/15 px-5 text-sm font-semibold text-violet-100 transition hover:bg-violet-500/25"
+          >
+            View exact spot on Map
+          </Link>
+        </p>
+        );
+      })()}
 
       {guide.tips && guide.tips.length > 0 ? <QuickFacts heading="Tips" wide facts={guide.tips} /> : null}
 
