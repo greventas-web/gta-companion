@@ -77,6 +77,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/editorial",
     "/image-credits",
     "/news",
+    "/patch-notes",
     "/vehicles",
     "/characters",
     "/locations",
@@ -132,6 +133,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const highPriority = new Set([
     "/updates",
+    "/patch-notes",
     "/map",
     "/checklist",
     "/missions",

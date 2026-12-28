@@ -108,7 +108,7 @@ export default function Footer() {
                 Guides
               </Link>
 
-              <Link href="/guides/patch-notes" className="block rounded-md text-sm text-zinc-300 transition hover:text-pink-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-400">
+              <Link href="/patch-notes" className="block rounded-md text-sm text-zinc-300 transition hover:text-pink-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-400">
                 Patch notes
               </Link>
 

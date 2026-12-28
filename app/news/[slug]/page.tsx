@@ -52,7 +52,11 @@ export default async function NewsArticlePage({ params }: Props) {
         ownImagesOnly
         summary={article.summary}
         facts={[{ label: "Type", value: article.category }]}
-        links={[{ href: "/guides/since-launch", label: "Since launch" }, { href: "/timeline", label: "Timeline" }]}
+        links={[
+          { href: "/guides/since-launch", label: "Since launch" },
+          { href: "/patch-notes", label: "Patch notes" },
+          { href: "/timeline", label: "Timeline" },
+        ]}
         related={others.map((item) => ({
           href: `/news/${item.slug}`,
           title: item.title,
