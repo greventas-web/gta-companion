@@ -18,8 +18,8 @@ type Props = {
 };
 
 /**
- * Reads ?pin, ?entity, ?slug and ?layer in the browser so /map itself can be served
- * as a static page from the CDN.
+ * Reads ?pin, ?item, ?entity, ?slug, ?layer and ?category in the browser so /map
+ * itself can be served as a static page from the CDN.
  */
 export default function MapLoader({ curated }: Props) {
   const params = useSearchParams();
@@ -28,8 +28,8 @@ export default function MapLoader({ curated }: Props) {
       curated={curated}
       focusPin={params.get("pin") ?? ""}
       focusEntity={params.get("entity") ?? ""}
-      focusSlug={params.get("slug") ?? ""}
-      focusLayer={params.get("layer") ?? ""}
+      focusSlug={params.get("slug") ?? params.get("item") ?? ""}
+      focusLayer={params.get("layer") ?? params.get("category") ?? ""}
     />
   );
 }

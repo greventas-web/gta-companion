@@ -61,7 +61,7 @@ export default function AtlasPopup({
   const href =
     companion?.href ??
     (companion ? LAYER_DEFS.find((layer) => layer.id === companion.category)?.href ?? null : null);
-  const link = companion ? mapPinHref(companion.id) : landmark ? mapPinHref(landmarkTrackId(landmark.id)) : null;
+  const link = companion ? mapPinHref(companion.id, companion.category) : landmark ? mapPinHref(landmarkTrackId(landmark.id)) : null;
   const x = companion?.x ?? landmark?.x ?? 0;
   const y = companion?.y ?? landmark?.y ?? 0;
   const notes = companion?.howTo || fact?.how || companion?.description || (landmark ? "A gtadb.org landmark, CC BY 4.0." : "");
@@ -154,7 +154,7 @@ export default function AtlasPopup({
             onClick={copyLink}
             className="min-h-10 rounded-full border border-white/20 px-3 text-xs font-semibold text-zinc-100"
           >
-            {copied ? "Copied" : "Copy link"}
+            {copied ? "Copied" : "Copy exact map link"}
           </button>
         </div>
         {companion?.sourceLabel ? (

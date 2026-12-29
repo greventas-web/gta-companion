@@ -68,6 +68,7 @@ export function isThinPath(path: string): boolean {
   if (parts[0] === "community" && (parts[1] === "u" || parts[1] === "p")) return true;
   // Vehicle pages stay noindex until they clear the quality bar in lib/vehicles/quality.ts.
   if (parts[0] === "vehicles" && parts.length === 2 && isIndexableVehicleSlug(parts[1])) return false;
+  if (parts[0] === "weapons" && parts[1] === "tier-list" && parts.length === 2) return false;
   if (parts[0] === "weapons" && parts.length === 2 && isIndexableWeaponSlug(parts[1])) return false;
   if (parts[0] === "missions" && parts.length === 2 && isIndexableMissionSlug(parts[1])) return false;
   return parts.length >= 2 && THIN_SECTIONS.has(parts[0]);

@@ -17,6 +17,7 @@ import SimpleCard, { CardGrid, QuickFacts } from "@/components/simple/SimpleCard
 import SupportCta from "@/components/support/SupportCta";
 import { SITE } from "@/lib/site";
 import { cardsForGuideSection, cardsForGuideText } from "@/lib/guides/itemCards";
+import { exactMapHrefForPin, firstMapPinInValue } from "@/lib/map/exact";
 import type { LongGuide, LongGuideSection, LongGuideTimelineItem } from "@/src/data/launch/long-guides/types";
 
 function formatDate(iso: string) {
@@ -189,7 +190,7 @@ function Section({ section }: { section: LongGuideSection }) {
       ) : null}
       {section.unconfirmed ? (
         <aside role="note" className="mt-5 rounded-2xl border border-amber-300/30 bg-amber-400/10 px-5 py-4">
-          <p className="text-[11px] font-black uppercase tracking-[0.18em] text-amber-200">Not confirmed yet</p>
+          <p className="text-[11px] font-black uppercase tracking-[0.18em] text-amber-200">Still being checked</p>
           <p className="mt-2 text-base leading-7 text-amber-50">{section.unconfirmed}</p>
         </aside>
       ) : null}
@@ -275,6 +276,21 @@ export default function LongGuidePage({ guide, children }: { guide: LongGuide; c
       </section>
 
       {guide.facts ? <QuickFacts wide facts={guide.facts} /> : null}
+      {(() => {
+        const pin = firstMapPinInValue(guide);
+        const href = exactMapHrefForPin(pin);
+        if (!href) return null;
+        return (
+          <p className="mt-5">
+            <Link
+              href={href}
+              className="inline-flex min-h-11 items-center rounded-full border border-violet-400/40 bg-violet-500/15 px-5 text-sm font-semibold text-violet-100 transition hover:bg-violet-500/25"
+            >
+              View exact spot on Map
+            </Link>
+          </p>
+        );
+      })()}
 
       <div className="max-w-3xl">
         <GuideItemCards items={cardsForGuideText([...guide.intro, ...(guide.facts ?? []).map((fact) => `${fact.label} ${fact.value}`)].join("\n"))} />

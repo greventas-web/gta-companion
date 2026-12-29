@@ -51,7 +51,7 @@ function Card({
   const [copied, setCopied] = useState(false);
   const titleId = useId();
   const category = MAP_CATEGORIES.find((item) => item.id === pin.category);
-  const link = mapPinHref(pin.id);
+  const link = mapPinHref(pin.id, pin.category);
 
   useEffect(() => {
     if (!copied) return;
@@ -128,7 +128,7 @@ function Card({
             onClick={copyLink}
             className="min-h-10 rounded-full border border-white/20 px-3 text-xs font-semibold text-zinc-100"
           >
-            {copied ? "Copied" : "Copy link"}
+            {copied ? "Copied" : "Copy exact map link"}
           </button>
           {pin.shortUrl ? (
             <a

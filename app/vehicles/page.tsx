@@ -19,7 +19,7 @@ const confirmed = vehicles.filter((vehicle) => vehicle.status === "Confirmed");
 
 export const metadata = pageMetadata(
   "GTA 6 Cars List",
-  `Unofficial GTA 6 cars list: ${confirmed.length} vehicles on this site, with pictures, classes, and checked stats. The in-game Progress menu counts ${vehicleCounts.total} vehicles (${vehicleCounts.baseModels} base models and ${vehicleCounts.standout} Standout vehicles).`,
+  `Unofficial GTA 6 cars list: ${confirmed.length} vehicles on this site, with pictures, classes, and checked stats.`,
 );
 
 const cards: BrowserVehicle[] = confirmed.map((vehicle) => {
@@ -71,23 +71,30 @@ export default function VehiclesPage() {
           <p className="mt-2 max-w-xl text-sm font-semibold text-zinc-200">
             Filter by class and maker, and sort by the stats we have actually checked.
           </p>
+          <Link
+            href="/compare?type=vehicles"
+            className="mt-4 inline-flex min-h-11 items-center rounded-full border border-white/15 bg-white/[0.05] px-5 text-sm font-bold text-white"
+          >
+            Compare vehicles
+          </Link>
         </div>
         <p className="px-5 py-3 text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-400 sm:px-8">{ROCKSTAR_CREDIT}</p>
       </header>
 
       <QuickFacts
         facts={[
-          { label: "Vehicles in the game", value: `${vehicleCounts.total}` },
-          { label: "Base models", value: `${vehicleCounts.baseModels} across 20 classes` },
-          { label: "Standout vehicles", value: `${vehicleCounts.standout} across 25 sets` },
-          { label: "On this list", value: `${confirmed.length}` },
+          { label: "Vehicles on this site", value: `${confirmed.length}` },
+          { label: "Standouts on this list", value: `${confirmed.filter((vehicle) => vehicle.standoutSet || vehicle.category === "Standout").length}` },
+          { label: "With a Speed bar", value: `${confirmed.filter((vehicle) => typeof vehicle.stats?.speed === "number").length}` },
+          { label: "Progress menu total", value: `${vehicleCounts.total}` },
         ]}
       />
       <p className="mt-4 max-w-3xl text-base leading-7 text-zinc-300">
         You cannot buy cars in GTA VI Story Mode. Steal or claim them, pay a registration fee from $1,400 to $100,000 to
         make them yours, and store them in one of 8 purchasable garages priced from $5,000 to $50,000. Cars and bikes also
-        need fuel or electric charging. Catalogued total as of December 23, 2026: {vehicleCounts.total} vehicles,{" "}
-        {vehicleCounts.baseModels} base models and {vehicleCounts.standout} Standout Vehicles. Fastest car:{" "}
+        need fuel or electric charging. This catalog lists {confirmed.length} confirmed vehicles. The in-game Progress menu
+        counts {vehicleCounts.total} vehicles, {vehicleCounts.baseModels} base models and {vehicleCounts.standout} Standout
+        Vehicles. Fastest car:{" "}
         <Link href="/guides/fastest-car-andrew-nodes-thrax" className="font-semibold text-pink-300 underline decoration-pink-300/40 underline-offset-4">
           Andrew Node&apos;s Thrax
         </Link>

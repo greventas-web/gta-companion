@@ -81,6 +81,14 @@ export default function Footer() {
                 Vehicles
               </Link>
 
+              <Link href="/compare" className="block rounded-md text-sm text-zinc-300 transition hover:text-pink-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-400">
+                Compare
+              </Link>
+
+              <Link href="/weapons/tier-list" className="block rounded-md text-sm text-zinc-300 transition hover:text-pink-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-400">
+                Weapon tier list
+              </Link>
+
               <Link href="/characters" className="block rounded-md text-sm text-zinc-300 transition hover:text-pink-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-400">
                 Characters
               </Link>

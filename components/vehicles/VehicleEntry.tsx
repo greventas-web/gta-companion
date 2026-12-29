@@ -24,6 +24,7 @@ function pillsFor(vehicle: Vehicle): SpecPill[] {
     specPill("Standout set", vehicle.standoutSet),
     specPill("Era", vehicle.era),
     specPill("Top speed", vehicle.topSpeed),
+    specPill("Speed", typeof vehicle.stats?.speed === "number" ? `${vehicle.stats.speed} / 10` : speedNote(vehicle)),
     specPill("Price", vehicle.price),
     specPill("Sell value", vehicle.sellValue),
     specPill("Register cost", vehicle.registerCost),
@@ -50,6 +51,12 @@ function barsFor(vehicle: Vehicle): StatMeter[] {
     { label: "Strength", value: stats?.strength },
   ];
   return bars.filter((bar) => typeof bar.value === "number");
+}
+
+function speedNote(vehicle: Vehicle) {
+  if (typeof vehicle.stats?.speed === "number") return null;
+  if (vehicle.topSpeed) return `No in-game 0–10 Speed bar. Checked top speed: ${vehicle.topSpeed}.`;
+  return "This class does not print a 0–10 Speed bar on the in-game card.";
 }
 
 function similar(vehicle: Vehicle) {
@@ -130,6 +137,14 @@ export default function VehicleEntry({ vehicle }: { vehicle: Vehicle }) {
             {vehicle.name}
           </h1>
           {maker ? <p className="mt-3 text-sm font-bold text-zinc-200">{maker}</p> : null}
+          <div className="mt-4">
+            <Link
+              href={`/compare?type=vehicles&a=${vehicle.slug}`}
+              className="inline-flex min-h-11 items-center rounded-full border border-white/15 bg-white/[0.05] px-5 text-sm font-bold text-zinc-100 transition hover:border-pink-400/40"
+            >
+              Compare
+            </Link>
+          </div>
         </div>
         <p className="px-5 py-3 text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-400 sm:px-8">
           {hero?.credit ?? (hero ? "Gameplay still" : "Needs a photo-mode shot")}

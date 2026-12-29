@@ -183,6 +183,23 @@ export const searchIndex: SearchItem[] = [
   },
 
   {
+    id: 80206,
+    title: "GTA 6 weapon tier list",
+    href: "/weapons/tier-list",
+    category: "Weapon" as const,
+    image: "/images/armory/weapons/hawk-little-morgan-cover.webp",
+    description: "S, A, B, and C ranks for GTA 6 rifles, SMGs, shotguns, pistols, snipers, heavy weapons, and melee.",
+  },
+
+  {
+    id: 80207,
+    title: "Compare GTA 6 vehicles and weapons",
+    href: "/compare",
+    category: "Guide" as const,
+    description: "Side-by-side compare tool for catalog vehicles and weapons, with shareable URLs.",
+  },
+
+  {
     id: 80205,
     title: "GTA 6 patch notes",
     href: "/patch-notes",

@@ -127,6 +127,7 @@ export default function Navbar() {
 
             <NavLink href="/map">Map</NavLink>
             <NavLink href="/checklist">Checklist</NavLink>
+            <NavLink href="/compare">Compare</NavLink>
 
             <NavLink href="/cheats">Cheats</NavLink>
 
@@ -134,9 +135,12 @@ export default function Navbar() {
               <NavLink href="/news">News</NavLink>
             </div>
 
+            <div className="hidden lg:contents">
+              <NavLink href="/partners">Partners</NavLink>
+            </div>
+
             <div className="hidden min-[1440px]:contents">
               <NavLink href="/updates">Updates</NavLink>
-              <NavLink href="/partners">Partners</NavLink>
             </div>
 
             <MegaMenu />
@@ -325,6 +329,7 @@ export default function Navbar() {
                 { title: "Guide index", href: "/guides" },
                 { title: "Map", href: "/map" },
                 { title: "Checklist", href: "/checklist" },
+                { title: "Compare", href: "/compare" },
                 { title: "Cheats", href: "/cheats" },
                 { title: "Updates", href: "/updates" },
                 { title: "Partners", href: "/partners" },

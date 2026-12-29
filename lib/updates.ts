@@ -35,6 +35,12 @@ export const updateGroups: readonly UpdateGroup[] = [
     entries: [
       {
         date: "2026-12-28",
+        title: "Catalog pages, tiers, and compare",
+        href: "/compare",
+        body: "Fifty-four weapon and vehicle pages now clear the index bar, leftover TBA and Unknown labels are cleaned up, and the site adds a Weapon Tier List plus a side-by-side Compare tool. Map links now open the exact pin, with a copy-link action on each popup.",
+      },
+      {
+        date: "2026-12-28",
         title: "This week in GTA 6",
         href: "/news/gta-vi-this-week-december-28",
         body: "The weekly roundup covers the hidden vignette setting, Nexus Mods' PC Modathon teaser, Take-Two's SixM filings, and the fact that the December 8 patch is still the latest.",

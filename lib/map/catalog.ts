@@ -13,7 +13,6 @@ import { mapPlacements } from "@/src/data/map/placements";
 import { expandLayerPins, type RawLayerData } from "@/lib/map/layers";
 import {
   hrefForEntity,
-  mapFocusHref,
   type CompanionPin,
   type MapEntityType,
   type MapPlacement,
@@ -76,7 +75,11 @@ export function staticMapHref(entityType: string, entitySlug: string): string | 
     (pin) => pin.entityType === entityType && pin.entitySlug === entitySlug
   );
   if (matches.length === 0) return null;
-  return mapFocusHref(matches[0].entityType, entitySlug);
+  const pin = matches[0];
+  const params = new URLSearchParams();
+  params.set("category", pin.category);
+  params.set("pin", pin.id);
+  return `/map?${params.toString()}`;
 }
 
 export function staticPinByTitle(title: string): CompanionPin | undefined {
