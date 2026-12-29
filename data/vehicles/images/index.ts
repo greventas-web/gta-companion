@@ -87,6 +87,7 @@ import western_zombie_bobber from "./western-zombie-bobber";
 import yesteryear_boomazoom from "./yesteryear-boomazoom";
 import { expansionBatch1ImageMaps } from "./expansion-batch1";
 import { expansionBatch2ImageMaps } from "./expansion-batch2";
+import { expansionBatch3ImageMaps } from "./expansion-batch3";
 
 /** Keyed by vehicle slug. Add a file and a line here when a new car is added. */
 export const vehicleImageMaps: Record<string, VehicleImageMap> = {
@@ -178,6 +179,7 @@ export const vehicleImageMaps: Record<string, VehicleImageMap> = {
   [yesteryear_boomazoom.slug]: yesteryear_boomazoom,
   ...expansionBatch1ImageMaps,
   ...expansionBatch2ImageMaps,
+  ...expansionBatch3ImageMaps,
 };
 
 export function framesFor(slug: string) {

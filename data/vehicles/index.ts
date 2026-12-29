@@ -33,6 +33,8 @@ import { fillConfirmed, vehicleFill } from "./fill";
 import { standoutVehicles } from "./standouts";
 import { applyVehicleExpansion } from "./expansion-batch1";
 import { applyVehicleExpansionBatch2 } from "./expansion-batch2";
+import { applyVehicleExpansionBatch3 } from "./expansion-batch3";
+import { applyScoopVehicleUpdates } from "./scoop-updates";
 import { applyVehicleCleanup } from "./cleanup";
 
 const priorSlugs = new Set(
@@ -267,7 +269,10 @@ const batch1Vehicles: Vehicle[] = applyVehicleExpansion(deepenedVehicles);
 /** Batch 2 adds 96 confirmed cars, including Buckingham Swift, without duplicating slugs. */
 const expandedVehicles: Vehicle[] = applyVehicleExpansionBatch2(batch1Vehicles);
 
-export const vehicles: Vehicle[] = expandedVehicles.map(applyVehicleCleanup);
+/** Batch 3 adds the six SCOOP Standouts that had no catalog page. */
+const batch3Vehicles: Vehicle[] = applyVehicleExpansionBatch3(expandedVehicles);
+
+export const vehicles: Vehicle[] = applyScoopVehicleUpdates(batch3Vehicles.map(applyVehicleCleanup));
 
 export const confirmedVehicles = vehicles.filter(
   (vehicle) => vehicle.status === "Confirmed"

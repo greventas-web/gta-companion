@@ -41,6 +41,7 @@ const CATEGORY_BY_SLUG: Record<string, string> = {
   "fastest-car-andrew-nodes-thrax": "Vehicles",
   "best-cars-to-steal": "Vehicles",
   "hidden-cars": "Vehicles",
+  "scoop-containers": "Vehicles",
   "north-vice-city-cars": "Vehicles",
   "key-lento-cars": "Vehicles",
   "port-gellhorn-cars": "Vehicles",

@@ -25,6 +25,8 @@ const groups = [
       { title: "Weapon tier list", href: "/weapons/tier-list" },
       { title: "Clothing", href: "/clothing" },
       { title: "Collectibles", href: "/collectibles" },
+      { title: "SCOOP containers", href: "/guides/scoop-containers" },
+      { title: "Luxury watches", href: "/collectibles/luxury-watches" },
       { title: "Shooting ranges", href: "/shooting-ranges" },
     ],
   },

@@ -192,6 +192,24 @@ export const searchIndex: SearchItem[] = [
   },
 
   {
+    id: 80208,
+    title: "GTA 6 luxury watches",
+    href: "/collectibles/luxury-watches",
+    category: "Guide" as const,
+    image: "/images/guides/luxury-watch.webp",
+    description: "All 34 luxury watch locations, including the Belpoint yacht safe.",
+  },
+
+  {
+    id: 80209,
+    title: "GTA 6 collectible card sets",
+    href: "/collectibles/card-sets",
+    category: "Guide" as const,
+    image: "/images/guides/collectible-card-gold.webp",
+    description: "All 18 card sets, gold cards, and cards hidden in safes.",
+  },
+
+  {
     id: 80207,
     title: "Compare GTA 6 vehicles and weapons",
     href: "/compare",

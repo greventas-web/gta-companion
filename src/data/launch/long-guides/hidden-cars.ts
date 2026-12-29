@@ -240,6 +240,7 @@ export const hiddenCarsGuide: LongGuide = {
     { href: "/collectibles/1010-murals", title: "1010 Murals and the Cheetah", kind: "collectible" },
     { href: "/guides/permanent-stat-upgrades", title: "Permanent stat upgrades", kind: "guide" },
     { href: "/fastest-cars", title: "Fastest cars", kind: "vehicle" },
+    { href: "/guides/scoop-containers", title: "SCOOP containers", kind: "vehicle" },
     { href: "/guides/safe-codes", title: "Safe and door codes", kind: "guide" },
     { href: "/guides/properties-and-garages", title: "Properties and garages", kind: "property" },
     { href: "/vehicles", title: "All vehicles", kind: "vehicle" },
