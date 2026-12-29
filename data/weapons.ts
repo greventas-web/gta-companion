@@ -19,6 +19,7 @@ import { legacyWeaponStills } from "@/src/data/weapons/legacy-stills";
 import { fillSources } from "@/src/data/launch/fill-sources";
 import { gtaPlaybookWeapons, shopNotes } from "@/src/data/weapons/shop-notes";
 import { applyWeaponExpansion } from "@/src/data/weapons/expansion-batch1";
+import { applyWeaponFill } from "@/src/data/weapons/expansion-fill";
 
 const PRICE_SOURCES = [fillSources.gameChecklistsWeapons, fillSources.clutchbaseWeapons];
 
@@ -401,7 +402,7 @@ const assembledWeapons: Weapon[] = [
 ];
 
 /** Batch 1 adds 33 confirmed weapons and upgrades any stub that shares a slug. */
-export const weapons: Weapon[] = applyWeaponExpansion(assembledWeapons);
+export const weapons: Weapon[] = applyWeaponFill(applyWeaponExpansion(assembledWeapons));
 
 export const confirmedWeapons = weapons.filter(
   (weapon) => weapon.status === "Confirmed"

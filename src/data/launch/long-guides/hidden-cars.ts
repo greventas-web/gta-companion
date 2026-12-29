@@ -27,7 +27,7 @@ export const hiddenCarsGuide: LongGuide = {
     "GTA 6 Gold Rush Tempesta",
     "GTA 6 gold vehicles",
   ],
-  updated: "2026-12-06",
+  updated: "2026-12-29",
   image: "/images/showroom/vehicles/imponte-phoenix.webp",
   imageAlt: "An Imponte Phoenix on a sunlit Vice City coastal road",
   kind: "vehicle",

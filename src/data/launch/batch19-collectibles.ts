@@ -402,7 +402,7 @@ export const batch19CollectibleGuides: CollectibleGuide[] = [
       {
         question: "Where do you find luxury watches in GTA 6?",
         answer:
-          "Many are a Key Valuable in a gang hideout, and several are in a house safe or on a bedside table in a villa. Of the 31 confirmed spots, Mariana has 8, Kelly has 1, Vice-Dale has 19, Leonard has 1 and Lummox has 2. Hideouts are guarded, and sneaking in from the roof often works at Casa Guardia and the Catalan Key mansion.",
+          "Many are a Key Valuable in a gang hideout, and several are in a house safe or on a bedside table in a villa. This page lists all 34: Mariana has 8, Kelly has 1, Vice-Dale has 19, Leonard has 1 and Lummox has 2, plus the three that move or depend on a choice. Hideouts are guarded, and sneaking in from the roof often works at Casa Guardia and the Catalan Key mansion.",
         sources: luxuryWatchSources,
       },
       {

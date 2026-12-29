@@ -40,7 +40,7 @@ body:has(.map-atlas-page) footer {
 }
 
 .companion-map .atlas-sidebar {
-  background: linear-gradient(180deg, rgba(12, 7, 20, 0.98), rgba(8, 6, 16, 0.98));
+  background: #0c0714;
   box-sizing: border-box;
 }
 

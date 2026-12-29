@@ -163,6 +163,8 @@ export const scoopContainersGuide: LongGuide = {
   related: [
     { href: "/vehicles/black-widow-emerus", title: "Black Widow Emerus", kind: "vehicle", image: "/images/showroom/vehicles/black-widow-emerus.webp", imageAlt: "Black Widow Emerus on a sunny coastal road" },
     { href: "/vehicles/vapid-murica-dominator", title: "Murica Dominator", kind: "vehicle", image: "/images/showroom/vehicles/vapid-murica-dominator.webp", imageAlt: "Murica Dominator on a sunny coastal road" },
+    { href: "/vehicles/cuban-hermes", title: "Cuban Hermes", kind: "vehicle", image: "/images/showroom/vehicles/cuban-hermes.webp", imageAlt: "Cuban Hermes on a sunny coastal road" },
+    { href: "/vehicles/obsidian-sovereign", title: "Obsidian Sovereign", kind: "vehicle", image: "/images/showroom/vehicles/obsidian-sovereign.webp", imageAlt: "Obsidian Sovereign on a sunny coastal road" },
     { href: "/collectibles/luxury-watches", title: "Luxury watches", kind: "collectible", image: "/images/guides/luxury-watch.webp", imageAlt: "A steel-blue luxury watch" },
     { href: "/guides/hidden-cars", title: "Hidden and rare cars", kind: "vehicle" },
     { href: "/guides/collectible-cards", title: "Collectible cards", kind: "collectible" },

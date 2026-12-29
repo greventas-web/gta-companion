@@ -72,6 +72,10 @@ function rewriteText(text: string, vehicle: Vehicle) {
         : "Scan with WAiNK for the current register cost.",
     )
     .replace(
+      /Register cost Unknown/g,
+      vehicle.registerCost ? `Register cost ${vehicle.registerCost}` : "Scan with WAiNK for the register cost",
+    )
+    .replace(
       /A class speed rank is not listed here yet, because this page does not have a confirmed speed bar for that list\./g,
       speedCopy(vehicle),
     )

@@ -278,7 +278,7 @@ export const batch18CollectibleGuides: CollectibleGuide[] = [
       },
       {
         label: "Watches",
-        value: "31 of the 34 luxury watch spots are confirmed on the luxury watches page, and you wear them from the wardrobe at home under Accessories",
+        value: "All 34 luxury watch spots are listed on the luxury watches page, and you wear them from the wardrobe at home under Accessories",
       },
     ],
     groups: [
@@ -524,7 +524,7 @@ export const batch18CollectibleGuides: CollectibleGuide[] = [
             slug: "luxury-watches",
             name: "Luxury watches",
             value: "34",
-            line: "31 of the 34 luxury watch spots are confirmed on the luxury watches page, and you wear them from the wardrobe at home under Accessories.",
+            line: "All 34 luxury watch spots are listed on the luxury watches page, and you wear them from the wardrobe at home under Accessories.",
             facts: [{ label: "Count", value: "34" }, { label: "Worn from", value: "Wardrobe at home, Accessories" }],
           },
         ],
@@ -578,7 +578,7 @@ export const batch18CollectibleGuides: CollectibleGuide[] = [
       {
         question: "Where are the luxury watches in GTA 6?",
         answer:
-          "31 of the 34 spots are confirmed on the luxury watches page, and you wear them from the wardrobe at home under Accessories.",
+          "All 34 spots are listed on the luxury watches page, and you wear them from the wardrobe at home under Accessories.",
         sources: magazineStyleSources,
       },
       {
