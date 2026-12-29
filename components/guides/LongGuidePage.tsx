@@ -17,6 +17,7 @@ import SimpleCard, { CardGrid, QuickFacts } from "@/components/simple/SimpleCard
 import SupportCta from "@/components/support/SupportCta";
 import { SITE } from "@/lib/site";
 import { cardsForGuideSection, cardsForGuideText } from "@/lib/guides/itemCards";
+import { relatedCatalogArt } from "@/lib/guides/relatedArt";
 import { exactMapHrefForPin, firstMapPinInValue } from "@/lib/map/exact";
 import type { LongGuide, LongGuideSection, LongGuideTimelineItem } from "@/src/data/launch/long-guides/types";
 
@@ -363,7 +364,10 @@ export default function LongGuidePage({ guide, children }: { guide: LongGuide; c
       <SourceList sources={guide.sources} className="mt-8 max-w-3xl" />
 
       <CardGrid heading="Related">
-        {assignCards(guide.related.map((link) => ({ ...link, id: link.href, title: link.title, kind: link.kind, preferred: link.image || "", imageAlt: link.imageAlt })), { reserved: guide.image ? [guide.image] : [] }).map((link: { href: string; title: string; line?: string; src?: string; alt?: string; imageAlt?: string; kind?: string }) => (
+        {assignCards(guide.related.map((link) => {
+          const catalog = relatedCatalogArt(link.href);
+          return { ...link, id: link.href, title: link.title, kind: link.kind, preferred: link.image || catalog?.src || "", imageAlt: link.imageAlt || catalog?.alt };
+        }), { reserved: guide.image ? [guide.image] : [] }).map((link: { href: string; title: string; line?: string; src?: string; alt?: string; imageAlt?: string; kind?: string }) => (
           <SimpleCard key={link.href} href={link.href} title={link.title} line={link.line} image={link.src || undefined} imageAlt={link.alt || link.imageAlt} kind={link.kind} />
         ))}
       </CardGrid>

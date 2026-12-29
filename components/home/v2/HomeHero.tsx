@@ -23,7 +23,7 @@ function HeroCopy() {
           <span className="absolute inline-flex h-full w-full rounded-full bg-pink-400 opacity-75 motion-safe:animate-ping" />
           <span className="relative inline-flex h-2 w-2 rounded-full bg-pink-400" />
         </span>
-        Leonida database · Updated Dec 24, 2026
+        Leonida database · Updated Dec 29, 2026
       </span>
 
       <h1 className="mt-4 font-black leading-[0.9] tracking-[-0.045em] text-white drop-shadow-[0_8px_28px_rgba(0,0,0,.65)]">

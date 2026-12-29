@@ -79,6 +79,45 @@ const patches: ScoopPatch[] = [
     whereToFind: "SCOOP container in the Hamlet junkyard beside the old school bus. Move the forklift first.",
     mapPins: [{ pin: "layer:scoop:scoop-muckspreader-bandito", label: "Hamlet container" }],
   },
+  {
+    slug: "cuban-hermes",
+    registerCost: "$21,650",
+    sellValue: "$5,850",
+    tracker: "Standard",
+    whereToFind:
+      "SCOOP crate at the bottom of the container stack on the southwest dock of Draper Island. Move the blocking container with the orange utility vehicle, then cut the lock with the Cut-Off Tool from Meet the Heders.",
+    mapPins: [{ pin: "layer:scoop:scoop-cuban-hermes", label: "Draper Island container" }],
+    howToGetSteps: [
+      "Finish Meet the Heders and take the Cut-Off Tool.",
+      "On the southwest dock of Draper Island, move the blocking container with the orange utility vehicle parked there.",
+      "Cut the crate lock and drive the Cuban Hermes out.",
+      "Register it at a Pay 'n' Spray if you want to keep it.",
+    ],
+  },
+  {
+    slug: "obsidian-sovereign",
+    registerCost: "$6,150",
+    whereToFind:
+      "SCOOP crate on top of a container stack northeast of the Top Fun Drones race on Draper Island. Drive a truck underneath, jump up, and cut the lock with the Cut-Off Tool from Meet the Heders.",
+    mapPins: [{ pin: "layer:scoop:scoop-obsidian-sovereign", label: "Draper Island container" }],
+    howToGetSteps: [
+      "Finish Meet the Heders and take the Cut-Off Tool.",
+      "Find the container stack northeast of the Top Fun Drones race on Draper Island.",
+      "Drive a truck under the stack, jump onto the crate, and cut the lock.",
+      "Scan the Obsidian Sovereign before you decide whether to keep it.",
+    ],
+  },
+  {
+    slug: "chrome-street-blazer",
+    whereToFind:
+      "SCOOP container on a construction site north of Mitchell Auto Center and the Starlet Motel. Needs the Cut-Off Tool from Meet the Heders.",
+    mapPins: [{ pin: "layer:scoop:scoop-chrome-street-blazer", label: "Port Gellhorn container" }],
+    howToGetSteps: [
+      "Finish Meet the Heders and take the Cut-Off Tool.",
+      "Go to the roadworks north of the Starlet Motel in Port Gellhorn.",
+      "Cut the container lock and take the Chrome Street Blazer.",
+    ],
+  },
 ];
 
 const bySlug = new Map(patches.map((patch) => [patch.slug, patch]));
@@ -88,11 +127,12 @@ export function applyScoopVehicleUpdates(catalog: Vehicle[]): Vehicle[] {
     const patch = bySlug.get(vehicle.slug);
     if (!patch) return vehicle;
     const fields: Partial<Vehicle> = {
-      sellValue: patch.sellValue,
-      registerCost: patch.registerCost,
-      tracker: patch.tracker,
-      whereToFind: patch.whereToFind,
-      mapPins: patch.mapPins,
+      sellValue: patch.sellValue ?? vehicle.sellValue,
+      registerCost: patch.registerCost ?? vehicle.registerCost,
+      tracker: patch.tracker ?? vehicle.tracker,
+      whereToFind: patch.whereToFind ?? vehicle.whereToFind,
+      mapPins: patch.mapPins ?? vehicle.mapPins,
+      howToGetSteps: patch.howToGetSteps ?? vehicle.howToGetSteps,
     };
     const priceLine = [
       fields.sellValue ? `Sell value ${fields.sellValue}.` : "",
@@ -116,7 +156,7 @@ export function applyScoopVehicleUpdates(catalog: Vehicle[]): Vehicle[] {
       ...vehicle,
       ...fields,
       paragraphs: vehicle.paragraphs?.map(rewrite),
-      howToGetSteps: vehicle.howToGetSteps?.map(rewrite),
+      howToGetSteps: fields.howToGetSteps?.map(rewrite),
       locations: vehicle.locations?.map((location) => ({
         ...location,
         detail: place ?? location.detail,

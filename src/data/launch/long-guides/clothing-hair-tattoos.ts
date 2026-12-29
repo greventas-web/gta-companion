@@ -97,7 +97,7 @@ export const clothingHairTattoosGuide: LongGuide = {
       heading: "Discovered styles: magazines and watches",
       paragraphs: [
         "Some hairstyles, makeup looks and tattoos aren't in the shops until you find them. Style magazines around Leonida unlock them, and these are different from the magazines and comics you pick up and read. Don't pick them up. Hold Up on the D-pad to open WAiNK and scan the cover with R1 or RB. The new look then shows up at salons or tattoo parlors.",
-        "Luxury watches count as discovered styles too. You pick those up when you see a gold icon, and many sit in gang hideouts. Track the lot under Progress, then Collections, then Discovered Styles. The full lists of Jason and Lucia's magazine styles, and all 17 tattoo magazines, are on their own pages. 31 of the 34 luxury watch spots are confirmed on the luxury watches page.",
+        "Luxury watches count as discovered styles too. You pick those up when you see a gold icon, and many sit in gang hideouts. Track the lot under Progress, then Collections, then Discovered Styles. The full lists of Jason and Lucia's magazine styles, and all 17 tattoo magazines, are on their own pages. All 34 luxury watch spots are listed on the luxury watches page.",
       ],
       table: {
         caption: "Discovered styles",

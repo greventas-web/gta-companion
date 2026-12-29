@@ -1068,7 +1068,7 @@ export default function CommunityMap({
       </div>
       {selected && !suggesting ? (
         <div className="pointer-events-none absolute inset-x-3 bottom-3 z-[1120] md:inset-x-auto md:bottom-auto md:right-16 md:top-16 md:w-[22rem]">
-          <div className="pointer-events-auto max-h-[56vh] overflow-y-auto md:max-h-[calc(100%-8rem)]">
+          <div className="pointer-events-auto max-h-[min(52dvh,calc(100dvh-8.5rem))] overflow-y-auto overscroll-contain md:max-h-[calc(100%-8rem)]">
             <AtlasPopup
               selection={selected}
               done={

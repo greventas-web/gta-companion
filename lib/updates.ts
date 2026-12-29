@@ -35,6 +35,12 @@ export const updateGroups: readonly UpdateGroup[] = [
     entries: [
       {
         date: "2026-12-29",
+        title: "Pickup weapons, scoop pins, and watch counts",
+        href: "/weapons",
+        body: "Melee tools, throwables, the flare gun, stun gun, and speargun now list where to pick them up. Cuban Hermes, Obsidian Sovereign, and Chrome Street Blazer pages open the exact SCOOP pin, leftover register-cost Unknown labels are gone, luxury-watch copy now says all 34, and related guide cards use the catalog photo.",
+      },
+      {
+        date: "2026-12-29",
         title: "SCOOP containers, watches, and cards",
         href: "/guides/scoop-containers",
         body: "A SCOOP containers guide now covers the Cut-Off Tool, the vehicle boxes, and named loot. Six missing container vehicles have pages, luxury watches list all 34 confirmed finds, the Belpoint yacht code is on the safe-codes page, and notable cards include gold cards and cards in safes, with exact map pins.",

@@ -84,7 +84,7 @@ export default function Page() {
           Newer lists cover the{" "}
           <Link href="/collectibles/magazine-tattoos" className="text-violet-200 underline underline-offset-4">17 magazine tattoos</Link>,{" "}
           <Link href="/collectibles/magazine-styles" className="text-violet-200 underline underline-offset-4">Jason and Lucia magazine styles</Link>,{" "}
-          <Link href="/collectibles/luxury-watches" className="text-violet-200 underline underline-offset-4">luxury watches (31 of 34 confirmed)</Link>,{" "}
+          <Link href="/collectibles/luxury-watches" className="text-violet-200 underline underline-offset-4">all 34 luxury watches</Link>,{" "}
           <Link href="/collectibles/target-decks" className="text-violet-200 underline underline-offset-4">Bret&apos;s 15 Target Decks</Link> and the{" "}
           <Link href="/collectibles/burg-underwater-labs" className="text-violet-200 underline underline-offset-4">five BURG underwater labs</Link>.
           Earlier this month: the{" "}
