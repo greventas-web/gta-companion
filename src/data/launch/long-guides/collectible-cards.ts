@@ -8,9 +8,9 @@ export const collectibleCardsGuide: LongGuide = {
   description:
     "How GTA 6 collectible cards and Cocaine Flamingos work: where cards hide, how many sets 100% needs, and which flamingos actually count. Unofficial.",
   keywords: ["GTA 6 collectible cards", "GTA 6 flamingos", "Don't Touch My Deck", "GTA 6 cocaine flamingo"],
-  updated: "2026-12-17",
-  image: "/images/official/frames/flamingo.webp",
-  imageAlt: "Flamingos over a Leonida wetland. Image: Rockstar Games",
+  updated: "2026-12-29",
+  image: "/images/guides/collectible-card-gold.webp",
+  imageAlt: "A gold collectible card on a wooden shelf in bright daylight",
   kind: "guide",
   intro: [
     "Two of the collectibles people search first are easy to miscount. There are 480 cards in 18 sets, and you cannot buy them. There are 125 Cocaine Flamingos, and any 100 count, but only the ones with a black-and-white beak. A yellow-and-black beak is decoration. Shoot the body of a real one to break it.",
@@ -55,6 +55,44 @@ export const collectibleCardsGuide: LongGuide = {
       paragraphs: [
         "Real Cocaine Flamingos have a black-and-white beak. Shoot the body. The yellow-and-black-beaked birds are set dressing, and emptying a magazine into one does not move the counter. Any 100 of the 125 real ones satisfy the checklist, so you can leave 25. You do not need a route that snakes every county if Progress already says 100. You do need to learn the beak, or you will 'finish' a block and see the number stuck.",
         "Breaking 50 unlocks the Inflatable Flamingo cheat once the story is done. Fifty is not the checklist. One hundred is. The cheat menu does not appear until the story ends anyway, and each cheat has its own challenge. The flamingo one is this 50. Entering codes is the phone, hold L1 and R1, then the inputs. Using any cheat turns off trophies and saving for the rest of that session. Reload before you go back to card shelves if you were only curious. The [cheats page](/cheats) has the rest of the table, including the ones whose button codes we have not fully confirmed.",
+      ],
+    },
+    {
+      id: "notable",
+      heading: "Cards with a real address",
+      paragraphs: [
+        "Open the notable pins: [Vicki on the Southside roof](/map?category=cards&pin=layer:cards:da762387), [Harold Toye Pink](/map?category=cards&pin=layer:cards:3b35b876), [Demario Richardson Gold](/map?category=cards&pin=layer:cards:879fe1af), [Anthony Herndon Gold](/map?category=cards&pin=layer:cards:c0cb96f3), [Leroy Rook Gold](/map?category=cards&pin=layer:cards:0660176d), [Vanessa Gold](/map?category=cards&pin=layer:cards:0bbdba4c) and [Laki Maivia Bronze](/map?category=cards&pin=layer:cards:d0abaaaf). Most map pins only name the card and the area. These are the spots two guides describe the same way. The Vicki card has two copies. In Chapter 2 it is on the restroom floor of the Starlet Motel office, east of Port Gellhorn. After Checking Out, the motel copy is gone, and the same Standard card is under a chair on the Southside apartment roof at SW 10th Avenue and SW 11th Street. The existing map pin is that Southside roof, not the motel. GTA BOOM's Starlet Motel note is the Chapter 2 copy of the same card.",
+        "Harold Toye (Pink) is in the detached garage of the pink mansion on Flamingo Parkway in Waning Sands, on a shelf against the back wall. The map pin sits at that garage. The older Vinewood Beach label was the nearest district name on one map, not a second location. GTA BOOM and the later card lists both put the pink garage in Waning Sands.",
+        "Gold cards are the ones players hunt first. Demario Richardson (Gold) is in the Buck's Pawn Shop stockroom in Port Gellhorn. Anthony Herndon (Gold) is in a small safe in the Sunrise Motel garage in Tequesta; crack it, no code. Leroy Rook (Gold) is in a small safe on a closet shelf in the cream house on Harmony Drive in Belville. Vanessa (Gold) is in the back-room safe at Uncle Jack's Liquor in Bayside. That store safe uses the code for your save, not a universal number. Maleek Rivers (Gold) is in a safe in the southern storage unit on Ocean Beach. Lexi Campbell (Gold) is in the drive-in storage safe in Port Gellhorn. Quinton Allen (Gold) is in a safe in the Emerald Springs swamp shack.",
+        "Cards in safes are not only gold. Laki Maivia (Bronze) is in the Cottonmouth Lake trailer safe, code 44017, which is already on the [safe codes](/guides/safe-codes) page. Leroy Rook (Silver) is in the Apollo Aggregates office safe east of Hamlet. A keypad safe needs its code, a sticky bomb, or a worker who gives the code up. A small safe with no keypad can be cracked.",
+      ],
+      table: {
+        caption: "Notable cards and exact map pins",
+        head: ["Card", "Where", "Map"],
+        rows: [
+          ["Vicki", "Starlet Motel in Chapter 2, or the Southside roof later", "Exact pin on the map"],
+          ["Harold Toye (Pink)", "Pink garage on Flamingo Parkway, Waning Sands", "Exact pin on the map"],
+          ["Demario Richardson (Gold)", "Buck's Pawn Shop stockroom, Port Gellhorn", "Exact pin on the map"],
+          ["Anthony Herndon (Gold)", "Sunrise Motel garage safe, Tequesta", "Exact pin on the map"],
+          ["Leroy Rook (Gold)", "Harmony Drive closet safe, Belville", "Exact pin on the map"],
+          ["Vanessa (Gold)", "Uncle Jack's Liquor back-room safe, Bayside", "Exact pin on the map"],
+          ["Laki Maivia (Bronze)", "Cottonmouth Lake trailer safe, code 44017", "Exact pin on the map"],
+        ],
+      },
+      image: {
+        src: "/images/guides/collectible-card-gold.webp",
+        alt: "A gold collectible card on a wooden shelf in bright daylight",
+        caption: "Gold cards are ordinary pickups with a gold finish. Several of them sit in safes.",
+        width: 1280,
+        height: 720,
+      },
+    },
+    {
+      id: "gold-list",
+      heading: "Gold cards on the map",
+      paragraphs: [
+        "The map lists 55 gold cards, one in most sets. Open the card layer and search for Gold, or use the pins below for the gold cards whose rooms two guides describe. The rest still have a pin with the card name and area. A gold card does not unlock a separate trophy. It only fills that slot in its set.",
+        "Ian Harris (Gold) is in a Leaf Links mansion garage on Delamore Drive. Leon Correo (Gold) is on the TV stand of a Ravella Drive mansion in Capri. Carlos Larios (Gold) is under a lawn chair on the yellow apartments on NW 9th Street in Rockridge. Julian Cruz (Gold) is on an office pinboard in Little Cuba. These are examples, not the full 55. Collections remains the scoreboard.",
       ],
     },
     {
@@ -114,6 +152,8 @@ export const collectibleCardsGuide: LongGuide = {
     { href: "/checklist", title: "Checklist", line: "Card and flamingo rows, saved here", image: "/images/official/media/screenshots-places-vice-city-vice-city-16.webp", imageAlt: "A man in a bucket hat on a Vice City street. Image: Rockstar Games", kind: "collectible" },
     { href: "/cheats", title: "Cheats", line: "The flamingo cheat and the lock", image: "/images/official/media/artwork-jason-and-lucia-02-jason-and-lucia-02-landscape.webp", imageAlt: "Jason and Lucia on a Vice City dock. Image: Rockstar Games", kind: "cheat" },
     { href: "/collectibles", title: "Collectibles", line: "The rest of the catalog", image: "/images/official/media/screenshots-places-vice-city-vice-city-12.webp", imageAlt: "Vice City in daylight. Image: Rockstar Games", kind: "collectible" },
+    { href: "/guides/scoop-containers", title: "SCOOP containers", line: "Locked boxes, including a few cards", kind: "collectible" },
+    { href: "/guides/safe-codes", title: "Safe codes", line: "Fixed codes, including card safes", kind: "money" },
     { href: "/guides/clothing-hair-tattoos", title: "Styles and magazines", line: "WAiNK prompts that are not cards", image: "/images/footage/guides/big-shots-outfit.webp", imageAlt: "An outfit from our gameplay", kind: "clothing" },
   ],
   replaces: [],

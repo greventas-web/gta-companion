@@ -51,7 +51,7 @@ export const LAYER_DEFS = [
   { id: "barbers", label: "Barbers and tattoos", entityType: "store", group: "shops", item: "Barber or tattoo shop", blurb: "Hair and ink", href: "/stores", defaultOn: false, color: "#2dd4bf" },
   { id: "car-services", label: "Car services", entityType: "store", group: "shops", item: "Car service", blurb: "Paint, mods, garages and washes", href: "/stores", defaultOn: false, color: "#a78bfa" },
   { id: "food-drink", label: "Food and drink", entityType: "store", group: "shops", item: "Food and drink spot", blurb: "Cafes, bars and street food", href: "/stores", defaultOn: false, color: "#fb7185" },
-  { id: "scoop", label: "SCOOP containers", entityType: "collectible", group: "loot", item: "SCOOP container", blurb: "Locked shipping containers", href: "/collectibles", defaultOn: false, color: "#f5c542" },
+  { id: "scoop", label: "SCOOP containers", entityType: "collectible", group: "loot", item: "SCOOP container", blurb: "Locked shipping containers", href: "/guides/scoop-containers", defaultOn: false, color: "#f5c542" },
   { id: "packages", label: "Hidden packages", entityType: "collectible", group: "loot", item: "Hidden package", blurb: "One-off pickups", href: "/collectibles", defaultOn: false, color: "#d4f542" },
   { id: "loot", label: "Yellow lockboxes", entityType: "collectible", group: "loot", item: "Yellow lockbox", blurb: "Small lockboxes with a random stash", href: "/collectibles", defaultOn: false, color: "#f5c542" },
   { id: "kitty", label: "Kitty Litter labs", entityType: "location", group: "loot", item: "Kitty Litter lab", blurb: "Tyrone's drug labs", href: "/collectibles/kitty-litter-labs", defaultOn: false, color: "#f5c542" },

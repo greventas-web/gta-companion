@@ -30,6 +30,18 @@ export type UpdateGroup = {
  */
 export const updateGroups: readonly UpdateGroup[] = [
   {
+    id: "december-29-scoop-watches-cards",
+    title: "December 29",
+    entries: [
+      {
+        date: "2026-12-29",
+        title: "SCOOP containers, watches, and cards",
+        href: "/guides/scoop-containers",
+        body: "A SCOOP containers guide now covers the Cut-Off Tool, the vehicle boxes, and named loot. Six missing container vehicles have pages, luxury watches list all 34 confirmed finds, the Belpoint yacht code is on the safe-codes page, and notable cards include gold cards and cards in safes, with exact map pins.",
+      },
+    ],
+  },
+  {
     id: "december-28-weekly",
     title: "December 28",
     entries: [

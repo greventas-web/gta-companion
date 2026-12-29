@@ -52,6 +52,7 @@ import { dec17Guides } from "./dec17-batch";
 import { christmasHouseSnowGuide } from "./gta-6-christmas-house-snow";
 import { andrewNodesThraxGuide } from "./fastest-car-andrew-nodes-thrax";
 import { bestLoadoutEarlyGameGuide } from "./best-gta-6-loadout-early-game";
+import { scoopContainersGuide } from "./scoop-containers";
 
 export type { LongGuide, LongGuideImage, LongGuideSection } from "./types";
 
@@ -104,6 +105,7 @@ export const longGuides: LongGuide[] = [
   controlsAndSettingsGuide,
   combatAndWeaponsGuide,
   hiddenCarsGuide,
+  scoopContainersGuide,
   northViceCityCarsGuide,
   keyLentoCarsGuide,
   portGellhornCarsGuide,

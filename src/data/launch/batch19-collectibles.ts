@@ -15,17 +15,18 @@ export const batch19CollectibleGuides: CollectibleGuide[] = [
   {
     slug: "luxury-watches",
     title: "Luxury watches",
-    heading: "Luxury watch locations (31 of 34 confirmed)",
-    metaTitle: "GTA 6 Luxury Watches – 31 of 34 Locations",
+    heading: "Luxury watch locations (all 34 confirmed)",
+    metaTitle: "GTA 6 Luxury Watches – All 34 Locations",
     metaDescription:
-      "Where to find GTA 6's luxury watches: 31 of the 34 spots that two guides agree on, by county, with the safe, hideout and Domestobot tricks, plus the last three still being confirmed. Unofficial.",
-    line: "34 watches, with 31 spots confirmed so far.",
+      "Where to find all 34 GTA 6 luxury watches, by county, with the Belpoint yacht safe code, the VR gamer house, Naked Gene and the Little Cuba safe. Unofficial.",
+    line: "All 34 watches, with exact map pins where the spot is fixed.",
     intro:
-      "There are 34 luxury watches, one of four Discovered Styles groups alongside 13 Jason styles, 15 Lucia styles and 17 tattoo magazines, 79 looks in all, and 100% needs any 70 of them. Progress, then Collections, then Exploration, then Discovered Styles shows how many you have, but not their names, so the ones you've collected are worn from the home wardrobe under Accessories, and collecting them unlocks the time-of-day cheats listed on the cheats page. Many are a Key Valuable inside a gang hideout, several more are in a house safe or on a bedside table in a villa, and this page confirms 31 spots that two guides agree on, with the last three still being checked, and we'll update this page when a second guide confirms them.",
+      "There are 34 luxury watches, one of four Discovered Styles groups alongside 13 Jason styles, 15 Lucia styles and 17 tattoo magazines, 79 looks in all, and 100% needs any 70 of them. Progress, then Collections, then Exploration, then Discovered Styles shows how many you have, but not their names, so the ones you've collected are worn from the home wardrobe under Accessories, and collecting them unlocks the time-of-day cheats listed on the cheats page. Many are a Key Valuable inside a gang hideout, several more are in a house safe or on a bedside table in a villa. This page now lists all 34. Three of them move or depend on a choice: the VR gamer's Quantum, Naked Gene's Haute Grandeur, and the Little Cuba safe. The SCOOP containers guide covers the Millport container watch.",
     quick: [
       { label: "Watches", value: "34" },
-      { label: "Confirmed here", value: "31" },
-      { label: "By county (confirmed)", value: "Mariana 8, Kelly 1, Vice-Dale 19, Leonard 1, Lummox 2" },
+      { label: "Confirmed here", value: "34" },
+      { label: "Belpoint safe", value: "731997" },
+      { label: "By county", value: "Mariana, Kelly, Vice-Dale, Leonard, Lummox" },
       { label: "For 100%", value: "Any 70 of 79 Discovered Styles" },
       { label: "Wear them", value: "Wardrobe > Accessories" },
     ],
@@ -50,7 +51,7 @@ export const batch19CollectibleGuides: CollectibleGuide[] = [
     groups: [
       {
         heading: "Mariana County (8)",
-        itemPages: false,
+        itemPages: true,
         items: [
           {
             slug: "alcazar-key-lento",
@@ -58,7 +59,7 @@ export const batch19CollectibleGuides: CollectibleGuide[] = [
             value: "Key Lento",
             line: "On the bedroom dresser in the party house on Dolphin Drive in north-east Key Lento, the one with a green walrus statue out front.",
             facts: county("Mariana"),
-            pin: "confirmed:leonida-keys",
+            pin: "layer:watches:alcazar-key-lento",
           },
           {
             slug: "octane-elite-bobcat",
@@ -66,7 +67,7 @@ export const batch19CollectibleGuides: CollectibleGuide[] = [
             value: "Bobcat Key",
             line: "In the second-floor office of the Palmer Fisheries warehouse at the south end of Bobcat Key, a La Polilla Negra hideout.",
             facts: withHideout("Mariana", "La Polilla Negra"),
-            pin: "confirmed:bobcat-key",
+            pin: "layer:watches:8c2af740",
           },
           {
             slug: "quantum-watson-bay",
@@ -74,7 +75,7 @@ export const batch19CollectibleGuides: CollectibleGuide[] = [
             value: "Watson Bay",
             line: "On the second floor of the Watson Bay Safe House, on the desk by the security monitors, in a La Polilla Negra hideout.",
             facts: withHideout("Mariana", "La Polilla Negra"),
-            pin: "confirmed:watson-bay",
+            pin: "layer:watches:8bf46adb",
           },
           {
             slug: "ashore-chrono-capri-ravella",
@@ -82,7 +83,7 @@ export const batch19CollectibleGuides: CollectibleGuide[] = [
             value: "Capri",
             line: "On the table by the window in the second-floor bedroom of a villa on Ravella Drive in south Capri.",
             facts: county("Mariana"),
-            pin: "confirmed:capri",
+            pin: "layer:watches:ashore-chrono-capri-ravella",
           },
           {
             slug: "argonaut-capri-clovis",
@@ -90,7 +91,7 @@ export const batch19CollectibleGuides: CollectibleGuide[] = [
             value: "Capri",
             line: "On the bed next to shopping bags, in a house on Clovis Way in north-west Capri.",
             facts: county("Mariana"),
-            pin: "confirmed:capri",
+            pin: "layer:watches:argonaut-capri-clovis",
           },
           {
             slug: "ashore-capri-coconut",
@@ -98,7 +99,7 @@ export const batch19CollectibleGuides: CollectibleGuide[] = [
             value: "Capri",
             line: "On the bedside table of the three-storey villa on Coconut Cove Court in west Capri.",
             facts: county("Mariana"),
-            pin: "confirmed:capri",
+            pin: "layer:watches:ashore-capri-coconut",
           },
           {
             slug: "ambassador-capri-coconut",
@@ -106,20 +107,24 @@ export const batch19CollectibleGuides: CollectibleGuide[] = [
             value: "Capri",
             line: "On the TV stand in the upstairs bedroom of the last house at the end of Coconut Cove Court.",
             facts: county("Mariana"),
-            pin: "confirmed:capri",
+            pin: "layer:watches:ambassador-capri-coconut",
           },
           {
             slug: "ashore-belpoint",
             name: "B&G Ark Royal Ashore",
             value: "Belpoint",
-            line: "In a safe inside the capsized yacht on the hooked peninsula at the south of Belpoint: go in from the back, and use a flashlight on the code, which is partly hidden behind a painting.",
-            facts: county("Mariana"),
+            line: "In the safe inside the capsized yacht on the hooked peninsula at the south of Belpoint. Go in from the back. The code 731997 is written by the painting. The watch is the B&G Ark Royal Ashore in Steel Blue.",
+            facts: [
+              { label: "County", value: "Mariana" },
+              { label: "Safe code", value: "731997" },
+            ],
+            pin: "layer:watches:a56dbfad",
           },
         ],
       },
       {
         heading: "Kelly County (1)",
-        itemPages: false,
+        itemPages: true,
         items: [
           {
             slug: "orca-port-gellhorn",
@@ -127,13 +132,13 @@ export const batch19CollectibleGuides: CollectibleGuide[] = [
             value: "Port Gellhorn",
             line: "In the small office by the bar on the south side of Kingpin Bowling, a Kolt & Associates hideout.",
             facts: withHideout("Kelly", "Kolt & Associates"),
-            pin: "confirmed:port-gellhorn",
+            pin: "layer:watches:4f725e60",
           },
         ],
       },
       {
         heading: "Vice-Dale County (19)",
-        itemPages: false,
+        itemPages: true,
         items: [
           {
             slug: "ashore-southside-trap",
@@ -141,7 +146,7 @@ export const batch19CollectibleGuides: CollectibleGuide[] = [
             value: "Southside",
             line: "On the kitchen counter of the PTT Youngin$ trap house off SW 3rd Ave, next to the Xero Car Wash.",
             facts: withHideout("Vice-Dale", "PTT Youngin$"),
-            pin: "confirmed:southside-vice-city",
+            pin: "layer:watches:07252d7c",
           },
           {
             slug: "argonaut-southside-kamar",
@@ -149,7 +154,7 @@ export const batch19CollectibleGuides: CollectibleGuide[] = [
             value: "Southside",
             line: "On the table with the TV just inside the Kamar Devon Community Center, a PTT Youngin$ hideout.",
             facts: withHideout("Vice-Dale", "PTT Youngin$"),
-            pin: "confirmed:southside-vice-city",
+            pin: "layer:watches:bc011517",
           },
           {
             slug: "argonaut-catalan-key",
@@ -157,6 +162,7 @@ export const batch19CollectibleGuides: CollectibleGuide[] = [
             value: "Catalan Key",
             line: "In the mansion at the end of Ocean Sound Road at the south tip of Catalan Key: climb to the roof and drop onto the upper balcony, and a guard is in the yard.",
             facts: county("Vice-Dale"),
+            pin: "layer:watches:argonaut-catalan-key",
           },
           {
             slug: "octane-midas-balsero",
@@ -164,7 +170,7 @@ export const batch19CollectibleGuides: CollectibleGuide[] = [
             value: "Balsero",
             line: "In the garage office of the Leonida Carrier Warehouse, a hideout run by ex-military mercenaries.",
             facts: withHideout("Vice-Dale", "Ex-military mercenaries"),
-            pin: "confirmed:balsero",
+            pin: "layer:watches:cb280e24",
           },
           {
             slug: "submerge-balsero",
@@ -172,7 +178,7 @@ export const batch19CollectibleGuides: CollectibleGuide[] = [
             value: "Balsero",
             line: "In a storage unit on NW 17th Street: flip the Domestobot off and it opens a compartment with the watch and cash.",
             facts: county("Vice-Dale"),
-            pin: "confirmed:balsero",
+            pin: "layer:watches:submerge-domestobot",
           },
           {
             slug: "ashore-balsero-saber",
@@ -180,7 +186,7 @@ export const batch19CollectibleGuides: CollectibleGuide[] = [
             value: "Balsero",
             line: "In the upstairs office of the Saber Shipping Facility, a Guardia Brothers hideout.",
             facts: withHideout("Vice-Dale", "Guardia Brothers"),
-            pin: "confirmed:balsero",
+            pin: "layer:watches:8f946d7c",
           },
           {
             slug: "argonaut-augies",
@@ -188,7 +194,7 @@ export const batch19CollectibleGuides: CollectibleGuide[] = [
             value: "Rockridge",
             line: "In the office safe behind reception at Augie's Accounting Solutions on NW 8th Street.",
             facts: county("Vice-Dale"),
-            pin: "confirmed:crosstown",
+            pin: "layer:watches:33ec91c3",
           },
           {
             slug: "ambassador-breakfast",
@@ -196,7 +202,7 @@ export const batch19CollectibleGuides: CollectibleGuide[] = [
             value: "Crosstown",
             line: "In the safe at the bottom of the stairs in the abandoned Marbelle Hotel in south Crosstown, code 955214, with the clue note on the roof and the same code on the safe codes page.",
             facts: county("Vice-Dale"),
-            pin: "confirmed:crosstown",
+            pin: "layer:watches:d4aa1614",
           },
           {
             slug: "ambassador-casa-guardia",
@@ -204,7 +210,7 @@ export const batch19CollectibleGuides: CollectibleGuide[] = [
             value: "Little Cuba",
             line: "On the top-floor table at the back of Casa Guardia on NW 3rd Ave, a Guardia Brothers hideout, and you drop in through the roof hatch.",
             facts: withHideout("Vice-Dale", "Guardia Brothers"),
-            pin: "confirmed:little-cuba",
+            pin: "layer:watches:f0a86720",
           },
           {
             slug: "octane-plutus",
@@ -212,7 +218,7 @@ export const batch19CollectibleGuides: CollectibleGuide[] = [
             value: "VCIA",
             line: "In the bedroom of the second-to-last apartment on the right, on the top floor of Park Apartments on El Joven Boulevard.",
             facts: county("Vice-Dale"),
-            pin: "confirmed:vice-city-international-airport",
+            pin: "layer:watches:octane-plutus",
           },
           {
             slug: "ashore-vcia-lost-found",
@@ -220,7 +226,7 @@ export const batch19CollectibleGuides: CollectibleGuide[] = [
             value: "VCIA",
             line: "In the Lost and Found room at Vice City International Airport, which is heavily guarded, so expect a high wanted level.",
             facts: county("Vice-Dale"),
-            pin: "confirmed:vice-city-international-airport",
+            pin: "layer:watches:ashore-vcia-lost-found",
           },
           {
             slug: "ambassador-port",
@@ -228,7 +234,7 @@ export const batch19CollectibleGuides: CollectibleGuide[] = [
             value: "Port Vice City",
             line: "In the baggage room of the cruise terminal at the north-west end of the port, and one guide calls that terminal Terminal E.",
             facts: county("Vice-Dale"),
-            pin: "confirmed:vc-port",
+            pin: "layer:watches:ambassador-port-vice-city",
           },
           {
             slug: "submerge-ratface",
@@ -236,7 +242,7 @@ export const batch19CollectibleGuides: CollectibleGuide[] = [
             value: "Ocean Beach",
             line: "On the penthouse roof terrace of a hotel tower, reached by the west elevator and the south-west door, and sources differ on the building name (Lux Apollo Heights or Luxx Artemis Heights).",
             facts: county("Vice-Dale"),
-            pin: "confirmed:ocean-beach",
+            pin: "layer:watches:submerge-ratface-ocean-beach",
           },
           {
             slug: "haute-grandeur-condatis",
@@ -244,7 +250,7 @@ export const batch19CollectibleGuides: CollectibleGuide[] = [
             value: "Ocean Beach",
             line: "On the small couch in the rooftop penthouse of the Condatis building on Koko Boulevard.",
             facts: county("Vice-Dale"),
-            pin: "confirmed:ocean-beach",
+            pin: "layer:watches:haute-grandeur-condatis",
           },
           {
             slug: "ashore-chrono-dalton",
@@ -252,6 +258,7 @@ export const batch19CollectibleGuides: CollectibleGuide[] = [
             value: "Dalton Island",
             line: "At a beach camp with junk at the south-east of Dalton Island, only when you're playing solo, and guides add to go as Lucia, in the morning, and follow a barking dog.",
             facts: county("Vice-Dale"),
+            pin: "layer:watches:ashore-chrono-dalton",
           },
           {
             slug: "quantum-leaf-links",
@@ -259,6 +266,7 @@ export const batch19CollectibleGuides: CollectibleGuide[] = [
             value: "Leaf Links",
             line: "In the garage beside a mansion on Delamore Drive by the golf course, near the bridge to Washington Beach.",
             facts: county("Vice-Dale"),
+            pin: "layer:watches:quantum-leaf-links",
           },
           {
             slug: "ambassador-vespucci-nw",
@@ -266,6 +274,7 @@ export const batch19CollectibleGuides: CollectibleGuide[] = [
             value: "Vespucci Island",
             line: "On the TV stand in the upstairs bedroom of a big waterfront villa on the north-west side of Vespucci Island, on Neptune Circle.",
             facts: county("Vice-Dale"),
+            pin: "layer:watches:ambassador-vespucci-nw",
           },
           {
             slug: "ashore-chrono-vespucci",
@@ -273,6 +282,7 @@ export const batch19CollectibleGuides: CollectibleGuide[] = [
             value: "Vespucci Island",
             line: "On the upstairs bedroom table of a villa at the south-east tip of Vespucci Island, on Neptune Circle.",
             facts: county("Vice-Dale"),
+            pin: "layer:watches:ashore-chrono-vespucci",
           },
           {
             slug: "octane-kaleidoscope",
@@ -280,12 +290,13 @@ export const batch19CollectibleGuides: CollectibleGuide[] = [
             value: "Casanova Island",
             line: "On the upstairs bedroom table by the balcony, in a villa on the north waterfront of Casanova Island.",
             facts: county("Vice-Dale"),
+            pin: "layer:watches:octane-kaleidoscope",
           },
         ],
       },
       {
         heading: "Leonard County (1)",
-        itemPages: false,
+        itemPages: true,
         items: [
           {
             slug: "ashore-waning-sands",
@@ -293,13 +304,13 @@ export const batch19CollectibleGuides: CollectibleGuide[] = [
             value: "Waning Sands",
             line: "On the bedroom dresser of a villa on Mamey Circle.",
             facts: county("Leonard"),
-            pin: "confirmed:waning-sands",
+            pin: "layer:watches:ashore-waning-sands",
           },
         ],
       },
       {
         heading: "Lummox County (2)",
-        itemPages: false,
+        itemPages: true,
         items: [
           {
             slug: "ambassador-sprunk",
@@ -307,6 +318,7 @@ export const batch19CollectibleGuides: CollectibleGuide[] = [
             value: "Lake Tallaloko",
             line: "On the second floor of a cabin in the guarded camp by Lake Tallaloko, and guides suggest approaching from the lake side.",
             facts: county("Lummox"),
+            pin: "layer:watches:ambassador-sprunk",
           },
           {
             slug: "haute-grandeur-millport",
@@ -314,41 +326,37 @@ export const batch19CollectibleGuides: CollectibleGuide[] = [
             value: "Millport",
             line: "In the yellow Scoop container on top of a container stack at the Millport docks, opened with the Cut-Off Tool from Chapter 3's Meet the Heders, in a restricted area where one guide climbs up by stacking vehicles with the dock telehandler.",
             facts: county("Lummox"),
-            pin: "confirmed:millport",
+            pin: "layer:watches:haute-grandeur-millport",
           },
         ],
       },
       {
-        heading: "Still being checked: 3 slots left (only one guide lists these so far)",
-        itemPages: false,
+        heading: "The last three watches",
+        itemPages: true,
         items: [
           {
             slug: "haute-grandeur-little-cuba",
             name: "Novak Laurent Haute Grandeur",
             value: "Little Cuba",
-            line: "Only one guide lists a Little Cuba Haute Grandeur so far, sources differ on the building (a blue building next to Alvaro Auto Shop on Northbrook Drive, or an apartment safe at Farmacia Tu Salud at NW 3rd St and NW 4th Ave), and we'll update this when a second guide confirms it.",
+            line: "Yellow Gold and Opaline White, in the bedside safe of the left apartment at Farmacia Tu Salud, the blue building on the corner of NW 3rd Street and NW 4th Avenue, next to Alvaro Auto Shop.",
             facts: county("Vice-Dale"),
+            pin: "layer:watches:4e864451",
           },
           {
             slug: "dolphin-drive-vr-gamer",
-            name: "House safe, VR gamer",
-            value: "Key Lento",
-            line: "Only one guide lists a house safe on Dolphin Drive in Key Lento that appears when the VR gamer is home, and we'll update this when a second guide confirms it.",
-            facts: county("Mariana"),
-          },
-          {
-            slug: "reservoir-street-ambrosia",
-            name: "House safe",
-            value: "Ambrosia",
-            line: "Only one guide lists a house safe on Reservoir Street in Ambrosia, and we'll update this when a second guide confirms it.",
-            facts: [{ label: "County", value: "Not stated" }],
+            name: "B&G Ark Royal Quantum",
+            value: "VR gamer house",
+            line: "Titanium and Gray, in the safe of the house where a man is playing VR. The house can be in Key Lento, Ambrosia or Capri. The safe is only there while he is home. Leave and come back if someone else is inside.",
+            facts: [{ label: "County", value: "Mariana or Kelly, depending on the house" }],
+            pin: "layer:watches:quantum-vr-key-lento",
           },
           {
             slug: "naked-man-encounter",
-            name: "Random encounter",
-            value: "Unconfirmed",
-            line: "Only one guide lists a watch handed over in a random encounter with a naked man, and we'll update this when a second guide confirms it.",
-            facts: [{ label: "County", value: "Not stated" }],
+            name: "Novak Laurent Haute Grandeur",
+            value: "Naked Gene",
+            line: "Platinum and Lacquered Red, handed over after the Naked Gene encounter around Ocean Beach. Drive him home and cover for him. Save first: ratting him out is reported to lose the watch.",
+            facts: county("Vice-Dale"),
+            pin: "layer:watches:haute-grandeur-gene",
           },
         ],
       },
@@ -368,8 +376,13 @@ export const batch19CollectibleGuides: CollectibleGuide[] = [
       { pin: "confirmed:ocean-beach", label: "Ocean Beach" },
       { pin: "confirmed:waning-sands", label: "Waning Sands" },
       { pin: "confirmed:millport", label: "Millport" },
+      { pin: "layer:watches:a56dbfad", label: "Belpoint yacht safe" },
+      { pin: "layer:watches:4e864451", label: "Little Cuba Haute Grandeur" },
+      { pin: "layer:watches:quantum-vr-key-lento", label: "VR gamer house, Key Lento" },
+      { pin: "layer:watches:haute-grandeur-gene", label: "Naked Gene reward" },
     ],
     related: [
+      { href: "/guides/scoop-containers", label: "SCOOP containers" },
       { href: "/collectibles/magazine-styles", label: "Magazine styles" },
       { href: "/collectibles/magazine-tattoos", label: "Magazine tattoos" },
       { href: "/guides/clothing-hair-tattoos", label: "Clothes, hair and tattoos" },
@@ -383,7 +396,7 @@ export const batch19CollectibleGuides: CollectibleGuide[] = [
       {
         question: "How many luxury watches are in GTA 6?",
         answer:
-          "34. They sit in Discovered Styles with 13 Jason styles, 15 Lucia styles and 17 tattoo magazines, 79 looks in all. 100% needs any 70 of the 79. This page confirms 31 spots that two guides agree on. The last three are still being checked, and the leads at the bottom are ones only a single guide lists so far.",
+          "34. They sit in Discovered Styles with 13 Jason styles, 15 Lucia styles and 17 tattoo magazines, 79 looks in all. 100% needs any 70 of the 79. This page now lists all 34. Three of them move or depend on a choice: the VR gamer Quantum, Naked Gene's Haute Grandeur, and the Little Cuba safe.",
         sources: luxuryWatchSources,
       },
       {

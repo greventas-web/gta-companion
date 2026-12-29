@@ -17,7 +17,7 @@ export const safeCodesGuide: LongGuide = {
     "GTA 6 La Perle garage code",
     "GTA 6 jewelry store safe code",
   ],
-  updated: "2026-12-06",
+  updated: "2026-12-29",
   image: "/images/footage/businesses/janjaks-garage.webp",
   imageAlt: "The front office of Janjak's Garage, with Automobile Parts and Service and Break Repair & Service signs and a Haitian flag over the door",
   kind: "money",
@@ -33,6 +33,7 @@ export const safeCodesGuide: LongGuide = {
     { label: "Store and bank safes", value: "Different in every game" },
     { label: "Need the clue first?", value: "No, type the code" },
     { label: "BURG lab safe", value: "80085, west of Mile Zero Air Station" },
+    { label: "Belpoint yacht safe", value: "731997, B&G Ark Royal Ashore" },
   ],
   sections: [
     {
@@ -88,6 +89,7 @@ export const safeCodesGuide: LongGuide = {
         "Illegal Sneaker Trade (San4San): 4124",
         "Lab Fees, Chapter 1: lab door 0420, Brian's lockup 7700",
         "Abandoned trailer by Cottonmouth Lake: 44017, holds a trading card",
+        "Belpoint capsized yacht: 731997, holds the B&G Ark Royal Ashore",
         "Abandoned laundry in Belville: 62412",
         "Marbelle Hotel, south Crosstown: 955214, note on the roof",
         "Hidden bunker hatch (brainwashing quest): 085355",
@@ -170,6 +172,11 @@ export const safeCodesGuide: LongGuide = {
       answer: "4444. It is on a note stuck to the fridge. In our run the back-office safe gave two cash pickups, $3,882 and $1,517.",
     },
     {
+      question: "What is the Belpoint yacht safe code in GTA 6?",
+      answer:
+        "731997. The capsized yacht on the hooked south tip of Belpoint holds the B&G Ark Royal Ashore. The code is written by the painting inside. The same code is on the luxury watches page.",
+    },
+    {
       question: "What is the BURG safe code in GTA 6?",
       answer:
         "80085. The BURG lab west of Mile Zero Air Station has a safe with that code, and the code is on the lab's computer. The safe holds a meteorite.",
@@ -187,6 +194,7 @@ export const safeCodesGuide: LongGuide = {
     { href: "/guides/hidden-cars#clues", title: "Red Apple Orchard", kind: "garage" },
     { href: "/guides/story-walkthrough#chapter-1-late", title: "Lab Fees codes", kind: "mission" },
     { href: "/guides/make-money-fast", title: "Make money fast", image: "/images/footage/money-methods/kenton-treasure-diving.webp", imageAlt: "Treasure diving off the Keys", kind: "money" },
+    { href: "/collectibles/luxury-watches", title: "Luxury watches", kind: "collectible" },
     { href: "/collectibles/burg-underwater-labs", title: "BURG underwater labs", kind: "collectible" },
   ],
   replaces: ["garage-codes"],
