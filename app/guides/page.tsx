@@ -1,7 +1,9 @@
 import Link from "next/link";
+import JsonLd from "@/components/JsonLd";
 import PageShell from "@/components/PageShell";
 import { SimpleHero } from "@/components/simple/SimpleCard";
 import { pageMetadata } from "@/lib/launch";
+import { itemListJsonLd } from "@/lib/seo";
 import { pickHubs } from "@/lib/simple/hubs";
 import GuideBrowser from "@/components/guides/GuideBrowser";
 import { QuickGuideGrid } from "@/components/guides/QuickGuidePage";
@@ -12,7 +14,9 @@ import { quickGuides } from "@/src/data/launch/quick-guides";
 
 export const metadata = pageMetadata(
   "GTA 6 guides",
-  "Unofficial GTA 6 guides: missions, money, weapons, collectibles, cheats and the map."
+  "Unofficial GTA 6 guides: missions, money, weapons, collectibles, cheats and the map.",
+  "/images/footage/guides/guides.webp",
+  "An open map and camera on a car hood overlooking the coast",
 );
 
 const hubs = pickHubs([
@@ -129,6 +133,13 @@ export default function GuidesPage() {
   const items = assignCards(raw);
   return (
     <PageShell>
+      <JsonLd
+        data={itemListJsonLd(
+          "GTA 6 guides",
+          "/guides",
+          longGuides.map((guide) => ({ name: guide.heading, url: guide.path })),
+        )}
+      />
       <SimpleHero
         title="Guide index"
         image="/images/footage/guides/guides.webp"

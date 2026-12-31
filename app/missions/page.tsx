@@ -17,7 +17,12 @@ const description =
   "Unofficial spoiler-safe GTA 6 missions: Chapters 1 to 3 in order, plus side missions. Later chapters stay hidden. Not affiliated with Rockstar Games.";
 
 export const metadata: Metadata = {
-  ...launchMetadata(title, description),
+  ...launchMetadata(
+    title,
+    description,
+    "/images/official/media/screenshots-places-vice-city-vice-city-17.webp",
+    "A Vice City canal at dusk, with a yacht and the skyline. Image: Rockstar Games",
+  ),
   keywords: ["GTA 6 missions list", "GTA 6 missions", "GTA VI missions", "Grand Theft Auto VI missions", "GTA 6 Strangers and Freaks", "GTA 6 side missions"],
 };
 

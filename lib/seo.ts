@@ -41,6 +41,50 @@ export function absoluteUrl(path: string) {
   return `${SITE.url}${path.startsWith("/") ? path : `/${path}`}`;
 }
 
+export function breadcrumbJsonLd(items: readonly { name: string; path: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: absoluteUrl(item.path),
+    })),
+  };
+}
+
+export function articleJsonLd(input: {
+  type?: "Article" | "NewsArticle";
+  headline: string;
+  description: string;
+  path: string;
+  image?: string;
+  datePublished?: string;
+  dateModified?: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": input.type ?? "Article",
+    headline: input.headline,
+    description: input.description,
+    url: absoluteUrl(input.path),
+    mainEntityOfPage: absoluteUrl(input.path),
+    ...(input.image ? { image: absoluteUrl(input.image) } : {}),
+    ...(input.datePublished ? { datePublished: input.datePublished } : {}),
+    ...(input.dateModified || input.datePublished
+      ? { dateModified: input.dateModified || input.datePublished }
+      : {}),
+    author: { "@type": "Organization", name: SITE.name, url: SITE.url },
+    publisher: {
+      "@type": "Organization",
+      name: SITE.name,
+      url: SITE.url,
+      logo: { "@type": "ImageObject", url: `${SITE.url}/icons/icon-night-512.png` },
+    },
+  };
+}
+
 /** In-game vehicle pages are catalog articles. */
 export function vehicleJsonLd(input: {
   name: string;
@@ -48,17 +92,40 @@ export function vehicleJsonLd(input: {
   description: string;
   image?: string;
 }) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Article",
+  return articleJsonLd({
     headline: input.name,
     description: input.description,
-    url: absoluteUrl(input.path),
-    mainEntityOfPage: absoluteUrl(input.path),
-    ...(input.image ? { image: absoluteUrl(input.image) } : {}),
-    author: { "@type": "Organization", name: SITE.name, url: SITE.url },
-    publisher: { "@type": "Organization", name: SITE.name, url: SITE.url },
-  };
+    path: input.path,
+    image: input.image,
+  });
+}
+
+export function weaponJsonLd(input: {
+  name: string;
+  path: string;
+  description: string;
+  image?: string;
+}) {
+  return articleJsonLd({
+    headline: input.name,
+    description: input.description,
+    path: input.path,
+    image: input.image,
+  });
+}
+
+export function missionJsonLd(input: {
+  name: string;
+  path: string;
+  description: string;
+  image?: string;
+}) {
+  return articleJsonLd({
+    headline: input.name,
+    description: input.description,
+    path: input.path,
+    image: input.image,
+  });
 }
 
 export function itemListJsonLd(

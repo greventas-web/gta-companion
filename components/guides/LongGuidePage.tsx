@@ -105,8 +105,9 @@ function breadcrumbJsonLd(guide: LongGuide) {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Guides", item: `${SITE.url}/guides` },
-      { "@type": "ListItem", position: 2, name: guide.heading, item: `${SITE.url}${guide.path}` },
+      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE.url}/` },
+      { "@type": "ListItem", position: 2, name: "Guides", item: `${SITE.url}/guides` },
+      { "@type": "ListItem", position: 3, name: guide.heading, item: `${SITE.url}${guide.path}` },
     ],
   };
 }
@@ -219,7 +220,7 @@ function Section({ section }: { section: LongGuideSection }) {
  * key facts, then headed sections with steps, tables and our own stills.
  */
 export default function LongGuidePage({ guide, children }: { guide: LongGuide; children?: ReactNode }) {
-  const half = Math.ceil(guide.sections.length / 2);
+  const mid = Math.max(1, Math.min(guide.sections.length - 1, Math.ceil(guide.sections.length / 2)));
   const faqs = guide.faqs.map((faq) => ({ question: plainText(faq.question), answer: plainText(faq.answer) }));
   return (
     <PageShell>
@@ -229,7 +230,7 @@ export default function LongGuidePage({ guide, children }: { guide: LongGuide; c
       <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Guides", href: "/guides" }, { label: guide.heading }]} />
       <header className="relative mt-5 overflow-hidden rounded-[28px] border border-white/10 bg-[#08080A]">
         <div className="relative aspect-[16/9]">
-          <Image src={guide.image} alt={guide.imageAlt} fill priority sizes="(max-width: 1600px) 100vw, 1600px" className={landscapeFitClass(guide.image)} />
+          <Image src={guide.image} alt={guide.imageAlt} fill priority sizes="(max-width: 640px) 100vw, (max-width: 1400px) 92vw, 1400px" className={landscapeFitClass(guide.image)} />
         </div>
         <div className="flex flex-col justify-end gap-2 p-4 sm:gap-3 sm:p-8">
           <p className="text-[11px] font-black uppercase tracking-[0.22em] text-pink-200">Guide</p>
@@ -335,13 +336,13 @@ export default function LongGuidePage({ guide, children }: { guide: LongGuide; c
         </ol>
       </nav>
 
-      {guide.sections.slice(0, half).map((section) => (
+      {guide.sections.slice(0, mid).map((section) => (
         <Section key={section.id} section={section} />
       ))}
 
       <AdSlot name="guide" />
 
-      {guide.sections.slice(half).map((section) => (
+      {guide.sections.slice(mid).map((section) => (
         <Section key={section.id} section={section} />
       ))}
 

@@ -7,7 +7,7 @@ import { wantedSystemGuide as guide } from "@/src/data/launch/long-guides/wanted
 import { quickGuideCards } from "@/src/data/launch/quick-guides";
 
 export const metadata: Metadata = {
-  ...launchMetadata(guide.title, guide.description),
+  ...launchMetadata(guide.title, guide.description, guide.image, guide.imageAlt),
   keywords: guide.keywords,
 };
 

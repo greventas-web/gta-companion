@@ -16,7 +16,7 @@ export default function PageHero({
   return (
     <section className="relative mb-12 overflow-hidden rounded-[28px] border border-white/10 bg-[#08080A]">
       <div className="relative aspect-[16/9]">
-        <Image src="/images/official/media/screenshots-places-vice-city-vice-city-03.webp" alt="" fill priority sizes="(max-width: 1600px) 100vw, 1600px" className={landscapeFitClass("/images/official/media/screenshots-places-vice-city-vice-city-03.webp")} />
+        <Image src="/images/official/media/screenshots-places-vice-city-vice-city-03.webp" alt="" fill priority sizes="(max-width: 640px) 100vw, (max-width: 1400px) 92vw, 1400px" className={landscapeFitClass("/images/official/media/screenshots-places-vice-city-vice-city-03.webp")} />
       </div>
 
       <div className="relative z-10 px-6 py-8 sm:px-10 sm:py-10">

@@ -20,6 +20,8 @@ const confirmed = vehicles.filter((vehicle) => vehicle.status === "Confirmed");
 export const metadata = pageMetadata(
   "GTA 6 Cars List",
   `Unofficial GTA 6 cars list: ${confirmed.length} vehicles on this site, with pictures, classes, and checked stats.`,
+  shotsFor("grotti-cheetah-1995")[0]?.src,
+  shotsFor("grotti-cheetah-1995")[0]?.alt,
 );
 
 const cards: BrowserVehicle[] = confirmed.map((vehicle) => {
@@ -61,7 +63,7 @@ export default function VehiclesPage() {
               alt={banner.alt}
               fill
               priority
-              sizes="(max-width: 1400px) 100vw, 1400px"
+              sizes="(max-width: 640px) 100vw, (max-width: 1400px) 92vw, 1400px"
               className={landscapeFitClass(banner.src)}
             />
           ) : null}

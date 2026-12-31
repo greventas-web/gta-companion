@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
+import JsonLd from "@/components/JsonLd";
 import PageShell from "@/components/PageShell";
+import RelatedGuides from "@/components/RelatedGuides";
 import { MissionPlate } from "@/components/simple/MissionCard";
 import SimpleDetail from "@/components/simple/SimpleDetail";
 import SpoilerReveal from "@/components/SpoilerReveal";
 import { detailMetadata } from "@/lib/pages";
+import { relatedGuidesForMission } from "@/lib/related-guides";
+import { breadcrumbJsonLd, missionJsonLd } from "@/lib/seo";
 import { THIN_ROBOTS } from "@/lib/thin-content";
 import { isIndexableMissionSlug, missionDepth } from "@/src/data/missions/depth";
 import { longGuides } from "@/src/data/launch/long-guides";
@@ -37,7 +41,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const mission = findMission(slug);
   if (!mission) return {};
-  const meta = detailMetadata(`${mission.name} — GTA 6 missions`, missionLead(mission));
+  const shot = assignCards([{ id: mission.slug, title: mission.name, kind: "mission" }])[0] as { src?: string; alt?: string } | undefined;
+  const photo = shot?.src ? { src: shot.src, alt: shot.alt || mission.name } : fallbackPhoto(mission.name, "mission");
+  const kind = mission.type === "side" ? "side mission" : "story mission";
+  const blurb = `${mission.name} is a GTA 6 ${kind}. ${missionLead(mission)} Chapter, giver, location, and rewards on this unofficial mission page.`;
+  const meta = detailMetadata(`${mission.name} GTA 6`, blurb, photo.src, photo.alt);
   return isIndexableMissionSlug(mission.slug) ? meta : { ...meta, robots: THIN_ROBOTS };
 }
 
@@ -66,6 +74,25 @@ export default async function MissionPage({ params }: Props) {
 
   return (
     <PageShell>
+      {isIndexableMissionSlug(mission.slug) ? (
+        <>
+          <JsonLd
+            data={missionJsonLd({
+              name: mission.name,
+              path: `/missions/${mission.slug}`,
+              description: missionLead(mission),
+              image: photo.src,
+            })}
+          />
+          <JsonLd
+            data={breadcrumbJsonLd([
+              { name: "Home", path: "/" },
+              { name: "Missions", path: "/missions" },
+              { name: mission.name, path: `/missions/${mission.slug}` },
+            ])}
+          />
+        </>
+      ) : null}
       <SimpleDetail
         crumbs={[
           { label: "Home", href: "/" },
@@ -130,6 +157,7 @@ export default async function MissionPage({ params }: Props) {
             </SpoilerReveal>
           </div>
         ) : null}
+        <RelatedGuides links={relatedGuidesForMission(mission.type)} />
       </SimpleDetail>
     </PageShell>
   );

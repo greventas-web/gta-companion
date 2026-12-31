@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import AdSlot from "@/components/ads/AdSlot";
 import Breadcrumb from "@/components/Breadcrumb";
+import RelatedGuides from "@/components/RelatedGuides";
 import { faqPageJsonLd } from "@/components/intent/FaqSection";
 import JsonLd from "@/components/JsonLd";
 import ShotGallery from "@/components/media/ShotGallery";
@@ -13,6 +14,8 @@ import StatsPanel, { specPill, type SpecPill, type StatMeter } from "@/component
 import { vehicles } from "@/data/vehicles";
 import { makerLabel, vehicleMark } from "@/lib/simple/marks";
 import { landscapeFitClass } from "@/lib/images/fit";
+import { HERO_IMAGE_SIZES } from "@/lib/images/sizes";
+import { relatedGuidesForVehicle } from "@/lib/related-guides";
 import { shotsFor, type VehicleShot } from "@/lib/vehicles/photos";
 import type { Vehicle } from "@/types/vehicle";
 
@@ -113,7 +116,7 @@ export default function VehicleEntry({ vehicle }: { vehicle: Vehicle }) {
               width={1280}
               height={1600}
               priority
-              sizes="(max-width: 1400px) 100vw, 1400px"
+              sizes={HERO_IMAGE_SIZES}
               className="h-auto w-full"
             />
           ) : hero ? (
@@ -122,7 +125,7 @@ export default function VehicleEntry({ vehicle }: { vehicle: Vehicle }) {
               alt={hero.alt}
               fill
               priority
-              sizes="(max-width: 1400px) 100vw, 1400px"
+              sizes={HERO_IMAGE_SIZES}
               className={landscapeFitClass(hero.src)}
             />
           ) : (
@@ -282,6 +285,8 @@ export default function VehicleEntry({ vehicle }: { vehicle: Vehicle }) {
       <ShotGallery shots={shots.slice(1)} heading="More frames" />
 
       <Similar vehicles={similar(vehicle)} />
+
+      <RelatedGuides links={relatedGuidesForVehicle()} />
 
       <AdSlot name="detail" />
     </article>

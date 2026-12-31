@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 
 import HomePageV2 from "@/components/home/v2/HomePageV2";
-import { SITE, UNOFFICIAL_DISCLAIMER } from "@/lib/site";
+import { pageMetadata } from "@/lib/launch";
+import { UNOFFICIAL_DISCLAIMER } from "@/lib/site";
 
 // Re-render every 5 minutes so the launch-state copy flips on its own.
 export const revalidate = 300;
@@ -12,8 +13,7 @@ const description =
   UNOFFICIAL_DISCLAIMER;
 
 export const metadata: Metadata = {
-  title,
-  description,
+  ...pageMetadata(title, description, "/logo/og-home.jpg", "GTA Companion, an unofficial GTA 6 fan guide"),
   alternates: {
     canonical: "/",
   },
@@ -28,28 +28,6 @@ export const metadata: Metadata = {
     "GTA 6 cheats",
     "Grand Theft Auto VI",
   ],
-  openGraph: {
-    title,
-    description,
-    url: "/",
-    siteName: SITE.name,
-    locale: "en_US",
-    type: "website",
-    images: [
-      {
-        url: "/logo/og-home.jpg",
-        width: 1200,
-        height: 630,
-        alt: "GTA Companion, an unofficial GTA 6 fan guide",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description,
-    images: ["/logo/og-home.jpg"],
-  },
 };
 
 export default function Page() {

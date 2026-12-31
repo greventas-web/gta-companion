@@ -71,7 +71,7 @@ export default function WeaponTierListPage() {
             alt="Hawk & Little Morgan engraved revolver"
             fill
             priority
-            sizes="(max-width: 1400px) 100vw, 1400px"
+            sizes="(max-width: 640px) 100vw, (max-width: 1400px) 92vw, 1400px"
             className={landscapeFitClass(hero)}
           />
         </div>

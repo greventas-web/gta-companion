@@ -1,3 +1,4 @@
+import { absoluteUrl } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
 /** Article structured data for hub pages that carry real written text. */
@@ -19,9 +20,9 @@ export function hubArticleJsonLd({
     "@type": "Article",
     headline: title,
     description,
-    ...(image ? { image: `${SITE.url}${image}` } : {}),
+    ...(image ? { image: absoluteUrl(image) } : {}),
     dateModified: updated,
-    mainEntityOfPage: `${SITE.url}${path}`,
+    mainEntityOfPage: absoluteUrl(path),
     author: { "@type": "Organization", name: SITE.name, url: SITE.url },
     publisher: { "@type": "Organization", name: SITE.name, url: SITE.url },
   };
@@ -35,7 +36,7 @@ export function hubBreadcrumbJsonLd(items: readonly { name: string; path: string
       "@type": "ListItem",
       position: index + 1,
       name: item.name,
-      item: `${SITE.url}${item.path}`,
+      item: absoluteUrl(item.path),
     })),
   };
 }

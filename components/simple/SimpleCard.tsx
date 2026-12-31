@@ -444,7 +444,7 @@ export function SimpleHero({
     <header className="relative overflow-hidden rounded-[28px] border border-white/5 bg-[#08080A]">
       {photo ? (
         <div className={`relative ${frameClass}`}>
-          <Image src={photo.src} alt={imageAlt || title} fill priority sizes="100vw" className={landscapeFitClass(photo.src)} />
+          <Image src={photo.src} alt={imageAlt || title} fill priority sizes="(max-width: 640px) 100vw, (max-width: 1400px) 92vw, 1400px" className={landscapeFitClass(photo.src)} />
         </div>
       ) : (
         <DesignedPlate title={title} kind={kind} large />

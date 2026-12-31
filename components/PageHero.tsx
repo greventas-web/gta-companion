@@ -30,7 +30,7 @@ export default function PageHero({
           alt={imageAlt}
           fill
           priority
-          sizes="(max-width: 1600px) 100vw, 1600px"
+          sizes="(max-width: 640px) 100vw, (max-width: 1400px) 92vw, 1400px"
           className={landscapeFitClass(src)}
         />
       </div>

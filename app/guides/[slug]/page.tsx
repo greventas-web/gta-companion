@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const guide = findLongGuide(slug) ?? findQuickGuide(slug);
   if (!guide) return { robots: { index: false } };
   return {
-    ...launchMetadata(guide.title, guide.description),
+    ...launchMetadata(guide.title, guide.description, guide.image, guide.imageAlt),
     keywords: guide.keywords,
   };
 }
