@@ -161,7 +161,7 @@ export const MAP_CATEGORIES: readonly MapCategoryDef[] = [
   ...BASE_CATEGORIES.map((item) => ({
     ...item,
     layer: false,
-    defaultOn: item.id === "locations" || item.id === "businesses" || item.id === "stores" || item.id === "safehouses",
+    defaultOn: false,
   })),
   ...LAYER_DEFS.map((item) => ({
     id: item.id,

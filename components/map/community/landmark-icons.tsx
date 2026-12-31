@@ -5,7 +5,7 @@ import { LANDMARK_FILTERS, type LandmarkFilterId } from "@/lib/map/model";
  * Same circle-and-glyph marker as the category pins, one shape per type.
  */
 const stroke =
-  'fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"';
+  'fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"';
 
 export type LandmarkIconId = LandmarkFilterId | "place";
 
@@ -60,7 +60,7 @@ export const LANDMARK_GLYPH: Record<LandmarkIconId, string> = {
   place: `<circle cx="12" cy="12" r="3.2" fill="currentColor"/>`,
 };
 
-export const LANDMARK_MARKER_PX = 28;
+export const LANDMARK_MARKER_PX = 34;
 
 export function landmarkLabel(id: LandmarkIconId): string {
   if (id === "place") return "Place";
@@ -86,7 +86,7 @@ export function landmarkIconSvg(id: LandmarkIconId, done: boolean): string {
   const rim = done ? "#a1a1aa" : LANDMARK_COLOR[id];
   const fill = done ? "#3f3f46" : "#0b0712";
   const ink = done ? "#e4e4e7" : "#ffffff";
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="${LANDMARK_MARKER_PX}" height="${LANDMARK_MARKER_PX}"><defs><filter id="lmShadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="1.4" stdDeviation="1.35" flood-color="#000" flood-opacity="0.55"/></filter></defs><circle cx="24" cy="24" r="17.4" fill="${fill}" stroke="${rim}" stroke-width="2.5" filter="url(#lmShadow)"/><g transform="translate(24 24) scale(0.74) translate(-12 -12)" color="${ink}">${LANDMARK_GLYPH[id]}</g></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="${LANDMARK_MARKER_PX}" height="${LANDMARK_MARKER_PX}"><defs><filter id="lmShadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="1.4" stdDeviation="1.35" flood-color="#000" flood-opacity="0.55"/></filter></defs><circle cx="24" cy="24" r="18.2" fill="${fill}" stroke="${rim}" stroke-width="2.8" filter="url(#lmShadow)"/><g transform="translate(24 24) scale(0.9) translate(-12 -12)" color="${ink}">${LANDMARK_GLYPH[id]}</g></svg>`;
 }
 
 export function LandmarkMark({ id }: { id: LandmarkIconId }) {
