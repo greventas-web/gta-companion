@@ -145,6 +145,7 @@ export const fastestCarsGuide: LongGuide = {
     },
   ],
   related: [
+    { href: "/guides/best-cars", title: "Best cars by class", kind: "vehicle" },
     { href: "/vehicles", title: "All vehicles", image: "/images/showroom/vehicles/imponte-phoenix.webp", imageAlt: "An Imponte Phoenix on a sunlit Vice City coastal road", kind: "vehicle" },
     { href: "/guides/hidden-cars#randy", title: "Randy's wish list", kind: "vehicle" },
     { href: "/guides/make-money-fast#chapter-3-cars-banks", title: "Sell cars to Randy", kind: "money" },

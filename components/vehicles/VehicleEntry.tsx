@@ -105,7 +105,7 @@ export default function VehicleEntry({ vehicle }: { vehicle: Vehicle }) {
       <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Vehicles", href: "/vehicles" }, { label: vehicle.name }]} />
 
       <header className="relative mt-5 overflow-hidden rounded-[28px] border border-white/10 bg-[#08080A]">
-        <div className={portrait ? "relative w-full" : "relative aspect-video w-full"}>
+        <div className={portrait ? "relative w-full bg-black" : "relative aspect-video w-full bg-black"}>
           {hero && portrait ? (
             <Image
               src={hero.src}
@@ -114,7 +114,7 @@ export default function VehicleEntry({ vehicle }: { vehicle: Vehicle }) {
               height={1600}
               priority
               sizes="(max-width: 1400px) 100vw, 1400px"
-              className="h-auto w-full"
+              className="h-auto w-full opacity-100"
             />
           ) : hero ? (
             <Image
@@ -123,31 +123,14 @@ export default function VehicleEntry({ vehicle }: { vehicle: Vehicle }) {
               fill
               priority
               sizes="(max-width: 1400px) 100vw, 1400px"
-              className={landscapeFitClass(hero.src)}
+              className={`${landscapeFitClass(hero.src)} opacity-100`}
             />
           ) : (
             <Silhouette mark={mark} label={vehicle.name} />
           )}
         </div>
-        <div className="p-5 sm:p-8">
-          <p className="text-[11px] font-black uppercase tracking-[0.22em] text-pink-200">
-            {[vehicle.category, vehicle.standoutSet].filter(Boolean).join(" · ")}
-          </p>
-          <h1 className="mt-2 max-w-4xl text-3xl font-black leading-[0.95] tracking-[-0.04em] text-white sm:text-5xl lg:text-6xl">
-            {vehicle.name}
-          </h1>
-          {maker ? <p className="mt-3 text-sm font-bold text-zinc-200">{maker}</p> : null}
-          <div className="mt-4">
-            <Link
-              href={`/compare?type=vehicles&a=${vehicle.slug}`}
-              className="inline-flex min-h-11 items-center rounded-full border border-white/15 bg-white/[0.05] px-5 text-sm font-bold text-zinc-100 transition hover:border-pink-400/40"
-            >
-              Compare
-            </Link>
-          </div>
-        </div>
         <p className="px-5 py-3 text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-400 sm:px-8">
-          {hero?.credit ?? (hero ? "Gameplay still" : "Needs a photo-mode shot")}
+          {hero?.credit ?? (hero ? "Gameplay still" : "Catalog photo")}
           {vehicle.updated ? ` · Updated ${vehicle.updated}` : ""}
         </p>
       </header>
@@ -155,8 +138,30 @@ export default function VehicleEntry({ vehicle }: { vehicle: Vehicle }) {
       <StatsPanel
         pills={pillsFor(vehicle)}
         bars={barsFor(vehicle)}
-        footnote="Bars are the in-game stat card, out of 10."
+        footnote={
+          barsFor(vehicle).length > 0
+            ? "Bars are the in-game stat card, out of 10."
+            : "This class does not print 0–10 driving bars on the in-game card."
+        }
       />
+
+      <div className="mt-8">
+        <p className="text-[11px] font-black uppercase tracking-[0.22em] text-pink-200">
+          {[vehicle.category, vehicle.standoutSet].filter(Boolean).join(" · ")}
+        </p>
+        <h1 className="mt-2 max-w-4xl text-3xl font-black leading-[0.95] tracking-[-0.04em] text-white sm:text-5xl lg:text-6xl">
+          {vehicle.name}
+        </h1>
+        {maker ? <p className="mt-3 text-sm font-bold text-zinc-200">{maker}</p> : null}
+        <div className="mt-4">
+          <Link
+            href={`/compare?type=vehicles&a=${vehicle.slug}`}
+            className="inline-flex min-h-11 items-center rounded-full border border-white/15 bg-white/[0.05] px-5 text-sm font-bold text-zinc-100 transition hover:border-pink-400/40"
+          >
+            Compare
+          </Link>
+        </div>
+      </div>
 
       <p className="mt-8 max-w-3xl text-lg font-medium leading-8 text-zinc-100">{lead}</p>
       {more.map((paragraph) => (

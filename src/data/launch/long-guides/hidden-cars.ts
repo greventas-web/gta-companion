@@ -270,6 +270,7 @@ export const hiddenCarsGuide: LongGuide = {
     { href: "/vehicles/canis-gunrunner-kamacho", title: "Gunrunner Kamacho, Balsero", kind: "vehicle" },
     { href: "/vehicles/nagasaki-hung-carbon-rs", title: "Hung Carbon RS, east of Ambrosia", kind: "vehicle" },
     { href: "/guides/north-vice-city-cars", title: "North Vice City standouts", kind: "vehicle" },
+    { href: "/guides/best-cars", title: "Best cars by class", kind: "vehicle" },
     { href: "/guides/best-cars-to-steal", title: "Best cars to steal", kind: "vehicle" },
     { href: "/collectibles/luxury-watches", title: "Luxury watches", kind: "collectible" },
     { href: "/collectibles/1010-murals", title: "1010 Murals and the Cheetah", kind: "collectible" },

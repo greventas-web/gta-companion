@@ -277,6 +277,7 @@ export default function LongGuidePage({ guide, children }: { guide: LongGuide; c
       </section>
 
       {guide.facts ? <QuickFacts wide facts={guide.facts} /> : null}
+      {children}
       {(() => {
         const pin = firstMapPinInValue(guide);
         const href = exactMapHrefForPin(pin);
@@ -371,8 +372,6 @@ export default function LongGuidePage({ guide, children }: { guide: LongGuide; c
           <SimpleCard key={link.href} href={link.href} title={link.title} line={link.line} image={link.src || undefined} imageAlt={link.alt || link.imageAlt} kind={link.kind} />
         ))}
       </CardGrid>
-
-      {children}
 
       <SupportCta placement="guide" />
     </PageShell>

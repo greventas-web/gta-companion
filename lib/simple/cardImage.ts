@@ -163,6 +163,8 @@ const PREFIX: [string, string][] = [
   ["/animals", "animal"],
   ["/activities", "activity"],
   ["/guides/make-money-fast", "money"],
+  ["/guides/best-cars", "vehicle"],
+  ["/guides/safe-codes", "money"],
   ["/brands", "brand"],
   ["/clothing", "clothing"],
   ["/businesses", "business"],

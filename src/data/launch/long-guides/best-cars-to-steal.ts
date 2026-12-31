@@ -163,6 +163,7 @@ export const bestCarsToStealGuide: LongGuide = {
     },
   ],
   related: [
+    { href: "/guides/best-cars", title: "Best cars by class", kind: "vehicle" },
     { href: "/fastest-cars", title: "Fastest cars", image: "/images/official/vehicles/grotti-cheetah-1995-02-2560.webp", imageAlt: "A Grotti Cheetah. Image: Rockstar Games", kind: "vehicle" },
     { href: "/guides/hidden-cars", title: "Hidden and rare cars", kind: "vehicle" },
     { href: "/guides/properties-and-garages", title: "Garages to buy", image: "/images/official/media/screenshots-places-port-gellhorn-port-gellhorn-01.webp", imageAlt: "The Starlet Motel sign", kind: "property" },

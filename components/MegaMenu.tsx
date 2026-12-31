@@ -51,6 +51,8 @@ const groups = [
       { title: "Vehicles", href: "/vehicles" },
       { title: "Collectibles", href: "/collectibles" },
       { title: "Properties", href: "/properties" },
+      { title: "Best Cars", href: "/guides/best-cars" },
+      { title: "Safe Codes", href: "/guides/safe-codes" },
       { title: "Fastest Cars", href: "/fastest-cars" },
       { title: "Challenges", href: "/challenges" },
       { title: "Trophies", href: "/trophies" },

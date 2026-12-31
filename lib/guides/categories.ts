@@ -39,6 +39,7 @@ const CATEGORY_BY_SLUG: Record<string, string> = {
   "top-fun-drones": "World",
   "fastest-cars": "Vehicles",
   "fastest-car-andrew-nodes-thrax": "Vehicles",
+  "best-cars": "Vehicles",
   "best-cars-to-steal": "Vehicles",
   "hidden-cars": "Vehicles",
   "scoop-containers": "Vehicles",

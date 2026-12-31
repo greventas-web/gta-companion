@@ -35,6 +35,12 @@ export const updateGroups: readonly UpdateGroup[] = [
     entries: [
       {
         date: "2026-12-31",
+        title: "Safe codes, best cars, and money routes",
+        href: "/guides/safe-codes",
+        body: "Safe codes now has one-click Copy buttons and map pins, a best-cars hub ranks Super, Sports, Muscle, Off-Road and rare cars with catalog photos and stat bars, and the money guide links bank jobs, treasures, dives and collectibles.",
+      },
+      {
+        date: "2026-12-31",
         title: "Dive sites, hoops, bank jobs, and progress backup",
         href: "/collectibles/underwater-discoveries",
         body: "New collectible lists cover all 33 underwater discoveries, Kenton's 7 treasure sets, 100 basketball hoops, Wyman's 15 classic-car wrecks, the 14 small bank jobs, and meteorite fragments, each tied to the Leonida map. The map and the 100% checklist can now export and import progress on this device.",

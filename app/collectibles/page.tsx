@@ -104,6 +104,8 @@ export default function Page() {
           <Link href="/collectibles/classic-car-parts" className="text-violet-200 underline underline-offset-4">15 classic car parts</Link>,{" "}
           <Link href="/collectibles/bank-jobs" className="text-violet-200 underline underline-offset-4">small bank jobs</Link> and{" "}
           <Link href="/collectibles/meteorites" className="text-violet-200 underline underline-offset-4">meteorite fragments</Link>.
+          For cash routes that use these lists, see{" "}
+          <Link href="/guides/make-money-fast" className="text-violet-200 underline underline-offset-4">make money fast</Link>.
         </p>
       </section>
 

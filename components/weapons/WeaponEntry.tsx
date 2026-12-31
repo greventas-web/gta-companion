@@ -63,7 +63,7 @@ export default function WeaponEntry({ weapon }: { weapon: Weapon }) {
       <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Weapons", href: "/weapons" }, { label: weapon.name }]} />
 
       <header className="relative mt-5 overflow-hidden rounded-[28px] border border-white/10 bg-[#08080A]">
-        <div className="relative aspect-video w-full">
+        <div className="relative aspect-video w-full bg-black">
           {weapon.image ? (
             <Image
               src={weapon.image}
@@ -71,47 +71,52 @@ export default function WeaponEntry({ weapon }: { weapon: Weapon }) {
               fill
               priority
               sizes="(max-width: 1400px) 100vw, 1400px"
-              className={landscapeFitClass(weapon.image)}
+              className={`${landscapeFitClass(weapon.image)} opacity-100`}
             />
           ) : (
             <DesignedPlate title={weapon.name} kind="weapon" large />
           )}
-        </div>
-        <div className="p-5 sm:p-8">
-          <p className="text-[11px] font-black uppercase tracking-[0.22em] text-pink-200">
-            {[weapon.category, weapon.type].filter(Boolean).join(" · ")}
-          </p>
-          <h1 className="mt-2 max-w-4xl text-3xl font-black leading-[0.95] tracking-[-0.04em] text-white sm:text-5xl lg:text-6xl">
-            {weapon.name}
-          </h1>
-          {maker ? <p className="mt-3 text-sm font-bold text-zinc-200">{maker}</p> : null}
-          {weapon.price ? (
-            <p className="mt-3 inline-flex items-center rounded-full border border-emerald-400/30 bg-emerald-500/15 px-3 py-1 text-sm font-black text-emerald-200">
-              {weapon.price}
-            </p>
-          ) : null}
-          <div className="mt-4 flex flex-wrap gap-2">
-            <Link
-              href={`/compare?type=weapons&a=${weapon.slug}`}
-              className="inline-flex min-h-11 items-center rounded-full border border-white/15 bg-white/[0.05] px-5 text-sm font-bold text-zinc-100 transition hover:border-pink-400/40"
-            >
-              Compare
-            </Link>
-            <Link
-              href="/weapons/tier-list"
-              className="inline-flex min-h-11 items-center rounded-full border border-white/15 px-5 text-sm font-bold text-zinc-100 transition hover:border-pink-400/40"
-            >
-              Tier list
-            </Link>
-          </div>
         </div>
       </header>
 
       <StatsPanel
         pills={pillsFor(weapon)}
         bars={barsFor(weapon)}
-        footnote="Damage, accuracy, handling, and range are the in-game stat-card bars, out of 10."
+        footnote={
+          barsFor(weapon).length > 0
+            ? "Damage, accuracy, handling, and range are the in-game stat-card bars, out of 10."
+            : "Melee tools, throwables, the flare gun, stun gun and speargun do not print the four gun bars in the shop."
+        }
       />
+
+      <div className="mt-8">
+        <p className="text-[11px] font-black uppercase tracking-[0.22em] text-pink-200">
+          {[weapon.category, weapon.type].filter(Boolean).join(" · ")}
+        </p>
+        <h1 className="mt-2 max-w-4xl text-3xl font-black leading-[0.95] tracking-[-0.04em] text-white sm:text-5xl lg:text-6xl">
+          {weapon.name}
+        </h1>
+        {maker ? <p className="mt-3 text-sm font-bold text-zinc-200">{maker}</p> : null}
+        {weapon.price ? (
+          <p className="mt-3 inline-flex items-center rounded-full border border-emerald-400/30 bg-emerald-500/15 px-3 py-1 text-sm font-black text-emerald-200">
+            {weapon.price}
+          </p>
+        ) : null}
+        <div className="mt-4 flex flex-wrap gap-2">
+          <Link
+            href={`/compare?type=weapons&a=${weapon.slug}`}
+            className="inline-flex min-h-11 items-center rounded-full border border-white/15 bg-white/[0.05] px-5 text-sm font-bold text-zinc-100 transition hover:border-pink-400/40"
+          >
+            Compare
+          </Link>
+          <Link
+            href="/weapons/tier-list"
+            className="inline-flex min-h-11 items-center rounded-full border border-white/15 px-5 text-sm font-bold text-zinc-100 transition hover:border-pink-400/40"
+          >
+            Tier list
+          </Link>
+        </div>
+      </div>
 
       {weapon.description ? (
         <p className="mt-8 max-w-3xl text-lg font-medium leading-8 text-zinc-100">{weapon.description}</p>
