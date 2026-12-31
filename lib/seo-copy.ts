@@ -29,6 +29,13 @@ function finishDescription(text: string) {
   return next;
 }
 
+function sentences(text: string) {
+  return collapse(text)
+    .split(/(?<=[.!?])\s+/)
+    .map((part) => part.trim())
+    .filter(Boolean);
+}
+
 /** Keep the rendered document title at 60 characters or fewer. */
 export function fitSeoTitle(title: string): string | { absolute: string } {
   const clean = collapse(title);
@@ -44,40 +51,45 @@ export function seoTitleText(title: string) {
 }
 
 function padDescription(text: string, title?: string) {
-  const subject = collapse(title || "This GTA 6 page");
   const pads = [
-    `${subject} in Grand Theft Auto VI.`,
-    "Locations, stats, and how it works on this unofficial fan guide.",
-    "GTA Companion is not affiliated with Rockstar Games.",
-  ];
+    "See locations, stats, and how it works in GTA 6.",
+    "Unofficial fan guide from GTA Companion.",
+    title ? `${collapse(title)}.` : "",
+    "Unofficial GTA 6 companion.",
+  ].filter(Boolean);
   let next = withStop(text);
   for (const pad of pads) {
     if (next.length >= DESC_MIN) break;
     if (next.toLowerCase().includes(pad.slice(0, 18).toLowerCase())) continue;
-    next = collapse(`${next} ${pad}`);
-  }
-  if (next.length < DESC_MIN) {
-    next = collapse(`${next} Unofficial GTA 6 companion.`);
+    const candidate = collapse(`${next} ${pad}`);
+    if (candidate.length <= DESC_MAX) next = candidate;
   }
   return next;
 }
 
 /**
- * Crisp 120–155 character meta description. Cuts on a sentence or word
- * boundary and never leaves a trailing ellipsis or a mid-word fragment.
+ * Crisp 120–155 character meta description. Prefers complete sentences,
+ * then a comma or word boundary, and never leaves a trailing ellipsis.
  */
 export function fitSeoDescription(description: string, title?: string) {
   let text = withStop(description);
   if (!text) text = withStop(title || "Unofficial GTA 6 fan guide");
+
+  if (text.length > DESC_MAX) {
+    let kept = "";
+    for (const sentence of sentences(text)) {
+      const next = kept ? `${kept} ${sentence}` : sentence;
+      if (next.length > DESC_MAX) break;
+      kept = next;
+    }
+    if (kept.length >= DESC_MIN) return kept;
+    text = kept || text;
+  }
+
   if (text.length < DESC_MIN) text = padDescription(text, title);
   if (text.length <= DESC_MAX) return finishDescription(text);
 
   const window = text.slice(0, DESC_MAX + 1);
-  const sentenceEnd = Math.max(window.lastIndexOf(". "), window.lastIndexOf("! "), window.lastIndexOf("? "));
-  if (sentenceEnd >= DESC_MIN - 1) {
-    return text.slice(0, sentenceEnd + 1).trim();
-  }
-
   const comma = window.lastIndexOf(", ");
   if (comma >= DESC_MIN - 1) {
     return finishDescription(text.slice(0, comma));
