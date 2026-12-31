@@ -27,6 +27,7 @@ import { modShopsGuide } from "./mod-shops-and-customization";
 import { phoneAndAppsGuide } from "./phone-and-apps";
 import { sideActivitiesGuide } from "./side-activities";
 import { storyWalkthroughGuide } from "./story-walkthrough";
+import { bestCarsGuide } from "./best-cars";
 import { bestCarsToStealGuide } from "./best-cars-to-steal";
 import { bestEarlyGunsGuide } from "./best-early-guns";
 import { editionsPriceAndPcGuide } from "./editions-price-and-pc";
@@ -87,6 +88,7 @@ export const longGuides: LongGuide[] = [
   trophyRoadmapGuide,
   wantedSystemGuide,
   makeMoneyFastGuide,
+  bestCarsGuide,
   fastestCarsGuide,
   bestEarlyGunsGuide,
   leonidaVsFloridaGuide,

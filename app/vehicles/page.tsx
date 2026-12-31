@@ -98,7 +98,11 @@ export default function VehiclesPage() {
         <Link href="/guides/fastest-car-andrew-nodes-thrax" className="font-semibold text-pink-300 underline decoration-pink-300/40 underline-offset-4">
           Andrew Node&apos;s Thrax
         </Link>
-        , Speed 9.2.
+        , Speed 9.2. Class picks with photos and bars are on the{" "}
+        <Link href="/guides/best-cars" className="font-semibold text-pink-300 underline decoration-pink-300/40 underline-offset-4">
+          best cars by class
+        </Link>{" "}
+        hub.
       </p>
 
       <VehicleBrowser vehicles={cards} />

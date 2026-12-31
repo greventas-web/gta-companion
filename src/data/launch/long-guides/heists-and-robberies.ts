@@ -158,6 +158,7 @@ export const heistsAndRobberiesGuide: LongGuide = {
     { href: "/collectibles/kitty-litter-labs", title: "Kitty Litter labs", kind: "money" },
     { href: "/guides/safe-codes", title: "Safe codes", image: "/images/footage/businesses/janjaks-garage.webp", imageAlt: "Janjak's Garage front office", kind: "money" },
     { href: "/guides/make-money-fast", title: "Make money fast", image: "/images/footage/money-methods/kenton-treasure-diving.webp", imageAlt: "Treasure diving off the Keys", kind: "money" },
+    { href: "/collectibles/bank-jobs", title: "Small bank jobs", kind: "collectible" },
     { href: "/wanted-system", title: "Lose the cops", image: "/images/footage/places/wanted-hamlet-police.webp", imageAlt: "Leaving the Hamlet police lot with a cruiser behind", kind: "activity" },
     { href: "/guides/100-percent-completion#ranges", title: "Gang hideouts", kind: "money" },
     { href: "/guides/clothing-hair-tattoos#mask", title: "Get a mask", kind: "clothing" },

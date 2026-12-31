@@ -3,10 +3,10 @@ import type { LongGuide } from "./types";
 export const makeMoneyFastGuide: LongGuide = {
   slug: "make-money-fast",
   path: "/guides/make-money-fast",
-  title: "GTA 6 How to Make Money Fast: Chapters 1 to 3, With Real Payouts",
-  heading: "How to make money fast in Chapters 1 to 3",
+  title: "Fastest Ways to Make Money in GTA 6",
+  heading: "Fastest ways to make money in GTA 6",
   description:
-    "How to make money fast in GTA 6 in Chapters 1, 2 and 3, with the payouts we were actually paid: Moses car sales, safes, Dunk and Tyrone, Yasmani's jewelry jobs, Randy's cars and banks. Plus why there is no money glitch. Unofficial.",
+    "Fastest ways to make money in GTA 6: small bank jobs, rare car flips, Kenton treasures, underwater discoveries, heists and collectibles, with real payouts and map links. Unofficial.",
   keywords: [
     "GTA 6 how to make money fast",
     "GTA 6 money guide",
@@ -16,13 +16,16 @@ export const makeMoneyFastGuide: LongGuide = {
     "GTA 6 money chapter 3",
     "GTA 6 Yasmani jewelry",
     "GTA 6 sell cars Moses",
+    "GTA 6 bank jobs",
+    "GTA 6 treasure diving",
+    "GTA 6 underwater discoveries",
   ],
-  updated: "2026-11-28",
+  updated: "2026-12-31",
   image: "/images/footage/guides/guides-make-money-fast.webp",
   imageAlt: "Stacks of cash and a duffel bag on a table",
   kind: "money",
   intro: [
-    "The best money in GTA 6 depends on which chapter you are in. Each chapter opens bigger jobs and better buyers, so grinding one method for hours rarely pays. This guide goes chapter by chapter, using the amounts we were actually paid in our own playthrough and in Laura's run, and checks the bigger claims against published guides.",
+    "The fastest money in GTA 6 depends on which chapter you are in. Each chapter opens bigger jobs and better buyers, so grinding one method for hours rarely pays. This guide covers the routes players search for: small bank jobs, rare car flips, treasures, underwater discoveries, heists and collectibles, using the amounts we were actually paid in our own playthrough and in Laura's run.",
     "One rule comes before any method: cash in your pocket is not safe. If you are Wasted or Busted you lose what you carry, so deposit at an ATM after every good job.",
   ],
   facts: [
@@ -97,6 +100,34 @@ export const makeMoneyFastGuide: LongGuide = {
         "Bank and Payday Loan ranges come from published guides; we have filmed the Fleeca crew job but not a solo small-bank robbery yet.",
     },
     {
+      id: "bank-jobs",
+      heading: "Small bank jobs after Credit Check",
+      paragraphs: [
+        "Small banks are the Chapter 3 cash spike. After Credit Check you have the Dye Pack Jammer, and 14 small banks show takes from about $5,000 to $45,000. Loot both the cash drawer and the safe. The bills are marked, so sell them through a fence. The full list, with pins, is on the [bank jobs collectible page](/collectibles/bank-jobs) and the [banks map layer](/map?category=banks). The robbery walkthrough stays on [heists and robberies](/guides/heists-and-robberies#banks).",
+      ],
+    },
+    {
+      id: "car-flips",
+      heading: "Rare car flips",
+      paragraphs: [
+        "A rare or high-Speed car is a payday if you sell it instead of keeping it. Scan with WAiNK, lose the cops, then sell to Moses, a Pay 'n' Spray or Randy. Class picks, photos and spawn links are on the [best cars by class](/guides/best-cars) hub. Hidden garage cars are on [hidden cars](/guides/hidden-cars) and [safe codes](/guides/safe-codes).",
+      ],
+    },
+    {
+      id: "treasures-dives",
+      heading: "Treasures and underwater discoveries",
+      paragraphs: [
+        "Kenton's treasure sets start in Chapter 1 off Key Lento and stay worth doing. Laura's later salvage sales paid $17,000 and $19,800. All 7 sets and 41 relics are on [Kenton treasures](/collectibles/kenton-treasures), with pins on the [treasures map layer](/map?category=treasures). The 33 underwater discoveries, including the five BURG labs, are on [underwater discoveries](/collectibles/underwater-discoveries) and the [underwater map layer](/map?category=underwater). How the dives work is on [diving and shipwrecks](/guides/diving-and-shipwrecks).",
+      ],
+    },
+    {
+      id: "heists-collectibles",
+      heading: "Heists, robberies and collectibles",
+      paragraphs: [
+        "Store stick-ups, gang hideouts, jewelry jobs, payday loans, ATMs and armored trucks are the robbery ladder. Use [heists and robberies](/guides/heists-and-robberies) for the order they open, and [safe codes](/guides/safe-codes) when a keypad is in the way. Collectibles that pay or unlock cars sit on the [collectibles hub](/collectibles) (also reached from [/guides/collectibles](/guides/collectibles)): watches, SCOOP containers, cards and classic car parts. Open the [Leonida map](/map) when you want the pin instead of the list.",
+      ],
+    },
+    {
       id: "glitch",
       heading: "Is there a money glitch or cheat?",
       paragraphs: [
@@ -136,7 +167,13 @@ export const makeMoneyFastGuide: LongGuide = {
     { href: "/guides/hidden-cars#randy", title: "Randy's wish list", kind: "vehicle" },
     { href: "/where-to-find/fences", title: "Fences: who buys what", kind: "money" },
     { href: "/guides/safe-codes", title: "Safe codes", kind: "money" },
+    { href: "/guides/best-cars", title: "Best cars by class", kind: "vehicle" },
     { href: "/guides/heists-and-robberies#banks", title: "Bank jobs", kind: "money" },
+    { href: "/collectibles/bank-jobs", title: "14 small bank jobs", kind: "collectible" },
+    { href: "/collectibles/kenton-treasures", title: "Kenton treasures", kind: "collectible" },
+    { href: "/collectibles/underwater-discoveries", title: "Underwater discoveries", kind: "collectible" },
+    { href: "/collectibles", title: "Collectibles hub", kind: "collectible" },
+    { href: "/map", title: "Leonida map", kind: "location" },
     { href: "/guides/beginners-guide", title: "Beginner's guide", kind: "location" },
   ],
   replaces: ["money-glitch"],

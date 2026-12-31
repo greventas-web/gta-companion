@@ -28,7 +28,7 @@ const SECTION_FILES: Record<string, string[]> = {
   "patch-notes": ["app/patch-notes/page.tsx", "src/data/patch-notes.ts"],
   phone: ["data/phone.ts", "app/phone/page.tsx", "app/phone/[slug]/page.tsx"],
   properties: ["data/properties.ts", "app/properties/page.tsx", "app/properties/[slug]/page.tsx"],
-  guides: ["src/data/launch/quick-guides.ts", "components/guides/LongGuidePage.tsx", "app/guides/page.tsx", "app/guides/[slug]/page.tsx"],
+  guides: ["src/data/launch/quick-guides.ts", "src/data/launch/long-guides/best-cars.ts", "src/data/launch/long-guides/safe-codes.ts", "src/data/launch/long-guides/make-money-fast.ts", "components/guides/LongGuidePage.tsx", "app/guides/page.tsx", "app/guides/[slug]/page.tsx"],
   "fastest-cars": ["app/fastest-cars/page.tsx", "data/vehicles/fill.ts", "src/data/launch/fastest-cars.ts", "src/data/launch/long-guides/fastest-cars.ts"],
   "wanted-system": ["app/wanted-system/page.tsx", "src/data/launch/long-guides/wanted-system.ts"],
   "map-locations": ["src/data/launch/map-locations.ts", "app/map-locations/page.tsx", "app/map-locations/[slug]/page.tsx"],

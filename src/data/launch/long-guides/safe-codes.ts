@@ -3,12 +3,14 @@ import type { LongGuide } from "./types";
 export const safeCodesGuide: LongGuide = {
   slug: "safe-codes",
   path: "/guides/safe-codes",
-  title: "GTA 6 Safe Codes and Garage Codes: Every Fixed Code",
-  heading: "Every safe and garage code found so far",
+  title: "GTA 6 Safe Codes, Keypads and Secret Passwords",
+  heading: "Safe codes, keypads and secret passwords",
   description:
-    "Every fixed GTA 6 safe and garage code found so far, from Kingpin Bowling 0300 and the three Guardia safes to La Perle 92665 and the BURG lab safe 80085, plus why store and bank codes from videos won't open your safe. Unofficial.",
+    "Complete GTA 6 safe codes, keypad codes and secret passwords, with one-click Copy buttons, location notes, rewards and map pins. Covers Kingpin Bowling 0300, Guardia safes, La Perle 92665 and the BURG lab 80085. Unofficial.",
   keywords: [
     "GTA 6 safe codes",
+    "GTA 6 keypad codes",
+    "GTA 6 secret passwords",
     "GTA 6 garage codes",
     "GTA 6 Kingpin Bowling safe code",
     "GTA 6 Guardia safe codes",
@@ -23,7 +25,7 @@ export const safeCodesGuide: LongGuide = {
   kind: "money",
   intro: [
     "GTA 6 has two kinds of safe, and mixing them up is why so many code lists don't work. Gang hideouts, story jobs and hidden garages use fixed codes that are the same in every game. Ordinary shops, pawn shops and banks roll a new code for your save, and sometimes a new one each time you rob the same place.",
-    "Everything below is a fixed code. The ones we opened ourselves are marked with what was inside. The rest are checked against at least two published guides, and the few we haven't reached in our own game say so.",
+    "Everything below is a fixed code. Use the Copy board under the facts to paste a code in one tap, then open the map pin. The ones we opened ourselves are marked with what was inside. The rest are checked against at least two published guides, and the few we haven't reached in our own game say so.",
   ],
   facts: [
     { label: "Kolt hideouts", value: "0300, 6823, 6969 (Chapter 2)" },
@@ -194,6 +196,7 @@ export const safeCodesGuide: LongGuide = {
     { href: "/guides/hidden-cars#clues", title: "Red Apple Orchard", kind: "garage" },
     { href: "/guides/story-walkthrough#chapter-1-late", title: "Lab Fees codes", kind: "mission" },
     { href: "/guides/make-money-fast", title: "Make money fast", image: "/images/footage/money-methods/kenton-treasure-diving.webp", imageAlt: "Treasure diving off the Keys", kind: "money" },
+    { href: "/guides/best-cars", title: "Best cars by class", kind: "vehicle" },
     { href: "/collectibles/luxury-watches", title: "Luxury watches", kind: "collectible" },
     { href: "/collectibles/burg-underwater-labs", title: "BURG underwater labs", kind: "collectible" },
   ],

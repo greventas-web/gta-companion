@@ -55,6 +55,11 @@ function vehicleShortAlias(name: string, manufacturer: string) {
   if (!stripped || stripped === name) return "";
   // Short model names like "Maverick" also appear as ordinary words in guides.
   if (stripped.length >= 10 || /[0-9-]/.test(stripped)) return stripped;
+  if (stripped.length >= 5) {
+    const needle = stripped.toLowerCase();
+    const hits = vehicles.filter((vehicle) => vehicle.status === "Confirmed" && vehicle.name.toLowerCase().includes(needle));
+    if (hits.length === 1) return stripped;
+  }
   return "";
 }
 
@@ -75,7 +80,14 @@ function vehicleGuideAliases(slug: string): string[] {
     "sirius-transgressor-67": ["'67 Transgressor", "Transgressor"],
     "reynolds-kit-car": ["Reynolds Kit Car"],
     "revival-kit-car": ["Revival Kit Car"],
-    "canis-gunrunner-kamacho": ["Gunrunner Kamacho"],
+    "canis-gunrunner-kamacho": ["Gunrunner Kamacho", "Kamacho"],
+    "truffade-thrax": ["Truffade Thrax", "Thrax"],
+    "progen-emerus": ["Progen Emerus", "Emerus"],
+    "pegassi-vitello": ["Pegassi Vitello", "Vitello"],
+    "pfister-comet-s2": ["Pfister Comet S2", "Comet S2"],
+    "bravado-gauntlet-hellfire": ["Bravado Gauntlet Hellfire", "Gauntlet Hellfire", "Hellfire"],
+    "andrew-nodes-thrax": ["Andrew Node's Thrax", "Andrew Nodes Thrax"],
+    "pegassi-zorrusso": ["Granforma Zorrusso", "Pegassi Zorrusso", "Zorrusso"],
   };
   return extras[slug] ?? [];
 }
@@ -275,7 +287,7 @@ function sectionText(parts: Array<string | undefined>) {
   return normalize(parts.filter(Boolean).join(" \n "));
 }
 
-export function cardsForGuideText(text: string, limit = 12): GuideItemCard[] {
+export function cardsForGuideText(text: string, limit = 18): GuideItemCard[] {
   const haystack = ` ${sectionText([text])} `;
   if (haystack.trim().length === 0) return [];
 

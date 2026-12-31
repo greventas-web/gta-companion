@@ -9,7 +9,7 @@ import { SOCIAL_PROFILES, UNOFFICIAL_DISCLAIMER } from "@/lib/site";
 import { comingSoon, formatUpdateDate, updateGroups, type SiteUpdate } from "@/lib/updates";
 
 const description =
-  "GTA 6 news through December 31, 2026, plus what has shipped on GTA Companion: a unique weapons guide with exact map pins, pickup notes for melee and throwable weapons, SCOOP containers, all 34 luxury watches, the Weapon Tier List, Compare, and the Leonida map. Unofficial fan site. Not affiliated with Rockstar Games or Take-Two.";
+  "GTA 6 news through December 31, 2026, plus what has shipped on GTA Companion: safe codes with Copy buttons, a best-cars class hub, make-money routes, a unique weapons guide with exact map pins, SCOOP containers, all 34 luxury watches, and the Leonida map. Unofficial fan site. Not affiliated with Rockstar Games or Take-Two.";
 
 const base = pageMetadata("Updates", description);
 
