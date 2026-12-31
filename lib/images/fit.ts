@@ -47,6 +47,8 @@ export function shouldContainInLandscape(src?: string) {
   if (path.includes("-phone-a.") || path.includes("-phone-b.") || path.includes("-4x5-")) return true;
   // Fallback card art and browse plates are 16:10. Cover-cropping them clips roofs, wheels, and gun barrels.
   if (path.startsWith("/images/art/") || path.startsWith("/images/browse/")) return true;
+  // Square character portraits lose the face in a 16:9 cover crop.
+  if (path.startsWith("/images/wiki/characters/")) return true;
   return CONTAIN_IN_LANDSCAPE.has(path);
 }
 

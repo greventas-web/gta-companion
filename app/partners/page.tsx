@@ -5,7 +5,7 @@ import Link from "next/link";
 import { BlankSurface } from "@/components/simple/SimpleCard";
 import PageContainer from "@/components/shared/PageContainer";
 import { landscapeFitClass } from "@/lib/images/fit";
-import { resolveCardImage } from "@/lib/simple/cardImage";
+import { fallbackPhotoAt } from "@/lib/images/siteFallbacks";
 import { pageMetadata } from "@/lib/launch";
 import { withThinRobots } from "@/lib/thin-content";
 import { IMAGE_CREDIT, SITE, SOCIAL_PROFILES, UNOFFICIAL_DISCLAIMER } from "@/lib/site";
@@ -85,7 +85,10 @@ export default function PartnersPage() {
                   <ul className="mt-5 grid gap-5 sm:grid-cols-2">
                     {group.entries.map((partner) => (
                       <li key={partner.url}>
-                        <PartnerCard partner={partner} />
+                        <PartnerCard
+                          partner={partner}
+                          photoIndex={partners.findIndex((entry) => entry.url === partner.url)}
+                        />
                       </li>
                     ))}
                   </ul>
@@ -141,26 +144,24 @@ function categoryHeadingId(category: string) {
   return `partners-${category.toLowerCase().replace(/\s+/g, "-")}`;
 }
 
-function PartnerCard({ partner }: { partner: Partner }) {
+function PartnerCard({ partner, photoIndex }: { partner: Partner; photoIndex: number }) {
   const href = partnerHref(partner.url);
-  const resolved = resolveCardImage({ title: partner.name, kind: "news" });
-  const isArt = resolved.source === "art";
+  const photo = fallbackPhotoAt("news", photoIndex);
   const rel = partnerRel(partner.rel);
 
   const body = (
     <article
-      data-img-source={resolved.source}
-      data-art-key={isArt ? resolved.artKey : undefined}
+      data-img-source="own"
       className="relative flex h-full flex-col overflow-hidden rounded-[24px] border border-white/5 bg-[#08080A] transition duration-300 group-hover:-translate-y-1 group-hover:border-pink-500/40"
     >
       <div className="relative aspect-video w-full">
-        {resolved.src ? (
+        {photo.src ? (
           <Image
-            src={resolved.src}
-            alt={isArt ? `${partner.name} artwork` : partner.name}
+            src={photo.src}
+            alt={partner.name}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 400px"
-            className={landscapeFitClass(resolved.src)}
+            className={landscapeFitClass(photo.src)}
           />
         ) : (
           <BlankSurface />
