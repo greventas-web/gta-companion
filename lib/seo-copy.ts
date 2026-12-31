@@ -91,9 +91,11 @@ export function fitSeoDescription(description: string, title?: string) {
 
   const window = text.slice(0, DESC_MAX + 1);
   const comma = window.lastIndexOf(", ");
-  if (comma >= DESC_MIN - 1) {
-    return finishDescription(text.slice(0, comma));
+  if (comma >= 80) {
+    const clipped = finishDescription(text.slice(0, comma));
+    return clipped.length >= DESC_MIN ? clipped : padDescription(clipped, title);
   }
 
-  return finishDescription(cutAtWord(text, DESC_MAX));
+  const clipped = finishDescription(cutAtWord(text, DESC_MAX));
+  return clipped.length >= DESC_MIN ? clipped : padDescription(clipped, title);
 }
