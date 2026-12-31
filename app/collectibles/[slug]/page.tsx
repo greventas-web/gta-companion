@@ -43,9 +43,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!guide) return {};
   const guideShots = shots.guides as Record<string, { src: string; alt: string }>;
   const hero = guideShots[guide.slug];
+  const claimed = assignCards([{ id: guide.slug, title: guide.heading, kind: "collectible", preferred: hero?.src || guide.image || "" }])[0] as { src?: string; alt?: string } | undefined;
   return withRobotsForPath(
     `/collectibles/${slug}`,
-    pageMetadata(guide.metaTitle, guide.metaDescription, hero?.src || guide.image, hero?.alt || guide.heading),
+    pageMetadata(guide.metaTitle, guide.metaDescription, claimed?.src || hero?.src || guide.image, claimed?.alt || hero?.alt || guide.heading),
   );
 }
 
