@@ -827,6 +827,7 @@ export const batch18CollectibleGuides: CollectibleGuide[] = [
             value: "Mariana",
             line: "West of Mile Zero Air Station in Mariana County, under the yellow buoy, and this is the lab whose safe holds the meteorite.",
             facts: [{ label: "Safe", value: "80085" }, { label: "County", value: "Mariana" }],
+            pin: "layer:underwater:d948f83e",
           },
           {
             slug: "lab-2",
@@ -834,6 +835,7 @@ export const batch18CollectibleGuides: CollectibleGuide[] = [
             value: "Leonard",
             line: "East of Little Hardin Island in Leonard County, under the same kind of yellow buoy as the other labs.",
             facts: [{ label: "County", value: "Leonard" }],
+            pin: "layer:underwater:d6e70adc",
           },
           {
             slug: "lab-3",
@@ -841,6 +843,7 @@ export const batch18CollectibleGuides: CollectibleGuide[] = [
             value: "Kelly",
             line: "West of Wild Hog Point in Kelly County, with the entrance underneath the yellow platform.",
             facts: [{ label: "County", value: "Kelly" }],
+            pin: "layer:underwater:b832c2ef",
           },
           {
             slug: "lab-4",
@@ -848,6 +851,7 @@ export const batch18CollectibleGuides: CollectibleGuide[] = [
             value: "Mariana",
             line: "North of Mile Zero Air Station in Mariana County, again under a large yellow buoy.",
             facts: [{ label: "County", value: "Mariana" }],
+            pin: "layer:underwater:78b066c8",
           },
           {
             slug: "lab-5",
@@ -855,13 +859,20 @@ export const batch18CollectibleGuides: CollectibleGuide[] = [
             value: "Mariana",
             line: "East of Key Lento in Mariana County, the last of the three labs in that county.",
             facts: [{ label: "County", value: "Mariana" }],
-            pin: "confirmed:leonida-keys",
+            pin: "layer:underwater:c1b7c718",
           },
         ],
       },
     ],
-    mapLinks: [{ pin: "confirmed:leonida-keys", label: "Leonida Keys" }],
+    mapLinks: [
+      { pin: "layer:underwater:d948f83e", label: "Lab 1" },
+      { pin: "layer:underwater:d6e70adc", label: "Lab 2" },
+      { pin: "layer:underwater:b832c2ef", label: "Lab 3" },
+      { pin: "layer:underwater:78b066c8", label: "Lab 4" },
+      { pin: "layer:underwater:c1b7c718", label: "Lab 5" },
+    ],
     related: [
+      { href: "/collectibles/underwater-discoveries", label: "All 33 underwater discoveries" },
       { href: "/guides/safe-codes#underwater-lab", label: "Safe codes" },
       { href: "/guides/100-percent-completion", label: "100% checklist" },
       { href: "/collectibles/magazine-tattoos", label: "Magazine tattoos" },

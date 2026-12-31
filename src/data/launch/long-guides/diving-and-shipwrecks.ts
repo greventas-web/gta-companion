@@ -15,7 +15,7 @@ export const divingGuide: LongGuide = {
   intro: [
     "Island Dreams, in Chapter 1, introduces Kenton Rees and his dive shop in Key Lento. After that mission his tours send you down to wrecks off the reef. On our playthrough those dives were some of the best early money, because the site is marked and the loot is in the wreck. Official screenshot Leonida Keys 04 shows scuba divers and a sea turtle on this coast. The photo above is that Keys shoreline.",
     "The mission also hands you scuba gear, the Arras Bullhead speargun, and the metal detector. Those three are the kit. You do not buy the detector from a hardware store first. The payout figures we saw in person stay on the [make money guide](/guides/make-money-fast), so this page does not invent a second price list.",
-    "For 100%, underwater work is one of the lists that need every entry. Kenton's sets are not. Five of his seven sets count, and underwater discoveries are 33 of 33. The five BURG underwater labs are their own collectible page. This guide is how you actually swim the sites.",
+    "For 100%, underwater work is one of the lists that need every entry. Kenton's sets are not. Five of his seven sets count, and underwater discoveries are 33 of 33. The five BURG labs are five of those 33, and they also have their own labs page. This guide is how you actually swim the sites.",
   ],
   facts: [
     { label: "Starts", value: "Island Dreams, Chapter 1" },
@@ -71,11 +71,11 @@ export const divingGuide: LongGuide = {
       id: "checklist",
       heading: "33 discoveries, labs, and oxygen",
       paragraphs: [
-        "Underwater discoveries are 33 of 33 on the [100% checklist](/checklist). There is no partial credit on that row, unlike card sets or races. Track them in Progress. The five BURG underwater labs are listed beside the discoveries as their own collectible, not as five of the 33. Open the [BURG labs page](/collectibles/burg-underwater-labs) when you are inside a lab and the discovery counter is a different icon.",
+        "Underwater discoveries are 33 of 33 on the [100% checklist](/checklist). There is no partial credit on that row, unlike card sets or races. Track them in Progress. The five BURG labs are five of the 33. The [underwater discoveries list](/collectibles/underwater-discoveries) names every site with its map pin, and the [BURG labs page](/collectibles/burg-underwater-labs) covers the safe code and the meteorite task.",
         "A post-launch fix list, recapped on our news page from the support notes, included running out of oxygen in scuba gear. Treat that as a bug that was reported and marked fixed, not as a rule that scuba still drains like a free dive. We have not re-tested oxygen on the current patch for this page. If a dive ends early, surface, check the gear is equipped, and start the site again. Swimming without the tank is a cardio activity, and it belongs on the [skills guide](/guides/character-skills), not on a wreck.",
       ],
       unconfirmed:
-        "Not confirmed here: the dollar amount of every wreck, the locations of Kenton's other two sets beyond the six named wrecks, and a current-patch test of the oxygen bug. Payouts we saw in person stay on the make money guide.",
+        "Not confirmed here: the dollar amount of every wreck, and a current-patch test of the oxygen bug. Kenton's other two sets, Belpoint Strait and the Bobcat dive site, are on the Kenton treasures page. Payouts we saw in person stay on the make money guide.",
     },
     {
       id: "alongside",
@@ -100,12 +100,12 @@ export const divingGuide: LongGuide = {
     {
       question: "How many shipwrecks do you need?",
       answer:
-        "The checklist wants 33 of 33 underwater discoveries, and 5 of Kenton's 7 sets. The first six wrecks we name are off Key Lento, including the Island Dreams site.",
+        "The checklist wants 33 of 33 underwater discoveries, and 5 of Kenton's 7 sets. The five BURG labs are part of the 33. The first six wrecks we name are off Key Lento, including the Island Dreams site.",
     },
     {
       question: "Are the BURG labs part of the 33?",
       answer:
-        "No. The five BURG underwater labs have their own collectible page. Discoveries and labs are separate rows.",
+        "Yes. The five BURG labs are five of the 33 underwater discoveries. They also have their own labs page for the safe code.",
     },
     {
       question: "Is diving good money?",
@@ -116,7 +116,9 @@ export const divingGuide: LongGuide = {
   related: [
     { href: "/guides/make-money-fast", title: "Make money", line: "What the dives paid us", image: "/images/footage/money-methods/kenton-treasure-diving.webp", imageAlt: "A diver opening a chest on the sea floor", kind: "money" },
     { href: "/guides/100-percent-completion", title: "100% completion", line: "33 discoveries and 5 sets", image: "/images/footage/characters/kenton-rees.webp", imageAlt: "Kenton Rees on his charter boat", kind: "collectible" },
-    { href: "/collectibles/burg-underwater-labs", title: "BURG underwater labs", line: "The five labs, separate from the 33", image: "/images/official/media/screenshots-places-leonida-keys-leonida-keys-05.webp", imageAlt: "Boats in the Leonida Keys. Image: Rockstar Games", kind: "collectible" },
+    { href: "/collectibles/underwater-discoveries", title: "Underwater discoveries", line: "All 33 sites and map pins", image: "/images/official/media/screenshots-places-leonida-keys-leonida-keys-05.webp", imageAlt: "Boats in the Leonida Keys. Image: Rockstar Games", kind: "collectible" },
+    { href: "/collectibles/kenton-treasures", title: "Kenton treasures", line: "All 7 sets", image: "/images/footage/money-methods/kenton-treasure-diving.webp", imageAlt: "A diver opening a chest on the sea floor", kind: "collectible" },
+    { href: "/collectibles/burg-underwater-labs", title: "BURG underwater labs", line: "The five labs, also part of the 33", image: "/images/official/media/screenshots-places-leonida-keys-leonida-keys-04.webp", imageAlt: "Scuba divers off the Leonida Keys. Image: Rockstar Games", kind: "collectible" },
     { href: "/guides/fishing", title: "Fishing", line: "The surface minigame", image: "/images/official/media/screenshots-people-jason-duval-jason-duval-03.webp", imageAlt: "Jason with a fishing rod. Image: Rockstar Games", kind: "activity" },
     { href: "/guides/map-regions", title: "Leonida Keys", line: "Where the first wrecks are", image: "/images/official/locations/leonida-keys.webp", imageAlt: "The Leonida Keys. Image: Rockstar Games", kind: "location" },
   ],

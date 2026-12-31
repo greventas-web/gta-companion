@@ -13,6 +13,7 @@ import {
   type MapCategoryId,
 } from "@/lib/map/model";
 import { isKeyPointId } from "@/src/data/map/key-points";
+import ProgressBackup from "@/components/progress/ProgressBackup";
 
 type Totals = { found: number; total: number };
 type TabId = "all" | "keypoints" | "tracked";
@@ -263,6 +264,9 @@ export default function AtlasSidebar(props: AtlasSidebarProps) {
                   {foundTotal} / {catalogTotal}
                 </p>
                 <p className="text-xs text-zinc-400">Found on this device. Sign in with Pro to sync.</p>
+                <div className="mt-3">
+                  <ProgressBackup compact />
+                </div>
               </div>
               <ul className="space-y-0.5">
                 {trackedPins.map((pin) => (
