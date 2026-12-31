@@ -88,7 +88,7 @@ export default function AtlasPopup({
       className="overflow-hidden rounded-2xl border border-pink-400/30 bg-[#120816] text-white shadow-2xl"
       aria-labelledby={titleId}
     >
-      <div className="relative h-32 w-full md:aspect-video md:h-auto">
+      <div className="relative aspect-video w-full">
         {photo ? (
           <Image src={photo} alt={photoAlt} fill sizes="340px" className={landscapeFitClass(photo)} />
         ) : (

@@ -6,7 +6,6 @@ import Breadcrumb from "@/components/Breadcrumb";
 import { mapPinHref } from "@/components/map/MapPinLink";
 import DesignedPlate from "@/components/media/DesignedPlate";
 import ShotGallery from "@/components/media/ShotGallery";
-import DetailHeroScrim from "@/components/shared/DetailHeroScrim";
 import { landscapeFitClass } from "@/lib/images/fit";
 import { cardArt, kindFromHref, resolveRealImage } from "@/lib/simple/cardImage";
 import type { CatalogMark } from "@/lib/simple/marks";
@@ -218,7 +217,6 @@ export default function SimpleDetail({
           ) : (
             <DesignedPlate title={title} kind={kind} large />
           )}
-          <DetailHeroScrim />
         </div>
 
         <div className={`relative z-10 flex min-h-[300px] flex-col justify-end gap-4 p-5 sm:min-h-[380px] sm:p-8 ${compactVisual ? "lg:min-h-[340px]" : "lg:min-h-[440px]"}`}>

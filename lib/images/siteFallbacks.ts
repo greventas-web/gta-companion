@@ -268,11 +268,16 @@ const KIND_POOL: Record<string, SitePhoto[]> = {
   collectible: [
     photo("/images/where-to-find/collectibles.webp", "Collectibles laid out on a wooden table"),
     photo("/images/footage/locations/la-perle.webp", "Highway signs for La Perle and Mariana County"),
-    photo("/images/footage/locations/la-perle.webp", "Highway signs for La Perle and Mariana County"),
+    photo("/images/official/media/screenshots-places-leonida-keys-leonida-keys-01.webp", "The Leonida Keys from the air"),
   ],
   news: [
+    photo("/images/official/media/screenshots-places-vice-city-vice-city-02.webp", "A Vice City balcony overlooking the beach at sunset"),
+    photo("/images/official/media/screenshots-people-jason-and-lucia-jason-and-lucia-01.webp", "Jason Duval and Lucia Caminos"),
+    photo("/images/official/media/screenshots-places-leonida-keys-leonida-keys-01.webp", "The Leonida Keys from the air"),
+    photo("/images/locations/ocean-beach.webp", "Ocean Beach shoreline"),
+    photo("/images/official/media/screenshots-places-vice-city-vice-city-05.webp", "Vice City streets"),
+    photo("/images/showroom/vehicles/bravado-banshee.webp", "A Bravado Banshee on the coastal showroom road"),
     photo("/images/official/news/announcement.webp", "A Grand Theft Auto VI announcement"),
-    photo("/images/locations/downtown-vice-city.webp", "Downtown Vice City at night"),
     photo("/images/official/locations/vice-city.webp", "The Vice City sign at dusk"),
   ],
   animal: [
@@ -348,6 +353,12 @@ const DEFAULT_POOL = KIND_POOL.location;
 export function fallbackPhoto(title: string, kind?: string): SitePhoto {
   const pool = (kind && KIND_POOL[kind]) || DEFAULT_POOL;
   return pick(pool, `${kind ?? ""}:${title}`);
+}
+
+/** Distinct still from a kind pool, wrapping when the list is longer than the pool. */
+export function fallbackPhotoAt(kind: string, index: number): SitePhoto {
+  const pool = KIND_POOL[kind] || DEFAULT_POOL;
+  return pool[((index % pool.length) + pool.length) % pool.length];
 }
 
 export function trophyPhoto(slug: string, name: string): SitePhoto {
