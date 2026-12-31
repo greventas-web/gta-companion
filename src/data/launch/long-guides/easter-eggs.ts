@@ -17,7 +17,7 @@ export const easterEggsGuide: LongGuide = {
     "GTA 6 Tommy Vercetti shirt",
     "GTA 6 secrets",
   ],
-  updated: "2026-12-06",
+  updated: "2026-12-31",
   image: "/images/official/media/screenshots-places-port-gellhorn-port-gellhorn-01.webp",
   imageAlt: "The Starlet Motel sign at dusk. Image: Rockstar Games",
   kind: "guide",
@@ -38,14 +38,14 @@ export const easterEggsGuide: LongGuide = {
       id: "bigfoot",
       heading: "Bigfoot at Cottonmouth Lake",
       paragraphs: [
-        "Drive to Cottonmouth Lake, just south of Hamlet, and listen for a deep growl on the dirt roads by the south-east shore. Bigfoot is often standing over an animal carcass, then runs into the swamp. Follow it to a strange effigy tied to a tree and stay there: a short scene plays and you wake up nearby. You can do it as soon as you can drive around.",
+        "Drive to Cottonmouth Lake, just south of Hamlet, and listen for a deep growl on the dirt roads by the south-east shore. Bigfoot is often standing over an animal carcass, then runs into the swamp. Follow it to a strange effigy tied to a tree and stay there: a short scene plays and you wake up nearby. You can do it as soon as you can drive around. Start from the [Cottonmouth Lake trail pin](/map?category=eggs&pin=layer:eggs:skunk-ape-cottonmouth-lake-trail).",
       ],
     },
     {
       id: "aliens",
       heading: "The UFO and the alien base",
       paragraphs: [
-        "After Chapter 1, go alone to the road north-west of the Starlet Motel in Kelly County after 2:00 AM. Look for a stranded car with flashing lights and follow the trail beside it toward a blue light in the woods. The UFO drops a woman it was taking. Offer to help, walk back to her car, and the aliens take you instead.",
+        "After Chapter 1, go alone to the road north-west of the Starlet Motel in Kelly County after 2:00 AM. Look for a stranded car with flashing lights and follow the trail beside it toward a blue light in the woods. The UFO drops a woman it was taking. Offer to help, walk back to her car, and the aliens take you instead. The abandoned-car pin is [here](/map?category=eggs&pin=layer:eggs:ufo-abduction-abandoned-car).",
         "Then keep sleeping as the character who was taken. After a few nights they dream of the ship. Spin the Earth in the orb room to see the place, count the lines above the keypad for your code (it differs between games, so write it down), solve the light puzzle and do the doors: skip the middle one, which is full of radiation, take the milk from the left room and load it into the machine on the right.",
         "The real place is South Point Airfield in the Pelican Valley swamp, south of Hamlet. Climb the fence on the left where there's no barbed wire, drop through the roof hatch and enter your code. Repeat the dream's steps, carry the alien out before the gas fills the lab, and you get permanent boosts to health, stamina and Focus. Those boosts, and the other one-off upgrades, are on the permanent stat upgrades guide.",
       ],
@@ -54,8 +54,8 @@ export const easterEggsGuide: LongGuide = {
       id: "sea",
       heading: "The Kraken, the ghost ship and the jet ski dog",
       paragraphs: [
-        "The Kraken is a giant figure with tentacles wrapped around a sunken ship on the seabed south-east of Gloriana Key. Take a boat into the deep water and dive with scuba gear. It isn't on the map.",
-        "At St. Lucia Lighthouse on Little Hardin Island, off Millport, two ghostly keepers fight on the balcony at night. Read the Old Logbook in the keeper's house, then dive off the island's east side with scuba gear, a flashlight and the metal detector to find a small sunken boat with the Cursed Knife, a unique blade. Back on top of the lighthouse at 1:30 AM, a green ghost ship sits on the horizon; zoom in with binoculars.",
+        "The Kraken is a giant figure with tentacles wrapped around a sunken ship on the seabed south-east of Gloriana Key. Take a boat into the deep water and dive with scuba gear. The [Kraken sculpture pin](/map?category=underwater&pin=layer:underwater:135a1295) marks the dive.",
+        "At St. Lucia Lighthouse on Little Hardin Island, off Millport, two ghostly keepers fight on the balcony at night. Read the Old Logbook in the keeper's house, then dive off the island's east side with scuba gear, a flashlight and the metal detector to find a small sunken boat with the Cursed Knife, a unique blade. Back on top of the lighthouse at 1:30 AM, a green ghost ship sits on the horizon; zoom in with binoculars. Pins: [ghost ship](/map?category=eggs&pin=layer:eggs:ghost-ship) and [Cursed Knife](/map?category=weapon-finds&pin=layer:weapon-finds:cursed-knife).",
         "Swim far out into open water, Gambit Bay works, and wait. Cool Dog turns up on a jet ski and takes you to Dog Island. Play fetch, pet the dogs, and he digs up a wallet with $1,218.",
       ],
       image: {
@@ -71,15 +71,15 @@ export const easterEggsGuide: LongGuide = {
       heading: "The Backrooms and the Hyde Island hunt",
       paragraphs: [
         "North of Millport, take the dirt road on the east side of Lake Tallaloko to a dig site with shipping containers. Inside the open orange container, interact with the box marked \"???\" and you're pulled into a Backrooms-style maze where every exit leads deeper in.",
-        "Hyde Island is out at sea in the north with no road. Go alone and walk around until a tranquilizer dart hits you. You wake in a container with an explosive collar while a hunter with night vision, a sniper rifle and a dog comes after you. Don't swim for it. Grab the pistol in the first lit shack and the shotgun in the second, stay in cover and let him come close. Take the Island Poacher FF-50 sniper from his body, then find your gear and a cash prize on the boat in the boathouse on the west side.",
+        "Hyde Island is out at sea in the north with no road. Go alone and walk around until a tranquilizer dart hits you. You wake in a container with an explosive collar while a hunter with night vision, a sniper rifle and a dog comes after you. Don't swim for it. Grab the pistol in the first lit shack and the shotgun in the second, stay in cover and let him come close. Take the Island Poacher FF-50 sniper from his body, then find your gear and a cash prize on the boat in the boathouse on the west side. The rifle pin is [here](/map?category=weapon-finds&pin=layer:weapon-finds:island-poacher-ff-50).",
       ],
     },
     {
       id: "spooky",
       heading: "The Silent Hill hotel and the crab outpost",
       paragraphs: [
-        "The Marbelle Hotel is a boarded-up building in south Crosstown, Vice City. Go in by the unlocked back door. The safe is on the ground floor, the code is upstairs, and the fog rolls in as you climb. The code is 955214. Inside are cash and the Crowex Ambassador \"Breakfast\" watch, and the fog lifts once it's open.",
-        "Take a boat into the Pelican Valley swamp for a research outpost with tall antennas. Flip the power switch outside, read the writing on the bedroom floor and use CLEAVES on the computer. The note says the safe code is \"double success\": specimen 0036 was the success, so the safe is 0072. Its note gives 0212 for the dock shack, where the Crabshack VF5 SMG and a $10,000 bag of marked bills wait. A giant crab jumps you on the way.",
+        "The Marbelle Hotel is a boarded-up building in south Crosstown, Vice City. Go in by the unlocked back door. The safe is on the ground floor, the code is upstairs, and the fog rolls in as you climb. The code is 955214. Inside are cash and the Crowex Ambassador \"Breakfast\" watch, and the fog lifts once it's open. Open the [Marbelle Hotel pin](/map?category=eggs&pin=layer:eggs:marbelle-hotel).",
+        "Take a boat into the Pelican Valley swamp for a research outpost with tall antennas. Flip the power switch outside, read the writing on the bedroom floor and use CLEAVES on the computer. The note says the safe code is \"double success\": specimen 0036 was the success, so the safe is 0072. Its note gives 0212 for the dock shack, where the Crabshack VF5 SMG and a $10,000 bag of marked bills wait. A giant crab jumps you on the way. Pins: [research station](/map?category=eggs&pin=layer:eggs:giant-crab-research-station) and [Crabshack VF5](/map?category=weapon-finds&pin=layer:weapon-finds:crabshack-vf5-smg-unique-variant).",
       ],
     },
     {
@@ -142,7 +142,7 @@ export const easterEggsGuide: LongGuide = {
     },
   ],
   related: [
-    { href: "/guides/combat-and-weapons#unique", title: "Unique weapons", kind: "weapon" },
+    { href: "/guides/unique-weapons", title: "Unique weapons", kind: "weapon" },
     { href: "/guides/hidden-cars", title: "Hidden and rare cars", kind: "vehicle" },
     { href: "/collectibles/1010-murals", title: "1010 Murals", kind: "collectible" },
     { href: "/collectibles/peewees-billboards", title: "Peewees billboard puzzle", kind: "collectible" },

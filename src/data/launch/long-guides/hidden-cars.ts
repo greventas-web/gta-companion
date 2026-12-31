@@ -27,13 +27,13 @@ export const hiddenCarsGuide: LongGuide = {
     "GTA 6 Gold Rush Tempesta",
     "GTA 6 gold vehicles",
   ],
-  updated: "2026-12-29",
+  updated: "2026-12-31",
   image: "/images/showroom/vehicles/imponte-phoenix.webp",
   imageAlt: "An Imponte Phoenix on a sunlit Vice City coastal road",
   kind: "vehicle",
   intro: [
     "The catalogued total as of December 23, 2026 is 599 vehicles: 318 base models and 281 Standout vehicles, the named one-offs with their own paint and parts. You don't need them all. 100% only asks for 200 base-model scans with WAiNK, so the hidden cars are for your garage, not the checklist.",
-    "This page collects the hidden cars that take a code, a puzzle or a specific job, in the order you can reach them. It stops at Chapter 3. The Charred Toros and the other easy steals are in our best cars to steal guide.",
+    "This page collects the hidden cars that take a code, a puzzle or a specific job, in the order you can reach them. It stops at Chapter 3. The Charred Toros and the other easy steals are in our best cars to steal guide. Exact map pins are linked where the Leonida map already has that spot.",
   ],
   facts: [
     { label: "Vehicles in the game", value: "599: 318 base, 281 Standout" },
@@ -89,8 +89,8 @@ export const hiddenCarsGuide: LongGuide = {
       id: "no-code",
       heading: "The Red Queen Dubsta and the Fast and Furious car",
       paragraphs: [
-        "The Red Queen is a ruby gold Benefactor Dubsta, the SUV people call a G Wagon. It sits in a locked garage at the south-shore mansion in Leaf Links, Vice Beach, and there's no keypad. Climb the gate wall, beat the garage-door minigame, then lockpick the car or clone its key and drive out.",
-        "The green tribute to Brian O'Conner's Eclipse is the Maibatsu '97 Penumbra FF, in a villa garage near the middle of Vespucci Island between Vice City and Vice Beach. It isn't tied to the story. Guides disagree on the quiet way in: the small side door can trip the alarm, so cut the alarm on the garage wall straight away or use the big shutter. Hotwire it and register it at a Pay 'n' Spray for $6,750.",
+        "The Red Queen is a ruby gold Benefactor Dubsta, the SUV people call a G Wagon. It sits in a locked garage at the south-shore mansion in Leaf Links, Vice Beach, and there's no keypad. Climb the gate wall, beat the garage-door minigame, then lockpick the car or clone its key and drive out. The [Washington Beach](/map?pin=confirmed:washington-beach) area pin gets you onto that shore.",
+        "The green tribute to Brian O'Conner's Eclipse is the Maibatsu '97 Penumbra FF, in a villa garage near the middle of Vespucci Island between Vice City and Vice Beach. It isn't tied to the story. Guides disagree on the quiet way in: the small side door can trip the alarm, so cut the alarm on the garage wall straight away or use the big shutter. Hotwire it and register it at a Pay 'n' Spray for $6,750. Open the ['97 Penumbra FF pin](/map?category=standouts&pin=layer:standouts:97-penumbra-ff-534-1302) for the exact spot.",
       ],
       unconfirmed:
         "We filmed the Leaf Links garage, but we haven't confirmed whether the Dubsta can be opened with a lockpick before you have the key cloner. Published guides describe both.",
@@ -168,8 +168,8 @@ export const hiddenCarsGuide: LongGuide = {
       heading: "Wyman's five classic cars (Ultimate Edition)",
       paragraphs: [
         "Wyman's Classic Car Collection only comes with the Ultimate Edition. It starts in Chapter 2: after Thrillbillies, collect the '67 Dominator from Paradise Garage in Watson Bay and Wyman texts about the first car. There are five cars in all, four rebuilds plus the '72 Deviant, and 15 wrecks to scan. Track each job on the map under Exploration, then scan each wreck with WAiNK (hold D-pad Up, then R1 or RB). After the last scan on a rebuild, pay Wyman through BuckMe and collect the car at his scrapyard.",
-        "The '67 Transgressor needs three wrecks, all in Port Gellhorn. The '70 Riata needs three across Key Lento, Southwind and the Shoeless Keys. The '64 Mamba GT needs four across Kelly County and Moreau. The fourth car is the Reynolds Kit Car. Scan its five wrecks with WAiNK, pay Wyman $1,500 on BuckMe, and collect the Revival Kit Car at his scrapyard near Capri.",
-        "Those five Kit Car wrecks are spread out. Break into the locked garage in Salton near Vice City Firearms, and be ready for an alarm. One sits in a driveway behind a brown wooden gate on the north side of Casanova Island. One is inside the yellow Scoop container on the beach at Wild Hog Point, west of Port Gellhorn, and you need the Cut-Off Tool from the Chapter 3 mission Meet the Heders to open it. One is behind Donnie's Auto Repair, next to the Watson Bay Pay 'n' Spray. The last is a locked garage at a white house in north-west Capri.",
+        "The '67 Transgressor needs three wrecks, all in Port Gellhorn: [part 1](/map?category=car-parts&pin=layer:car-parts:67-transgressor-part-1-3), [part 2](/map?category=car-parts&pin=layer:car-parts:67-transgressor-part-2-3) and [part 3](/map?category=car-parts&pin=layer:car-parts:67-transgressor-part-3-3). The '70 Riata needs three across Key Lento, Southwind and the Shoeless Keys. The '64 Mamba GT needs four across Kelly County and Moreau. The fourth car is the Reynolds Kit Car. Scan its five wrecks with WAiNK, pay Wyman $1,500 on BuckMe, and collect the Revival Kit Car at his scrapyard near Capri.",
+        "Those five Kit Car wrecks are spread out. Break into the locked garage in Salton near Vice City Firearms, and be ready for an alarm. One sits in a driveway behind a brown wooden gate on the north side of Casanova Island. One is inside the yellow Scoop container on the beach at Wild Hog Point, west of Port Gellhorn, and you need the Cut-Off Tool from the Chapter 3 mission Meet the Heders to open it. One is behind Donnie's Auto Repair, next to the Watson Bay Pay 'n' Spray. The last is a locked garage at a white house in north-west Capri. Open each wreck from its pin: [Salton](/map?category=car-parts&pin=layer:car-parts:reynolds-kit-car-part-1-5), [Casanova Island](/map?category=car-parts&pin=layer:car-parts:reynolds-kit-car-part-2-5), [Wild Hog Point](/map?category=car-parts&pin=layer:car-parts:reynolds-kit-car-part-3-5), [Watson Bay](/map?category=car-parts&pin=layer:car-parts:reynolds-kit-car-part-4-5) and [Capri](/map?category=car-parts&pin=layer:car-parts:reynolds-kit-car-part-5-5).",
         "The fifth and last car is the '72 Deviant, and there is nothing to scan for it. After the Kit Car, wait for Wyman's call, pay his BuckMe request and pick the car up at his scrapyard. Guides differ on the fee, $1,000 or $1,500, so check the amount BuckMe shows. Register each car or park it in a garage you own; if you don't, it waits at Wyman's scrapyard.",
       ],
       table: {
@@ -232,6 +232,10 @@ export const hiddenCarsGuide: LongGuide = {
     },
   ],
   related: [
+    { href: "/vehicles/spiderweb-coquette", title: "Spiderweb Coquette", kind: "vehicle" },
+    { href: "/vehicles/applesauce-bobcat", title: "Applesauce Bobcat", kind: "vehicle" },
+    { href: "/vehicles/vanessas-growler", title: "Vanessa's Growler", kind: "vehicle" },
+    { href: "/vehicles/maibatsu-penumbra-ff-97", title: "Penumbra FF '97", kind: "vehicle" },
     { href: "/vehicles/canis-gunrunner-kamacho", title: "Gunrunner Kamacho, Balsero", kind: "vehicle" },
     { href: "/vehicles/nagasaki-hung-carbon-rs", title: "Hung Carbon RS, east of Ambrosia", kind: "vehicle" },
     { href: "/guides/north-vice-city-cars", title: "North Vice City standouts", kind: "vehicle" },

@@ -61,7 +61,7 @@ export default function ChecklistPage() {
           tick anything the game already counted.
         </p>
         <p>
-          Last updated December 16, 2026. The numbers are the ones in the{" "}
+          Last updated December 31, 2026. The numbers are the ones in the{" "}
           <Link href="/guides/100-percent-completion" className="text-pink-200 underline underline-offset-4">
             100% completion guide
           </Link>

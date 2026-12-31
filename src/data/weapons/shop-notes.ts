@@ -25,6 +25,6 @@ export const shopNotes: Record<string, string> = {
   "wortham-w-14": "The counter asked for a BuckMe account.",
   "hillinger-m306": "Early at Big Shots the menu said to buy 5 more guns to unlock it.",
   "hillinger-m306-tmr": "The counter said to get gold at every shooting range.",
-  "shrewsbury-sm-69": "Hamlet Traders listed it. The menu said to buy 3 more guns to unlock it.",
+  "shrewsbury-sm-69": "A free one sits on the radio-tower balcony by Nifty Threads in Key Lento. Hamlet Traders also listed it. The menu said to buy 3 more guns to unlock it.",
   "duke-1922": "The counter asked for a BuckMe account.",
 };

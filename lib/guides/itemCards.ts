@@ -58,6 +58,28 @@ function vehicleShortAlias(name: string, manufacturer: string) {
   return "";
 }
 
+function vehicleGuideAliases(slug: string): string[] {
+  const extras: Record<string, string[]> = {
+    "spiderweb-coquette": ["Invetero Spiderweb Coquette", "Spiderweb Coquette"],
+    "applesauce-bobcat": ["Declasse Applesauce Bobcat", "Applesauce Bobcat"],
+    "declasse-vamos-74": ["Declasse Vamos", "Vamos"],
+    "vanessas-growler": ["Vanessa's Pfister Growler", "Vanessa's Growler", "Pfister Growler"],
+    "cheetah-1010": ["1010 Cheetah", "Cheetah 1010"],
+    "maibatsu-penumbra-ff-97": ["Maibatsu '97 Penumbra FF", "Penumbra FF", "'97 Penumbra FF"],
+    "pegassi-infernus-96": ["Pegassi Infernus", "Infernus"],
+    "lustrous-toros": ["Pegassi Lustrous Toros", "Lustrous Toros"],
+    "gold-rush-tempesta": ["Pegassi Gold Rush Tempesta", "Gold Rush Tempesta"],
+    "gold-rope-infernus": ["Pegassi Gold Rope Infernus", "Gold Rope Infernus"],
+    "gilded-dubsta": ["Benefactor Gilded Dubsta", "Gilded Dubsta"],
+    "schyster-deviant-72": ["'72 Deviant", "Deviant"],
+    "sirius-transgressor-67": ["'67 Transgressor", "Transgressor"],
+    "reynolds-kit-car": ["Reynolds Kit Car"],
+    "revival-kit-car": ["Revival Kit Car"],
+    "canis-gunrunner-kamacho": ["Gunrunner Kamacho"],
+  };
+  return extras[slug] ?? [];
+}
+
 function uniqueAliases(): { alias: string; slug: string }[] {
   const byBase = new Map(weapons.map((weapon) => [normalize(weapon.name), weapon.slug]));
   const extras: { alias: string; slug: string }[] = [
@@ -78,6 +100,21 @@ function uniqueAliases(): { alias: string; slug: string }[] {
     { alias: "W-14", slug: "wortham-w-14" },
     { alias: "FF-SR", slug: "fairview-ff-sr" },
     { alias: "FF-50", slug: "fairview-ff-50" },
+    { alias: "Unpacked Comshot 12", slug: "goodwin-comshot-12" },
+    { alias: "Gun Nut SMS-01", slug: "shrewsbury-sms-01" },
+    { alias: "Cruel Huntsman's SM-69", slug: "shrewsbury-sm-69" },
+    { alias: "Cruel Huntsman SM-69", slug: "shrewsbury-sm-69" },
+    { alias: "Swamp Bait Akulus", slug: "scorpio-akulus" },
+    { alias: "Drug Mule KZ-59", slug: "kozlov-kz-59" },
+    { alias: "Turnt Nipper .38", slug: "scorpio-nipper-38" },
+    { alias: "Convict Kalinga .50", slug: "fairview-kalinga-50" },
+    { alias: "Hunter's Laird 350", slug: "fortune-son-laird-350" },
+    { alias: "Kingfishers W-22", slug: "wortham-w-22" },
+    { alias: "Donnie's Hawk & Little .38", slug: "hawk-little-38" },
+    { alias: "Cursed Knife", slug: "combat-knife" },
+    { alias: "Island Poacher FF-50", slug: "fairview-ff-50" },
+    { alias: "Crabshack VF5", slug: "vom-feuer-vf5" },
+    { alias: "Shrewsbury SM-69", slug: "shrewsbury-sm-69" },
   ];
 
   for (const variant of topUniqueWeaponVariants) {
@@ -124,7 +161,7 @@ function catalog(): CatalogItem[] {
       imageAlt: shot?.alt || vehicle.name,
       line: vehicle.category,
       kind: "vehicle",
-      aliases: [vehicle.name, vehicleShortAlias(vehicle.name, vehicle.manufacturer)].filter(Boolean) as string[],
+      aliases: [vehicle.name, vehicleShortAlias(vehicle.name, vehicle.manufacturer), ...vehicleGuideAliases(vehicle.slug)].filter(Boolean) as string[],
     });
   }
 

@@ -17,7 +17,7 @@ export const safeCodesGuide: LongGuide = {
     "GTA 6 La Perle garage code",
     "GTA 6 jewelry store safe code",
   ],
-  updated: "2026-12-29",
+  updated: "2026-12-31",
   image: "/images/footage/businesses/janjaks-garage.webp",
   imageAlt: "The front office of Janjak's Garage, with Automobile Parts and Service and Break Repair & Service signs and a Haitian flag over the door",
   kind: "money",
@@ -49,7 +49,7 @@ export const safeCodesGuide: LongGuide = {
       heading: "Port Gellhorn: the three Kolt hideouts",
       paragraphs: [
         "Kolt & Associates run three Illegal Operations in Port Gellhorn, and all three are open in Chapter 2. The neat part is that one wall map in the Brooks Boatworks office lists every code. Slip through the hole in the fence, climb the outside stairs of the small grey building on the east side and inspect the map.",
-        "We did Brooks Boatworks first. 6823 opened its safe for $1,133. Kingpin Bowling took 0300 and paid better: $1,911 from the safe and another $854 lying around. La Cascara Motel is 6969, which Laura opened in her run.",
+        "We did Brooks Boatworks first. 6823 opened its safe for $1,133. Kingpin Bowling took 0300 and paid better: $1,911 from the safe and another $854 lying around. La Cascara Motel is 6969, which Laura opened in her run. Open each hideout from its pin: [Brooks Boatworks](/map?category=gang-ops&pin=layer:gang-ops:brooks-boatworks), [Kingpin Bowling](/map?category=gang-ops&pin=layer:gang-ops:kingpin-bowling) and [La Cascara Motel](/map?category=gang-ops&pin=layer:gang-ops:la-cascara-motel).",
       ],
       table: {
         head: ["Hideout", "Code", "What we got"],
@@ -65,7 +65,7 @@ export const safeCodesGuide: LongGuide = {
       heading: "Vice City: the three Guardia Brothers safes",
       paragraphs: [
         "In Chapter 3 Karim points you at three Guardia Brothers operations, and they work like the Kolt ones: a board in one building gives away all three codes. That building is the Saber Shipping Facility. Its own safe is in the top-floor office and the code is 1122. Ours paid $2,985 and $7,013, and the case at the bottom of the stairs had the Guardia Brothers VF5 SMG. Tyrone paid $14,400 for the haul.",
-        "8046 is the office safe at the Saber Shipping Yard on the river, which Lucia opened in our game. 1965 is Casa Guardia, the trap house in Little Cuba. When we got there the safe was already open, so we never typed it, but Tyrone still paid $13,410 for what we carried out.",
+        "8046 is the office safe at the Saber Shipping Yard on the river, which Lucia opened in our game. 1965 is Casa Guardia, the trap house in Little Cuba. When we got there the safe was already open, so we never typed it, but Tyrone still paid $13,410 for what we carried out. Pins: [Saber Shipping Facility](/map?category=gang-ops&pin=layer:gang-ops:saber-shipping-facility), [Saber Shipping Yard](/map?category=gang-ops&pin=layer:gang-ops:saber-shipping-yard) and [Casa Guardia](/map?category=gang-ops&pin=layer:gang-ops:casa-guardia).",
       ],
       table: {
         head: ["Place", "Code", "Notes"],
@@ -80,20 +80,20 @@ export const safeCodesGuide: LongGuide = {
       id: "other-hideouts",
       heading: "Other gang hideouts and story codes",
       paragraphs: [
-        "The Kingfishers camp at Sunrise RV Park in the Grassrivers uses 6769 on the dockhouse safe. That one gave us $3,704, and the shack and trailer next to it added $2,935 and $935. Janjak's Garage, a San4San spot in La Perle, has 4444 on a note stuck to the fridge. In our run the back-office safe gave two cash pickups, $3,882 and $1,517. The Leonida Carrier Warehouse in Balsero is another we have opened: a laptop in the warehouse gives the safe code 9256, and the safe pays out cash. A GRX 556 rifle and a camo Gunrunner Kamacho are inside that warehouse too, and we filmed both.",
+        "The Kingfishers camp at Sunrise RV Park in the Grassrivers uses 6769 on the dockhouse safe. That one gave us $3,704, and the shack and trailer next to it added $2,935 and $935. Janjak's Garage, a San4San spot in La Perle, has 4444 on a note stuck to the fridge. In our run the back-office safe gave two cash pickups, $3,882 and $1,517. The Leonida Carrier Warehouse in Balsero is another we have opened: a laptop in the warehouse gives the safe code 9256, and the safe pays out cash. A GRX 556 rifle and a camo Gunrunner Kamacho are inside that warehouse too, and we filmed both. Pins: [Sunrise RV Park](/map?category=gang-ops&pin=layer:gang-ops:sunrise-rv-park), [Janjak's Garage](/map?category=gang-ops&pin=layer:gang-ops:janjak-s-garage) and [Leonida Carrier Warehouse](/map?category=gang-ops&pin=layer:gang-ops:leonida-carrier-warehouse).",
         "The rest we have not opened ourselves yet. Guides agree on them, so they are safe to try:",
       ],
       bullets: [
-        "Nova Auto Junkyard (M7): 7777",
+        "Nova Auto Junkyard (M7): 7777. [Map pin](/map?category=gang-ops&pin=layer:gang-ops:nova-auto-junkyard)",
         "Farm Fix Meth Lab, McKittrick Farm: 2121",
-        "Illegal Sneaker Trade (San4San): 4124",
+        "Illegal Sneaker Trade (San4San): 4124. [Map pin](/map?category=gang-ops&pin=layer:gang-ops:illegal-sneaker-trade)",
         "Lab Fees, Chapter 1: lab door 0420, Brian's lockup 7700",
         "Abandoned trailer by Cottonmouth Lake: 44017, holds a trading card",
         "Belpoint capsized yacht: 731997, holds the B&G Ark Royal Ashore",
         "Abandoned laundry in Belville: 62412",
-        "Marbelle Hotel, south Crosstown: 955214, note on the roof",
+        "Marbelle Hotel, south Crosstown: 955214, note on the roof. [Map pin](/map?category=eggs&pin=layer:eggs:marbelle-hotel)",
         "Hidden bunker hatch (brainwashing quest): 085355",
-        "Black Eagle warehouse, Balsero: door 789987, safe 031462",
+        "Black Eagle warehouse, Balsero: door 789987, safe 031462. [Kalinga pin](/map?category=weapon-finds&pin=layer:weapon-finds:black-eagle-import-kalinga-50)",
       ],
       unconfirmed:
         "We haven't reached the Marbelle Hotel, the Black Eagle warehouse or the Belville laundry in our own game yet. Those codes come from published guides only.",

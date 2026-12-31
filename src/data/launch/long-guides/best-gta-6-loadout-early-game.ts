@@ -115,7 +115,8 @@ export const bestLoadoutEarlyGameGuide: LongGuide = {
   ],
   related: [
     { href: "/guides/best-early-guns", title: "Best early guns", kind: "weapon" },
-    { href: "/guides/combat-and-weapons", title: "Combat and unique weapons", kind: "weapon" },
+    { href: "/guides/unique-weapons", title: "Unique weapons", kind: "weapon" },
+    { href: "/guides/combat-and-weapons", title: "Combat and weapons", kind: "weapon" },
     { href: "/weapons", title: "All weapons", kind: "weapon" },
     { href: "/guides/shooting-range-medals", title: "Shooting range medals", kind: "guide" },
     { href: "/ammu-nation-locations", title: "Ammu-Nation locations", kind: "weapon" },

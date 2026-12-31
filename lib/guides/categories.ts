@@ -52,6 +52,7 @@ const CATEGORY_BY_SLUG: Record<string, string> = {
   "airports-and-no-fly": "Vehicles",
   "mod-shops-and-customization": "Vehicles",
   "combat-and-weapons": "Combat",
+  "unique-weapons": "Combat",
   "best-early-guns": "Combat",
   "best-gta-6-loadout-early-game": "Combat",
   "wanted-system": "Combat",

@@ -17,6 +17,7 @@ import AtlasPopup, { type AtlasSelection } from "@/components/map/community/Atla
 import AtlasSidebar from "@/components/map/community/AtlasSidebar";
 import { isKeyPointId } from "@/src/data/map/key-points";
 import { expandLayerPins, type RawLayerData } from "@/lib/map/layers";
+import { withCatalogArt } from "@/lib/map/pin-art";
 import { mountPinCanvas, type CanvasPin } from "@/lib/map/pin-canvas";
 import { createSpriteStore } from "@/lib/map/pin-sprites";
 import { createYanisTileLayer } from "@/lib/map/tiles";
@@ -277,7 +278,7 @@ export default function CommunityMap({
     fetch("/maps/layer-pins.json")
       .then((response) => (response.ok ? response.json() : { version: 1, pins: [] }))
       .then((data: RawLayerData) => {
-        if (!cancel) setLayerPins(expandLayerPins(data));
+        if (!cancel) setLayerPins(expandLayerPins(data).map(withCatalogArt));
       })
       .catch(() => undefined);
     fetch("/api/map/submissions")
@@ -791,7 +792,7 @@ export default function CommunityMap({
         }`}
       >
         <label className="pointer-events-auto relative min-w-0 flex-1 md:max-w-md">
-          <span className="sr-only">Search locations, safes, cars</span>
+          <span className="sr-only">Search unique weapons, safes, cars</span>
           <input
             value={search}
             onChange={(event) => {
@@ -799,7 +800,7 @@ export default function CommunityMap({
               setSearchOpen(true);
             }}
             onFocus={() => setSearchOpen(true)}
-            placeholder="Search Leonida..."
+            placeholder="Search unique weapons, safes, cars..."
             className="w-full rounded-full border border-pink-400/30 bg-[#120816]/95 px-4 py-3 text-sm text-white shadow-lg outline-none placeholder:text-zinc-500"
           />
         </label>
@@ -1188,12 +1189,18 @@ function buildResults(
 ) {
   const query = search.trim().toLowerCase();
   const pinResults = pins
-    .filter((pin) => {
-      if (!query) return true;
-      return `${pin.title} ${pin.description} ${pin.role ?? ""}`.toLowerCase().includes(query);
+    .map((pin) => {
+      if (!query) return { pin, score: 0 };
+      const title = pin.title.toLowerCase();
+      const haystack = `${pin.title} ${pin.description} ${pin.role ?? ""}`.toLowerCase();
+      if (!haystack.includes(query)) return null;
+      const score = title === query ? 3 : title.startsWith(query) ? 2 : title.includes(query) ? 1 : 0;
+      return { pin, score };
     })
-    .slice(0, query ? 16 : 8)
-    .map((pin) => ({
+    .filter((row): row is { pin: CompanionPin; score: number } => Boolean(row))
+    .sort((a, b) => b.score - a.score || a.pin.title.localeCompare(b.pin.title))
+    .slice(0, query ? 20 : 8)
+    .map(({ pin }) => ({
       key: `pin-${pin.id}`,
       title: pin.title,
       subtitle: MAP_CATEGORIES.find((item) => item.id === pin.category)?.label ?? "Companion",

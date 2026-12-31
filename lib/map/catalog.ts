@@ -11,6 +11,7 @@ import { missions } from "@/src/data/missions";
 import layerPinData from "@/public/maps/layer-pins.json";
 import { mapPlacements } from "@/src/data/map/placements";
 import { expandLayerPins, type RawLayerData } from "@/lib/map/layers";
+import { withCatalogArt } from "@/lib/map/pin-art";
 import {
   hrefForEntity,
   type CompanionPin,
@@ -61,7 +62,7 @@ export function getCorePins(): CompanionPin[] {
 /** Bulk layer pins (public/maps/layer-pins.json). */
 export function getLayerPins(): CompanionPin[] {
   if (cachedLayers) return cachedLayers;
-  cachedLayers = expandLayerPins(layerPinData as unknown as RawLayerData);
+  cachedLayers = expandLayerPins(layerPinData as unknown as RawLayerData).map(withCatalogArt);
   return cachedLayers;
 }
 

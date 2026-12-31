@@ -34,7 +34,6 @@ export const THIN_PATH_LIST: readonly string[] = [
   "/news/gta-vi-original-score-justice",
   "/news/gta-vi-pre-orders",
   "/brands",
-  "/collectibles/cocaine-flamingos",
   "/collectibles/race-challenges",
   "/girlypop",
   "/gta-6-apps",
