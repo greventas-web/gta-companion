@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useMemo, useSyncExternalStore } from "react";
 
+import ProgressBackup from "@/components/progress/ProgressBackup";
+
 const STORAGE_KEY = "gta-companion-100-checklist";
 const CHANGE_EVENT = "gta-companion-100-checklist";
 
@@ -11,17 +13,17 @@ type Row = readonly [string, string];
 const ROW_LINKS: Record<string, { href: string; label: string }> = {
   Story: { href: "/guides/story-walkthrough", label: "Walkthrough" },
   "Optional tasks": { href: "/guides/100-percent-completion", label: "100% guide" },
-  "Gang operations / bank jobs / Payday Loans / vaults": { href: "/map?category=gang-ops", label: "Gang ops map" },
+  "Gang operations / bank jobs / Payday Loans / vaults": { href: "/collectibles/bank-jobs", label: "Bank jobs" },
   "Smash 'n' Grabs / stick ups": { href: "/guides/stickups-and-smash-grabs", label: "Stick-up guide" },
   Fenced: { href: "/guides/selling-to-fences", label: "Fence guide" },
-  "Kenton sets / underwater discoveries": { href: "/guides/diving-and-shipwrecks", label: "Diving guide" },
+  "Kenton sets / underwater discoveries": { href: "/collectibles/underwater-discoveries", label: "Discoveries" },
   "Card sets / WAiNK locations": { href: "/guides/collectible-cards", label: "Cards guide" },
   "Magazines, books and comics": { href: "/collectibles/magazines-books-comics", label: "Magazine list" },
   "Meditation spots / Cocaine Flamingos": { href: "/map?category=flamingos", label: "Flamingo map" },
   "Discovered styles / unique playlists": { href: "/collectibles/unique-playlists", label: "Playlists" },
   "Unique races / race challenge golds": { href: "/guides/street-races", label: "Street races" },
   "Shooting range golds / drone time trials": { href: "/guides/shooting-range-medals", label: "Range medals" },
-  "Pool / mini golf / basketball hoops / video games": { href: "/guides/pool-golf-and-meditation", label: "Pool and golf" },
+  "Pool / mini golf / basketball hoops / video games": { href: "/collectibles/basketball-hoops", label: "Hoops" },
   "Stunts / challenges": { href: "/guides/stunt-spots", label: "Stunt guide" },
   "Bret's target decks": { href: "/guides/hunting-with-bret", label: "Bret hunting" },
   "Vehicles scanned / standard weapons / animals studied": { href: "/guides/scanning-leonida", label: "WAiNK scans" },
@@ -130,7 +132,8 @@ export default function CompletionChecklist({ rows }: { rows: readonly Row[] }) 
           );
         })}
       </ul>
-      <p className="mt-3 text-xs leading-5 text-zinc-500">Saved on this device only. It does not sync with the map pins.</p>
+      <p className="mt-3 text-xs leading-5 text-zinc-500">Saved on this device only. Export a backup if you want the same ticks on another browser.</p>
+      <ProgressBackup />
     </section>
   );
 }

@@ -132,6 +132,42 @@
       "credit": "Image: Rockstar Games",
       "fit": "closest"
     },
+    "underwater-discoveries": {
+      "src": "/images/official/media/screenshots-places-leonida-keys-leonida-keys-04.webp",
+      "alt": "Scuba divers and a sea turtle off the Leonida Keys. Image: Rockstar Games",
+      "credit": "Image: Rockstar Games",
+      "fit": "matched"
+    },
+    "basketball-hoops": {
+      "src": "/images/official/activities/basketball.webp",
+      "alt": "An outdoor basketball court. Image: Rockstar Games",
+      "credit": "Image: Rockstar Games",
+      "fit": "matched"
+    },
+    "kenton-treasures": {
+      "src": "/images/footage/money-methods/kenton-treasure-diving.webp",
+      "alt": "A diver on one of Kenton's treasure dives",
+      "credit": "Gameplay still",
+      "fit": "matched"
+    },
+    "classic-car-parts": {
+      "src": "/images/showroom/vehicles/sirius-transgressor-67.webp",
+      "alt": "'67 Transgressor on a sunlit Vice City coastal road",
+      "credit": "Showroom still",
+      "fit": "matched"
+    },
+    "bank-jobs": {
+      "src": "/images/official/frames/jewelry-robbery.webp",
+      "alt": "An armed robbery. Image: Rockstar Games",
+      "credit": "Image: Rockstar Games",
+      "fit": "closest"
+    },
+    "meteorites": {
+      "src": "/images/official/media/screenshots-places-leonida-keys-leonida-keys-05.webp",
+      "alt": "Boats in the Leonida Keys. Image: Rockstar Games",
+      "credit": "Image: Rockstar Games",
+      "fit": "closest"
+    },
     "animal-crackers-big-pine": {
       "src": "/images/official/vehicles/dinka-enduro-01-2560.webp",
       "alt": "A dirt bike. Image: Rockstar Games",

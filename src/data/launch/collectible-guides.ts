@@ -21,6 +21,7 @@ import { batch18CollectibleGuides } from "./batch18-collectibles";
 import { batch19CollectibleGuides } from "./batch19-collectibles";
 import { batch20CollectibleGuides } from "./batch20-collectibles";
 import { batch21CollectibleGuides } from "./batch21-collectibles";
+import { batch24CollectibleGuides } from "./batch24-collectibles";
 import { stuntJumpFixSource } from "./batch18-sources";
 
 export type CollectibleSet = {
@@ -1354,6 +1355,7 @@ export const collectibleGuides: CollectibleGuide[] = [
   ...batch19CollectibleGuides,
   ...batch20CollectibleGuides,
   ...batch21CollectibleGuides,
+  ...batch24CollectibleGuides,
 ];
 
 export function findCollectibleGuide(slug: string) {

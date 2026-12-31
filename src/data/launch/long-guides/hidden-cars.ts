@@ -62,11 +62,11 @@ export const hiddenCarsGuide: LongGuide = {
         ],
       },
       image: {
-        src: "/images/footage/locations/la-perle.webp",
-        alt: "The La Perle sign over a street in Vice City",
-        caption: "The 92665 garage is on Del Rio Boulevard in southern La Perle.",
-        width: 1600,
-        height: 900,
+        src: "/images/showroom/vehicles/vanessas-growler.webp",
+        alt: "Vanessa's Pfister Growler on a sunlit Vice City coastal road",
+        caption: "Vanessa's Growler sits in the 92665 garage on Del Rio Boulevard in southern La Perle.",
+        width: 1280,
+        height: 720,
       },
     },
     {
@@ -92,6 +92,13 @@ export const hiddenCarsGuide: LongGuide = {
         "The Red Queen is a ruby gold Benefactor Dubsta, the SUV people call a G Wagon. It sits in a locked garage at the south-shore mansion in Leaf Links, Vice Beach, and there's no keypad. Climb the gate wall, beat the garage-door minigame, then lockpick the car or clone its key and drive out. The [Washington Beach](/map?pin=confirmed:washington-beach) area pin gets you onto that shore.",
         "The green tribute to Brian O'Conner's Eclipse is the Maibatsu '97 Penumbra FF, in a villa garage near the middle of Vespucci Island between Vice City and Vice Beach. It isn't tied to the story. Guides disagree on the quiet way in: the small side door can trip the alarm, so cut the alarm on the garage wall straight away or use the big shutter. Hotwire it and register it at a Pay 'n' Spray for $6,750. Open the ['97 Penumbra FF pin](/map?category=standouts&pin=layer:standouts:97-penumbra-ff-534-1302) for the exact spot.",
       ],
+      image: {
+        src: "/images/showroom/vehicles/maibatsu-penumbra-ff-97.webp",
+        alt: "Maibatsu Penumbra FF '97 on a sunlit Vice City coastal road",
+        caption: "The '97 Penumbra FF is the Fast and Furious tribute car on Vespucci Island.",
+        width: 1280,
+        height: 720,
+      },
       unconfirmed:
         "We filmed the Leaf Links garage, but we haven't confirmed whether the Dubsta can be opened with a lockpick before you have the key cloner. Published guides describe both.",
     },
@@ -101,6 +108,13 @@ export const hiddenCarsGuide: LongGuide = {
       paragraphs: [
         "The first supercar Randy asks for is locked in the car park of the Crosstown Police Station on NW 9th St. The side door to the right of the guard booth, half hidden behind trees, takes the code 5270. Sneak up the stairs to Level 7, clone the key, then drive up to Level 9 and take the stunt jump off the roof. It has a tracker, so keep your speed up, and fix any dents at the gas station across from Randy's before you deliver.",
       ],
+      image: {
+        src: "/images/showroom/vehicles/pegassi-infernus-96.webp",
+        alt: "Pegassi Infernus '96 on a sunlit Vice City coastal road",
+        caption: "The Pegassi Infernus waits on Level 7 of the Crosstown Police Station car park.",
+        width: 1280,
+        height: 720,
+      },
     },
     {
       id: "gold-cars",
@@ -110,6 +124,13 @@ export const hiddenCarsGuide: LongGuide = {
         "Most of them need the Key Cloner from Steal The Zorrusso For Randy in Chapter 3. Several also carry an Advanced Tracker, and those can't be registered early. Trackers and registration are covered in the best cars to steal guide.",
         "The Pegassi Gold Rush Tempesta is in the upper covered parking at Crimson Palms Condominiums in Washington Beach. Take the ramp on the right. Sources differ on a second spot: it is also reported outside Cirque de Cuisine on Shore Drive in Ocean Beach, so check there if the car park is empty. The Maibatsu Nugget Boomazoom sits in front of a mansion on the islands between Vice City and Vice Beach, and only during the day. Sources differ on the island. One guide names Catalan Island.",
       ],
+      image: {
+        src: "/images/showroom/vehicles/lustrous-toros.webp",
+        alt: "Lustrous Toros on a sunlit Vice City coastal road",
+        caption: "The Lustrous Toros is one of the six Blinged Up gold cars, locked in a Casanova Island mansion garage.",
+        width: 1280,
+        height: 720,
+      },
       table: {
         caption: "Blinged Up gold cars",
         head: ["Car", "Where", "Notes"],
@@ -183,6 +204,13 @@ export const hiddenCarsGuide: LongGuide = {
           ["'72 Deviant", "None", "Wyman's scrapyard, after his call"],
         ],
       },
+      image: {
+        src: "/images/showroom/vehicles/sirius-transgressor-67.webp",
+        alt: "'67 Transgressor on a sunlit Vice City coastal road",
+        caption: "The '67 Transgressor is the first Wyman rebuild. All three of its wrecks are in Port Gellhorn.",
+        width: 1280,
+        height: 720,
+      },
     },
   ],
   faqs: [
@@ -232,10 +260,13 @@ export const hiddenCarsGuide: LongGuide = {
     },
   ],
   related: [
-    { href: "/vehicles/spiderweb-coquette", title: "Spiderweb Coquette", kind: "vehicle" },
-    { href: "/vehicles/applesauce-bobcat", title: "Applesauce Bobcat", kind: "vehicle" },
-    { href: "/vehicles/vanessas-growler", title: "Vanessa's Growler", kind: "vehicle" },
-    { href: "/vehicles/maibatsu-penumbra-ff-97", title: "Penumbra FF '97", kind: "vehicle" },
+    { href: "/vehicles/spiderweb-coquette", title: "Spiderweb Coquette", kind: "vehicle", image: "/images/showroom/vehicles/spiderweb-coquette.webp", imageAlt: "Spiderweb Coquette on a sunlit Vice City coastal road" },
+    { href: "/vehicles/applesauce-bobcat", title: "Applesauce Bobcat", kind: "vehicle", image: "/images/showroom/vehicles/applesauce-bobcat.webp", imageAlt: "Applesauce Bobcat on a sunlit Vice City coastal road" },
+    { href: "/vehicles/vanessas-growler", title: "Vanessa's Growler", kind: "vehicle", image: "/images/showroom/vehicles/vanessas-growler.webp", imageAlt: "Vanessa's Growler on a sunlit Vice City coastal road" },
+    { href: "/vehicles/maibatsu-penumbra-ff-97", title: "Penumbra FF '97", kind: "vehicle", image: "/images/showroom/vehicles/maibatsu-penumbra-ff-97.webp", imageAlt: "Penumbra FF '97 on a sunlit Vice City coastal road" },
+    { href: "/vehicles/pegassi-infernus-96", title: "Pegassi Infernus", kind: "vehicle", image: "/images/showroom/vehicles/pegassi-infernus-96.webp", imageAlt: "Pegassi Infernus on a sunlit Vice City coastal road" },
+    { href: "/vehicles/cheetah-1010", title: "1010 Cheetah", kind: "vehicle", image: "/images/showroom/vehicles/cheetah-1010.webp", imageAlt: "Cheetah 1010 on a sunlit Vice City coastal road" },
+    { href: "/collectibles/classic-car-parts", title: "Classic car parts", kind: "vehicle", image: "/images/showroom/vehicles/sirius-transgressor-67.webp", imageAlt: "'67 Transgressor on a sunlit Vice City coastal road" },
     { href: "/vehicles/canis-gunrunner-kamacho", title: "Gunrunner Kamacho, Balsero", kind: "vehicle" },
     { href: "/vehicles/nagasaki-hung-carbon-rs", title: "Hung Carbon RS, east of Ambrosia", kind: "vehicle" },
     { href: "/guides/north-vice-city-cars", title: "North Vice City standouts", kind: "vehicle" },

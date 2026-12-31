@@ -35,6 +35,12 @@ export const updateGroups: readonly UpdateGroup[] = [
     entries: [
       {
         date: "2026-12-31",
+        title: "Dive sites, hoops, bank jobs, and progress backup",
+        href: "/collectibles/underwater-discoveries",
+        body: "New collectible lists cover all 33 underwater discoveries, Kenton's 7 treasure sets, 100 basketball hoops, Wyman's 15 classic-car wrecks, the 14 small bank jobs, and meteorite fragments, each tied to the Leonida map. The map and the 100% checklist can now export and import progress on this device.",
+      },
+      {
+        date: "2026-12-31",
         title: "Unique weapons guide and map pins",
         href: "/guides/unique-weapons",
         body: "A dedicated unique-weapons guide now lists the named guns through Chapter 3, with catalog photos and exact map pins. The Key Lento SM-69 has its own pin, named weapon and standout pins show the catalog still, and map search ranks exact names first.",

@@ -14,7 +14,7 @@ import { quickGuideCards } from "@/src/data/launch/quick-guides";
 
 export const metadata = pageMetadata(
   "GTA 6 collectibles",
-  "GTA 6 collectibles: card sets, Cocaine Flamingos, stunt jumps, meditation spots, drone races, magazine tattoos and styles, luxury watches, Bret's Target Decks, BURG underwater labs, 1010 Murals, Peewees billboards, Kitty Litter labs, knife flights, base jumps, under the bridges, gang operations, Snapmatic animals, and WAiNK scans, with counts and trophies. Unofficial fan site."
+  "GTA 6 collectibles: card sets, Cocaine Flamingos, stunt jumps, meditation spots, drone races, magazine tattoos and styles, luxury watches, Bret's Target Decks, BURG underwater labs, underwater discoveries, Kenton treasures, basketball hoops, classic car parts, bank jobs, meteorites, 1010 Murals, Peewees billboards, Kitty Litter labs, knife flights, base jumps, under the bridges, gang operations, Snapmatic animals, and WAiNK scans, with counts and trophies. Unofficial fan site."
 );
 
 const otherTypes = [
@@ -97,6 +97,13 @@ export default function Page() {
           <Link href="/collectibles/under-the-bridges" className="text-violet-200 underline underline-offset-4">202 under-the-bridge flights</Link>, the{" "}
           <Link href="/collectibles/gang-operations" className="text-violet-200 underline underline-offset-4">gang operations</Link> and the{" "}
           <Link href="/collectibles/snapmatic-animals" className="text-violet-200 underline underline-offset-4">nine Snapmatic animals</Link>.
+          New lists: all{" "}
+          <Link href="/collectibles/underwater-discoveries" className="text-violet-200 underline underline-offset-4">33 underwater discoveries</Link>,{" "}
+          <Link href="/collectibles/kenton-treasures" className="text-violet-200 underline underline-offset-4">Kenton&apos;s 7 treasure sets</Link>,{" "}
+          <Link href="/collectibles/basketball-hoops" className="text-violet-200 underline underline-offset-4">100 basketball hoops</Link>,{" "}
+          <Link href="/collectibles/classic-car-parts" className="text-violet-200 underline underline-offset-4">15 classic car parts</Link>,{" "}
+          <Link href="/collectibles/bank-jobs" className="text-violet-200 underline underline-offset-4">small bank jobs</Link> and{" "}
+          <Link href="/collectibles/meteorites" className="text-violet-200 underline underline-offset-4">meteorite fragments</Link>.
         </p>
       </section>
 
