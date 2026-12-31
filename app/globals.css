@@ -110,3 +110,18 @@ body {
 html[data-gta-consent-banner="1"] [data-testid="install-prompt"] {
   display: none;
 }
+
+/* Reserve space for in-content ads and keep AdSense anchors off the install prompt. */
+aside[aria-label="Advertisement"],
+ins.adsbygoogle {
+  min-height: 280px;
+}
+
+html[data-gta-install-prompt="1"] body {
+  padding-bottom: 11.5rem;
+}
+
+html[data-gta-install-prompt="1"] .adsbygoogle-noablate,
+html[data-gta-install-prompt="1"] ins.adsbygoogle[data-anchor-status] {
+  bottom: 11.5rem !important;
+}

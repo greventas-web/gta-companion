@@ -182,7 +182,7 @@ export default function SimpleDetail({
                 alt={heroAlt}
                 fill
                 priority
-                sizes="(max-width: 1400px) 100vw, 1400px"
+                sizes="(max-width: 640px) 100vw, (max-width: 1400px) 92vw, 1400px"
                 className={landscapeFitClass(backdrop)}
               />
             ) : (
@@ -212,7 +212,7 @@ export default function SimpleDetail({
             alt={heroAlt}
             fill
             priority
-            sizes="(max-width: 1400px) 100vw, 1400px"
+            sizes="(max-width: 640px) 100vw, (max-width: 1400px) 92vw, 1400px"
             className={landscapeFitClass(backdrop)}
           />
           ) : (

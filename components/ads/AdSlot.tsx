@@ -41,14 +41,18 @@ export default function AdSlot({ name, className = "" }: Props) {
       aria-label="Advertisement"
       data-testid={`ad-slot-${name}`}
       className={`mx-auto my-10 w-full max-w-[970px] ${className}`}
+      style={{ minHeight: 300 }}
     >
       <p className="mb-1 text-center text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-600">
         Advertisement
       </p>
-      <div className="min-h-[280px] overflow-hidden rounded-[16px] bg-white/[0.02]">
+      <div
+        className="overflow-hidden rounded-[16px] bg-white/[0.02]"
+        style={{ minHeight: 280 }}
+      >
         <ins
           className="adsbygoogle"
-          style={{ display: "block" }}
+          style={{ display: "block", minHeight: 280 }}
           data-ad-client={ADSENSE_CLIENT}
           data-ad-slot={slot}
           data-ad-format="auto"

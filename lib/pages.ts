@@ -33,8 +33,8 @@ export function sectionTitle(name: string, section: "Brand" | "Business") {
   return `${name} (${section})`;
 }
 
-export function detailMetadata(title: string, description: string): Metadata {
-  return pageMetadata(title, oneLine(description));
+export function detailMetadata(title: string, description: string, image?: string, imageAlt?: string): Metadata {
+  return pageMetadata(title, description, image, imageAlt);
 }
 
 export function hiddenMetadata(title: string, description: string): Metadata {

@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import AdSlot from "@/components/ads/AdSlot";
 import Breadcrumb from "@/components/Breadcrumb";
+import RelatedGuides from "@/components/RelatedGuides";
 import ShotGallery from "@/components/media/ShotGallery";
 import ExactMapButton from "@/components/map/ExactMapButton";
 import ViewOnMap from "@/components/map/ViewOnMap";
@@ -11,6 +12,8 @@ import DesignedPlate from "@/components/media/DesignedPlate";
 import StatsPanel, { specPill, type SpecPill, type StatMeter } from "@/components/shared/StatsPanel";
 import { weapons } from "@/data/weapons";
 import { landscapeFitClass } from "@/lib/images/fit";
+import { HERO_IMAGE_SIZES } from "@/lib/images/sizes";
+import { relatedGuidesForWeapon } from "@/lib/related-guides";
 import { makerLabel } from "@/lib/simple/marks";
 import { weaponArticle } from "@/lib/weapons/depth";
 import { freshWeaponGallery } from "@/lib/weapons/gallery";
@@ -70,7 +73,7 @@ export default function WeaponEntry({ weapon }: { weapon: Weapon }) {
               alt={weapon.imageAlt || weapon.name}
               fill
               priority
-              sizes="(max-width: 1400px) 100vw, 1400px"
+              sizes={HERO_IMAGE_SIZES}
               className={landscapeFitClass(weapon.image)}
             />
           ) : (
@@ -201,6 +204,8 @@ export default function WeaponEntry({ weapon }: { weapon: Weapon }) {
           </ul>
         </section>
       ) : null}
+
+      <RelatedGuides links={relatedGuidesForWeapon()} />
 
       <AdSlot name="detail" />
     </article>

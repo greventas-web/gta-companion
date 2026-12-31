@@ -41,7 +41,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const guide = findCollectibleGuide(slug);
   if (!guide) return {};
-  return withRobotsForPath(`/collectibles/${slug}`, pageMetadata(guide.metaTitle, guide.metaDescription));
+  const guideShots = shots.guides as Record<string, { src: string; alt: string }>;
+  const hero = guideShots[guide.slug];
+  return withRobotsForPath(
+    `/collectibles/${slug}`,
+    pageMetadata(guide.metaTitle, guide.metaDescription, hero?.src || guide.image, hero?.alt || guide.heading),
+  );
 }
 
 export default async function CollectibleGuidePage({ params }: Props) {

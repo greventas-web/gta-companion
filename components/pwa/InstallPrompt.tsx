@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect } from "react";
 import { X } from "lucide-react";
 
 import { useInstallPrompt } from "@/hooks/useInstallPrompt";
@@ -15,11 +16,29 @@ export default function InstallPrompt() {
   const { ready, installed, ios, dismissed, canPrompt, dismiss, promptInstall } =
     useInstallPrompt();
 
-  if (!ready || installed || dismissed) return null;
-  if (pathname === "/app" || pathname.startsWith("/map") || pathname.startsWith("/community/admin")) return null;
+  const visible =
+    ready &&
+    !installed &&
+    !dismissed &&
+    pathname !== "/app" &&
+    !pathname.startsWith("/map") &&
+    !pathname.startsWith("/community/admin");
+
+  useEffect(() => {
+    if (!visible) {
+      delete document.documentElement.dataset.gtaInstallPrompt;
+      return;
+    }
+    document.documentElement.dataset.gtaInstallPrompt = "1";
+    return () => {
+      delete document.documentElement.dataset.gtaInstallPrompt;
+    };
+  }, [visible]);
+
+  if (!visible) return null;
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-[80] flex justify-center px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] print:hidden">
+    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-[90] flex justify-center px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] print:hidden">
       <section
         aria-label="Install the app"
         data-testid="install-prompt"

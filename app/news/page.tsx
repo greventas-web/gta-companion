@@ -11,7 +11,9 @@ import { shortDate } from "@/lib/simple/text";
 
 export const metadata = pageMetadata(
   "GTA 6 news",
-  "Unofficial GTA 6 news since launch: day-one sales, PlayStation figures, and Rockstar's patches through 1.003.001. Not affiliated with Rockstar Games."
+  "Unofficial GTA 6 news since launch: day-one sales, PlayStation figures, and Rockstar's patches through 1.003.001. Not affiliated with Rockstar Games.",
+  "/images/official/media/screenshots-places-vice-city-vice-city-08.webp",
+  "Vice City at night, with the Ferris wheel and skyline. Image: Rockstar Games",
 );
 
 export default function NewsPage() {

@@ -45,7 +45,7 @@ export default function staticImageLoader({ src, width }: { src: string; width: 
   const [pathname] = sized.split("?");
   const sizes = manifest[pathname];
   if (!sizes) return sized;
-  const pick = sizes.find((size) => width <= size);
+  const pick = sizes.find((size) => width <= size) ?? sizes[sizes.length - 1];
   if (!pick) return sized;
   return `/_v/${pick}${pathname.replace(EXT, ".webp")}`;
 }

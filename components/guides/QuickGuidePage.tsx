@@ -12,6 +12,7 @@ import { assignCards } from "@/lib/media/assignCards.mjs";
 import Fold from "@/components/simple/Fold";
 import SimpleCard, { CardGrid, PriceChip, QuickFacts } from "@/components/simple/SimpleCard";
 import SupportCta from "@/components/support/SupportCta";
+import { absoluteUrl } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 import { type QuickGuide, quickGuides } from "@/src/data/launch/quick-guides";
 
@@ -20,8 +21,9 @@ function breadcrumbJsonLd(guide: QuickGuide) {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Guides", item: `${SITE.url}/guides` },
-      { "@type": "ListItem", position: 2, name: guide.heading, item: `${SITE.url}/guides/${guide.slug}` },
+      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE.url}/` },
+      { "@type": "ListItem", position: 2, name: "Guides", item: `${SITE.url}/guides` },
+      { "@type": "ListItem", position: 3, name: guide.heading, item: `${SITE.url}/guides/${guide.slug}` },
     ],
   };
 }
@@ -44,12 +46,24 @@ export default function QuickGuidePage({ guide }: { guide: QuickGuide }) {
   const fold = rest.length >= 3;
   return (
     <PageShell>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Article",
+          headline: guide.title,
+          description: guide.description,
+          image: absoluteUrl(photo),
+          mainEntityOfPage: absoluteUrl(`/guides/${guide.slug}`),
+          author: { "@type": "Organization", name: SITE.name, url: SITE.url },
+          publisher: { "@type": "Organization", name: SITE.name, url: SITE.url },
+        }}
+      />
       <JsonLd data={faqPageJsonLd(guide.faqs)} />
       <JsonLd data={breadcrumbJsonLd(guide)} />
       <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Guides", href: "/guides" }, { label: guide.heading }]} />
       <header className="relative mt-5 overflow-hidden rounded-[28px] border border-white/10 bg-[#08080A]">
         <div className="relative aspect-[16/9]">
-          <Image src={photo} alt={guide.imageAlt || guide.heading} fill priority sizes="(max-width: 1600px) 100vw, 1600px" className={landscapeFitClass(photo)} />
+          <Image src={photo} alt={guide.imageAlt || guide.heading} fill priority sizes="(max-width: 640px) 100vw, (max-width: 1400px) 92vw, 1400px" className={landscapeFitClass(photo)} />
         </div>
         <div className="flex flex-col justify-end gap-2 p-4 sm:gap-3 sm:p-8">
           <p className="text-[11px] font-black uppercase tracking-[0.22em] text-pink-200">Quick answer</p>

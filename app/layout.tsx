@@ -176,12 +176,11 @@ export default function RootLayout({
           {CONSENT_DEFAULTS_SCRIPT}
         </Script>
         {ADS_ENABLED ? (
-          // Google's AdSense code snippet, rendered into the server HTML <head> so the
-          // AdSense crawler finds it on every page. It runs after the consent defaults above.
-          <Script
-            id="adsense-snippet"
+          // Official AdSense snippet: async in the server HTML so the crawler
+          // still finds it, without the beforeInteractive preload that competed
+          // with first-party JS on mobile. Consent defaults stay beforeInteractive.
+          <script
             async
-            strategy="beforeInteractive"
             src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
             crossOrigin="anonymous"
           />

@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
+import JsonLd from "@/components/JsonLd";
 import PageShell from "@/components/PageShell";
 import Fold from "@/components/simple/Fold";
 import SimpleDetail from "@/components/simple/SimpleDetail";
 import { news } from "@/data/news";
 import { detailMetadata } from "@/lib/pages";
+import { articleJsonLd, breadcrumbJsonLd } from "@/lib/seo";
 import { UNOFFICIAL_DISCLAIMER } from "@/lib/site";
 import { shortText } from "@/lib/simple/text";
 import { withRobotsForPath } from "@/lib/thin-content";
@@ -24,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!article) return {};
   return withRobotsForPath(
     `/news/${slug}`,
-    detailMetadata(article.title, shortText(article.summary, 2) || article.title),
+    detailMetadata(article.title, shortText(article.summary, 2) || article.summary || article.title, article.image, article.imageAlt || article.title),
   );
 }
 
@@ -42,6 +44,24 @@ export default async function NewsArticlePage({ params }: Props) {
 
   return (
     <PageShell>
+      <JsonLd
+        data={articleJsonLd({
+          type: "NewsArticle",
+          headline: article.title,
+          description: article.summary,
+          path: `/news/${article.slug}`,
+          image: article.image,
+          datePublished: article.date,
+          dateModified: article.date,
+        })}
+      />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "News", path: "/news" },
+          { name: article.title, path: `/news/${article.slug}` },
+        ])}
+      />
       <SimpleDetail
         crumbs={[{ label: "Home", href: "/" }, { label: "News", href: "/news" }, { label: article.title }]}
         eyebrow={longDate(article.date)}

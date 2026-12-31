@@ -14,7 +14,9 @@ import { quickGuideCards } from "@/src/data/launch/quick-guides";
 
 export const metadata = pageMetadata(
   "GTA 6 collectibles",
-  "GTA 6 collectibles: card sets, Cocaine Flamingos, stunt jumps, meditation spots, drone races, magazine tattoos and styles, luxury watches, Bret's Target Decks, BURG underwater labs, underwater discoveries, Kenton treasures, basketball hoops, classic car parts, bank jobs, meteorites, 1010 Murals, Peewees billboards, Kitty Litter labs, knife flights, base jumps, under the bridges, gang operations, Snapmatic animals, and WAiNK scans, with counts and trophies. Unofficial fan site."
+  "GTA 6 collectibles: card sets, Cocaine Flamingos, stunt jumps, meditation spots, drone races, magazine tattoos and styles, luxury watches, Bret's Target Decks, BURG underwater labs, underwater discoveries, Kenton treasures, basketball hoops, classic car parts, bank jobs, meteorites, 1010 Murals, Peewees billboards, Kitty Litter labs, knife flights, base jumps, under the bridges, gang operations, Snapmatic animals, and WAiNK scans, with counts and trophies. Unofficial fan site.",
+  "/images/official/media/screenshots-places-leonida-keys-leonida-keys-01.webp",
+  "The Leonida Keys in daylight. Image: Rockstar Games",
 );
 
 const otherTypes = [

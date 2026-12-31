@@ -16,6 +16,8 @@ const WEAPONS_COVER = "/images/armory/weapons/hawk-little-morgan-cover.webp";
 export const metadata = pageMetadata(
   "GTA 6 Weapons List: All Guns and Prices",
   `Every GTA 6 weapon on this site: ${weapons.length} guns, melee tools, and throwables with pictures. Open a card for the stats that are on the page. Unofficial fan site.`,
+  WEAPONS_COVER,
+  "Hawk and Little Morgan engraved revolver",
 );
 
 export default function WeaponsPage() {
@@ -37,7 +39,7 @@ export default function WeaponsPage() {
             alt={banner?.imageAlt || "Hawk & Little Morgan engraved revolver"}
             fill
             priority
-            sizes="(max-width: 1400px) 100vw, 1400px"
+            sizes="(max-width: 640px) 100vw, (max-width: 1400px) 92vw, 1400px"
             className={landscapeFitClass(WEAPONS_COVER)}
           />
         </div>
