@@ -89,8 +89,8 @@ export default async function AmmuStorePage({ params }: Props) {
         links={[
           { href: "/weapons", label: "Weapons and prices" },
           { href: "/where-to-find/gun-stores", label: "What each tier sells" },
-          ...(store.inventory === "Expanded" ? [{ href: "/guides/combat-and-weapons#unique", label: "Rocket launcher" }] : []),
-          ...(store.slug === "black-eagle" ? [{ href: "/guides/combat-and-weapons#unique", label: "Warehouse safe" }] : []),
+          ...(store.inventory === "Expanded" ? [{ href: "/guides/unique-weapons", label: "Rocket launcher" }] : []),
+          ...(store.slug === "black-eagle" ? [{ href: "/guides/unique-weapons", label: "Warehouse safe" }] : []),
         ]}
         related={nearby.map((item) => ({
           href: `/ammu-nation-locations/${item.slug}`,

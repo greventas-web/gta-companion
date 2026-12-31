@@ -6,7 +6,7 @@ export const combatAndWeaponsGuide: LongGuide = {
   title: "GTA 6 Combat and Weapons: Focus, Cover and Unique Guns",
   heading: "Combat and weapons: how fights work, and the guns you can find",
   description:
-    "How combat works in GTA 6: healing with Zombix, Focus, cover, stealth takedowns, the loadout, drive-bys, all 12 equipment items, the nine melee weapons, what Wasted and Busted cost you, and where the unique guns are hidden. Unofficial.",
+    "How combat works in GTA 6: healing with Zombix, Focus, cover, stealth takedowns, the loadout, drive-bys, all 12 equipment items, the nine melee weapons, what Wasted and Busted cost you, and a short list of unique guns. Unofficial.",
   keywords: [
     "GTA 6 combat",
     "GTA 6 how to heal",
@@ -17,13 +17,13 @@ export const combatAndWeaponsGuide: LongGuide = {
     "GTA 6 sniper rifle location",
     "GTA 6 rocket launcher",
   ],
-  updated: "2026-11-28",
+  updated: "2026-12-31",
   image: "/images/official/frames/store-robbery.webp",
   imageAlt: "A store robbery. Image: Rockstar Games",
   kind: "weapon",
   intro: [
     "Gunfights in GTA 6 are slower and heavier than in GTA 5. Health doesn't refill all the way on its own, enemies flank, and running into the open gets you killed quickly. Most of the tools that help are in your loadout: Zombix, cover, Focus and the right gun.",
-    "The first half of this page covers how fighting works. The second half is the unique weapons hidden in the world, which you keep for good and which save you thousands at Ammu-Nation. Nothing here goes past Chapter 3.",
+    "The first half of this page covers how fighting works. The second half is a short list of unique weapons hidden in the world. The full unique-weapon list, with exact map pins, is on the [unique weapons guide](/guides/unique-weapons). Nothing here goes past Chapter 3.",
   ],
   facts: [
     { label: "Heal", value: "Zombix from the loadout" },
@@ -105,7 +105,7 @@ export const combatAndWeaponsGuide: LongGuide = {
       id: "unique",
       heading: "Unique weapons worth finding early",
       paragraphs: [
-        "Unique weapons are one-off versions of normal guns with a name, a look and attachments you can't change. Pick one up and it's yours for the rest of the game; if you lose it, a weapon locker gives it back. The ones below are open by Chapter 1 or 2 and save real money.",
+        "Unique weapons are one-off versions of normal guns with a name, a look and attachments you can't change. Pick one up and it's yours for the rest of the game; if you lose it, a weapon locker gives it back. The ones below are open by Chapter 1 or 2 and save real money. The [unique weapons guide](/guides/unique-weapons) lists more finds, each with an exact map pin.",
       ],
       table: {
         caption: "Store prices are what the normal version costs at Ammu-Nation",
@@ -116,7 +116,7 @@ export const combatAndWeaponsGuide: LongGuide = {
           ["Smuggler Gorse 425 shotgun", "On the sand by a tilted boat, northernmost Permit Keys island", "Chapter 1", "$850"],
           ["Hauners H-AT rocket launcher", "Bunker under the antenna RV, impound lot south-west of the Griffin range", "After Building a Life", "$16,000"],
           ["Hellspawn Comshot 12", "Beat Satan, north Port Gellhorn, midnight to 4:00 AM", "Chapter 2", "$3,825"],
-          ["Black Eagle Import Kalinga", "Office safe, Black Eagle warehouse, Balsero", "Not confirmed", "Not listed"],
+          ["Black Eagle Import Kalinga", "Office safe, Black Eagle warehouse, Balsero", "Open world", "Not listed"],
         ],
       },
       steps: [
@@ -163,6 +163,7 @@ export const combatAndWeaponsGuide: LongGuide = {
     },
   ],
   related: [
+    { href: "/guides/unique-weapons", title: "Unique weapons", kind: "weapon" },
     { href: "/guides/best-early-guns", title: "Best guns to buy early", kind: "weapon" },
     { href: "/guides/safe-codes", title: "Safe and door codes", kind: "guide" },
     { href: "/wanted-system", title: "Wanted system", kind: "wanted" },
@@ -182,9 +183,6 @@ export const combatAndWeaponsGuide: LongGuide = {
     "sniper-rifle",
     "silenced-pistol",
     "rocket-launcher",
-    "unique-weapons",
-    "hellspawn-shotgun",
-    "black-eagle-kalinga",
     "wasted-busted",
   ],
   sources: [

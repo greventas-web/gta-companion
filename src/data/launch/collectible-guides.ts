@@ -191,7 +191,7 @@ export const collectibleGuides: CollectibleGuide[] = [
       "GTA 6 Cocaine Flamingos: how to spot the real ones, how many there are, and how 50 of them unlock the Inflatable Flamingo cheat. Unofficial.",
     line: "125 hidden flamingos. Shoot 50 for a cheat.",
     intro:
-      "Pink flamingo figures with a black-and-white beak are hidden around Leonida. Shoot one in the body to break it and drop its package. Ones with a yellow-and-black beak are just decoration.",
+      "Pink flamingo figures with a black-and-white beak are hidden around Leonida. Shoot one in the body to break it and drop its package. Ones with a yellow-and-black beak are just decoration. There are 125 real flamingos. Any 100 count for 100%, and breaking 50 unlocks the Inflatable Flamingo cheat after the story. Track finds under Progress, Exploration. The Leonida map has a Cocaine flamingos layer with the surveyed spots, so you can tick a pin as found and hide the ones already done.",
     quick: [
       { label: "Total", value: "125" },
       { label: "For 100%", value: "Any 100" },
@@ -203,6 +203,8 @@ export const collectibleGuides: CollectibleGuide[] = [
       { label: "Fake ones", value: "Yellow-and-black beak, can’t be broken" },
       { label: "The package", value: "Optional. Sell the cocaine to a fence for cash" },
       { label: "Where", value: "Key Lento, Abismo Key, Vice City and more" },
+      { label: "Map", value: "Cocaine flamingos layer, 123 surveyed pins" },
+      { label: "How to hunt", value: "Look on lawns, docks, motel rails and shop fronts. Drive a loop of one district, then the next." },
     ],
     mapLinks: [
       { pin: "confirmed:leonida-keys", label: "Leonida Keys / Key Lento" },
@@ -217,7 +219,7 @@ export const collectibleGuides: CollectibleGuide[] = [
       { href: "/collectibles/stunt-jumps", label: "Stunt jumps" },
       { href: "/vehicles/inflatable-flamingo", label: "Inflatable Flamingo" },
       { href: "/cheats", label: "Cheats" },
-      { href: "/map", label: "Leonida map" },
+      { href: "/map?category=flamingos", label: "Flamingos on the map" },
     ],
     faqs: [
       {

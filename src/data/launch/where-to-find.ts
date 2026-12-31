@@ -323,7 +323,7 @@ export const whereToFindTopics: WhereTopic[] = [
       { href: "/where-to-find/melee-and-explosives", label: "Melee and explosives" },
       { href: "/shooting-ranges", label: "Shooting ranges" },
       { href: "/where-to-find/clothing-stores", label: "Clothing stores" },
-      { href: "/guides/combat-and-weapons#unique", label: "Get a rocket launcher" },
+      { href: "/guides/unique-weapons", label: "Get a rocket launcher" },
     ],
   },
   {

@@ -180,7 +180,7 @@ function Section({ section }: { section: LongGuideSection }) {
                 <tr key={row.join("|")} className="border-b border-white/5 last:border-0">
                   {row.map((cell, index) => (
                     <td key={`${index}-${cell}`} className={`px-4 py-3 align-top ${index === 0 ? "font-semibold text-white" : "text-zinc-300"}`}>
-                      {cell}
+                      <RichText text={cell} />
                     </td>
                   ))}
                 </tr>

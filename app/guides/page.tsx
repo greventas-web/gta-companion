@@ -140,7 +140,7 @@ export default function GuidesPage() {
         <Link href="/editorial" className="text-pink-300 underline underline-offset-4">
           editorial page
         </Link>
-        . Last updated December 23, 2026.
+        . Last updated December 31, 2026.
       </p>
       <GuideBrowser
         items={items.map((item: { href: string; title: string; line?: string; category?: string; src?: string; alt?: string; imageAlt?: string; kind?: string }) => ({

@@ -30,6 +30,24 @@ export type UpdateGroup = {
  */
 export const updateGroups: readonly UpdateGroup[] = [
   {
+    id: "december-31-unique-weapons-map",
+    title: "December 31",
+    entries: [
+      {
+        date: "2026-12-31",
+        title: "Unique weapons guide and map pins",
+        href: "/guides/unique-weapons",
+        body: "A dedicated unique-weapons guide now lists the named guns through Chapter 3, with catalog photos and exact map pins. The Key Lento SM-69 has its own pin, named weapon and standout pins show the catalog still, and map search ranks exact names first.",
+      },
+      {
+        date: "2026-12-31",
+        title: "Hidden cars, safe codes, secrets, and checklist links",
+        href: "/guides/hidden-cars",
+        body: "Hidden-car, safe-code, and easter-egg pages now open the matching map pins. Guide tables turn those links into real map jumps, Cocaine Flamingos is a full collectible page, and each 100% checklist row opens the guide or map layer for that task.",
+      },
+    ],
+  },
+  {
     id: "december-29-scoop-watches-cards",
     title: "December 29",
     entries: [
